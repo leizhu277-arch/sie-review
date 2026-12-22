@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E3A5F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SIE 复习站" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>SIE 备考复习站 · 双语题库与考前速记</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-mark">SIE</div>
+          <div class="brand-text">
+            <div class="brand-title">SIE 备考复习站</div>
+            <div class="brand-sub">中英双语 · 考点精析 · 仿真模考</div>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-btn active" data-view="dashboard">总览</button>
+          <button class="nav-btn" data-view="practice">刷题 / 背题</button>
+          <button class="nav-btn" data-view="mock">仿真模考</button>
+          <button class="nav-btn" data-view="review">错题与收藏 <span class="nav-badge" id="wrongBadge" hidden>0</span></button>
+          <button class="nav-btn" data-view="cheatsheet">考前速记</button>
+          <button class="nav-btn" data-view="glossary">高频词汇</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="countdown-pill" id="countdownPill" title="可在总览页修改考试日期">距考试 -- 天</div>
+          <button class="icon-btn" id="themeToggle" title="切换深浅色主题" aria-label="切换主题">
+            <span id="themeIcon">☾</span>
+          </button>
+          <button class="icon-btn" id="settingsBtn" title="数据与设置" aria-label="数据与设置">⚙</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="main-content" id="mainContent">
+      <!-- Views rendered dynamically by app.js -->
+    </main>
+
+    <!-- Mobile Bottom Tab Bar (shown on phone widths) -->
+    <nav class="mobile-tabbar no-print" aria-label="移动端底部导航">
+      <button class="mtab-btn active" data-view="dashboard">
+        <span class="mtab-ico">📊</span><span>总览</span>
+      </button>
+      <button class="mtab-btn" data-view="practice">
+        <span class="mtab-ico">✏️</span><span>刷题</span>
+      </button>
+      <button class="mtab-btn" data-view="mock">
+        <span class="mtab-ico">⏱️</span><span>模考</span>
+      </button>
+      <button class="mtab-btn" data-view="review">
+        <span class="mtab-ico">📕</span><span>错题</span>
+        <span class="mtab-badge" id="mobileWrongBadge" hidden>0</span>
+      </button>
+      <button class="mtab-btn" data-view="cheatsheet">
+        <span class="mtab-ico">⚡</span><span>速记</span>
+      </button>
+      <button class="mtab-btn" data-view="glossary">
+        <span class="mtab-ico">🔤</span><span>词汇</span>
+      </button>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>本地离线运行 · 进度自动保存于浏览器 localStorage</span>
+      <span>按 FINRA SIE 官方考纲权重编排（S1 16% / S2 44% / S3 31% / S4 9%）· 现行 T+1 交收标准</span>
+    </footer>
+  </div>
+
+  <!-- Settings / Import Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">数据管理与设置</h2>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row" id="pwaInstallRow" hidden>
+          <div>
+            <div class="setting-label">安装到手机桌面 (PWA 离线 App)</div>
+            <div class="setting-desc">全屏无地址栏，断网也能完整刷题与背词</div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="pwaInstallBtn">立即安装 App</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">目标考试日期</div>
+            <div class="setting-desc">用于顶部倒计时提醒</div>
+          </div>
+          <input type="date" id="examDateInput" class="input-ctrl" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">默认语言显示模式</div>
+            <div class="setting-desc">刷题时中英文的展示方式</div>
+          </div>
+          <select id="defaultLangSelect" class="input-ctrl">
+            <option value="bilingual">中英对照（默认）</option>
+            <option value="en">考场全英（可点看中文）</option>
+            <option value="zh">仅中文速览</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">扩展导入 JSON 题库</div>
+            <div class="setting-desc">支持追加自定义题目（最多可扩展至 1080+ 题）</div>
+          </div>
+          <div class="btn-group">
+            <label class="btn btn-secondary btn-sm file-btn">
+              导入 JSON
+              <input type="file" id="importJsonInput" accept=".json" hidden />
+            </label>
+            <button class="btn btn-ghost btn-sm" id="downloadTemplateBtn">下载模板</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">导出错题笔记</div>
+            <div class="setting-desc">导出当前错题本为 Markdown，方便打印或考前复盘</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="exportWrongMdBtn">导出 Markdown</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">备份 / 恢复学习进度</div>
+            <div class="setting-desc">导出或恢复做题记录、错题和收藏</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" id="exportProgressBtn">导出进度</button>
+            <label class="btn btn-ghost btn-sm file-btn">
+              恢复进度
+              <input type="file" id="importProgressInput" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row danger-zone">
+          <div>
+            <div class="setting-label">重置学习进度</div>
+            <div class="setting-desc">清空作答记录、错题本和收藏（不会删除题库）</div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="resetProgressBtn">清空进度</button>
+        </div>
+
+        <div class="setting-note" id="importStatus" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Data Scripts (work cleanly over file:// without CORS errors) -->
+  <script>window.SIE_QUESTIONS = [];</script>
+  <script src="data/meta.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/glossary_extra.js"></script>
+  <script src="data/s1_capital_markets.js"></script>
+  <script src="data/s2_products_risks_a.js"></script>
+  <script src="data/s2_products_risks_b.js"></script>
+  <script src="data/s3_trading_accounts.js"></script>
+  <script src="data/s4_regulatory.js"></script>
+  <script src="data/b2_s1_s2.js"></script>
+  <script src="data/b2_s3_s4.js"></script>
+  <script src="data/b3_s1_s2.js"></script>
+  <script src="data/b3_s3_s4.js"></script>
+  <script src="data/b4_s1_s2.js"></script>
+  <script src="data/b4_s3_s4.js"></script>
+  <script src="data/b5_s1_s2.js"></script>
+  <script src="data/b5_s3_s4.js"></script>
+  <script src="data/b6_final_gaps.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

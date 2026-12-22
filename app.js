@@ -1,0 +1,1624 @@
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "sie_review_state_v1";
+  const CUSTOM_Q_KEY = "sie_custom_questions_v1";
+
+  const META = window.SIE_META;
+  const BASE_QUESTIONS = Array.isArray(window.SIE_QUESTIONS) ? window.SIE_QUESTIONS : [];
+
+  function loadCustomQuestions() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_Q_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  let customQuestions = loadCustomQuestions();
+  let ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
+
+  function mergeQuestions(base, custom) {
+    const map = new Map();
+    base.forEach((q) => map.set(q.id, q));
+    custom.forEach((q) => map.set(q.id, q));
+    return Array.from(map.values());
+  }
+
+  const defaultState = {
+    theme: "light",
+    examDate: META.defaultExamDate,
+    langMode: "bilingual", // bilingual | en | zh
+    practiceMode: "quiz", // quiz | study
+    answers: {}, // { [qId]: { choice, correct, ts } }
+    bookmarks: [], // [qId]
+    wrongBank: [], // [qId]
+    lastQuestionId: null,
+    mockHistory: [], // [{ date, mode, score, total, passed, bySection }]
+    knownWords: [] // [term]
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...defaultState };
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState,
+        ...parsed,
+        answers: parsed.answers || {},
+        bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+        wrongBank: Array.isArray(parsed.wrongBank) ? parsed.wrongBank : [],
+        mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
+        knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : []
+      };
+    } catch {
+      return { ...defaultState };
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      showToast("本地存储空间已满，请先导出备份");
+    }
+    updateBadges();
+  }
+
+  // Runtime UI state
+  let currentView = "dashboard";
+  let practiceFilters = {
+    section: "all", // all | 1..4
+    difficulty: "all", // all | high-yield | core | tricky
+    status: "all", // all | unanswered | wrong | bookmarked
+    search: ""
+  };
+  let filteredList = [];
+  let practiceIdx = 0;
+  let revealZhTemp = false;
+  let showPalette = true;
+
+  let reviewTab = "wrong"; // wrong | bookmark
+  let cheatTab = "mustknow"; // mustknow | numbers | bonds | options | agencies | acts | prohibited | munis
+  let cheatSearch = "";
+
+  // Glossary state
+  const GLOSSARY = Array.isArray(window.SIE_GLOSSARY) ? window.SIE_GLOSSARY : [];
+  const GLOSSARY_CATS = Array.isArray(window.SIE_GLOSSARY_CATS) ? window.SIE_GLOSSARY_CATS : [];
+  let glossaryCat = "all";
+  let glossarySearch = "";
+  let glossaryOnlyHard = false;
+  let glossaryHideKnown = false;
+  let glossaryMode = "list"; // list | flashcard
+  let glossarySort = "freq"; // freq | default
+  let flashIdx = 0;
+  let flashFlipped = false;
+
+  // Precompute live term hit counts inside our 600-question bank
+  const GLOSSARY_COUNTS = new Map();
+  (function buildGlossaryCounts() {
+    const corpus = ALL_QUESTIONS.map((q) => [q.qEn, q.expEn, ...q.options.map((o) => o.en)].join(" ").toLowerCase());
+    GLOSSARY.forEach((w) => {
+      const tokens = w.term
+        .replace(/\([^)]*\)/g, "")
+        .split("/")
+        .map((t) => t.trim().toLowerCase())
+        .filter((t) => t.length >= 3);
+      let hits = 0;
+      if (tokens.length) {
+        for (const text of corpus) {
+          if (tokens.some((tok) => text.includes(tok))) hits++;
+        }
+      }
+      GLOSSARY_COUNTS.set(w.term, hits);
+    });
+  })();
+
+  // Mock Exam state
+  let mockSession = null;
+  let mockTimerId = null;
+
+  // DOM helpers
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function esc(str) {
+    if (str == null) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { el.hidden = true; }, 2200);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    $("#themeIcon").textContent = state.theme === "dark" ? "☀" : "☾";
+  }
+
+  function updateCountdown() {
+    const pill = $("#countdownPill");
+    if (!state.examDate) { pill.textContent = "未设考试日"; return; }
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const [y, m, d] = state.examDate.split("-").map(Number);
+    const target = new Date(y, m - 1, d);
+    const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    if (diff > 0) {
+      pill.textContent = `距考试还有 ${diff} 天`;
+    } else if (diff === 0) {
+      pill.textContent = "今天考试，稳住！";
+    } else {
+      pill.textContent = `考试日 ${state.examDate}`;
+    }
+  }
+
+  function updateBadges() {
+    const badge = $("#wrongBadge");
+    const mBadge = $("#mobileWrongBadge");
+    const count = state.wrongBank.length;
+    badge.textContent = count;
+    badge.hidden = count === 0;
+    if (mBadge) {
+      mBadge.textContent = count;
+      mBadge.hidden = count === 0;
+    }
+  }
+
+  function sectionInfo(id) {
+    return META.sections.find((s) => s.id === Number(id)) || META.sections[0];
+  }
+
+  function getStats() {
+    const total = ALL_QUESTIONS.length;
+    let answered = 0;
+    let correct = 0;
+    const bySec = {};
+    META.sections.forEach((s) => {
+      bySec[s.id] = { total: 0, answered: 0, correct: 0 };
+    });
+    ALL_QUESTIONS.forEach((q) => {
+      const s = bySec[q.section];
+      if (s) s.total++;
+      const a = state.answers[q.id];
+      if (a) {
+        answered++;
+        if (s) s.answered++;
+        if (a.correct) {
+          correct++;
+          if (s) s.correct++;
+        }
+      }
+    });
+    const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+    return { total, answered, correct, accuracy, bySec };
+  }
+
+  function computeFilteredList() {
+    const kw = practiceFilters.search.trim().toLowerCase();
+    filteredList = ALL_QUESTIONS.filter((q) => {
+      if (practiceFilters.section !== "all" && String(q.section) !== String(practiceFilters.section)) return false;
+      if (practiceFilters.difficulty !== "all" && q.difficulty !== practiceFilters.difficulty) return false;
+      if (practiceFilters.status === "unanswered" && state.answers[q.id]) return false;
+      if (practiceFilters.status === "wrong" && !state.wrongBank.includes(q.id)) return false;
+      if (practiceFilters.status === "bookmarked" && !state.bookmarks.includes(q.id)) return false;
+      if (kw) {
+        const hay = `${q.id} ${q.topic} ${q.topicZh} ${q.qEn} ${q.qZh} ${q.corePoint} ${q.tip}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+    if (practiceIdx >= filteredList.length) practiceIdx = Math.max(0, filteredList.length - 1);
+  }
+
+  function stopMockTimer() {
+    if (mockTimerId) {
+      clearInterval(mockTimerId);
+      mockTimerId = null;
+    }
+  }
+
+  function navigate(view) {
+    if (view !== "mock" && mockSession && !mockSession.finished) {
+      if (!confirm("仿真模考正在进行中，离开将暂停计时。确定切换到其他页面吗？")) return;
+      stopMockTimer();
+    }
+    currentView = view;
+    $$(".nav-btn, .mtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    render();
+  }
+
+  function jumpToPractice(opts = {}, targetQId = null) {
+    practiceFilters = {
+      section: opts.section !== undefined ? opts.section : "all",
+      difficulty: opts.difficulty || "all",
+      status: opts.status || "all",
+      search: opts.search || ""
+    };
+    if (opts.practiceMode) state.practiceMode = opts.practiceMode;
+    computeFilteredList();
+    if (targetQId) {
+      const idx = filteredList.findIndex((q) => q.id === targetQId);
+      practiceIdx = idx >= 0 ? idx : 0;
+    } else if (opts.startAtLast && state.lastQuestionId) {
+      const idx = filteredList.findIndex((q) => q.id === state.lastQuestionId);
+      practiceIdx = idx >= 0 ? idx : 0;
+    } else {
+      practiceIdx = 0;
+    }
+    revealZhTemp = false;
+    navigate("practice");
+  }
+
+  function toggleBookmark(qId) {
+    const i = state.bookmarks.indexOf(qId);
+    if (i >= 0) {
+      state.bookmarks.splice(i, 1);
+      showToast("已取消收藏");
+    } else {
+      state.bookmarks.push(qId);
+      showToast("已加入收藏夹");
+    }
+    saveState();
+    render();
+  }
+
+  function recordAnswer(q, choice) {
+    const isCorrect = choice === q.answer;
+    state.answers[q.id] = { choice, correct: isCorrect, ts: Date.now() };
+    state.lastQuestionId = q.id;
+    const wi = state.wrongBank.indexOf(q.id);
+    if (!isCorrect && wi === -1) state.wrongBank.push(q.id);
+    if (isCorrect && wi >= 0) {
+      // Keep option to auto-clear when corrected in practice
+      state.wrongBank.splice(wi, 1);
+    }
+    saveState();
+  }
+
+  // Renderers
+  function render() {
+    const root = $("#mainContent");
+    if (currentView === "dashboard") root.innerHTML = renderDashboard();
+    else if (currentView === "practice") root.innerHTML = renderPractice();
+    else if (currentView === "mock") root.innerHTML = renderMock();
+    else if (currentView === "review") root.innerHTML = renderReview();
+    else if (currentView === "cheatsheet") root.innerHTML = renderCheatSheet();
+    else if (currentView === "glossary") root.innerHTML = renderGlossary();
+    bindViewEvents();
+  }
+
+  function renderDashboard() {
+    const stats = getStats();
+    const pctDone = stats.total ? Math.round((stats.answered / stats.total) * 100) : 0;
+    const highYieldCount = ALL_QUESTIONS.filter((q) => q.difficulty === "high-yield").length;
+    const lastQ = state.lastQuestionId ? ALL_QUESTIONS.find((q) => q.id === state.lastQuestionId) : null;
+
+    const domainCards = META.sections.map((s) => {
+      const ds = stats.bySec[s.id];
+      const donePct = ds.total ? Math.round((ds.answered / ds.total) * 100) : 0;
+      const acc = ds.answered ? Math.round((ds.correct / ds.answered) * 100) : null;
+      return `
+        <div class="card domain-card" data-jump-sec="${s.id}">
+          <div class="domain-top">
+            <div>
+              <div class="domain-title">
+                <span class="domain-code" style="background:${s.color}">${s.code}</span>${esc(s.titleZh)}
+              </div>
+              <div class="domain-en">${esc(s.titleEn)}</div>
+            </div>
+            <span class="weight-pill">考纲权重 ${s.weight}%</span>
+          </div>
+          <p class="domain-desc">${esc(s.desc)}</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${donePct}%;background:${s.color}"></div>
+          </div>
+          <div class="domain-foot">
+            <span>已做 ${ds.answered} / ${ds.total} 题 (${donePct}%)</span>
+            <span>${acc === null ? "未作答" : `正确率 ${acc}%`}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const mockSummary = state.mockHistory.length
+      ? `最近模考：${state.mockHistory[0].score}% (${state.mockHistory[0].passed ? "通过 ✓" : "未达 70%"})`
+      : "75 题 / 105 分钟 · 70 分及格";
+
+    return `
+      <div class="card hero-card">
+        <div>
+          <div class="hero-eyebrow">FINRA Securities Industry Essentials · Plan A</div>
+          <h1 class="hero-title">SIE 考前双语冲刺复习站</h1>
+          <p class="hero-desc">
+            精选 ${stats.total} 道严格按官方考纲权重（16% / 44% / 31% / 9%）编排的中英双语高频核心题，遵循现行 <strong>T+1 交收</strong> 与 <strong>Reg T (T+3)</strong> 规则。每题均附核心考点与解题技巧，并支持 JSON 持续扩展至 1080+ 题。
+          </p>
+          <div class="btn-group hero-actions">
+            <button class="btn btn-hero-light btn-lg" id="heroStartBtn">${lastQ ? `继续刷题 (${lastQ.id})` : "开始高频刷题"}</button>
+            <button class="btn btn-hero-outline btn-lg" id="heroMockBtn">进入仿真模考</button>
+          </div>
+        </div>
+        <div class="hero-stats-box">
+          <div>
+            <div class="hero-stat-num">${stats.answered}/${stats.total}</div>
+            <div class="hero-stat-label">累计刷题进度 (${pctDone}%)</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">${stats.answered ? stats.accuracy + "%" : "—"}</div>
+            <div class="hero-stat-label">当前总正确率</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">${state.wrongBank.length}</div>
+            <div class="hero-stat-label">错题待攻克</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">${state.bookmarks.length}</div>
+            <div class="hero-stat-label">收藏题数</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-label">题库总量</div>
+          <div class="stat-val">${stats.total}</div>
+          <div class="stat-sub">已含 ${highYieldCount} 道高频必考题${customQuestions.length ? `（含扩展 ${customQuestions.length} 题）` : ""}</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">目标及格线</div>
+          <div class="stat-val">70%</div>
+          <div class="stat-sub">正式考 75 计分题 + 5 试验题</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">考试时长</div>
+          <div class="stat-val">105 min</div>
+          <div class="stat-sub">平均每题约 1 分 18 秒</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">已模拟次数</div>
+          <div class="stat-val">${state.mockHistory.length}</div>
+          <div class="stat-sub">${esc(mockSummary)}</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="page-title" style="font-size:19px">四大考试模块掌握度</h2>
+          <p class="page-sub">点击任意模块卡片即可定向开刷（S2 占 44%，S3 占 31%，二者合计占 75%！）</p>
+        </div>
+      </div>
+      <div class="domain-grid">${domainCards}</div>
+
+      <div class="quick-strip">
+        <button class="quick-tile" id="quickHighYield">
+          <div>
+            <strong>🔥 高频必考冲刺</strong>
+            <span>集中攻克 ${highYieldCount} 道最易出题的核心考点</span>
+          </div>
+          <span>→</span>
+        </button>
+        <button class="quick-tile" id="quickStudyMode">
+          <div>
+            <strong>📖 考前背题速过</strong>
+            <span>直接显示答案、核心考点与避坑技巧</span>
+          </div>
+          <span>→</span>
+        </button>
+        <button class="quick-tile" id="quickCheat">
+          <div>
+            <strong>⚡ 核心数字速记表</strong>
+            <span>T+1 / SIPC / 12b-1 / 期权矩阵 / 法案</span>
+          </div>
+          <span>→</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderPractice() {
+    if (!filteredList.length && ALL_QUESTIONS.length) computeFilteredList();
+    const q = filteredList[practiceIdx];
+    const answered = q ? state.answers[q.id] : null;
+    const isBookmarked = q ? state.bookmarks.includes(q.id) : false;
+
+    const toolbar = `
+      <div class="practice-toolbar">
+        <select class="select-ctrl" id="filterSection" aria-label="模块筛选">
+          <option value="all" ${practiceFilters.section === "all" ? "selected" : ""}>全部模块 (${ALL_QUESTIONS.length})</option>
+          ${META.sections.map((s) => `<option value="${s.id}" ${String(practiceFilters.section) === String(s.id) ? "selected" : ""}>${s.code} ${esc(s.titleZh)} (${s.weight}%)</option>`).join("")}
+        </select>
+
+        <select class="select-ctrl" id="filterDifficulty" aria-label="难度筛选">
+          <option value="all" ${practiceFilters.difficulty === "all" ? "selected" : ""}>全部难度</option>
+          <option value="high-yield" ${practiceFilters.difficulty === "high-yield" ? "selected" : ""}>🔥 高频必考</option>
+          <option value="tricky" ${practiceFilters.difficulty === "tricky" ? "selected" : ""}>⚠️ 易错陷阱</option>
+          <option value="core" ${practiceFilters.difficulty === "core" ? "selected" : ""}>基础核心</option>
+        </select>
+
+        <select class="select-ctrl" id="filterStatus" aria-label="状态筛选">
+          <option value="all" ${practiceFilters.status === "all" ? "selected" : ""}>全部状态</option>
+          <option value="unanswered" ${practiceFilters.status === "unanswered" ? "selected" : ""}>未作答</option>
+          <option value="wrong" ${practiceFilters.status === "wrong" ? "selected" : ""}>错题本</option>
+          <option value="bookmarked" ${practiceFilters.status === "bookmarked" ? "selected" : ""}>已收藏</option>
+        </select>
+
+        <input type="search" class="input-ctrl search-input" id="filterSearch" placeholder="搜索题干 / 考点（中英均可）..." value="${esc(practiceFilters.search)}" />
+
+        <div class="segmented" title="学习模式">
+          <button class="seg-btn ${state.practiceMode === "quiz" ? "active" : ""}" data-pmode="quiz">刷题</button>
+          <button class="seg-btn ${state.practiceMode === "study" ? "active" : ""}" data-pmode="study">背题</button>
+        </div>
+
+        <div class="segmented" title="语言模式">
+          <button class="seg-btn ${state.langMode === "bilingual" ? "active" : ""}" data-lang="bilingual">双语</button>
+          <button class="seg-btn ${state.langMode === "en" ? "active" : ""}" data-lang="en">全英</button>
+          <button class="seg-btn ${state.langMode === "zh" ? "active" : ""}" data-lang="zh">中文</button>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" id="togglePaletteBtn">${showPalette ? "隐藏题卡" : "显示题卡"}</button>
+      </div>
+    `;
+
+    if (!q) {
+      return toolbar + `
+        <div class="card empty-state">
+          <h3>当前筛选条件下没有题目</h3>
+          <p>请调整模块、状态筛选或清空搜索关键词。</p>
+          <button class="btn btn-primary" id="clearFiltersBtn">重置全部筛选</button>
+        </div>
+      `;
+    }
+
+    const sec = sectionInfo(q.section);
+    const showEn = state.langMode === "bilingual" || state.langMode === "en";
+    const showZh = state.langMode === "bilingual" || state.langMode === "zh" || revealZhTemp;
+    const isRevealed = state.practiceMode === "study" || !!answered;
+
+    const diffTag = q.difficulty === "high-yield"
+      ? `<span class="tag tag-high-yield">🔥 高频必考</span>`
+      : q.difficulty === "tricky"
+        ? `<span class="tag tag-tricky">⚠️ 易错陷阱</span>`
+        : `<span class="tag">基础核心</span>`;
+
+    const optsHtml = q.options.map((opt) => {
+      let cls = "option-item";
+      if (isRevealed) {
+        if (opt.key === q.answer) cls += " correct";
+        else if (answered && answered.choice === opt.key && !answered.correct) cls += " wrong";
+      }
+      const body = `
+        ${showEn ? `<div class="opt-en">${esc(opt.en)}</div>` : ""}
+        ${showZh ? `<div class="opt-zh ${!showEn ? "solo" : ""}">${esc(opt.zh)}</div>` : ""}
+      `;
+      return `
+        <button class="${cls}" data-opt="${opt.key}" ${state.practiceMode === "study" ? "disabled" : ""}>
+          <span class="opt-key">${opt.key}</span>
+          <div class="opt-body">${body}</div>
+        </button>
+      `;
+    }).join("");
+
+    let expHtml = "";
+    if (isRevealed) {
+      const bannerCls = state.practiceMode === "study"
+        ? "is-study"
+        : answered.correct ? "is-correct" : "is-wrong";
+      const bannerText = state.practiceMode === "study"
+        ? `背题模式 · 正确答案：${q.answer}`
+        : answered.correct
+          ? `✓ 回答正确！正确答案：${q.answer}`
+          : `✕ 回答错误（你的选择：${answered.choice} · 正确答案：${q.answer}）`;
+
+      expHtml = `
+        <div class="explanation-box">
+          <div class="exp-banner ${bannerCls}">
+            <span>${bannerText}</span>
+            ${answered && state.practiceMode === "quiz" ? `<button class="btn btn-ghost btn-sm" id="redoQBtn" style="color:inherit;padding:2px 8px">重做此题</button>` : ""}
+          </div>
+          <div class="exp-content">
+            ${showEn ? `<p class="exp-rationale-en"><strong>Rationale:</strong> ${esc(q.expEn)}</p>` : ""}
+            <p class="exp-rationale-zh"><strong>解析：</strong>${esc(q.expZh)}</p>
+            <div class="insight-grid">
+              <div class="insight-card insight-core">
+                <strong>📌 核心考点 Core Point</strong>
+                ${esc(q.corePoint)}
+              </div>
+              <div class="insight-card insight-tip">
+                <strong>💡 解题技巧 Exam Tip</strong>
+                ${esc(q.tip)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const palHtml = showPalette ? `
+      <aside class="card palette-card">
+        <div class="palette-title">
+          <span>题号导航 (${filteredList.length})</span>
+          <span style="color:var(--text-muted)">${practiceIdx + 1}/${filteredList.length}</span>
+        </div>
+        <div class="palette-grid">
+          ${filteredList.map((item, idx) => {
+            const a = state.answers[item.id];
+            const cls = [
+              "pal-dot",
+              idx === practiceIdx ? "current" : "",
+              a ? (a.correct ? "correct" : "wrong") : "",
+              state.bookmarks.includes(item.id) ? "flagged" : ""
+            ].filter(Boolean).join(" ");
+            return `<button class="${cls}" data-jump-idx="${idx}" title="${item.id} ${esc(item.topicZh)}">${idx + 1}</button>`;
+          }).join("")}
+        </div>
+        <div class="palette-legend">
+          <span>绿=已对</span>
+          <span>红=已错</span>
+          <span>黄点=收藏</span>
+        </div>
+      </aside>
+    ` : "";
+
+    return toolbar + `
+      <div class="practice-layout ${showPalette ? "" : "no-sidebar"}">
+        <article class="card question-card">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="tag tag-id">${esc(q.id)}</span>
+              <span class="tag" style="color:${sec.color};font-weight:700">${sec.code} · ${esc(sec.titleZh)}</span>
+              <span class="tag">${esc(q.topicZh)} / ${esc(q.topic)}</span>
+              ${diffTag}
+            </div>
+            <div class="q-actions">
+              <button class="btn btn-secondary btn-sm" id="bookmarkBtn">${isBookmarked ? "★ 已收藏" : "☆ 收藏"}</button>
+            </div>
+          </div>
+
+          ${showEn ? `<h2 class="q-stem-en">${esc(q.qEn)}</h2>` : ""}
+          ${state.langMode === "en" && !revealZhTemp
+            ? `<button class="btn btn-secondary zh-reveal-btn" id="revealZhBtn">查看中文对照 (快捷键 Z)</button>`
+            : ""}
+          ${showZh ? `<p class="q-stem-zh ${!showEn ? "solo" : ""}">${esc(q.qZh)}</p>` : ""}
+
+          <div class="options-list">${optsHtml}</div>
+
+          ${expHtml}
+
+          <div class="q-nav-bar">
+            <button class="btn btn-secondary" id="prevQBtn" ${practiceIdx === 0 ? "disabled" : ""}>← 上一题</button>
+            <span class="kbd-hint">快捷键：<kbd>A–D</kbd> 作答 · <kbd>←/→</kbd> 切题 · <kbd>Z</kbd> 中文 · <kbd>F</kbd> 收藏</span>
+            <button class="btn btn-primary" id="nextQBtn" ${practiceIdx >= filteredList.length - 1 ? "disabled" : ""}>下一题 →</button>
+          </div>
+        </article>
+        ${palHtml}
+      </div>
+    `;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startMock(type) {
+    const cfg = META.mockConfig[type];
+    let picked = [];
+    META.sections.forEach((s) => {
+      const pool = shuffle(ALL_QUESTIONS.filter((q) => q.section === s.id));
+      const want = Math.min(cfg.counts[s.id], pool.length);
+      picked = picked.concat(pool.slice(0, want));
+    });
+    picked = shuffle(picked);
+    mockSession = {
+      type,
+      title: type === "full" ? "全真模拟考 (75 题)" : "迷你速测卷 (25 题)",
+      questions: picked,
+      idx: 0,
+      answers: {}, // { [qId]: 'A'..'D' }
+      flagged: new Set(),
+      secondsLeft: cfg.minutes * 60,
+      totalSeconds: cfg.minutes * 60,
+      lang: "en", // default exam English
+      finished: false
+    };
+    startMockTimer();
+    render();
+  }
+
+  function startMockTimer() {
+    stopMockTimer();
+    mockTimerId = setInterval(() => {
+      if (!mockSession || mockSession.finished) { stopMockTimer(); return; }
+      mockSession.secondsLeft--;
+      const tEl = $("#mockTimerDisplay");
+      if (tEl) {
+        tEl.textContent = formatClock(mockSession.secondsLeft);
+        tEl.classList.toggle("urgent", mockSession.secondsLeft <= 300);
+      }
+      if (mockSession.secondsLeft <= 0) {
+        finishMock(true);
+      }
+    }, 1000);
+  }
+
+  function formatClock(sec) {
+    const s = Math.max(0, sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+  }
+
+  function finishMock(autoSubmitted = false) {
+    if (!mockSession) return;
+    stopMockTimer();
+    mockSession.finished = true;
+    let correct = 0;
+    const bySec = {};
+    META.sections.forEach((s) => { bySec[s.id] = { total: 0, correct: 0 }; });
+    mockSession.questions.forEach((q) => {
+      bySec[q.section].total++;
+      const ch = mockSession.answers[q.id];
+      const ok = ch === q.answer;
+      if (ok) { correct++; bySec[q.section].correct++; }
+      // sync wrong answers to wrong bank (do not overwrite existing correct mastery)
+      if (!ok && !state.wrongBank.includes(q.id)) state.wrongBank.push(q.id);
+    });
+    const total = mockSession.questions.length;
+    const score = total ? Math.round((correct / total) * 100) : 0;
+    const passed = score >= 70;
+    mockSession.result = { correct, total, score, passed, bySec, autoSubmitted };
+    state.mockHistory.unshift({
+      date: new Date().toLocaleDateString("zh-CN"),
+      mode: mockSession.type,
+      score,
+      correct,
+      total,
+      passed
+    });
+    if (state.mockHistory.length > 10) state.mockHistory = state.mockHistory.slice(0, 10);
+    saveState();
+    render();
+  }
+
+  function renderMock() {
+    if (!mockSession) {
+      const historyRows = state.mockHistory.length
+        ? `<div class="card" style="margin-top:16px">
+            <h3 style="margin:0 0 12px;font-size:16px">历史模考记录</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>日期</th><th>试卷类型</th><th>答对/总题</th><th>得分</th><th>结果</th></tr></thead>
+                <tbody>
+                  ${state.mockHistory.map((h) => `
+                    <tr>
+                      <td>${esc(h.date)}</td>
+                      <td>${h.mode === "full" ? "全真 75 题" : "迷你 25 题"}</td>
+                      <td>${h.correct} / ${h.total}</td>
+                      <td><strong>${h.score}%</strong></td>
+                      <td style="color:${h.passed ? "var(--correct)" : "var(--wrong)"};font-weight:700">${h.passed ? "通过 ✓" : "未及格"}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`
+        : "";
+
+      return `
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">仿真模拟考试</h1>
+            <p class="page-sub">严格按 FINRA SIE 考纲权重随机组卷（S1 16% / S2 44% / S3 31% / S4 9%），默认全英界面，交卷后自动评分并归入错题本</p>
+          </div>
+        </div>
+        <div class="mock-setup-grid">
+          <div class="card mock-option-card">
+            <h3>🏆 全真模拟考（推荐考前测试）</h3>
+            <p class="page-sub">完全对标正式考试题数与时长</p>
+            <ul class="mock-spec-list">
+              <li>共 <strong>75 道计分题</strong>（S1: 12 · S2: 33 · S3: 23 · S4: 7）</li>
+              <li>倒计时 <strong>105 分钟</strong>（1 小时 45 分钟）</li>
+              <li>及格标准：<strong>70%（≥ 53 题）</strong></li>
+              <li>考中可标记 Flag、可随时切换中英双语提示</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" id="startFullMockBtn">开始 75 题全真模考</button>
+          </div>
+          <div class="card mock-option-card">
+            <h3>⚡ 迷你速测卷（碎片时间）</h3>
+            <p class="page-sub">半小时检验掌握情况与答题节奏</p>
+            <ul class="mock-spec-list">
+              <li>共 <strong>25 题</strong>（S1: 4 · S2: 11 · S3: 8 · S4: 2）</li>
+              <li>倒计时 <strong>35 分钟</strong></li>
+              <li>及格标准：<strong>70%（≥ 18 题）</strong></li>
+              <li>交卷后即刻查看四大模块得分诊断</li>
+            </ul>
+            <button class="btn btn-secondary btn-lg" id="startMiniMockBtn">开始 25 题速测</button>
+          </div>
+        </div>
+        ${historyRows}
+      `;
+    }
+
+    if (mockSession.finished) {
+      const r = mockSession.result;
+      const usedSec = mockSession.totalSeconds - Math.max(0, mockSession.secondsLeft);
+      const breakdown = META.sections.map((s) => {
+        const bs = r.bySec[s.id];
+        const pct = bs.total ? Math.round((bs.correct / bs.total) * 100) : 0;
+        return `
+          <tr>
+            <td><span class="domain-code" style="background:${s.color}">${s.code}</span>${esc(s.titleZh)}</td>
+            <td>${s.weight}%</td>
+            <td>${bs.correct} / ${bs.total}</td>
+            <td style="font-weight:700;color:${pct >= 70 ? "var(--correct)" : "var(--wrong)"}">${pct}%</td>
+          </tr>
+        `;
+      }).join("");
+
+      const wrongItems = mockSession.questions.filter((q) => mockSession.answers[q.id] !== q.answer);
+
+      return `
+        <div class="card result-hero">
+          <div class="page-sub" style="margin-bottom:8px">${esc(mockSession.title)}${r.autoSubmitted ? " · 时间到自动交卷" : ""} · 用时 ${formatClock(usedSec)}</div>
+          <div class="result-score ${r.passed ? "result-pass" : "result-fail"}">${r.score}%</div>
+          <h2 style="margin:10px 0 6px">${r.passed ? "🎉 恭喜通过 70% 及格线！" : "未达 70% 及格线，再巩固一下错题！"}</h2>
+          <p class="page-sub">答对 ${r.correct} / ${r.total} 题 · 错题 ${wrongItems.length} 道已自动同步至「错题本」</p>
+          <div class="btn-group" style="justify-content:center;margin-top:18px">
+            <button class="btn btn-primary" id="exitMockBtn">返回模考大厅</button>
+            <button class="btn btn-secondary" id="goWrongAfterMockBtn">去刷错题本</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin:0 0 12px">四大模块得分诊断</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>模块</th><th>官方权重</th><th>答对/题数</th><th>正确率</th></tr></thead>
+              <tbody>${breakdown}</tbody>
+            </table>
+          </div>
+        </div>
+
+        ${wrongItems.length ? `
+          <div class="card">
+            <h3 style="margin:0 0 12px">本场错题 / 未答题逐题复盘（${wrongItems.length} 题）</h3>
+            ${wrongItems.map((q) => {
+              const userPick = mockSession.answers[q.id] || "未作答";
+              return `
+                <div class="review-item" style="flex-direction:column;gap:8px">
+                  <div class="q-tags">
+                    <span class="tag tag-id">${esc(q.id)}</span>
+                    <span class="tag tag-tricky">你的答案：${esc(userPick)} · 正确答案：${q.answer}</span>
+                  </div>
+                  <div class="review-q-title">${esc(q.qEn)}</div>
+                  <div class="review-q-sub">${esc(q.qZh)}</div>
+                  <div style="font-size:13.5px;line-height:1.55">${esc(q.expZh)}</div>
+                  <div class="review-core">📌 ${esc(q.corePoint)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `<div class="card empty-state"><h3>满分通关！无错题！</h3></div>`}
+      `;
+    }
+
+    // Active Mock Session
+    const q = mockSession.questions[mockSession.idx];
+    const picked = mockSession.answers[q.id];
+    const isFlagged = mockSession.flagged.has(q.id);
+    const doneCount = Object.keys(mockSession.answers).length;
+    const showZh = mockSession.lang === "bilingual";
+
+    return `
+      <div class="mock-topbar">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <strong>${esc(mockSession.title)}</strong>
+          <span class="tag">已答 ${doneCount} / ${mockSession.questions.length}</span>
+          <span class="tag">已标记 ${mockSession.flagged.size}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" id="mockToggleLangBtn">${showZh ? "切回全英考场" : "显示中文辅助"}</button>
+          <span class="timer-badge ${mockSession.secondsLeft <= 300 ? "urgent" : ""}" id="mockTimerDisplay">${formatClock(mockSession.secondsLeft)}</span>
+          <button class="btn btn-primary btn-sm" id="submitMockBtn">交卷评分</button>
+        </div>
+      </div>
+
+      <div class="practice-layout">
+        <article class="card question-card">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="tag tag-id">第 ${mockSession.idx + 1} / ${mockSession.questions.length} 题</span>
+              <span class="tag">S${q.section}</span>
+            </div>
+            <button class="btn ${isFlagged ? "btn-danger" : "btn-secondary"} btn-sm" id="mockFlagBtn">${isFlagged ? "⚑ 已标记复查" : "⚐ 标记复查"}</button>
+          </div>
+
+          <h2 class="q-stem-en">${esc(q.qEn)}</h2>
+          ${showZh ? `<p class="q-stem-zh">${esc(q.qZh)}</p>` : ""}
+
+          <div class="options-list">
+            ${q.options.map((opt) => `
+              <button class="option-item ${picked === opt.key ? "selected" : ""}" data-mock-opt="${opt.key}">
+                <span class="opt-key">${opt.key}</span>
+                <div class="opt-body">
+                  <div class="opt-en">${esc(opt.en)}</div>
+                  ${showZh ? `<div class="opt-zh">${esc(opt.zh)}</div>` : ""}
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="q-nav-bar">
+            <button class="btn btn-secondary" id="mockPrevBtn" ${mockSession.idx === 0 ? "disabled" : ""}>← 上一题</button>
+            <button class="btn btn-ghost btn-sm" id="mockAbortBtn">放弃本次模考</button>
+            <button class="btn btn-primary" id="mockNextBtn" ${mockSession.idx >= mockSession.questions.length - 1 ? "disabled" : ""}>下一题 →</button>
+          </div>
+        </article>
+
+        <aside class="card palette-card">
+          <div class="palette-title">
+            <span>答题卡</span>
+            <span>${doneCount}/${mockSession.questions.length}</span>
+          </div>
+          <div class="palette-grid">
+            ${mockSession.questions.map((item, idx) => {
+              const cls = [
+                "pal-dot",
+                idx === mockSession.idx ? "current" : "",
+                mockSession.answers[item.id] ? "answered" : "",
+                mockSession.flagged.has(item.id) ? "flagged" : ""
+              ].filter(Boolean).join(" ");
+              return `<button class="${cls}" data-mock-jump="${idx}">${idx + 1}</button>`;
+            }).join("")}
+          </div>
+          <div class="palette-legend">
+            <span>蓝=已选</span>
+            <span>黄点=Flag</span>
+            <span>灰=未答</span>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderReview() {
+    const ids = reviewTab === "wrong" ? state.wrongBank : state.bookmarks;
+    const list = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+
+    const body = list.length
+      ? list.map((q) => {
+          const sec = sectionInfo(q.section);
+          return `
+            <div class="review-item">
+              <div class="review-item-main">
+                <div class="q-tags">
+                  <span class="tag tag-id">${esc(q.id)}</span>
+                  <span class="tag" style="color:${sec.color};font-weight:700">${sec.code} ${esc(sec.titleZh)}</span>
+                  <span class="tag">答案：${q.answer}</span>
+                </div>
+                <div class="review-q-title">${esc(q.qZh)}</div>
+                <div class="review-q-sub">${esc(q.qEn)}</div>
+                <div class="review-core">📌 ${esc(q.corePoint)}</div>
+              </div>
+              <div class="btn-group" style="flex-direction:column;align-items:flex-end">
+                <button class="btn btn-primary btn-sm" data-open-q="${esc(q.id)}">重做</button>
+                <button class="btn btn-ghost btn-sm" data-remove-q="${esc(q.id)}">${reviewTab === "wrong" ? "移除" : "取消收藏"}</button>
+              </div>
+            </div>
+          `;
+        }).join("")
+      : `<div class="card empty-state">
+          <h3>${reviewTab === "wrong" ? "太棒了！错题本目前是空的" : "收藏夹还没有题目"}</h3>
+          <p>${reviewTab === "wrong" ? "刷题或模考中答错的题目会自动收录到这里。" : "刷题时点击「收藏」或按快捷键 F 即可加入。"}</p>
+          <button class="btn btn-primary" id="reviewGoPractice">去刷题</button>
+        </div>`;
+
+    return `
+      <div class="section-header">
+        <div>
+          <h1 class="page-title">错题本与收藏夹</h1>
+          <p class="page-sub">考前最后一轮聚焦攻克这里的题目，提分最快！</p>
+        </div>
+        <div class="btn-group">
+          ${reviewTab === "wrong" && list.length ? `<button class="btn btn-secondary btn-sm" id="practiceAllWrongBtn">集中重刷全部错题</button>` : ""}
+          ${reviewTab === "wrong" && list.length ? `<button class="btn btn-danger btn-sm" id="clearWrongBtn">清空错题本</button>` : ""}
+        </div>
+      </div>
+
+      <div class="review-tabs">
+        <button class="chip-tab ${reviewTab === "wrong" ? "active" : ""}" data-rtab="wrong">错题本 (${state.wrongBank.length})</button>
+        <button class="chip-tab ${reviewTab === "bookmark" ? "active" : ""}" data-rtab="bookmark">收藏夹 (${state.bookmarks.length})</button>
+      </div>
+
+      ${body}
+    `;
+  }
+
+  function renderCheatSheet() {
+    const cs = META.cheatSheet;
+    const kw = cheatSearch.trim().toLowerCase();
+    const match = (...parts) => !kw || parts.join(" ").toLowerCase().includes(kw);
+
+    const tabs = [
+      { id: "mustknow", label: "🎯 考前15分钟必背" },
+      { id: "numbers", label: "核心数字与时限" },
+      { id: "bonds", label: "债券与报价图解" },
+      { id: "options", label: "期权与挂单矩阵" },
+      { id: "agencies", label: "监管机构速查" },
+      { id: "acts", label: "核心法案时间线" },
+      { id: "prohibited", label: "常见违禁行为" },
+      { id: "munis", label: "市政债·退休·税务" }
+    ];
+
+    let content = "";
+    if (cheatTab === "mustknow") {
+      const mns = cs.topMustKnow.mnemonics.filter((m) => match(m.code, m.title, m.body));
+      const pairs = cs.topMustKnow.confusingPairs.filter((p) => match(p.a, p.b, p.diff));
+      const traps = cs.topMustKnow.quickTraps.filter((t) => match(t));
+      content = `
+        <h3 style="margin:0 0 10px;font-size:16px">⚡ 8 大高频万能口诀</h3>
+        <div class="mnemonic-grid" style="margin-bottom:18px">
+          ${mns.map((m) => `
+            <div class="mnemonic-card">
+              <div class="mnemonic-code">${esc(m.code)}</div>
+              <div class="mnemonic-title">${esc(m.title)}</div>
+              <div class="mnemonic-body">${esc(m.body)}</div>
+            </div>
+          `).join("") || `<p class="page-sub">无匹配口诀</p>`}
+        </div>
+
+        <h3 style="margin:0 0 10px;font-size:16px">🚨 考场 8 条最高危陷阱提醒</h3>
+        <div class="trap-list" style="margin-bottom:18px">
+          ${traps.map((t) => `<div class="trap-item">${esc(t)}</div>`).join("") || `<p class="page-sub">无匹配提醒</p>`}
+        </div>
+
+        <h3 style="margin:0 0 10px;font-size:16px">⚔️ 14 组最易混淆概念秒分表</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th style="width:170px">概念 A</th><th style="width:170px">概念 B</th><th>一句话区分核心</th></tr></thead>
+            <tbody>
+              ${pairs.map((p) => `<tr><td><strong>${esc(p.a)}</strong></td><td><strong>${esc(p.b)}</strong></td><td>${esc(p.diff)}</td></tr>`).join("") || `<tr><td colspan="3">无匹配条目</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (cheatTab === "numbers") {
+      const nums = cs.keyNumbers.filter((item) => match(item.label, item.value, item.note));
+      content = `<div class="numbers-grid">
+        ${nums.map((item) => `
+          <div class="num-tile">
+            <div>
+              <div class="num-label">${esc(item.label)}</div>
+              <div class="num-note">${esc(item.note)}</div>
+            </div>
+            <div class="num-val">${esc(item.value)}</div>
+          </div>
+        `).join("") || `<div class="card empty-state"><h3>未找到匹配数字</h3></div>`}
+      </div>`;
+    } else if (cheatTab === "bonds") {
+      content = `
+        <div class="svg-diagram-box">
+          <h3 style="margin:0 0 12px;font-size:16px">债券价格 vs 收益率跷跷板（Bond Seesaw）</h3>
+          <svg viewBox="0 0 720 210" width="700" role="img" aria-label="Bond Seesaw Diagram">
+            <rect x="0" y="0" width="720" height="210" fill="transparent"/>
+            <polygon points="360,120 336,162 384,162" fill="#1E3A5F"/>
+            <line x1="80" y1="162" x2="640" y2="162" stroke="#CFCBC0" stroke-width="2"/>
+            <line x1="120" y1="90" x2="600" y2="148" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="150" cy="70" r="24" fill="#0F766E"/>
+            <text x="150" y="74" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Price ↑</text>
+            <circle cx="570" cy="126" r="24" fill="#B91C1C"/>
+            <text x="570" y="130" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Rate ↓</text>
+            <text x="150" y="32" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">溢价区 Premium (&gt; $1,000)</text>
+            <text x="360" y="190" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">平价 Par ($1,000) · NY = CY = YTM = YTC</text>
+            <text x="570" y="88" text-anchor="middle" fill="currentColor" font-size="12">折价区 Discount (&lt; $1,000): NY &lt; CY &lt; YTM &lt; YTC</text>
+          </svg>
+        </div>
+        <div class="seesaw-grid" style="margin-bottom:18px">
+          ${cs.bondSeesaw.map((b) => `
+            <div class="seesaw-box">
+              <div style="font-weight:700">${esc(b.title)}</div>
+              <div class="seesaw-order">${esc(b.order)}</div>
+              <div class="page-sub" style="margin:0;font-size:13px">${esc(b.desc)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <h3 style="margin:0 0 10px;font-size:16px">三大报价方式 · 计息日历 · 税务速查</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>债券类型</th><th>报价格式</th><th>计息日历</th><th>利息税务</th></tr></thead>
+            <tbody>
+              ${cs.bondQuotes.filter((q) => match(q.type, q.format, q.calendar, q.tax)).map((q) => `
+                <tr><td><strong>${esc(q.type)}</strong></td><td>${esc(q.format)}</td><td>${esc(q.calendar)}</td><td>${esc(q.tax)}</td></tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (cheatTab === "options") {
+      content = `
+        <div class="svg-diagram-box">
+          <h3 style="margin:0 0 12px;font-size:16px">SLoBS / BLiSS 挂单位置图解（现价基准线）</h3>
+          <svg viewBox="0 0 700 185" width="680" role="img" aria-label="SLoBS BLiSS Order Placement">
+            <rect x="40" y="16" width="620" height="58" rx="10" fill="rgba(37,99,235,0.08)" stroke="#2563EB" stroke-dasharray="5,4"/>
+            <text x="64" y="42" fill="#2563EB" font-size="14" font-weight="800">现价上方 ABOVE MARKET — SLoBS</text>
+            <text x="64" y="61" fill="currentColor" font-size="13">Sell Limit（高卖止盈） · Buy Stop（突破追买 / 空头止损） · 除息日【不自动下调】</text>
+            <line x1="25" y1="92" x2="675" y2="92" stroke="#1E3A5F" stroke-width="3"/>
+            <rect x="275" y="79" width="150" height="26" rx="13" fill="#1E3A5F"/>
+            <text x="350" y="96" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">当前市价 Current Price</text>
+            <rect x="40" y="110" width="620" height="58" rx="10" fill="rgba(180,83,9,0.08)" stroke="#B45309" stroke-dasharray="5,4"/>
+            <text x="64" y="136" fill="#B45309" font-size="14" font-weight="800">现价下方 BELOW MARKET — BLiSS (OBaLoSS)</text>
+            <text x="64" y="155" fill="currentColor" font-size="13">Buy Limit（低买抄底） · Sell Stop（多头止损） · 除息日【自动减股息】，标 DNR 除外</text>
+          </svg>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>头寸 Position</th><th>方向 View</th><th>最大收益 Max Gain</th><th>最大亏损 Max Loss</th><th>盈亏平衡点 BEP</th><th>速记提示</th></tr>
+            </thead>
+            <tbody>
+              ${cs.optionsMatrix.filter((o) => match(o.pos, o.view, o.hint)).map((o) => `
+                <tr>
+                  <td><strong>${esc(o.pos)}</strong></td>
+                  <td>${esc(o.view)}</td>
+                  <td>${esc(o.maxGain)}</td>
+                  <td>${esc(o.maxLoss)}</td>
+                  <td><code>${esc(o.bep)}</code></td>
+                  <td>${esc(o.hint)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (cheatTab === "agencies") {
+      content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:200px">机构</th><th>核心职责与常考陷阱</th></tr></thead><tbody>
+        ${cs.agencies.filter((a) => match(a.name, a.scope)).map((a) => `<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.scope)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    } else if (cheatTab === "acts") {
+      content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:90px">年份</th><th style="width:250px">法案 / 里程碑</th><th>核心考点</th></tr></thead><tbody>
+        ${cs.acts.filter((a) => match(a.year, a.name, a.key)).map((a) => `<tr><td><strong>${esc(a.year)}</strong></td><td><strong>${esc(a.name)}</strong></td><td>${esc(a.key)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    } else if (cheatTab === "prohibited") {
+      content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:280px">违禁行为</th><th>定义与判定要点</th></tr></thead><tbody>
+        ${cs.prohibited.filter((p) => match(p.name, p.desc)).map((p) => `<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.desc)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    } else if (cheatTab === "munis") {
+      content = `
+        <h3 style="margin:0 0 10px;font-size:16px">市政债券速查</h3>
+        <div class="table-wrap" style="margin-bottom:18px"><table class="data-table"><thead><tr><th style="width:220px">类型 / 公式</th><th>核心支持</th><th>要点与风险</th></tr></thead><tbody>
+          ${cs.munis.filter((m) => match(m.type, m.backing, m.risk)).map((m) => `<tr><td><strong>${esc(m.type)}</strong></td><td>${esc(m.backing)}</td><td>${esc(m.risk)}</td></tr>`).join("")}
+        </tbody></table></div>
+        <h3 style="margin:0 0 10px;font-size:16px">退休、教育与税务账户速查</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th style="width:190px">账户类型</th><th>税务与规则要点</th></tr></thead><tbody>
+          ${cs.retirement.filter((r) => match(r.type, r.key)).map((r) => `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.key)}</td></tr>`).join("")}
+        </tbody></table></div>
+      `;
+    }
+
+    return `
+      <div class="section-header">
+        <div>
+          <h1 class="page-title">考前速记卡 (High-Yield Cheat Sheet)</h1>
+          <p class="page-sub">涵盖 600 题库最高频考点、2026 现行规则与考场秒杀口诀，考前 15 分钟快速扫一遍</p>
+        </div>
+        <div class="btn-group">
+          <input type="search" class="input-ctrl" id="cheatSearchInput" placeholder="搜索速记（如 T+1 / 300 / G-37）..." value="${esc(cheatSearch)}" style="min-width:220px" />
+          <button class="btn btn-secondary btn-sm no-print" id="printCheatBtn">🖨 打印 / 存 PDF</button>
+        </div>
+      </div>
+      <div class="cheat-tabs no-print">
+        ${tabs.map((t) => `<button class="chip-tab ${cheatTab === t.id ? "active" : ""}" data-ctab="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      ${content}
+    `;
+  }
+
+  // Event Binding
+  function getFilteredGlossary() {
+    const kw = glossarySearch.trim().toLowerCase();
+    const arr = GLOSSARY.filter((w) => {
+      if (glossaryCat !== "all" && w.cat !== glossaryCat) return false;
+      if (glossaryOnlyHard && !w.hard) return false;
+      if (glossaryHideKnown && state.knownWords.includes(w.term)) return false;
+      if (kw) {
+        const hay = `${w.term} ${w.zh} ${w.explain} ${w.example}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+    if (glossarySort === "freq") {
+      arr.sort((a, b) => (GLOSSARY_COUNTS.get(b.term) || 0) - (GLOSSARY_COUNTS.get(a.term) || 0));
+    }
+    return arr;
+  }
+
+  function speakWord(text) {
+    try {
+      if (!("speechSynthesis" in window)) { showToast("当前浏览器不支持语音朗读"); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch {
+      showToast("语音播放失败");
+    }
+  }
+
+  function toggleKnownWord(term) {
+    const i = state.knownWords.indexOf(term);
+    if (i >= 0) state.knownWords.splice(i, 1);
+    else state.knownWords.push(term);
+    saveState();
+    render();
+  }
+
+  function renderGlossary() {
+    const list = getFilteredGlossary();
+    const knownCount = GLOSSARY.filter((w) => state.knownWords.includes(w.term)).length;
+    const hardCount = GLOSSARY.filter((w) => w.hard).length;
+    if (flashIdx >= list.length) flashIdx = Math.max(0, list.length - 1);
+
+    const toolbar = `
+      <div class="section-header">
+        <div>
+          <h1 class="page-title">SIE Top 300+ 高频英语词汇</h1>
+          <p class="page-sub">共 ${GLOSSARY.length} 个核心词条（含 ${hardCount} 个难词/陷阱词），按本库 ${ALL_QUESTIONS.length} 道仿真题实时统计出现频次 · 已掌握 ${knownCount} / ${GLOSSARY.length}</p>
+        </div>
+        <div class="btn-group">
+          <div class="segmented" title="排序方式">
+            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">按题库词频</button>
+            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">按考纲分类</button>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn ${glossaryMode === "list" ? "active" : ""}" data-gmode="list">列表速查</button>
+            <button class="seg-btn ${glossaryMode === "flashcard" ? "active" : ""}" data-gmode="flashcard">闪卡背词</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-toolbar">
+        <input type="search" class="input-ctrl search-input" id="glossarySearchInput" placeholder="搜索英文单词或中文含义（如 Indenture / 质押 / 违约）..." value="${esc(glossarySearch)}" />
+        <label class="glossary-check"><input type="checkbox" id="gOnlyHard" ${glossaryOnlyHard ? "checked" : ""} /> 仅看难词/陷阱词</label>
+        <label class="glossary-check"><input type="checkbox" id="gHideKnown" ${glossaryHideKnown ? "checked" : ""} /> 隐藏已掌握</label>
+      </div>
+
+      <div class="cheat-tabs">
+        ${GLOSSARY_CATS.map((c) => `<button class="chip-tab ${glossaryCat === c.id ? "active" : ""}" data-gcat="${c.id}">${esc(c.label)}</button>`).join("")}
+      </div>
+    `;
+
+    if (!list.length) {
+      return toolbar + `<div class="card empty-state"><h3>当前筛选下没有单词</h3><p>试试取消勾选“隐藏已掌握”或更换关键词。</p></div>`;
+    }
+
+    if (glossaryMode === "flashcard") {
+      const w = list[flashIdx];
+      const isKnown = state.knownWords.includes(w.term);
+      return toolbar + `
+        <div class="flash-wrap">
+          <div class="card flash-card ${flashFlipped ? "flipped" : ""}" id="flashCardBox" role="button" tabindex="0">
+            <div class="flash-top">
+              <span class="tag">${flashIdx + 1} / ${list.length}</span>
+              ${w.hard ? `<span class="tag tag-tricky">⚠️ 易错难词</span>` : `<span class="tag">高频</span>`}
+              <button class="btn btn-ghost btn-sm" data-speak="${esc(w.term)}" title="点击发音">🔊 发音</button>
+            </div>
+            <div class="flash-term">${esc(w.term)}</div>
+            <div class="flash-phonetic">${esc(w.phonetic || "")}</div>
+            ${flashFlipped ? `
+              <div class="flash-answer">
+                <div class="flash-zh">${esc(w.zh)}</div>
+                <div class="flash-exp">${esc(w.explain)}</div>
+                <div class="flash-ex"><em>例句：</em>${esc(w.example)}</div>
+              </div>
+            ` : `<div class="flash-hint">点击卡片翻面查看中文含义与真题语境</div>`}
+          </div>
+          <div class="q-nav-bar" style="border-top:none;margin-top:14px;justify-content:center">
+            <button class="btn btn-secondary" id="flashPrevBtn" ${flashIdx === 0 ? "disabled" : ""}>← 上一个</button>
+            <button class="btn ${isKnown ? "btn-secondary" : "btn-primary"}" data-known="${esc(w.term)}">${isKnown ? "✓ 已掌握（取消）" : "标记已掌握"}</button>
+            <button class="btn btn-secondary" id="flashNextBtn" ${flashIdx >= list.length - 1 ? "disabled" : ""}>下一个 →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return toolbar + `
+      <div class="glossary-grid">
+        ${list.map((w, idx) => {
+          const isKnown = state.knownWords.includes(w.term);
+          const hits = GLOSSARY_COUNTS.get(w.term) || 0;
+          return `
+            <div class="card glossary-card ${isKnown ? "is-known" : ""}">
+              <div class="glossary-head">
+                <div>
+                  <span class="tag tag-id" style="margin-right:6px;padding:1px 6px;font-size:11px">#${idx + 1}</span>
+                  <span class="glossary-term">${esc(w.term)}</span>
+                  <span class="glossary-phonetic">${esc(w.phonetic || "")}</span>
+                  ${hits > 0 ? `<span class="tag" style="margin-left:5px;font-size:11px">${hits}题出现</span>` : ""}
+                  ${w.hard ? `<span class="tag tag-tricky" style="margin-left:4px">易错</span>` : ""}
+                </div>
+                <div style="display:flex;gap:4px">
+                  <button class="icon-btn" data-speak="${esc(w.term)}" title="朗读发音" style="width:28px;height:28px;font-size:13px">🔊</button>
+                  <button class="btn ${isKnown ? "btn-secondary" : "btn-ghost"} btn-sm" data-known="${esc(w.term)}" style="padding:3px 8px;font-size:12px">${isKnown ? "✓ 已会" : "标已会"}</button>
+                </div>
+              </div>
+              <div class="glossary-zh">${esc(w.zh)}</div>
+              <div class="glossary-exp">${esc(w.explain)}</div>
+              <div class="glossary-ex">${esc(w.example)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function bindViewEvents() {
+    // Dashboard
+    $("#heroStartBtn")?.addEventListener("click", () => jumpToPractice({ startAtLast: true }));
+    $("#heroMockBtn")?.addEventListener("click", () => navigate("mock"));
+    $$("[data-jump-sec]").forEach((el) => el.addEventListener("click", () => jumpToPractice({ section: el.dataset.jumpSec })));
+    $("#quickHighYield")?.addEventListener("click", () => jumpToPractice({ difficulty: "high-yield", practiceMode: "quiz" }));
+    $("#quickStudyMode")?.addEventListener("click", () => jumpToPractice({ practiceMode: "study" }));
+    $("#quickCheat")?.addEventListener("click", () => navigate("cheatsheet"));
+
+    // Practice
+    $("#filterSection")?.addEventListener("change", (e) => { practiceFilters.section = e.target.value; practiceIdx = 0; computeFilteredList(); render(); });
+    $("#filterDifficulty")?.addEventListener("change", (e) => { practiceFilters.difficulty = e.target.value; practiceIdx = 0; computeFilteredList(); render(); });
+    $("#filterStatus")?.addEventListener("change", (e) => { practiceFilters.status = e.target.value; practiceIdx = 0; computeFilteredList(); render(); });
+    $("#filterSearch")?.addEventListener("input", (e) => {
+      practiceFilters.search = e.target.value;
+      practiceIdx = 0;
+      computeFilteredList();
+      render();
+      const input = $("#filterSearch");
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    });
+    $$("[data-pmode]").forEach((b) => b.addEventListener("click", () => { state.practiceMode = b.dataset.pmode; saveState(); render(); }));
+    $$("[data-lang]").forEach((b) => b.addEventListener("click", () => { state.langMode = b.dataset.lang; revealZhTemp = false; saveState(); render(); }));
+    $("#togglePaletteBtn")?.addEventListener("click", () => { showPalette = !showPalette; render(); });
+    $("#clearFiltersBtn")?.addEventListener("click", () => jumpToPractice({}));
+    $("#revealZhBtn")?.addEventListener("click", () => { revealZhTemp = true; render(); });
+    $("#bookmarkBtn")?.addEventListener("click", () => { const q = filteredList[practiceIdx]; if (q) toggleBookmark(q.id); });
+    $("#redoQBtn")?.addEventListener("click", () => {
+      const q = filteredList[practiceIdx];
+      if (!q) return;
+      delete state.answers[q.id];
+      saveState();
+      render();
+    });
+    $$("[data-opt]").forEach((btn) => btn.addEventListener("click", () => {
+      const q = filteredList[practiceIdx];
+      if (!q || state.practiceMode === "study") return;
+      recordAnswer(q, btn.dataset.opt);
+      render();
+    }));
+    $("#prevQBtn")?.addEventListener("click", () => { if (practiceIdx > 0) { practiceIdx--; revealZhTemp = false; render(); } });
+    $("#nextQBtn")?.addEventListener("click", () => { if (practiceIdx < filteredList.length - 1) { practiceIdx++; revealZhTemp = false; render(); } });
+    $$("[data-jump-idx]").forEach((btn) => btn.addEventListener("click", () => { practiceIdx = Number(btn.dataset.jumpIdx); revealZhTemp = false; render(); }));
+
+    // Mock
+    $("#startFullMockBtn")?.addEventListener("click", () => startMock("full"));
+    $("#startMiniMockBtn")?.addEventListener("click", () => startMock("mini"));
+    $("#mockToggleLangBtn")?.addEventListener("click", () => {
+      mockSession.lang = mockSession.lang === "en" ? "bilingual" : "en";
+      render();
+    });
+    $("#mockFlagBtn")?.addEventListener("click", () => {
+      const q = mockSession.questions[mockSession.idx];
+      if (mockSession.flagged.has(q.id)) mockSession.flagged.delete(q.id);
+      else mockSession.flagged.add(q.id);
+      render();
+    });
+    $$("[data-mock-opt]").forEach((b) => b.addEventListener("click", () => {
+      const q = mockSession.questions[mockSession.idx];
+      mockSession.answers[q.id] = b.dataset.mockOpt;
+      render();
+    }));
+    $("#mockPrevBtn")?.addEventListener("click", () => { if (mockSession.idx > 0) { mockSession.idx--; render(); } });
+    $("#mockNextBtn")?.addEventListener("click", () => { if (mockSession.idx < mockSession.questions.length - 1) { mockSession.idx++; render(); } });
+    $$("[data-mock-jump]").forEach((b) => b.addEventListener("click", () => { mockSession.idx = Number(b.dataset.mockJump); render(); }));
+    $("#submitMockBtn")?.addEventListener("click", () => {
+      const unanswered = mockSession.questions.length - Object.keys(mockSession.answers).length;
+      const msg = unanswered > 0 ? `还有 ${unanswered} 题未作答，确定现在交卷评分吗？` : "确定交卷并查看成绩吗？";
+      if (confirm(msg)) finishMock(false);
+    });
+    $("#mockAbortBtn")?.addEventListener("click", () => {
+      if (confirm("确定放弃本次模考？当前进度不会保存。")) {
+        stopMockTimer();
+        mockSession = null;
+        render();
+      }
+    });
+    $("#exitMockBtn")?.addEventListener("click", () => { mockSession = null; render(); });
+    $("#goWrongAfterMockBtn")?.addEventListener("click", () => { mockSession = null; reviewTab = "wrong"; navigate("review"); });
+
+    // Review
+    $$("[data-rtab]").forEach((b) => b.addEventListener("click", () => { reviewTab = b.dataset.rtab; render(); }));
+    $$("[data-open-q]").forEach((b) => b.addEventListener("click", () => jumpToPractice({}, b.dataset.openQ)));
+    $$("[data-remove-q]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.removeQ;
+      const arr = reviewTab === "wrong" ? state.wrongBank : state.bookmarks;
+      const i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1);
+      saveState();
+      render();
+    }));
+    $("#practiceAllWrongBtn")?.addEventListener("click", () => jumpToPractice({ status: "wrong", practiceMode: "quiz" }));
+    $("#clearWrongBtn")?.addEventListener("click", () => {
+      if (confirm("确定清空错题本吗？")) { state.wrongBank = []; saveState(); render(); }
+    });
+    $("#reviewGoPractice")?.addEventListener("click", () => navigate("practice"));
+
+    // Cheat Sheet
+    $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; render(); }));
+    $("#cheatSearchInput")?.addEventListener("input", (e) => {
+      cheatSearch = e.target.value;
+      render();
+      const input = $("#cheatSearchInput");
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    });
+    $("#printCheatBtn")?.addEventListener("click", () => window.print());
+
+    // Glossary
+    $$("[data-gmode]").forEach((b) => b.addEventListener("click", () => { glossaryMode = b.dataset.gmode; flashFlipped = false; render(); }));
+    $$("[data-gsort]").forEach((b) => b.addEventListener("click", () => { glossarySort = b.dataset.gsort; flashIdx = 0; flashFlipped = false; render(); }));
+    $$("[data-gcat]").forEach((b) => b.addEventListener("click", () => { glossaryCat = b.dataset.gcat; flashIdx = 0; flashFlipped = false; render(); }));
+    $("#glossarySearchInput")?.addEventListener("input", (e) => {
+      glossarySearch = e.target.value;
+      flashIdx = 0;
+      flashFlipped = false;
+      render();
+      const input = $("#glossarySearchInput");
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    });
+    $("#gOnlyHard")?.addEventListener("change", (e) => { glossaryOnlyHard = e.target.checked; flashIdx = 0; flashFlipped = false; render(); });
+    $("#gHideKnown")?.addEventListener("change", (e) => { glossaryHideKnown = e.target.checked; flashIdx = 0; flashFlipped = false; render(); });
+    $$("[data-speak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speak); }));
+    $$("[data-known]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleKnownWord(b.dataset.known); }));
+    $("#flashCardBox")?.addEventListener("click", () => { flashFlipped = !flashFlipped; render(); });
+    $("#flashPrevBtn")?.addEventListener("click", () => { if (flashIdx > 0) { flashIdx--; flashFlipped = false; render(); } });
+    $("#flashNextBtn")?.addEventListener("click", () => {
+      const len = getFilteredGlossary().length;
+      if (flashIdx < len - 1) { flashIdx++; flashFlipped = false; render(); }
+    });
+  }
+
+  // Global Listeners
+  function initGlobal() {
+    $$(".nav-btn, .mtab-btn").forEach((b) => b.addEventListener("click", () => navigate(b.dataset.view)));
+    $("#brandHome").addEventListener("click", () => navigate("dashboard"));
+
+    // PWA Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const row = $("#pwaInstallRow");
+      if (row) row.hidden = false;
+    });
+    $("#pwaInstallBtn")?.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      const row = $("#pwaInstallRow");
+      if (row) row.hidden = true;
+    });
+    $("#themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    // Settings Modal
+    const modal = $("#settingsModal");
+    const openModal = () => {
+      $("#examDateInput").value = state.examDate || "";
+      $("#defaultLangSelect").value = state.langMode;
+      $("#importStatus").hidden = true;
+      modal.hidden = false;
+    };
+    $("#settingsBtn").addEventListener("click", openModal);
+    $("#closeSettingsBtn").addEventListener("click", () => { modal.hidden = true; });
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
+
+    $("#examDateInput").addEventListener("change", (e) => {
+      state.examDate = e.target.value;
+      updateCountdown();
+      saveState();
+      showToast("考试日期已更新");
+    });
+    $("#defaultLangSelect").addEventListener("change", (e) => {
+      state.langMode = e.target.value;
+      saveState();
+      render();
+    });
+
+    // Download JSON template
+    $("#downloadTemplateBtn").addEventListener("click", () => {
+      const sample = [
+        {
+          id: "CUSTOM-001",
+          section: 1,
+          topic: "Sample Topic",
+          topicZh: "示例考点",
+          difficulty: "high-yield",
+          qEn: "Sample English question stem?",
+          qZh: "示例中文题干？",
+          options: [
+            { key: "A", en: "Option A", zh: "选项 A" },
+            { key: "B", en: "Option B", zh: "选项 B" },
+            { key: "C", en: "Option C", zh: "选项 C" },
+            { key: "D", en: "Option D", zh: "选项 D" }
+          ],
+          answer: "A",
+          expEn: "English rationale.",
+          expZh: "中文解析。",
+          corePoint: "一句话核心考点",
+          tip: "一句话解题技巧"
+        }
+      ];
+      downloadFile("sie_question_template.json", JSON.stringify(sample, null, 2), "application/json");
+    });
+
+    // Import JSON question bank
+    $("#importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const status = $("#importStatus");
+        try {
+          const arr = JSON.parse(String(reader.result));
+          if (!Array.isArray(arr)) throw new Error("JSON 顶层必须是数组");
+          const valid = arr.filter((q) => q && q.id && q.section && q.qEn && Array.isArray(q.options) && q.answer);
+          if (!valid.length) throw new Error("未检测到符合格式的题目");
+          customQuestions = mergeQuestions(customQuestions, valid);
+          localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(customQuestions));
+          ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
+          computeFilteredList();
+          status.hidden = false;
+          status.textContent = `✓ 成功导入 ${valid.length} 道题，当前题库共 ${ALL_QUESTIONS.length} 道题！`;
+          render();
+        } catch (err) {
+          status.hidden = false;
+          status.textContent = `导入失败：${err.message}`;
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // Export wrong bank as Markdown
+    $("#exportWrongMdBtn").addEventListener("click", () => {
+      const wrongQs = state.wrongBank.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+      if (!wrongQs.length) { showToast("错题本为空，暂无可导出内容"); return; }
+      const md = [
+        "# SIE 错题复习笔记",
+        `> 导出时间：${new Date().toLocaleString("zh-CN")} · 共 ${wrongQs.length} 题`,
+        "",
+        ...wrongQs.map((q) => [
+          `## [${q.id}] ${q.topicZh} (${q.topic})`,
+          `**EN:** ${q.qEn}`,
+          `**中文:** ${q.qZh}`,
+          ...q.options.map((o) => `- ${o.key}. ${o.en} / ${o.zh}`),
+          `**正确答案：** ${q.answer}`,
+          `**解析：** ${q.expZh}`,
+          `**核心考点：** ${q.corePoint}`,
+          `**解题技巧：** ${q.tip}`,
+          ""
+        ].join("\n"))
+      ].join("\n");
+      downloadFile("SIE_错题本.md", md, "text/markdown");
+      showToast("已导出 SIE_错题本.md");
+    });
+
+    // Export / Import Progress
+    $("#exportProgressBtn").addEventListener("click", () => {
+      downloadFile("sie_progress_backup.json", JSON.stringify(state, null, 2), "application/json");
+      showToast("已导出学习进度备份");
+    });
+    $("#importProgressInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...defaultState, ...parsed };
+          saveState();
+          applyTheme();
+          updateCountdown();
+          render();
+          showToast("学习进度已恢复！");
+        } catch {
+          showToast("进度文件格式有误");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset progress
+    $("#resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("确定清空所有做题记录、错题本和收藏？此操作不可撤销。")) return;
+      state.answers = {};
+      state.wrongBank = [];
+      state.bookmarks = [];
+      state.lastQuestionId = null;
+      state.mockHistory = [];
+      saveState();
+      render();
+      showToast("学习进度已清空");
+    });
+
+    // Keyboard shortcuts in Practice view
+    document.addEventListener("keydown", (e) => {
+      if (currentView !== "practice") return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const q = filteredList[practiceIdx];
+      if (!q) return;
+
+      const k = e.key.toUpperCase();
+      if (["A", "B", "C", "D"].includes(k) && state.practiceMode === "quiz") {
+        recordAnswer(q, k);
+        render();
+      } else if (["1", "2", "3", "4"].includes(k) && state.practiceMode === "quiz") {
+        const map = { "1": "A", "2": "B", "3": "C", "4": "D" };
+        recordAnswer(q, map[k]);
+        render();
+      } else if (e.key === "ArrowRight" || (e.key === "Enter" && state.answers[q.id])) {
+        if (practiceIdx < filteredList.length - 1) { practiceIdx++; revealZhTemp = false; render(); }
+      } else if (e.key === "ArrowLeft") {
+        if (practiceIdx > 0) { practiceIdx--; revealZhTemp = false; render(); }
+      } else if (k === "Z") {
+        if (state.langMode === "en") { revealZhTemp = !revealZhTemp; render(); }
+      } else if (k === "F") {
+        toggleBookmark(q.id);
+      }
+    });
+  }
+
+  function downloadFile(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Boot
+  applyTheme();
+  updateCountdown();
+  updateBadges();
+  computeFilteredList();
+  initGlobal();
+  render();
+})();
