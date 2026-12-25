@@ -1955,6 +1955,70 @@ table.data-table {
   place-items: center;
 }
 
+.visual-lightbox-rotate {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 210;
+}
+
+.visual-lightbox-rotate.active {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.35);
+}
+
+.visual-lightbox.is-rotated {
+  padding: 0;
+  overflow: hidden;
+}
+
+.visual-lightbox.is-rotated .visual-lightbox-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.visual-lightbox.is-rotated .visual-lightbox-stage img {
+  width: min(86vh, 920px);
+  height: auto;
+  max-width: none;
+  max-height: 92vw;
+  transform: rotate(90deg);
+  transform-origin: center center;
+  pointer-events: auto;
+}
+
+.visual-lightbox.is-rotated .visual-lightbox-footer {
+  display: none;
+}
+
+.visual-lightbox.is-rotated .visual-lightbox-nav {
+  top: auto;
+  transform: none;
+  width: 56px;
+  height: 44px;
+  bottom: 18px;
+}
+
+.visual-lightbox.is-rotated .visual-lightbox-nav.prev { left: 20px; }
+.visual-lightbox.is-rotated .visual-lightbox-nav.next { right: 20px; }
+
 @media (max-width: 760px) {
   .visual-cards-grid { grid-template-columns: 1fr; }
   .visual-banner { flex-direction: column; align-items: flex-start; }
@@ -1963,4 +2027,13 @@ table.data-table {
   .visual-lightbox-nav { width: 36px; height: 48px; font-size: 26px; }
   .visual-lightbox-nav.prev { left: 6px; }
   .visual-lightbox-nav.next { right: 6px; }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .visual-lightbox { padding: 8px 52px; }
+  .visual-lightbox img { max-width: 88vw; max-height: 82vh; }
+  .visual-lightbox-footer { margin-top: 6px; }
+  .visual-lightbox-summary,
+  .visual-lightbox-actions,
+  .visual-lightbox-hint { display: none; }
 }

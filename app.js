@@ -1397,6 +1397,8 @@
     document.getElementById("visualLightbox")?.remove();
     let idx = Math.max(0, Math.min(startIndex, cardList.length - 1));
     let touchStartX = 0;
+    let touchStartY = 0;
+    let isRotated = false;
 
     const el = document.createElement("div");
     el.id = "visualLightbox";
@@ -1406,8 +1408,10 @@
       const c = cardList[idx];
       const isDone = state.masteredCards.includes(c.id);
       const hasMany = cardList.length > 1;
+      el.classList.toggle("is-rotated", isRotated);
       el.innerHTML = `
         <button type="button" class="visual-lightbox-close" aria-label="关闭大图">✕</button>
+        <button type="button" class="visual-lightbox-rotate ${isRotated ? "active" : ""}" data-vlb-action="rotate" aria-label="横屏旋转图卡">${isRotated ? "↩ 竖看" : "🔄 横屏看"}</button>
         ${hasMany ? `<button type="button" class="visual-lightbox-nav prev" aria-label="上一张">‹</button>` : ""}
         ${hasMany ? `<button type="button" class="visual-lightbox-nav next" aria-label="下一张">›</button>` : ""}
         <div class="visual-lightbox-stage">
@@ -1424,10 +1428,11 @@
             <button type="button" class="vlb-btn ${isDone ? "done" : ""}" data-vlb-action="master">
               ${isDone ? "✅ 已掌握" : "☆ 标记已掌握"}
             </button>
+            <button type="button" class="vlb-btn" data-vlb-action="rotate">${isRotated ? "↩ 还原竖屏" : "🔄 横屏旋转"}</button>
             <button type="button" class="vlb-btn" data-vlb-action="copy">📋 复制摘要</button>
             <a class="vlb-btn" href="${esc(c.img)}" download>⬇ 下载图卡</a>
           </div>
-          <div class="visual-lightbox-hint">快捷键：← / → 切换 · ESC 关闭 · 手机可左右滑动</div>
+          <div class="visual-lightbox-hint">快捷键：← / → 切换 · R 旋转 · ESC 关闭 · 手机支持自然横屏与滑动</div>
         </div>
       `;
     };
@@ -1448,6 +1453,7 @@
       if (ev.key === "Escape") close();
       else if (ev.key === "ArrowLeft") go(-1);
       else if (ev.key === "ArrowRight") go(1);
+      else if (ev.key === "r" || ev.key === "R") { isRotated = !isRotated; renderContent(); }
     };
 
     el.addEventListener("click", (ev) => {
@@ -1457,7 +1463,10 @@
       const actionBtn = ev.target.closest("[data-vlb-action]");
       if (actionBtn) {
         const c = cardList[idx];
-        if (actionBtn.dataset.vlbAction === "master") {
+        if (actionBtn.dataset.vlbAction === "rotate") {
+          isRotated = !isRotated;
+          renderContent();
+        } else if (actionBtn.dataset.vlbAction === "master") {
           const added = toggleMasteredCard(c.id);
           showToast(added ? "已标记为已掌握 ✅" : "已取消已掌握标记");
           renderContent();
@@ -1468,10 +1477,18 @@
       }
     });
 
-    el.addEventListener("touchstart", (ev) => { touchStartX = ev.changedTouches[0]?.screenX || 0; }, { passive: true });
+    el.addEventListener("touchstart", (ev) => {
+      touchStartX = ev.changedTouches[0]?.screenX || 0;
+      touchStartY = ev.changedTouches[0]?.screenY || 0;
+    }, { passive: true });
     el.addEventListener("touchend", (ev) => {
       const dx = (ev.changedTouches[0]?.screenX || 0) - touchStartX;
-      if (Math.abs(dx) > 48) go(dx < 0 ? 1 : -1);
+      const dy = (ev.changedTouches[0]?.screenY || 0) - touchStartY;
+      if (isRotated && Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx)) {
+        go(dy < 0 ? 1 : -1);
+      } else if (Math.abs(dx) > 48 && Math.abs(dx) >= Math.abs(dy)) {
+        go(dx < 0 ? 1 : -1);
+      }
     }, { passive: true });
 
     document.addEventListener("keydown", onKey);
