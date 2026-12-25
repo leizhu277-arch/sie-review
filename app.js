@@ -956,6 +956,36 @@
     `;
   }
 
+  const VISUAL_CARDS = [
+    {
+      id: "jtwros-vs-tic",
+      title: "JTWROS vs TIC（联名账户对比）",
+      tag: "账户类型 · S3",
+      img: "images/jtwros-vs-tic.jpg",
+      summary: "WROS 必须均分且去世自动归活着的一方（不走遗嘱）；TIC 比例自由，去世归死者遗产/继承人。"
+    }
+  ];
+
+  function openImageLightbox(src, caption) {
+    document.getElementById("visualLightbox")?.remove();
+    const el = document.createElement("div");
+    el.id = "visualLightbox";
+    el.className = "visual-lightbox";
+    el.innerHTML = `
+      <button type="button" class="visual-lightbox-close" aria-label="关闭大图">✕</button>
+      <img src="${esc(src)}" alt="${esc(caption)}" />
+      <div class="visual-lightbox-caption">${esc(caption)}</div>
+    `;
+    const close = () => {
+      el.remove();
+      document.removeEventListener("keydown", onKey);
+    };
+    const onKey = (ev) => { if (ev.key === "Escape") close(); };
+    el.addEventListener("click", (ev) => { if (ev.target === el || ev.target.closest(".visual-lightbox-close")) close(); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(el);
+  }
+
   function renderCheatSheet() {
     const cs = META.cheatSheet;
     const kw = cheatSearch.trim().toLowerCase();
@@ -963,6 +993,7 @@
 
     const tabs = [
       { id: "mustknow", label: "🎯 考前15分钟必背" },
+      { id: "visuals", label: `🖼️ 大白话秒记图卡 (${VISUAL_CARDS.length})` },
       { id: "numbers", label: "核心数字与时限" },
       { id: "bonds", label: "债券与报价图解" },
       { id: "options", label: "期权与挂单矩阵" },
@@ -973,11 +1004,41 @@
     ];
 
     let content = "";
-    if (cheatTab === "mustknow") {
+    if (cheatTab === "visuals") {
+      const cards = VISUAL_CARDS.filter((c) => match(c.title, c.tag, c.summary));
+      content = cards.length ? `
+        <div class="visual-cards-grid">
+          ${cards.map((c) => `
+            <article class="visual-card">
+              <div class="visual-card-img-wrap" data-zoom-img="${esc(c.img)}" data-zoom-title="${esc(c.title)}" role="button" tabindex="0" aria-label="点击放大查看 ${esc(c.title)}">
+                <img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" />
+                <span class="visual-card-zoom-hint">点击放大</span>
+              </div>
+              <div class="visual-card-body">
+                <div class="visual-card-head">
+                  <div class="visual-card-title">${esc(c.title)}</div>
+                  <span class="visual-card-tag">${esc(c.tag)}</span>
+                </div>
+                <div class="visual-card-summary">${esc(c.summary)}</div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+        <p class="page-sub" style="margin:0">提示：点击任意图卡可全屏放大查看，离线也可浏览；后续生成的新图卡会持续补充到这里。</p>
+      ` : `<div class="card empty-state"><h3>未找到匹配图卡</h3></div>`;
+    } else if (cheatTab === "mustknow") {
       const mns = cs.topMustKnow.mnemonics.filter((m) => match(m.code, m.title, m.body));
       const pairs = cs.topMustKnow.confusingPairs.filter((p) => match(p.a, p.b, p.diff));
       const traps = cs.topMustKnow.quickTraps.filter((t) => match(t));
       content = `
+        <div class="visual-banner no-print">
+          <div>
+            <strong>🖼️ 已新增 ${VISUAL_CARDS.length} 张「大白话秒记图卡」</strong>
+            <div class="page-sub" style="margin:2px 0 0;font-size:13px">形象化对比高频易混产品与账户，点击可全屏放大</div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-ctab="visuals">立即看图卡 →</button>
+        </div>
+
         <h3 style="margin:0 0 10px;font-size:16px">⚡ 8 大高频万能口诀</h3>
         <div class="mnemonic-grid" style="margin-bottom:18px">
           ${mns.map((m) => `
@@ -1373,6 +1434,11 @@
 
     // Cheat Sheet
     $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; render(); }));
+    $$("[data-zoom-img]").forEach((el) => {
+      const open = () => openImageLightbox(el.dataset.zoomImg, el.dataset.zoomTitle || "");
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
+    });
     $("#cheatSearchInput")?.addEventListener("input", (e) => {
       cheatSearch = e.target.value;
       render();
