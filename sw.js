@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v5";
+const CACHE_NAME = "sie-review-pwa-v6";
 
 const PRECACHE_URLS = [
   "./",
@@ -23,6 +23,12 @@ const PRECACHE_URLS = [
   "./images/sipc-vs-fdic.svg",
   "./images/ugma-utma-vs-529.svg",
   "./images/prohibited-activities.svg",
+  "./images/derp-dividend-dates.svg",
+  "./images/open-closed-uit.svg",
+  "./images/treasuries-comparison.svg",
+  "./images/fed-monetary-vs-fiscal.svg",
+  "./images/orders-types-slobs-bliss.svg",
+  "./images/u4-u5-arbitration-mediation.svg",
   "./data/meta.js",
   "./data/glossary.js",
   "./data/glossary_extra.js",

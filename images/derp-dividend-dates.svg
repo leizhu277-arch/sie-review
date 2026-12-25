@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：分红四日 DERP（T+1 现行）</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">哪个日子买还能拿分红？哪个日子起买了没分红？看这一条时间轴就懂！</text>
+
+  <!-- Timeline spine -->
+  <line x1="120" y1="224" x2="1160" y2="224" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- D: Declaration -->
+  <circle cx="195" cy="224" r="36" fill="#2563EB" filter="url(#cardShadow)"/>
+  <text x="195" y="235" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">D</text>
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="286" width="262" height="246" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  </g>
+  <text x="195" y="328" text-anchor="middle" font-size="23" font-weight="800" fill="#1E3A8A">Declaration Date</text>
+  <text x="195" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#2563EB">宣告日</text>
+  <text x="86" y="400" font-size="17" font-weight="600" fill="#334155">• 董事会开会宣布：</text>
+  <text x="98" y="428" font-size="16" fill="#475569">分多少钱、哪天登记、</text>
+  <text x="98" y="454" font-size="16" fill="#475569">哪天派发。</text>
+  <text x="86" y="494" font-size="15" font-weight="700" fill="#1D4ED8">谁定：公司董事会 (BoD)</text>
+
+  <!-- E: Ex-Dividend -->
+  <circle cx="492" cy="224" r="36" fill="#DC2626" filter="url(#cardShadow)"/>
+  <text x="492" y="235" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">E</text>
+  <g filter="url(#cardShadow)">
+    <rect x="361" y="286" width="262" height="246" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+  </g>
+  <text x="492" y="328" text-anchor="middle" font-size="23" font-weight="800" fill="#991B1B">Ex-Dividend Date</text>
+  <text x="492" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">除息日（🔥最常考）</text>
+  <text x="383" y="400" font-size="17" font-weight="600" fill="#334155">• 这天及之后买股票：</text>
+  <text x="395" y="428" font-size="17" font-weight="800" fill="#DC2626">❌ 拿不到这次分红！</text>
+  <text x="383" y="464" font-size="16" fill="#475569">• 股价开盘自动减去股息</text>
+  <text x="383" y="494" font-size="15" font-weight="700" fill="#B91C1C">谁定：FINRA / 交易所</text>
+
+  <!-- R: Record -->
+  <circle cx="788" cy="224" r="36" fill="#D97706" filter="url(#cardShadow)"/>
+  <text x="788" y="235" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">R</text>
+  <g filter="url(#cardShadow)">
+    <rect x="657" y="286" width="262" height="246" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+  </g>
+  <text x="788" y="328" text-anchor="middle" font-size="23" font-weight="800" fill="#92400E">Record Date</text>
+  <text x="788" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#D97706">股权登记日</text>
+  <text x="679" y="400" font-size="17" font-weight="600" fill="#334155">• 截至当天收盘名册上</text>
+  <text x="691" y="428" font-size="16" fill="#475569">有名字的股东才能分钱。</text>
+  <text x="679" y="464" font-size="16" font-weight="700" fill="#B45309">• T+1 下与除息日通常</text>
+  <text x="691" y="492" font-size="16" font-weight="800" fill="#B45309">是【同一天】！</text>
+
+  <!-- P: Payable -->
+  <circle cx="1085" cy="224" r="36" fill="#059669" filter="url(#cardShadow)"/>
+  <text x="1085" y="235" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">P</text>
+  <g filter="url(#cardShadow)">
+    <rect x="954" y="286" width="262" height="246" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+  </g>
+  <text x="1085" y="328" text-anchor="middle" font-size="23" font-weight="800" fill="#065F46">Payable Date</text>
+  <text x="1085" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#059669">派息日</text>
+  <text x="976" y="400" font-size="17" font-weight="600" fill="#334155">• 现金分红真正打进</text>
+  <text x="988" y="428" font-size="16" fill="#475569">股东账户里的日子。</text>
+  <text x="976" y="464" font-size="16" fill="#475569">• 拿到手记得看税务分类</text>
+  <text x="976" y="494" font-size="15" font-weight="700" fill="#047857">谁定：公司董事会 (BoD)</text>
+
+  <!-- Note bar -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#1E40AF">记住一个细节：除了 E（除息日）是交易所/FINRA 定，D / R / P 三个日子都是公司董事会定；BLiSS 下方限价/止损单除息日自动减股息！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：顺序记 DERP（D→E→R→P），E 日买股无分红，T+1 下 E 与 R 同天！</text>
+</svg>

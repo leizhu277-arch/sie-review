@@ -1054,6 +1054,48 @@
       tag: "合规红线 · S3",
       img: "images/prohibited-activities.svg",
       summary: "Churning 刷佣金、Front Running 抢跑、Freeriding 搭便车、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading 内幕。"
+    },
+    {
+      id: "derp-dividend-dates",
+      title: "分红四日 DERP（T+1 现行）",
+      tag: "股票分红 · S2",
+      img: "images/derp-dividend-dates.svg",
+      summary: "D→E→R→P：除息日 E 由 FINRA/交易所定，当天及之后买股无分红；T+1 下 E 与 R 通常同一天。"
+    },
+    {
+      id: "open-closed-uit",
+      title: "开放式基金 vs 封闭式基金 vs UIT",
+      tag: "投资公司 · S2",
+      img: "images/open-closed-uit.svg",
+      summary: "开放式随时按 NAV 申赎；封闭式发完固定、上市交易可溢折价；UIT 固定篮子无人管理。"
+    },
+    {
+      id: "treasuries-comparison",
+      title: "美国国债全家桶（Bill/Note/Bond/STRIPS）",
+      tag: "国债 · S2",
+      img: "images/treasuries-comparison.svg",
+      summary: "Bill ≤1 年贴现发行，Note 2–10 年，Bond 20–30 年，STRIPS 零息有幻影税；国债交联邦税免州税。"
+    },
+    {
+      id: "fed-monetary-vs-fiscal",
+      title: "货币政策（Fed）vs 财政政策（政府）",
+      tag: "宏观经济 · S1",
+      img: "images/fed-monetary-vs-fiscal.svg",
+      summary: "货币归美联储（OMO 买放卖收、贴现率、准备金率、Reg T）；财政归国会和总统（税收与支出）。"
+    },
+    {
+      id: "orders-types-slobs-bliss",
+      title: "挂单位置 SLoBS / BLiSS 与四大订单",
+      tag: "交易订单 · S3",
+      img: "images/orders-types-slobs-bliss.svg",
+      summary: "现价上方 SLoBS（Sell Limit / Buy Stop）；下方 BLiSS（Buy Limit / Sell Stop，除息自动减股息）。"
+    },
+    {
+      id: "u4-u5-arbitration-mediation",
+      title: "从业注册 U4/U5 与仲裁 vs 调解",
+      tag: "监管框架 · S4",
+      img: "images/u4-u5-arbitration-mediation.svg",
+      summary: "U4/U5 均 30 天、重罪禁业 10 年、送礼上限 $100/年；仲裁终局有约束力，调解自愿无约束力。"
     }
   ];
 

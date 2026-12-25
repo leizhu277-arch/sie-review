@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：挂单位置 SLoBS / BLiSS</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">用「当前市价」画一条中线，上面放 SLoBS，下面放 BLiSS，一秒定位绝不搞混！</text>
+
+  <!-- ABOVE MARKET ZONE -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="1152" height="162" rx="20" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3" stroke-dasharray="10,7"/>
+  </g>
+  <text x="104" y="168" font-size="24" font-weight="800" fill="#1D4ED8">现价上方 ABOVE MARKET — SLoBS</text>
+  <rect x="104" y="186" width="510" height="82" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="128" y="218" font-size="20" font-weight="800" fill="#1E3A8A">Sell Limit（限价卖出）</text>
+  <text x="128" y="249" font-size="16" fill="#475569">想卖个好价钱：涨到目标价或更高才成交（保价不保成）</text>
+
+  <rect x="646" y="186" width="530" height="82" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="670" y="218" font-size="20" font-weight="800" fill="#1E3A8A">Buy Stop（止损买入）</text>
+  <text x="670" y="249" font-size="16" fill="#475569">突破追买 / 空头止损：触价变市价单（保成不保价）</text>
+
+  <!-- CURRENT PRICE LINE -->
+  <line x1="64" y1="322" x2="1216" y2="322" stroke="#1E3A5F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="470" y="299" width="340" height="46" rx="23" fill="#1E3A5F"/>
+  <text x="640" y="329" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">当前市价 Current Market Price</text>
+
+  <!-- BELOW MARKET ZONE -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="354" width="1152" height="162" rx="20" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3" stroke-dasharray="10,7"/>
+  </g>
+  <text x="104" y="394" font-size="24" font-weight="800" fill="#B45309">现价下方 BELOW MARKET — BLiSS</text>
+  <rect x="104" y="412" width="510" height="82" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+  <text x="128" y="444" font-size="20" font-weight="800" fill="#92400E">Buy Limit（限价买入）</text>
+  <text x="128" y="475" font-size="16" fill="#475569">低价抄底：跌到心理价位或更低才买（保价不保成）</text>
+
+  <rect x="646" y="412" width="530" height="82" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+  <text x="670" y="444" font-size="20" font-weight="800" fill="#92400E">Sell Stop（止损卖出）</text>
+  <text x="670" y="475" font-size="16" fill="#475569">多头防暴跌止损：跌破触发价变市价单（保成不保价）</text>
+
+  <!-- 4 Order quick comparison strip -->
+  <rect x="64" y="534" width="1152" height="80" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="640" y="566" text-anchor="middle" font-size="18" font-weight="800" fill="#1E3A5F">四大订单核心特点速辨</text>
+  <text x="640" y="596" text-anchor="middle" font-size="17" font-weight="600" fill="#334155">Market：立刻成交不保价 ｜ Limit：只保价不保成 ｜ Stop：触价转市价（保成不保价） ｜ Stop-Limit：触价转限价（可设两价）</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：上 SLoBS 除息不调，下 BLiSS 除息自动减股息（标 DNR 除外）！</text>
+</svg>
