@@ -38,8 +38,13 @@
     wrongBank: [], // [qId]
     lastQuestionId: null,
     mockHistory: [], // [{ date, mode, score, total, passed, bySection }]
-    knownWords: [] // [term]
+    knownWords: [], // [term]
+    masteredCards: [] // [cardId]
   };
+
+  let visualSection = "all"; // all | S1 | S2 | S3 | S4
+  let visualHideMastered = false;
+  let lastVisualList = [];
 
   function loadState() {
     try {
@@ -53,7 +58,8 @@
         bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
         wrongBank: Array.isArray(parsed.wrongBank) ? parsed.wrongBank : [],
         mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
-        knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : []
+        knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : [],
+        masteredCards: Array.isArray(parsed.masteredCards) ? parsed.masteredCards : []
       };
     } catch {
       return { ...defaultState };
@@ -956,79 +962,42 @@
     `;
   }
 
+  const VISUAL_SECTIONS = [
+    { id: "S1", label: "S1 资本市场", weight: "16%", desc: "宏观经济、发行与交易市场、监管法案与投资者保护" },
+    { id: "S2", label: "S2 产品与风险", weight: "44%", desc: "股票、债券、基金、ETF/ETN、期权与年金核心对比" },
+    { id: "S3", label: "S3 交易与账户", weight: "31%", desc: "账户类型、授权、Margin/Reg T、订单与违禁红线" },
+    { id: "S4", label: "S4 监管框架", weight: "9%", desc: "从业注册 U4/U5、继续教育、仲裁与调解" }
+  ];
+
   const VISUAL_CARDS = [
+    // S1 资本市场 (5)
     {
-      id: "etf-vs-etn",
-      title: "ETF vs ETN（真资产篮子 vs 银行欠条）",
-      tag: "金融产品 · S2",
-      img: "images/etf-vs-etn.jpg",
-      summary: "ETF 持有隔离托管的一篮子真资产，不怕发行方倒闭；ETN 是银行打的无担保欠条，几乎 0 追踪误差但要扛银行违约风险。"
+      id: "primary-vs-secondary-market",
+      section: "S1",
+      title: "一级市场 vs 二级市场（+Broker/Dealer）",
+      tag: "市场结构 · S1",
+      img: "images/primary-vs-secondary-market.svg",
+      summary: "一级 IPO 包销 vs 代销；第三市场 OTC 买卖上市股，第四市场 ECN 直连；Broker 收佣金，Dealer 赚价差。"
     },
     {
-      id: "fixed-vs-variable-annuity",
-      title: "Fixed vs Variable Annuity（固定 vs 变额年金）",
-      tag: "保险年金 · S2",
-      img: "images/fixed-vs-variable-annuity.svg",
-      summary: "固定年金不是证券、进总账、保险公司扛风险；变额年金是证券、进独立账户、客户自扛市场波动（费用高）。"
+      id: "fed-monetary-vs-fiscal",
+      section: "S1",
+      title: "货币政策（Fed）vs 财政政策（政府）",
+      tag: "宏观经济 · S1",
+      img: "images/fed-monetary-vs-fiscal.svg",
+      summary: "货币归美联储（OMO 买放卖收、贴现率、准备金率、Reg T）；财政归国会和总统（税收与支出）。"
     },
     {
-      id: "go-vs-revenue-muni",
-      title: "GO Bond vs Revenue Bond（市政债对比）",
-      tag: "债券 · S2",
-      img: "images/go-vs-revenue-muni.svg",
-      summary: "GO 靠征税还钱且须选民投票；Revenue 靠项目收费还钱、无需选民投票。两者利息均免联邦所得税。"
-    },
-    {
-      id: "options-four-quadrants",
-      title: "期权四象限（Options 盈亏与方向）",
-      tag: "期权 · S2",
-      img: "images/options-four-quadrants.svg",
-      summary: "Call 上加、Put 下减；买方亏损最多为权利金，裸卖 Call 理论亏损无限（BEP 不分买卖）。"
-    },
-    {
-      id: "mutual-fund-abc",
-      title: "共同基金 A / B / C 类份额",
-      tag: "基金 · S2",
-      img: "images/mutual-fund-abc.svg",
-      summary: "A 类大额长持享断点折扣，B 类后端递减后转 A，C 类每年扣高额 12b-1 费适合短持。严禁 Breakpoint Sale。"
-    },
-    {
-      id: "traditional-vs-roth-ira",
-      title: "Traditional IRA vs Roth IRA（退休账户税务）",
-      tag: "退休账户 · S3",
-      img: "images/traditional-vs-roth-ira.jpg",
-      summary: "传统 IRA 先省税后交税（73 岁有 RMD）；Roth IRA 先交税后全免（满足 59.5+ 且满 5 年，终身无 RMD）。"
-    },
-    {
-      id: "jtwros-vs-tic",
-      title: "JTWROS vs TIC（联名账户对比）",
-      tag: "账户类型 · S3",
-      img: "images/jtwros-vs-tic.jpg",
-      summary: "WROS 必须均分且去世自动归活着的一方（不走遗嘱）；TIC 比例自由，去世归死者遗产/继承人。"
-    },
-    {
-      id: "limited-vs-full-poa",
-      title: "Limited POA vs Full POA（授权书对比）",
-      tag: "账户授权 · S3",
-      img: "images/limited-vs-full-poa.svg",
-      summary: "Limited 只能下单不能取钱；Full 既能下单也能取钱。Durable 失能有效，但人一去世全部 POA 自动作废。"
-    },
-    {
-      id: "cash-vs-margin-reg-t",
-      title: "现金账户 vs 保证金账户（Reg T）",
-      tag: "账户与杠杆 · S3",
-      img: "images/cash-vs-margin-reg-t.svg",
-      summary: "现金全款交易（T+1），Freeriding 冻结 90 天；保证金账户受美联储 Reg T 50% 首付约束，维持保证金最低 25%。"
-    },
-    {
-      id: "common-vs-preferred-stock",
-      title: "普通股 vs 优先股（权益与清算）",
-      tag: "股票 · S2",
-      img: "images/common-vs-preferred-stock.svg",
-      summary: "普通股有投票权但清算排最后；优先股通常无投票权但优先领固定股息（利率敏感度高）。"
+      id: "economic-cycle-indicators",
+      section: "S1",
+      title: "经济周期与三大宏观指标",
+      tag: "宏观经济 · S1",
+      img: "images/economic-cycle-indicators.svg",
+      summary: "扩张/顶峰/收缩/谷底；标普 500 是领先指标，GDP 是同步指标，失业率是滞后指标。"
     },
     {
       id: "act-1933-vs-1934",
+      section: "S1",
       title: "1933 法案 vs 1934 法案",
       tag: "监管法规 · S1/S4",
       img: "images/act-1933-vs-1934.svg",
@@ -1036,129 +1005,303 @@
     },
     {
       id: "sipc-vs-fdic",
+      section: "S1",
       title: "SIPC vs FDIC（两大兜底保险）",
       tag: "市场保护 · S1",
       img: "images/sipc-vs-fdic.svg",
       summary: "SIPC 保券商倒闭 $500k（含 $250k 现金），不保炒股亏损；FDIC 保银行存款 $250k。"
     },
+    // S2 产品与风险 (12)
     {
-      id: "ugma-utma-vs-529",
-      title: "UGMA/UTMA vs 529（教育与托管）",
-      tag: "家庭账户 · S3",
-      img: "images/ugma-utma-vs-529.svg",
-      summary: "UGMA/UTMA 不可撤销且不可改受益人，成年归娃；529 由家长掌握控制权、可改受益人且合格教育免税。"
+      id: "etf-vs-etn",
+      section: "S2",
+      title: "ETF vs ETN（真资产篮子 vs 银行欠条）",
+      tag: "金融产品 · S2",
+      img: "images/etf-vs-etn.jpg",
+      summary: "ETF 持有隔离托管的一篮子真资产，不怕发行方倒闭；ETN 是银行打的无担保欠条，几乎 0 追踪误差但要扛银行违约风险。"
     },
     {
-      id: "prohibited-activities",
-      title: "6 大高频违禁行为速辨",
-      tag: "合规红线 · S3",
-      img: "images/prohibited-activities.svg",
-      summary: "Churning 刷佣金、Front Running 抢跑、Freeriding 搭便车、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading 内幕。"
-    },
-    {
-      id: "derp-dividend-dates",
-      title: "分红四日 DERP（T+1 现行）",
-      tag: "股票分红 · S2",
-      img: "images/derp-dividend-dates.svg",
-      summary: "D→E→R→P：除息日 E 由 FINRA/交易所定，当天及之后买股无分红；T+1 下 E 与 R 通常同一天。"
-    },
-    {
-      id: "open-closed-uit",
-      title: "开放式基金 vs 封闭式基金 vs UIT",
-      tag: "投资公司 · S2",
-      img: "images/open-closed-uit.svg",
-      summary: "开放式随时按 NAV 申赎；封闭式发完固定、上市交易可溢折价；UIT 固定篮子无人管理。"
-    },
-    {
-      id: "treasuries-comparison",
-      title: "美国国债全家桶（Bill/Note/Bond/STRIPS）",
-      tag: "国债 · S2",
-      img: "images/treasuries-comparison.svg",
-      summary: "Bill ≤1 年贴现发行，Note 2–10 年，Bond 20–30 年，STRIPS 零息有幻影税；国债交联邦税免州税。"
-    },
-    {
-      id: "fed-monetary-vs-fiscal",
-      title: "货币政策（Fed）vs 财政政策（政府）",
-      tag: "宏观经济 · S1",
-      img: "images/fed-monetary-vs-fiscal.svg",
-      summary: "货币归美联储（OMO 买放卖收、贴现率、准备金率、Reg T）；财政归国会和总统（税收与支出）。"
-    },
-    {
-      id: "orders-types-slobs-bliss",
-      title: "挂单位置 SLoBS / BLiSS 与四大订单",
-      tag: "交易订单 · S3",
-      img: "images/orders-types-slobs-bliss.svg",
-      summary: "现价上方 SLoBS（Sell Limit / Buy Stop）；下方 BLiSS（Buy Limit / Sell Stop，除息自动减股息）。"
-    },
-    {
-      id: "u4-u5-arbitration-mediation",
-      title: "从业注册 U4/U5 与仲裁 vs 调解",
-      tag: "监管框架 · S4",
-      img: "images/u4-u5-arbitration-mediation.svg",
-      summary: "U4/U5 均 30 天、重罪禁业 10 年、送礼上限 $100/年；仲裁终局有约束力，调解自愿无约束力。"
+      id: "fixed-vs-variable-annuity",
+      section: "S2",
+      title: "Fixed vs Variable Annuity（固定 vs 变额年金）",
+      tag: "保险年金 · S2",
+      img: "images/fixed-vs-variable-annuity.svg",
+      summary: "固定年金不是证券、进总账、保险公司扛风险；变额年金是证券、进独立账户、客户自扛市场波动（费用高）。"
     },
     {
       id: "bond-seesaw-yields",
+      section: "S2",
       title: "债券价格与收益率跷跷板",
       tag: "债券核心 · S2",
       img: "images/bond-seesaw-yields.svg",
       summary: "利率与价格永远反向变动；溢价 NY>CY>YTM>YTC，平价相等，折价 NY<CY<YTM<YTC。"
     },
     {
+      id: "treasuries-comparison",
+      section: "S2",
+      title: "美国国债全家桶（Bill/Note/Bond/STRIPS）",
+      tag: "国债 · S2",
+      img: "images/treasuries-comparison.svg",
+      summary: "Bill ≤1 年贴现发行，Note 2–10 年，Bond 20–30 年，STRIPS 零息有幻影税；国债交联邦税免州税。"
+    },
+    {
+      id: "go-vs-revenue-muni",
+      section: "S2",
+      title: "GO Bond vs Revenue Bond（市政债对比）",
+      tag: "债券 · S2",
+      img: "images/go-vs-revenue-muni.svg",
+      summary: "GO 靠征税还钱且须选民投票；Revenue 靠项目收费还钱、无需选民投票。两者利息均免联邦所得税。"
+    },
+    {
       id: "corporate-debt-seniority",
+      section: "S2",
       title: "公司债类型与破产清偿顺位",
       tag: "公司债 · S2",
       img: "images/corporate-debt-seniority.svg",
       summary: "Secured → Debenture → Subordinated → 优先股 → 普通股；投资级分界线 BBB / Baa。"
     },
     {
-      id: "primary-vs-secondary-market",
-      title: "一级市场 vs 二级市场（+Broker/Dealer）",
-      tag: "市场结构 · S1",
-      img: "images/primary-vs-secondary-market.svg",
-      summary: "一级 IPO 包销 vs 代销；第三市场 OTC 买卖上市股，第四市场 ECN 直连；Broker 收佣金，Dealer 赚价差。"
+      id: "common-vs-preferred-stock",
+      section: "S2",
+      title: "普通股 vs 优先股（权益与清算）",
+      tag: "股票 · S2",
+      img: "images/common-vs-preferred-stock.svg",
+      summary: "普通股有投票权但清算排最后；优先股通常无投票权但优先领固定股息（利率敏感度高）。"
     },
     {
-      id: "economic-cycle-indicators",
-      title: "经济周期与三大宏观指标",
-      tag: "宏观经济 · S1",
-      img: "images/economic-cycle-indicators.svg",
-      summary: "扩张/顶峰/收缩/谷底；标普 500 是领先指标，GDP 是同步指标，失业率是滞后指标。"
+      id: "derp-dividend-dates",
+      section: "S2",
+      title: "分红四日 DERP（T+1 现行）",
+      tag: "股票分红 · S2",
+      img: "images/derp-dividend-dates.svg",
+      summary: "D→E→R→P：除息日 E 由 FINRA/交易所定，当天及之后买股无分红；T+1 下 E 与 R 通常同一天。"
     },
     {
       id: "stock-splits-rights-warrants",
+      section: "S2",
       title: "Rights vs Warrants 与拆股合股",
       tag: "股票工具 · S2",
       img: "images/stock-splits-rights-warrants.svg",
       summary: "Right 短期折价防稀释，Warrant 长期溢价做促销；拆股合股总市值不变且无税。"
     },
     {
+      id: "options-four-quadrants",
+      section: "S2",
+      title: "期权四象限（Options 盈亏与方向）",
+      tag: "期权 · S2",
+      img: "images/options-four-quadrants.svg",
+      summary: "Call 上加、Put 下减；买方亏损最多为权利金，裸卖 Call 理论亏损无限（BEP 不分买卖）。"
+    },
+    {
+      id: "open-closed-uit",
+      section: "S2",
+      title: "开放式基金 vs 封闭式基金 vs UIT",
+      tag: "投资公司 · S2",
+      img: "images/open-closed-uit.svg",
+      summary: "开放式随时按 NAV 申赎；封闭式发完固定、上市交易可溢折价；UIT 固定篮子无人管理。"
+    },
+    {
+      id: "mutual-fund-abc",
+      section: "S2",
+      title: "共同基金 A / B / C 类份额",
+      tag: "基金 · S2",
+      img: "images/mutual-fund-abc.svg",
+      summary: "A 类大额长持享断点折扣，B 类后端递减后转 A，C 类每年扣高额 12b-1 费适合短持。严禁 Breakpoint Sale。"
+    },
+    // S3 交易与账户 (8)
+    {
+      id: "jtwros-vs-tic",
+      section: "S3",
+      title: "JTWROS vs TIC（联名账户对比）",
+      tag: "账户类型 · S3",
+      img: "images/jtwros-vs-tic.jpg",
+      summary: "WROS 必须均分且去世自动归活着的一方（不走遗嘱）；TIC 比例自由，去世归死者遗产/继承人。"
+    },
+    {
+      id: "limited-vs-full-poa",
+      section: "S3",
+      title: "Limited POA vs Full POA（授权书对比）",
+      tag: "账户授权 · S3",
+      img: "images/limited-vs-full-poa.svg",
+      summary: "Limited 只能下单不能取钱；Full 既能下单也能取钱。Durable 失能有效，但人一去世全部 POA 自动作废。"
+    },
+    {
+      id: "traditional-vs-roth-ira",
+      section: "S3",
+      title: "Traditional IRA vs Roth IRA（退休账户税务）",
+      tag: "退休账户 · S3",
+      img: "images/traditional-vs-roth-ira.jpg",
+      summary: "传统 IRA 先省税后交税（73 岁有 RMD）；Roth IRA 先交税后全免（满足 59.5+ 且满 5 年，终身无 RMD）。"
+    },
+    {
       id: "retirement-401k-ira-annuity",
+      section: "S3",
       title: "美国退休计划全家桶（401k/DB/DC/SEP）",
       tag: "退休计划 · S3",
       img: "images/retirement-401k-ira-annuity.svg",
       summary: "401(k)/403(b) 雇主计划、DB vs DC、SEP vs SIMPLE、60 天滚存每年限 1 次 vs 直接转账不限次。"
+    },
+    {
+      id: "ugma-utma-vs-529",
+      section: "S3",
+      title: "UGMA/UTMA vs 529（教育与托管）",
+      tag: "家庭账户 · S3",
+      img: "images/ugma-utma-vs-529.svg",
+      summary: "UGMA/UTMA 不可撤销且不可改受益人，成年归娃；529 由家长掌握控制权、可改受益人且合格教育免税。"
+    },
+    {
+      id: "cash-vs-margin-reg-t",
+      section: "S3",
+      title: "现金账户 vs 保证金账户（Reg T）",
+      tag: "账户与杠杆 · S3",
+      img: "images/cash-vs-margin-reg-t.svg",
+      summary: "现金全款交易（T+1），Freeriding 冻结 90 天；保证金账户受美联储 Reg T 50% 首付约束，维持保证金最低 25%。"
+    },
+    {
+      id: "orders-types-slobs-bliss",
+      section: "S3",
+      title: "挂单位置 SLoBS / BLiSS 与四大订单",
+      tag: "交易订单 · S3",
+      img: "images/orders-types-slobs-bliss.svg",
+      summary: "现价上方 SLoBS（Sell Limit / Buy Stop）；下方 BLiSS（Buy Limit / Sell Stop，除息自动减股息）。"
+    },
+    {
+      id: "prohibited-activities",
+      section: "S3",
+      title: "6 大高频违禁行为速辨",
+      tag: "合规红线 · S3",
+      img: "images/prohibited-activities.svg",
+      summary: "Churning 刷佣金、Front Running 抢跑、Freeriding 搭便车、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading 内幕。"
+    },
+    // S4 监管框架 (1)
+    {
+      id: "u4-u5-arbitration-mediation",
+      section: "S4",
+      title: "从业注册 U4/U5 与仲裁 vs 调解",
+      tag: "监管框架 · S4",
+      img: "images/u4-u5-arbitration-mediation.svg",
+      summary: "U4/U5 均 30 天、重罪禁业 10 年、送礼上限 $100/年；仲裁终局有约束力，调解自愿无约束力。"
     }
   ];
 
-  function openImageLightbox(src, caption) {
+  function toggleMasteredCard(id) {
+    const i = state.masteredCards.indexOf(id);
+    if (i >= 0) state.masteredCards.splice(i, 1);
+    else state.masteredCards.push(id);
+    saveState();
+    return i < 0;
+  }
+
+  function openImageLightbox(cardList, startIndex) {
+    if (!Array.isArray(cardList) || !cardList.length) return;
     document.getElementById("visualLightbox")?.remove();
+    let idx = Math.max(0, Math.min(startIndex, cardList.length - 1));
+    let touchStartX = 0;
+
     const el = document.createElement("div");
     el.id = "visualLightbox";
     el.className = "visual-lightbox";
-    el.innerHTML = `
-      <button type="button" class="visual-lightbox-close" aria-label="关闭大图">✕</button>
-      <img src="${esc(src)}" alt="${esc(caption)}" />
-      <div class="visual-lightbox-caption">${esc(caption)}</div>
-    `;
+
+    const renderContent = () => {
+      const c = cardList[idx];
+      const isDone = state.masteredCards.includes(c.id);
+      const hasMany = cardList.length > 1;
+      el.innerHTML = `
+        <button type="button" class="visual-lightbox-close" aria-label="关闭大图">✕</button>
+        ${hasMany ? `<button type="button" class="visual-lightbox-nav prev" aria-label="上一张">‹</button>` : ""}
+        ${hasMany ? `<button type="button" class="visual-lightbox-nav next" aria-label="下一张">›</button>` : ""}
+        <div class="visual-lightbox-stage">
+          <img src="${esc(c.img)}" alt="${esc(c.title)}" />
+        </div>
+        <div class="visual-lightbox-footer">
+          <div class="visual-lightbox-meta">
+            <span class="visual-lightbox-counter">${idx + 1} / ${cardList.length}</span>
+            <span class="visual-lightbox-tag">${esc(c.tag)}</span>
+            <strong>${esc(c.title)}</strong>
+          </div>
+          <div class="visual-lightbox-summary">${esc(c.summary)}</div>
+          <div class="visual-lightbox-actions">
+            <button type="button" class="vlb-btn ${isDone ? "done" : ""}" data-vlb-action="master">
+              ${isDone ? "✅ 已掌握" : "☆ 标记已掌握"}
+            </button>
+            <button type="button" class="vlb-btn" data-vlb-action="copy">📋 复制摘要</button>
+            <a class="vlb-btn" href="${esc(c.img)}" download>⬇ 下载图卡</a>
+          </div>
+          <div class="visual-lightbox-hint">快捷键：← / → 切换 · ESC 关闭 · 手机可左右滑动</div>
+        </div>
+      `;
+    };
+
+    const go = (delta) => {
+      if (cardList.length <= 1) return;
+      idx = (idx + delta + cardList.length) % cardList.length;
+      renderContent();
+    };
+
     const close = () => {
       el.remove();
       document.removeEventListener("keydown", onKey);
+      render(); // sync mastered badges in grid
     };
-    const onKey = (ev) => { if (ev.key === "Escape") close(); };
-    el.addEventListener("click", (ev) => { if (ev.target === el || ev.target.closest(".visual-lightbox-close")) close(); });
+
+    const onKey = (ev) => {
+      if (ev.key === "Escape") close();
+      else if (ev.key === "ArrowLeft") go(-1);
+      else if (ev.key === "ArrowRight") go(1);
+    };
+
+    el.addEventListener("click", (ev) => {
+      if (ev.target === el || ev.target.closest(".visual-lightbox-close")) { close(); return; }
+      if (ev.target.closest(".visual-lightbox-nav.prev")) { go(-1); return; }
+      if (ev.target.closest(".visual-lightbox-nav.next")) { go(1); return; }
+      const actionBtn = ev.target.closest("[data-vlb-action]");
+      if (actionBtn) {
+        const c = cardList[idx];
+        if (actionBtn.dataset.vlbAction === "master") {
+          const added = toggleMasteredCard(c.id);
+          showToast(added ? "已标记为已掌握 ✅" : "已取消已掌握标记");
+          renderContent();
+        } else if (actionBtn.dataset.vlbAction === "copy") {
+          const text = `【${c.title}】(${c.tag})\n${c.summary}`;
+          navigator.clipboard?.writeText(text).then(() => showToast("摘要已复制到剪贴板 📋")).catch(() => showToast("复制失败，请手动选中"));
+        }
+      }
+    });
+
+    el.addEventListener("touchstart", (ev) => { touchStartX = ev.changedTouches[0]?.screenX || 0; }, { passive: true });
+    el.addEventListener("touchend", (ev) => {
+      const dx = (ev.changedTouches[0]?.screenX || 0) - touchStartX;
+      if (Math.abs(dx) > 48) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
     document.addEventListener("keydown", onKey);
     document.body.appendChild(el);
+    renderContent();
+  }
+
+  function renderVisualCardItem(c, indexInList) {
+    const isDone = state.masteredCards.includes(c.id);
+    return `
+      <article class="visual-card ${isDone ? "is-mastered" : ""}">
+        <div class="visual-card-img-wrap" data-zoom-idx="${indexInList}" role="button" tabindex="0" aria-label="点击放大查看 ${esc(c.title)}">
+          <img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" />
+          <span class="visual-card-zoom-hint">点击放大 · 可切换</span>
+        </div>
+        <div class="visual-card-body">
+          <div class="visual-card-head">
+            <div class="visual-card-title">${esc(c.title)}</div>
+            <span class="visual-card-tag">${esc(c.tag)}</span>
+          </div>
+          <div class="visual-card-summary">${esc(c.summary)}</div>
+          <div class="visual-card-foot">
+            <button type="button" class="visual-mini-btn ${isDone ? "done" : ""}" data-master-card="${esc(c.id)}">
+              ${isDone ? "✅ 已掌握" : "☆ 标记掌握"}
+            </button>
+            <a class="visual-mini-btn" href="${esc(c.img)}" download>⬇ 下载</a>
+          </div>
+        </div>
+      </article>
+    `;
   }
 
   function renderCheatSheet() {
@@ -1180,27 +1323,68 @@
 
     let content = "";
     if (cheatTab === "visuals") {
-      const cards = VISUAL_CARDS.filter((c) => match(c.title, c.tag, c.summary));
-      content = cards.length ? `
-        <div class="visual-cards-grid">
-          ${cards.map((c) => `
-            <article class="visual-card">
-              <div class="visual-card-img-wrap" data-zoom-img="${esc(c.img)}" data-zoom-title="${esc(c.title)}" role="button" tabindex="0" aria-label="点击放大查看 ${esc(c.title)}">
-                <img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" />
-                <span class="visual-card-zoom-hint">点击放大</span>
-              </div>
-              <div class="visual-card-body">
-                <div class="visual-card-head">
-                  <div class="visual-card-title">${esc(c.title)}</div>
-                  <span class="visual-card-tag">${esc(c.tag)}</span>
+      const masteredCount = VISUAL_CARDS.filter((c) => state.masteredCards.includes(c.id)).length;
+      const pct = Math.round((masteredCount / VISUAL_CARDS.length) * 100);
+      const filtered = VISUAL_CARDS.filter((c) => {
+        if (visualSection !== "all" && c.section !== visualSection) return false;
+        if (visualHideMastered && state.masteredCards.includes(c.id)) return false;
+        return match(c.title, c.tag, c.summary, c.section);
+      });
+      lastVisualList = filtered;
+
+      const secPills = [
+        { id: "all", label: `全部 (${VISUAL_CARDS.length})` },
+        ...VISUAL_SECTIONS.map((s) => {
+          const cnt = VISUAL_CARDS.filter((c) => c.section === s.id).length;
+          return { id: s.id, label: `${s.label} · ${s.weight} (${cnt})` };
+        })
+      ];
+
+      let bodyHtml = "";
+      if (!filtered.length) {
+        bodyHtml = `<div class="card empty-state"><h3>没有匹配的图卡</h3><p class="page-sub">试试切换模块或取消「隐藏已掌握」</p></div>`;
+      } else if (visualSection === "all") {
+        bodyHtml = VISUAL_SECTIONS.map((sec) => {
+          const group = filtered.map((c, i) => ({ c, i })).filter((x) => x.c.section === sec.id);
+          if (!group.length) return "";
+          return `
+            <section class="visual-section-block">
+              <div class="visual-section-head">
+                <div>
+                  <h3>${esc(sec.label)} <span class="visual-weight-badge">考纲 ${esc(sec.weight)}</span></h3>
+                  <p>${esc(sec.desc)}</p>
                 </div>
-                <div class="visual-card-summary">${esc(c.summary)}</div>
+                <span class="visual-section-count">${group.length} 张</span>
               </div>
-            </article>
-          `).join("")}
+              <div class="visual-cards-grid">
+                ${group.map((x) => renderVisualCardItem(x.c, x.i)).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+      } else {
+        bodyHtml = `<div class="visual-cards-grid">${filtered.map((c, i) => renderVisualCardItem(c, i)).join("")}</div>`;
+      }
+
+      content = `
+        <div class="visual-toolbar no-print">
+          <div class="visual-sec-pills">
+            ${secPills.map((p) => `<button type="button" class="chip-tab ${visualSection === p.id ? "active" : ""}" data-vsec="${p.id}">${p.label}</button>`).join("")}
+          </div>
+          <div class="visual-progress-row">
+            <div class="visual-progress-info">
+              <span>已掌握 <strong>${masteredCount}</strong> / ${VISUAL_CARDS.length} 张 (${pct}%)</span>
+              <div class="visual-progress-bar"><span style="width:${pct}%"></span></div>
+            </div>
+            <label class="visual-toggle">
+              <input type="checkbox" id="visualHideMastered" ${visualHideMastered ? "checked" : ""} />
+              <span>隐藏已掌握</span>
+            </label>
+          </div>
         </div>
-        <p class="page-sub" style="margin:0">提示：点击任意图卡可全屏放大查看，离线也可浏览；后续生成的新图卡会持续补充到这里。</p>
-      ` : `<div class="card empty-state"><h3>未找到匹配图卡</h3></div>`;
+        ${bodyHtml}
+        <p class="page-sub" style="margin:6px 0 0">提示：点击任意图卡可全屏放大，支持 ← / → 方向键或手机左右滑动切换，也可一键下载原图或复制摘要。</p>
+      `;
     } else if (cheatTab === "mustknow") {
       const mns = cs.topMustKnow.mnemonics.filter((m) => match(m.code, m.title, m.body));
       const pairs = cs.topMustKnow.confusingPairs.filter((p) => match(p.a, p.b, p.diff));
@@ -1609,8 +1793,16 @@
 
     // Cheat Sheet
     $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; render(); }));
-    $$("[data-zoom-img]").forEach((el) => {
-      const open = () => openImageLightbox(el.dataset.zoomImg, el.dataset.zoomTitle || "");
+    $$("[data-vsec]").forEach((b) => b.addEventListener("click", () => { visualSection = b.dataset.vsec; render(); }));
+    $("#visualHideMastered")?.addEventListener("change", (e) => { visualHideMastered = e.target.checked; render(); });
+    $$("[data-master-card]").forEach((b) => b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const added = toggleMasteredCard(b.dataset.masterCard);
+      showToast(added ? "已标记为已掌握 ✅" : "已取消已掌握标记");
+      render();
+    }));
+    $$("[data-zoom-idx]").forEach((el) => {
+      const open = () => openImageLightbox(lastVisualList, Number(el.dataset.zoomIdx));
       el.addEventListener("click", open);
       el.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
     });

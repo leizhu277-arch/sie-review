@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v8";
+const CACHE_NAME = "sie-review-pwa-v9";
 
 const PRECACHE_URLS = [
   "./",

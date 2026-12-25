@@ -1640,6 +1640,153 @@ table.data-table {
   line-height: 1.5;
 }
 
+.visual-card.is-mastered {
+  border-color: color-mix(in srgb, #10b981 55%, var(--border));
+}
+
+.visual-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.visual-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.visual-mini-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.visual-mini-btn.done {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.visual-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.visual-sec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visual-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.visual-progress-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.visual-progress-bar {
+  flex: 1;
+  max-width: 220px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.visual-progress-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #059669);
+  transition: width 0.25s ease;
+}
+
+.visual-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+}
+
+.visual-section-block {
+  margin-bottom: 26px;
+}
+
+.visual-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.visual-section-head h3 {
+  margin: 0;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visual-section-head p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.visual-weight-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.visual-section-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 .visual-banner {
   display: flex;
   align-items: center;
@@ -1656,32 +1803,141 @@ table.data-table {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px 56px;
   cursor: zoom-out;
 }
 
+.visual-lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  cursor: default;
+}
+
 .visual-lightbox img {
-  max-width: min(1200px, 96vw);
-  max-height: 84vh;
+  max-width: min(1160px, 90vw);
+  max-height: 70vh;
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   background: #FAF7F2;
   cursor: default;
 }
 
-.visual-lightbox-caption {
+.visual-lightbox-footer {
   margin-top: 12px;
-  color: #f8fafc;
-  font-size: 14px;
-  font-weight: 600;
+  max-width: min(920px, 92vw);
   text-align: center;
+  color: #f8fafc;
+  cursor: default;
 }
+
+.visual-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.visual-lightbox-counter {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.visual-lightbox-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.visual-lightbox-summary {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.visual-lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vlb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.vlb-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.vlb-btn.done {
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.28);
+  color: #d1fae5;
+}
+
+.visual-lightbox-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.visual-lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease;
+}
+
+.visual-lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.visual-lightbox-nav.prev { left: 12px; }
+.visual-lightbox-nav.next { right: 12px; }
 
 .visual-lightbox-close {
   position: fixed;
@@ -1702,4 +1958,9 @@ table.data-table {
 @media (max-width: 760px) {
   .visual-cards-grid { grid-template-columns: 1fr; }
   .visual-banner { flex-direction: column; align-items: flex-start; }
+  .visual-lightbox { padding: 14px 10px; }
+  .visual-lightbox img { max-width: 96vw; max-height: 58vh; }
+  .visual-lightbox-nav { width: 36px; height: 48px; font-size: 26px; }
+  .visual-lightbox-nav.prev { left: 6px; }
+  .visual-lightbox-nav.next { right: 6px; }
 }
