@@ -1096,6 +1096,48 @@
       tag: "监管框架 · S4",
       img: "images/u4-u5-arbitration-mediation.svg",
       summary: "U4/U5 均 30 天、重罪禁业 10 年、送礼上限 $100/年；仲裁终局有约束力，调解自愿无约束力。"
+    },
+    {
+      id: "bond-seesaw-yields",
+      title: "债券价格与收益率跷跷板",
+      tag: "债券核心 · S2",
+      img: "images/bond-seesaw-yields.svg",
+      summary: "利率与价格永远反向变动；溢价 NY>CY>YTM>YTC，平价相等，折价 NY<CY<YTM<YTC。"
+    },
+    {
+      id: "corporate-debt-seniority",
+      title: "公司债类型与破产清偿顺位",
+      tag: "公司债 · S2",
+      img: "images/corporate-debt-seniority.svg",
+      summary: "Secured → Debenture → Subordinated → 优先股 → 普通股；投资级分界线 BBB / Baa。"
+    },
+    {
+      id: "primary-vs-secondary-market",
+      title: "一级市场 vs 二级市场（+Broker/Dealer）",
+      tag: "市场结构 · S1",
+      img: "images/primary-vs-secondary-market.svg",
+      summary: "一级 IPO 包销 vs 代销；第三市场 OTC 买卖上市股，第四市场 ECN 直连；Broker 收佣金，Dealer 赚价差。"
+    },
+    {
+      id: "economic-cycle-indicators",
+      title: "经济周期与三大宏观指标",
+      tag: "宏观经济 · S1",
+      img: "images/economic-cycle-indicators.svg",
+      summary: "扩张/顶峰/收缩/谷底；标普 500 是领先指标，GDP 是同步指标，失业率是滞后指标。"
+    },
+    {
+      id: "stock-splits-rights-warrants",
+      title: "Rights vs Warrants 与拆股合股",
+      tag: "股票工具 · S2",
+      img: "images/stock-splits-rights-warrants.svg",
+      summary: "Right 短期折价防稀释，Warrant 长期溢价做促销；拆股合股总市值不变且无税。"
+    },
+    {
+      id: "retirement-401k-ira-annuity",
+      title: "美国退休计划全家桶（401k/DB/DC/SEP）",
+      tag: "退休计划 · S3",
+      img: "images/retirement-401k-ira-annuity.svg",
+      summary: "401(k)/403(b) 雇主计划、DB vs DC、SEP vs SIMPLE、60 天滚存每年限 1 次 vs 直接转账不限次。"
     }
   ];
 

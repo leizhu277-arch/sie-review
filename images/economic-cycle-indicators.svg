@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：经济周期与三大指标</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">股市是「提前预报员」（Leading）；GDP 是「正在发生」（Coincident）；失业率是「事后报告」（Lagging）</text>
+
+  <!-- Cycle Wave Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="1152" height="218" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <!-- Sine wave -->
+  <path d="M120,260 C230,260 290,174 420,174 C550,174 630,308 770,308 C910,308 990,192 1150,192" fill="none" stroke="#1E3A5F" stroke-width="7" stroke-linecap="round"/>
+  <!-- 4 dots -->
+  <circle cx="230" cy="228" r="14" fill="#10B981"/>
+  <text x="230" y="274" text-anchor="middle" font-size="18" font-weight="800" fill="#059669">① 扩张 Expansion</text>
+  <text x="230" y="298" text-anchor="middle" font-size="14" fill="#475569">GDP↑ 消费强 就业好</text>
+
+  <circle cx="420" cy="174" r="14" fill="#F59E0B"/>
+  <text x="420" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="#D97706">② 顶峰 Peak（过热）</text>
+
+  <circle cx="590" cy="238" r="14" fill="#EF4444"/>
+  <text x="590" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#DC2626">③ 收缩 Contraction</text>
+  <text x="590" y="278" text-anchor="middle" font-size="14" fill="#475569">连跌2季GDP = 衰退 Recession</text>
+
+  <circle cx="770" cy="308" r="14" fill="#6366F1"/>
+  <text x="770" y="282" text-anchor="middle" font-size="18" font-weight="800" fill="#4F46E5">④ 谷底 Trough（最冷）</text>
+
+  <circle cx="1030" cy="220" r="14" fill="#10B981"/>
+  <text x="1030" y="264" text-anchor="middle" font-size="18" font-weight="800" fill="#059669">新一轮复苏扩张</text>
+
+  <!-- 3 Indicators Columns -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="366" width="366" height="244" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 366 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#3B82F6"/>
+  </g>
+  <text x="247" y="432" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A8A">Leading 领先指标</text>
+  <text x="247" y="460" text-anchor="middle" font-size="15" font-weight="700" fill="#2563EB">经济转弯前先变</text>
+  <text x="94" y="500" font-size="17" font-weight="600" fill="#1E293B">• <tspan font-weight="800">标普 500 股价指数</tspan>（最爱考！）</text>
+  <text x="94" y="534" font-size="17" font-weight="600" fill="#1E293B">• 新建房屋许可 Building Permits</text>
+  <text x="94" y="568" font-size="17" font-weight="600" fill="#1E293B">• 货币供应 M2 / 制造业新订单</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="366" width="366" height="244" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M477 366 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
+  </g>
+  <text x="640" y="432" text-anchor="middle" font-size="24" font-weight="800" fill="#065F46">Coincident 同步指标</text>
+  <text x="640" y="460" text-anchor="middle" font-size="15" font-weight="700" fill="#059669">和经济同步发生</text>
+  <text x="487" y="500" font-size="17" font-weight="600" fill="#1E293B">• <tspan font-weight="800">GDP / 个人收入</tspan></text>
+  <text x="487" y="534" font-size="17" font-weight="600" fill="#1E293B">• 工业生产指数</text>
+  <text x="487" y="568" font-size="17" font-weight="600" fill="#1E293B">• 零售与制造业销售额</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="366" width="366" height="244" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M870 366 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#F59E0B"/>
+  </g>
+  <text x="1033" y="432" text-anchor="middle" font-size="24" font-weight="800" fill="#92400E">Lagging 滞后指标</text>
+  <text x="1033" y="460" text-anchor="middle" font-size="15" font-weight="700" fill="#D97706">经济转完才确认</text>
+  <text x="880" y="500" font-size="17" font-weight="600" fill="#1E293B">• <tspan font-weight="800">失业率 / 失业持续时间</tspan></text>
+  <text x="880" y="534" font-size="17" font-weight="600" fill="#1E293B">• 银行最优惠利率 Prime Rate</text>
+  <text x="880" y="568" font-size="17" font-weight="600" fill="#1E293B">• 企业利润 / 商业贷款余额</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：衰退 = 连 2 季 GDP 负增长，萧条 = 连 6 季；股市领先、GDP 同步、失业滞后！</text>
+</svg>

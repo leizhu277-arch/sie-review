@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：公司债类型与破产清偿顺位</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">公司倒闭分家产时，谁站第一排先拿钱？谁排最后喝西北风？</text>
+
+  <!-- Left: Pyramid of Liquidation Priority -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="132" width="560" height="476" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="344" y="176" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A5F">破产清偿顺位（从上到下优先）</text>
+
+  <!-- Step 1 -->
+  <rect x="104" y="198" width="480" height="68" rx="14" fill="#059669"/>
+  <text x="344" y="229" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">① 有担保债权人 Secured Debt</text>
+  <text x="344" y="253" text-anchor="middle" font-size="14" fill="#D1FAE5">Mortgage 房产抵押 / Equipment 设备抵押（最安全）</text>
+
+  <!-- Step 2 -->
+  <rect x="104" y="278" width="480" height="68" rx="14" fill="#0284C7"/>
+  <text x="344" y="309" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">② 无担保普通债主 Debenture</text>
+  <text x="344" y="333" text-anchor="middle" font-size="14" fill="#E0F2FE">全凭公司信用担保（无实物抵押）</text>
+
+  <!-- Step 3 -->
+  <rect x="104" y="358" width="480" height="68" rx="14" fill="#D97706"/>
+  <text x="344" y="389" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">③ 次级债 Subordinated Debenture</text>
+  <text x="344" y="413" text-anchor="middle" font-size="14" fill="#FEF3C7">排普通债主后面（风险高，票息通常更高）</text>
+
+  <!-- Step 4 -->
+  <rect x="104" y="438" width="480" height="68" rx="14" fill="#EA580C"/>
+  <text x="344" y="469" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">④ 优先股股东 Preferred Stock</text>
+  <text x="344" y="493" text-anchor="middle" font-size="14" fill="#FFEDD5">债还完了才轮到股东，但排在普通股前面</text>
+
+  <!-- Step 5 -->
+  <rect x="104" y="518" width="480" height="68" rx="14" fill="#DC2626"/>
+  <text x="344" y="549" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">⑤ 普通股股东 Common Stock</text>
+  <text x="344" y="573" text-anchor="middle" font-size="14" fill="#FEE2E2">最后一名（垫底！公司破产常归零）</text>
+
+  <!-- Right: 4 Special Corporate Bond Types -->
+  <g filter="url(#cardShadow)">
+    <rect x="656" y="132" width="560" height="476" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="936" y="176" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A5F">4 种常考「特殊公司债」</text>
+
+  <rect x="688" y="200" width="496" height="84" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="712" y="232" font-size="19" font-weight="800" fill="#1E3A8A">Convertible Bond（可转债）</text>
+  <text x="712" y="264" font-size="15" fill="#334155">可按约定价格转成公司普通股；因带「股票期权」甜头，票息较低</text>
+
+  <rect x="688" y="298" width="496" height="84" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="2"/>
+  <text x="712" y="330" font-size="19" font-weight="800" fill="#9A3412">Callable Bond（可赎回债）</text>
+  <text x="712" y="362" font-size="15" fill="#334155">利率下跌时公司有权提前还钱借新低息债；投资者面临再投资风险</text>
+
+  <rect x="688" y="396" width="496" height="84" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="712" y="428" font-size="19" font-weight="800" fill="#991B1B">High-Yield / Junk Bond（垃圾债）</text>
+  <text x="712" y="460" font-size="15" fill="#334155">评级低于投资级（S&amp;P ≤ BB / Moody's ≤ Ba），违约风险高、收益高</text>
+
+  <rect x="688" y="494" width="496" height="84" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="2"/>
+  <text x="712" y="526" font-size="19" font-weight="800" fill="#5B21B6">Income / Adjustment Bond（收益债）</text>
+  <text x="712" y="558" font-size="15" fill="#334155">公司赚钱了才付息（常用于破产重组公司），到期还本但利息不稳</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：有抵押→无抵押→次级→优先股→普通股；投资级线看 BBB / Baa！</text>
+</svg>
