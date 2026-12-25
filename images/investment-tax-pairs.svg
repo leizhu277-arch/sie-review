@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：投资税务四大易混对</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">赠与 vs 继承 · FIFO vs LIFO · 两种 Wash Sale · 资本亏损抵扣上限</text>
+
+  <!-- 2x2 Grid -->
+  <!-- Pair 1: Gifted vs Inherited -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="556" height="202" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 128 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+  </g>
+  <text x="94" y="188" font-size="23" font-weight="800" fill="#1E3A8A">生前赠与 (Gifted) vs 身后继承 (Inherited)</text>
+  <text x="94" y="228" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">生前赠与</tspan>：沿用送礼人的原成本 (<tspan fill="#2563EB">Carryover Basis</tspan>)</text>
+  <text x="94" y="264" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">身后继承</tspan>：按身故日市价重置 (<tspan fill="#059669">Step-Up Basis</tspan>)</text>
+  <text x="94" y="300" font-size="16" font-weight="700" fill="#047857">  且继承的股票卖出【自动算长期资本利得 (Long-Term)】！</text>
+
+  <!-- Pair 2: FIFO vs LIFO -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="128" width="556" height="202" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M678 128 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+  </g>
+  <text x="690" y="188" font-size="23" font-weight="800" fill="#92400E">FIFO（先进先出）vs LIFO（后进先出）</text>
+  <text x="690" y="228" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">卖股票默认 FIFO</tspan>：没指定批次，先卖最早买的那批</text>
+  <text x="690" y="264" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">非合格年金部分取款 LIFO</tspan>：先把赚的钱取出来交税</text>
+  <text x="690" y="300" font-size="16" fill="#475569">  （按普通所得税率交税；59.5 岁前还要加收 10% 罚金）</text>
+
+  <!-- Pair 3: IRS Wash Sale vs Regulatory Wash Sale -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="350" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M82 350 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#DC2626"/>
+  </g>
+  <text x="94" y="410" font-size="23" font-weight="800" fill="#991B1B">两种 Wash Sale（千万别混！）</text>
+  <text x="94" y="450" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">税务 Wash Sale (IRS)</tspan>：亏卖前后 <tspan fill="#DC2626">±30 天</tspan> 买回同股</text>
+  <text x="110" y="478" font-size="15" fill="#475569">❌ 不违法！只是这次亏损当期不能抵税（加进新成本）</text>
+  <text x="94" y="514" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">监管 Wash Sale</tspan>：左手倒右手虚增成交量 → <tspan fill="#DC2626">严重违法！</tspan></text>
+
+  <!-- Pair 4: Capital Gains & Losses -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="350" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M678 350 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
+  </g>
+  <text x="690" y="410" font-size="23" font-weight="800" fill="#065F46">资本利得与亏损抵税规则</text>
+  <text x="690" y="450" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">长期利得 Long-Term</tspan>：持有 <tspan fill="#059669">&gt; 1 年</tspan>（税率低！）</text>
+  <text x="690" y="486" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">短期利得 Short-Term</tspan>：持有 ≤ 1 年（按普通税率）</text>
+  <text x="690" y="522" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">净资本亏损</tspan>：每年最多抵普通收入 <tspan fill="#DC2626">$3,000</tspan>（余下滚存）</text>
+
+  <!-- Withholding note -->
+  <rect x="64" y="562" width="1152" height="52" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="640" y="595" text-anchor="middle" font-size="18" font-weight="700" fill="#1E40AF">数字顺手记：W-9 缺税号备用预扣 24% ｜ 401(k) 间接滚存预扣 20% ｜ 股票拆股不纳税 ｜ 基金分红再投 (DRIP) 当年照样要交税！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：赠与沿原价、继承按市价自动长期；卖股 FIFO、年金 LIFO；亏钱每年抵 3 千！</text>
+</svg>

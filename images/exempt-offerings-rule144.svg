@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：豁免发行全家桶 &amp; Rule 144</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">不用走 SEC 冗长 IPO 注册就能合法发股的「绿色通道」+ 原始股解禁卖法</text>
+
+  <!-- Top Row: 4 Exempt Offerings -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+  </g>
+  <text x="199" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A8A">Reg D（私募）</text>
+  <text x="86" y="226" font-size="16" font-weight="700" fill="#1E293B">• 506(b)：不限合格投资者</text>
+  <text x="98" y="252" font-size="15" fill="#475569">+ 最多 35 位非合格；禁公开打广告</text>
+  <text x="86" y="288" font-size="16" font-weight="700" fill="#1E293B">• 506(c)：可公开打广告，</text>
+  <text x="98" y="314" font-size="15" fill="#DC2626">但 100% 须验证为合格投资者</text>
+  <text x="86" y="356" font-size="14" font-weight="700" fill="#2563EB">合格门槛：净资产&gt;$1M(不含自住房)</text>
+  <text x="86" y="378" font-size="14" fill="#475569">或年收入 $200K(夫妻 $300K)</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="358" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M376 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#10B981"/>
+  </g>
+  <text x="493" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#065F46">Reg A+（小额公募）</text>
+  <text x="380" y="232" font-size="17" font-weight="700" fill="#1E293B">• Tier 1：≤ <tspan fill="#059669" font-weight="900">$20M</tspan></text>
+  <text x="380" y="268" font-size="17" font-weight="700" fill="#1E293B">• Tier 2：≤ <tspan fill="#059669" font-weight="900">$75M</tspan></text>
+  <text x="380" y="308" font-size="15" fill="#475569">• 12 个月内募资上限</text>
+  <text x="380" y="340" font-size="15" fill="#475569">• 类似“迷你 IPO”，散户也可买</text>
+  <text x="380" y="374" font-size="14" font-weight="700" fill="#047857">• 附：Reg CF 众筹 ≤ $5M</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="652" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M670 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+  </g>
+  <text x="787" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#92400E">Rule 147（州内）</text>
+  <text x="674" y="232" font-size="17" font-weight="700" fill="#1E293B">• 仅限【同一州】内发行</text>
+  <text x="674" y="268" font-size="16" fill="#475569">• 买家必须全为本州居民</text>
+  <text x="674" y="304" font-size="16" fill="#475569">• 发行人业务/资产/收入达</text>
+  <text x="686" y="330" font-size="16" font-weight="700" fill="#D97706">80% 在本州</text>
+  <text x="674" y="368" font-size="15" font-weight="700" fill="#B45309">• 6 个月内禁止跨州转售</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="946" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M964 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#7C3AED"/>
+  </g>
+  <text x="1081" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#5B21B6">Reg S（境外发行）</text>
+  <text x="968" y="232" font-size="17" font-weight="700" fill="#1E293B">• 完全在美国境外发售</text>
+  <text x="968" y="268" font-size="16" fill="#475569">• 买家必须是非美国居民</text>
+  <text x="968" y="304" font-size="16" fill="#475569">• 严禁在美国境内做推广</text>
+  <text x="968" y="346" font-size="15" font-weight="700" fill="#7C3AED">• 附：Rule 144A 仅限</text>
+  <text x="980" y="372" font-size="15" font-weight="700" fill="#6D28D9">QIB 机构 (资产 ≥ $100M)</text>
+
+  <!-- Bottom Box: Rule 144 Resale -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="420" width="1152" height="190" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+  </g>
+  <text x="96" y="460" font-size="23" font-weight="800" fill="#991B1B">Rule 144（受限股 / 控制股解禁转售铁律）</text>
+  <text x="96" y="500" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">受限股 (Restricted，如私募买来的)</tspan>：报告公司必须锁满 <tspan fill="#DC2626" font-weight="900">6 个月</tspan>（非报告公司 1 年）才能公开发售</text>
+  <text x="96" y="538" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">控制股 (Control，董监高/≥10%股东)</tspan>：无锁定期，但每 <tspan fill="#D97706" font-weight="900">90 天</tspan> 限卖 <tspan fill="#1E3A5F" font-weight="900">Max(总股本 1%, 4 周平均成交量)</tspan></text>
+  <text x="96" y="576" font-size="18" font-weight="600" fill="#475569">• 申报门槛：单次计划卖出 <tspan fill="#1E3A5F" font-weight="800">&gt; 5,000 股 或 &gt; $50,000</tspan> 须在下单同时/之前向 SEC 提交 <tspan fill="#DC2626" font-weight="800">Form 144</tspan>（有效期 90 天）</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：Reg D 私募、A+ 20/75M、147 州内、Reg S 境外；144 锁 6 月、每 90 天卖 1%！</text>
+</svg>

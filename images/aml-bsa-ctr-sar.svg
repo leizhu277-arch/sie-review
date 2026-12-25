@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：反洗钱 AML / BSA 核心流程</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">背熟「P-L-I 三阶段」+「CTR vs SAR 两大报告」+「CIP / CDD / OFAC」稳拿分！</text>
+
+  <!-- Top Strip: P-L-I 3 Stages -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="126" width="1152" height="126" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="96" y="160" font-size="19" font-weight="800" fill="#1E3A5F">洗钱三阶段（P - L - I）：</text>
+  <rect x="96" y="176" width="320" height="58" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="256" y="203" text-anchor="middle" font-size="18" font-weight="800" fill="#991B1B">① Placement 放置</text>
+  <text x="256" y="225" text-anchor="middle" font-size="14" fill="#475569">把黑钱/现金塞进银行或券商（最易发现）</text>
+
+  <text x="448" y="214" text-anchor="middle" font-size="26" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="480" y="176" width="320" height="58" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+  <text x="640" y="203" text-anchor="middle" font-size="18" font-weight="800" fill="#92400E">② Layering 分层离析</text>
+  <text x="640" y="225" text-anchor="middle" font-size="14" fill="#475569">反复转账/买卖混淆资金来源（拆分 Structuring）</text>
+
+  <text x="832" y="214" text-anchor="middle" font-size="26" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="864" y="176" width="320" height="58" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="1024" y="203" text-anchor="middle" font-size="18" font-weight="800" fill="#065F46">③ Integration 融合洗白</text>
+  <text x="1024" y="225" text-anchor="middle" font-size="14" fill="#475569">伪装成合法收入重回经济体系（买房/消费）</text>
+
+  <!-- Middle: CTR vs SAR -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="272" width="556" height="264" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 272 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+  </g>
+  <text x="342" y="336" text-anchor="middle" font-size="26" font-weight="800" fill="#1E3A8A">CTR（现金交易报告）</text>
+  <text x="98" y="378" font-size="19" font-weight="700" fill="#1E293B">• 触发门槛：<tspan fill="#2563EB" font-weight="900">单日累计纯现金 &gt; $10,000</tspan></text>
+  <text x="98" y="414" font-size="18" font-weight="600" fill="#1E293B">• 上报对象与时限：<tspan fill="#1E3A5F" font-weight="800">15 天内报 FinCEN</tspan></text>
+  <text x="98" y="450" font-size="18" font-weight="600" fill="#1E293B">• 坑点提醒：<tspan fill="#DC2626" font-weight="800">不含支票/电汇！只算现金/硬币</tspan></text>
+  <text x="98" y="486" font-size="17" fill="#475569">• 故意拆成 $9,500 躲避 CTR = Structuring（立刻报 SAR！）</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="272" width="556" height="264" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M680 272 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#DC2626"/>
+  </g>
+  <text x="938" y="336" text-anchor="middle" font-size="26" font-weight="800" fill="#991B1B">SAR（可疑活动报告）</text>
+  <text x="694" y="378" font-size="19" font-weight="700" fill="#1E293B">• 触发门槛：<tspan fill="#DC2626" font-weight="900">可疑交易 ≥ $5,000</tspan></text>
+  <text x="694" y="414" font-size="18" font-weight="600" fill="#1E293B">• 上报对象与时限：<tspan fill="#1E3A5F" font-weight="800">30 天内报 FinCEN（保存 5 年）</tspan></text>
+  <text x="694" y="450" font-size="18" font-weight="600" fill="#1E293B">• 绝对铁律：<tspan fill="#DC2626" font-weight="800">❌ 严禁告知客户 (No Tipping Off)!</tspan></text>
+  <text x="694" y="486" font-size="17" fill="#475569">• 发现异常立即上报合规官 (AML Compliance Officer)</text>
+
+  <!-- Compliance Strip: CIP / CDD / OFAC -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="18" font-weight="700" fill="#115E59">三大核查：CIP 四要素(姓名/生日/地址/税号) ｜ CDD 查 ≥25% 受益所有人 ｜ OFAC SDN 制裁名单命中立即冻结上报 ｜ AML 独立测试每年 1 次</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：放分融 (P-L-I)；CTR 超 1 万现金 15 天，SAR 满 5 千可疑 30 天绝不漏风！</text>
+</svg>

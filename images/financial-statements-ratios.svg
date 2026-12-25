@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：财报三表与核心财务比率</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">S1 基础财报题不考复杂会计，认清「照片 vs 视频」和 4 个送分公式就行！</text>
+
+  <!-- Top: 3 Statements -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="366" height="234" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 128 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+  </g>
+  <text x="247" y="192" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A8A">资产负债表 Balance Sheet</text>
+  <text x="247" y="222" text-anchor="middle" font-size="16" font-weight="700" fill="#2563EB">📸 某一天的「静态照片」</text>
+  <text x="92" y="266" font-size="18" font-weight="800" fill="#1E293B">资产 = 负债 + 股东权益</text>
+  <text x="92" y="300" font-size="15" fill="#475569">• 流动资产：现金、应收、存货</text>
+  <text x="92" y="328" font-size="15" fill="#475569">• 流动负债：应付账款、短期债</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="128" width="366" height="234" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M477 128 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
+  </g>
+  <text x="640" y="192" text-anchor="middle" font-size="24" font-weight="800" fill="#065F46">利润表 Income Statement</text>
+  <text x="640" y="222" text-anchor="middle" font-size="16" font-weight="700" fill="#059669">🎬 一段时期的「赚钱视频」</text>
+  <text x="485" y="266" font-size="18" font-weight="800" fill="#1E293B">营收 − 成本费用 = 净利润</text>
+  <text x="485" y="300" font-size="15" fill="#475569">• 算 EPS（每股收益）的来源</text>
+  <text x="485" y="328" font-size="15" fill="#475569">• 含折旧等非现金费用</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="128" width="366" height="234" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M870 128 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#D97706"/>
+  </g>
+  <text x="1033" y="192" text-anchor="middle" font-size="24" font-weight="800" fill="#92400E">现金流表 Cash Flow</text>
+  <text x="1033" y="222" text-anchor="middle" font-size="16" font-weight="700" fill="#D97706">💵 真金白银的「进出流水」</text>
+  <text x="878" y="266" font-size="18" font-weight="800" fill="#1E293B">经营 + 投资 + 筹资现金流</text>
+  <text x="878" y="300" font-size="15" fill="#475569">• 折旧是非现金支出 → 要加回</text>
+  <text x="878" y="328" font-size="15" fill="#475569">• 看公司会不会突然断血倒闭</text>
+
+  <!-- Bottom: 4 Core Ratios -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="384" width="1152" height="226" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="96" y="424" font-size="22" font-weight="800" fill="#1E3A5F">4 个最常考的财务计算公式（一眼套用）：</text>
+
+  <rect x="96" y="446" width="530" height="68" rx="12" fill="#EFF6FF"/>
+  <text x="116" y="476" font-size="18" font-weight="800" fill="#1E3A8A">① 营运资金 Working Capital = 流动资产 − 流动负债</text>
+  <text x="116" y="502" font-size="14" fill="#475569">衡量短期手头宽不宽裕（正数越多越安全）</text>
+
+  <rect x="654" y="446" width="530" height="68" rx="12" fill="#ECFDF5"/>
+  <text x="674" y="476" font-size="18" font-weight="800" fill="#065F46">② 流动比率 Current Ratio = 流动资产 ÷ 流动负债</text>
+  <text x="674" y="502" font-size="14" fill="#475569">附：速动比率 Quick Ratio = (流动资产 − 存货) ÷ 流动负债</text>
+
+  <rect x="96" y="528" width="530" height="68" rx="12" fill="#FFFBEB"/>
+  <text x="116" y="558" font-size="18" font-weight="800" fill="#92400E">③ 市盈率 P/E Ratio = 每股市价 ÷ 每股收益 (EPS)</text>
+  <text x="116" y="584" font-size="14" fill="#475569">成长股 P/E 通常高，价值股 P/E 通常低</text>
+
+  <rect x="654" y="528" width="530" height="68" rx="12" fill="#F5F3FF"/>
+  <text x="674" y="558" font-size="18" font-weight="800" fill="#5B21B6">④ SEC 定期财报：10-K 年报 / 10-Q 季报 / 8-K 重大事件</text>
+  <text x="674" y="584" font-size="14" fill="#475569">10-K 须经独立审计（Audited）；8-K 发生重大事件 4 营业日报</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：资产负债表是照片，利润表是视频；速动减存货，10-K 年审 8-K 突发！</text>
+</svg>

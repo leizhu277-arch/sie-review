@@ -34,8 +34,8 @@
   <text x="120" y="308" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">U5 表格</tspan>：离职注销 <tspan fill="#DC2626" font-weight="800">30 天内</tspan> 提交 FINRA</text>
   <text x="120" y="348" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">法定禁业</tspan>：过去 <tspan fill="#DC2626" font-weight="800">10 年</tspan> 任何重罪或金融轻罪</text>
   <text x="120" y="388" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">继续教育 CE</tspan>：监管课程(Regulatory) <tspan fill="#059669" font-weight="800">每年一次</tspan></text>
-  <text x="120" y="428" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">送礼上限</tspan>：同行/相关人员 <tspan fill="#DC2626" font-weight="800">$100/人/年</tspan></text>
-  <text x="136" y="458" font-size="15" fill="#64748B">（正常商业招待如陪客户吃饭看球不算在 $100 内）</text>
+  <text x="120" y="428" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">送礼上限</tspan>：同行/相关人员 <tspan fill="#DC2626" font-weight="800">$300/人/年 (2026新规)</tspan></text>
+  <text x="136" y="458" font-size="15" fill="#64748B">（原$100；主人陪同的正常商业招待不计入 $300 内）</text>
   <text x="120" y="488" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">书面投诉</tspan>：保存 <tspan fill="#0F766E" font-weight="800">4 年</tspan>（须及时报告 FINRA）</text>
 
   <!-- Right Card: Arbitration vs Mediation -->

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：REITs vs DPPs vs 货币市场工具</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">S2 另类资产与现金工具高频考点：流动性、税收传递与 270 天门槛</text>
+
+  <!-- REITs -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="132" width="366" height="412" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 132 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+  </g>
+  <text x="247" y="200" text-anchor="middle" font-size="26" font-weight="800" fill="#1E3A8A">REITs（房产信托）</text>
+  <rect x="140" y="216" width="214" height="32" rx="16" fill="#EFF6FF"/>
+  <text x="247" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#2563EB">像股票一样买卖房地产</text>
+  <text x="90" y="288" font-size="18" font-weight="600" fill="#1E293B">• 分红硬要求：<tspan fill="#2563EB" font-weight="800">≥ 90% 应税收入</tspan></text>
+  <text x="90" y="328" font-size="18" font-weight="600" fill="#1E293B">• 资产要求：<tspan fill="#1E3A5F" font-weight="700">≥ 75% 投在房地产</tspan></text>
+  <text x="90" y="368" font-size="18" font-weight="600" fill="#1E293B">• 亏损传递：<tspan fill="#DC2626" font-weight="800">❌ 不能传递亏损！</tspan></text>
+  <text x="90" y="408" font-size="18" font-weight="600" fill="#1E293B">• 流动性：<tspan fill="#059669" font-weight="800">上市 REITs 流动性高</tspan></text>
+  <text x="90" y="448" font-size="16" fill="#475569">• 三类型：Equity(收租) /</text>
+  <text x="90" y="476" font-size="16" fill="#475569">  Mortgage(放贷) / Hybrid</text>
+  <text x="90" y="514" font-size="15" font-weight="700" fill="#B45309">• 注意：不是投资公司(1940法案)</text>
+
+  <!-- DPPs -->
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="132" width="366" height="412" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M477 132 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#D97706"/>
+  </g>
+  <text x="640" y="200" text-anchor="middle" font-size="26" font-weight="800" fill="#92400E">DPPs（有限合伙）</text>
+  <rect x="533" y="216" width="214" height="32" rx="16" fill="#FFFBEB"/>
+  <text x="640" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#D97706">高净值避税 · 难变现</text>
+  <text x="483" y="288" font-size="18" font-weight="600" fill="#1E293B">• 核心特点：<tspan fill="#059669" font-weight="800">✅ 收益与亏损都直通</tspan></text>
+  <text x="483" y="328" font-size="18" font-weight="600" fill="#1E293B">• 报税表格：<tspan fill="#D97706" font-weight="800">Schedule K-1</tspan></text>
+  <text x="483" y="368" font-size="18" font-weight="600" fill="#1E293B">• 最大风险：<tspan fill="#DC2626" font-weight="800">流动性极差 (Illiquid)!</tspan></text>
+  <text x="483" y="408" font-size="18" font-weight="600" fill="#1E293B">• 角色分工：<tspan fill="#1E3A5F" font-weight="700">GP 无限责任管运营</tspan></text>
+  <text x="483" y="440" font-size="16" fill="#475569">  LP 有限责任只出钱（被动收入）</text>
+  <text x="483" y="478" font-size="16" fill="#475569">• 常见：油气钻探、设备租赁、</text>
+  <text x="483" y="506" font-size="16" fill="#475569">  商业地产（被动亏损只抵被动盈利）</text>
+
+  <!-- Money Market -->
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="132" width="366" height="412" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M870 132 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#059669"/>
+  </g>
+  <text x="1033" y="200" text-anchor="middle" font-size="26" font-weight="800" fill="#065F46">货币市场工具</text>
+  <rect x="926" y="216" width="214" height="32" rx="16" fill="#ECFDF5"/>
+  <text x="1033" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#059669">期限 ≤ 1 年 · 极高流动性</text>
+  <text x="876" y="288" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">T-Bills</tspan>：≤ 1 年贴现国库券</text>
+  <text x="876" y="328" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Commercial Paper</tspan>：商业票据</text>
+  <text x="876" y="356" font-size="15" fill="#DC2626">  （≤ 270 天免 1933 法案注册！）</text>
+  <text x="876" y="396" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Banker's Acceptance</tspan>：外贸汇票</text>
+  <text x="876" y="436" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Negotiable CD</tspan>：≥ $100K 可转让</text>
+  <text x="876" y="476" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Repo 回购</tspan>：隔夜抵押借款</text>
+  <text x="876" y="514" font-size="15" font-weight="700" fill="#DC2626">• 陷阱：货币基金无 FDIC 保险！</text>
+
+  <!-- Note Strip -->
+  <rect x="64" y="562" width="1152" height="52" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="640" y="595" text-anchor="middle" font-size="18" font-weight="700" fill="#1E40AF">高频区分：REITs 分红按普通收入交税（不享 90% 亏损传递）；DPP 用 K-1 可传亏损；商业票据免注册上限 270 天！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：REITs 传利不传亏，DPP 传亏难变现（K-1），货币工具全在 1 年内！</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="redTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="tealTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：系统性风险（PRIME）vs 非系统性风险</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">「全市场一起遭殃（分散不掉）」vs「单个公司出事（多买几家就能分散）」</text>
+
+  <!-- Left Card: Systematic Risk -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="132" width="552" height="404" rx="22" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+    <path d="M86 132 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#redTop)"/>
+  </g>
+  <text x="340" y="204" text-anchor="middle" font-size="27" font-weight="800" fill="#991B1B">系统性风险 Systematic Risk</text>
+  <rect x="195" y="218" width="290" height="34" rx="17" fill="#FEF2F2"/>
+  <text x="340" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#DC2626">❌ 无法通过分散投资消除（背 PRIME）</text>
+
+  <rect x="96" y="268" width="488" height="244" rx="16" fill="#FFF7F7"/>
+  <text x="120" y="306" font-size="19" font-weight="700" fill="#1E293B"><tspan fill="#DC2626" font-weight="900">P</tspan> urchasing Power：通胀风险（固定年金/长债最怕）</text>
+  <text x="120" y="350" font-size="19" font-weight="700" fill="#1E293B"><tspan fill="#DC2626" font-weight="900">R</tspan> einvestment：再投资风险（利率↓、被赎回最怕）</text>
+  <text x="120" y="394" font-size="19" font-weight="700" fill="#1E293B"><tspan fill="#DC2626" font-weight="900">I</tspan> nterest Rate：利率风险（利率↑，债券/优先股跌）</text>
+  <text x="120" y="438" font-size="19" font-weight="700" fill="#1E293B"><tspan fill="#DC2626" font-weight="900">M</tspan> arket：大盘市场风险（普通股最典型，看 Beta）</text>
+  <text x="120" y="482" font-size="19" font-weight="700" fill="#1E293B"><tspan fill="#DC2626" font-weight="900">E</tspan> xchange Rate：汇率风险（ADR / 海外股票最典型）</text>
+
+  <!-- VS -->
+  <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
+  <text x="640" y="344" text-anchor="middle" font-size="20" font-weight="800" fill="#1E3A5F">VS</text>
+
+  <!-- Right Card: Nonsystematic Risk -->
+  <g filter="url(#cardShadow)">
+    <rect x="664" y="132" width="552" height="404" rx="22" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+    <path d="M686 132 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#tealTop)"/>
+  </g>
+  <text x="940" y="204" text-anchor="middle" font-size="27" font-weight="800" fill="#115E59">非系统性风险 Nonsystematic</text>
+  <rect x="795" y="218" width="290" height="34" rx="17" fill="#F0FDFA"/>
+  <text x="940" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#0F766E">✅ 可通过分散投资 (Diversify) 降低</text>
+
+  <rect x="696" y="268" width="488" height="244" rx="16" fill="#F0FDFA"/>
+  <text x="720" y="306" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Business 经营风险</tspan>：公司卖不动货、管理失误</text>
+  <text x="720" y="350" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Credit / Default 违约风险</tspan>：公司债/ETN 还不起钱</text>
+  <text x="720" y="394" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Liquidity 流动性风险</tspan>：DPP / 冷门市政债难变现</text>
+  <text x="720" y="438" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Regulatory / Legislative</tspan>：政策/税法突变影响行业</text>
+  <text x="720" y="482" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Call 提前赎回风险</tspan>：降息时发行人提前收回债券</text>
+
+  <!-- Quick Match Strip -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="18" font-weight="700" fill="#1E40AF">高频配对：零息债/T-Bond = 高利率风险（零息债无再投资风险）｜ 国债 = 无违约风险但有通胀+利率风险 ｜ 买标普 500 = 剩系统性风险</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：PRIME 系统风险躲不掉，个股违约/经营/流动性靠分散投资来化解！</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：核心监管机构 &amp; 4 大查询平台</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">谁能罚钱谁不能判刑？查公司债、市政债、财报、从业背景分别上哪个网？</text>
+
+  <!-- Top: 6 Regulators -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="1152" height="256" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="96" y="166" font-size="21" font-weight="800" fill="#1E3A5F">6 大核心机构一句话定位：</text>
+
+  <rect x="96" y="184" width="346" height="82" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="116" y="214" font-size="19" font-weight="800" fill="#1E3A8A">SEC（联邦最高监管）</text>
+  <text x="116" y="246" font-size="15" fill="#334155">管 33/34/40 法案；只审披露，绝不担保投资好坏</text>
+
+  <rect x="466" y="184" width="346" height="82" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="486" y="214" font-size="19" font-weight="800" fill="#115E59">FINRA（非政府 SRO）</text>
+  <text x="486" y="246" font-size="15" fill="#334155">管券商与从业者；无传票权/不能判坐牢（刑案交 DOJ）</text>
+
+  <rect x="836" y="184" width="346" height="82" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+  <text x="856" y="214" font-size="19" font-weight="800" fill="#92400E">MSRB（市政债规则）</text>
+  <text x="856" y="246" font-size="15" fill="#334155">只写规则不自己执法（由 FINRA/SEC 执）；不管政府发行人</text>
+
+  <rect x="96" y="282" width="346" height="82" rx="12" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <text x="116" y="312" font-size="19" font-weight="800" fill="#5B21B6">OCC（期权清算公司）</text>
+  <text x="116" y="344" font-size="15" fill="#334155">上市期权唯一发行/担保人；随机指派行权</text>
+
+  <rect x="466" y="282" width="346" height="82" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="486" y="312" font-size="19" font-weight="800" fill="#065F46">DTCC（股票债券清算）</text>
+  <text x="486" y="344" font-size="15" fill="#334155">旗下 DTC/NSCC 负责集中托管与 T+1 簿记交收</text>
+
+  <rect x="836" y="282" width="346" height="82" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="856" y="312" font-size="19" font-weight="800" fill="#991B1B">NASAA / CFTC</text>
+  <text x="856" y="344" font-size="15" fill="#334155">NASAA=州级蓝天法；CFTC=商品期货（无 SIPC 保）</text>
+
+  <!-- Bottom: 4 Lookup Platforms -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="406" width="1152" height="206" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="96" y="446" font-size="21" font-weight="800" fill="#1E3A5F">4 大高频信息查询系统（一题定胜负）：</text>
+
+  <rect x="96" y="468" width="256" height="120" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="224" y="502" text-anchor="middle" font-size="24" font-weight="900" fill="#1D4ED8">TRACE</text>
+  <text x="224" y="532" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">查【公司债】成交</text>
+  <text x="224" y="562" text-anchor="middle" font-size="14" fill="#475569">FINRA 运营 · 15 分钟内报</text>
+
+  <rect x="372" y="468" width="256" height="120" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+  <text x="500" y="502" text-anchor="middle" font-size="24" font-weight="900" fill="#B45309">EMMA</text>
+  <text x="500" y="532" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">查【市政债】信息</text>
+  <text x="500" y="562" text-anchor="middle" font-size="14" fill="#475569">MSRB 运营 · 官方声明 OS</text>
+
+  <rect x="648" y="468" width="256" height="120" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="776" y="502" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">EDGAR</text>
+  <text x="776" y="532" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">查【上市公司财报】</text>
+  <text x="776" y="562" text-anchor="middle" font-size="14" fill="#475569">SEC 运营 · 10-K / 10-Q / 8-K</text>
+
+  <rect x="924" y="468" width="256" height="120" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="1052" y="502" text-anchor="middle" font-size="22" font-weight="900" fill="#6D28D9">BrokerCheck</text>
+  <text x="1052" y="532" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">查【从业者背景】</text>
+  <text x="1052" y="562" text-anchor="middle" font-size="14" fill="#475569">FINRA 运营 · 查执照/处罚</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：MSRB 写规不执法，FINRA 管人不判刑；公司债看 TRACE、市政看 EMMA！</text>
+</svg>

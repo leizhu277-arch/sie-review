@@ -1011,6 +1011,30 @@
       img: "images/sipc-vs-fdic.svg",
       summary: "SIPC 保券商倒闭 $500k（含 $250k 现金），不保炒股亏损；FDIC 保银行存款 $250k。"
     },
+    {
+      id: "regulators-and-platforms",
+      section: "S1",
+      title: "核心监管机构 & 4 大查询平台",
+      tag: "监管体系 · S1",
+      img: "images/regulators-and-platforms.svg",
+      summary: "SEC/FINRA/MSRB/OCC/DTCC 权限速辨；TRACE 查公司债、EMMA 查市政债、EDGAR 查财报、BrokerCheck 查从业者。"
+    },
+    {
+      id: "exempt-offerings-rule144",
+      section: "S1",
+      title: "豁免发行全家桶 & Rule 144",
+      tag: "发行豁免 · S1",
+      img: "images/exempt-offerings-rule144.svg",
+      summary: "Reg D 私募 (506b/c)、Reg A+ ($20M/$75M)、Rule 147 州内、Reg S 境外；Rule 144 受限股锁 6 月、每 90 天限卖 1%。"
+    },
+    {
+      id: "financial-statements-ratios",
+      section: "S1",
+      title: "财报三表与核心财务比率",
+      tag: "财报分析 · S1",
+      img: "images/financial-statements-ratios.svg",
+      summary: "资产负债表(照片) vs 利润表(视频) vs 现金流表；营运资金、流动/速动比率、P/E 及 10-K/10-Q/8-K。"
+    },
     // S2 产品与风险 (12)
     {
       id: "etf-vs-etn",
@@ -1108,6 +1132,30 @@
       img: "images/mutual-fund-abc.svg",
       summary: "A 类大额长持享断点折扣，B 类后端递减后转 A，C 类每年扣高额 12b-1 费适合短持。严禁 Breakpoint Sale。"
     },
+    {
+      id: "mutual-fund-roa-loi-fees",
+      section: "S2",
+      title: "共同基金 ROA vs LOI & 费率红线",
+      tag: "基金进阶 · S2",
+      img: "images/mutual-fund-roa-loi-fees.svg",
+      summary: "ROA 算当前市值含涨幅且无期限；LOI 13 个月(可追 90 天)只算新入金；销售费除以 POP 上限 8.5%，7 天赎回。"
+    },
+    {
+      id: "investment-risks-prime",
+      section: "S2",
+      title: "系统性风险（PRIME）vs 非系统性风险",
+      tag: "投资风险 · S2",
+      img: "images/investment-risks-prime.svg",
+      summary: "PRIME（通胀/再投资/利率/市场/汇率）分散不掉；经营/违约/流动性/赎回风险可通过分散投资降低。"
+    },
+    {
+      id: "reits-dpps-money-market",
+      section: "S2",
+      title: "REITs vs DPPs vs 货币市场工具",
+      tag: "另类与现金 · S2",
+      img: "images/reits-dpps-money-market.svg",
+      summary: "REITs 分红≥90% 但不传亏损；DPP 用 K-1 可传亏损但流动性极差；商业票据 ≤270 天免注册，货币基金无 FDIC。"
+    },
     // S3 交易与账户 (8)
     {
       id: "jtwros-vs-tic",
@@ -1173,14 +1221,54 @@
       img: "images/prohibited-activities.svg",
       summary: "Churning 刷佣金、Front Running 抢跑、Freeriding 搭便车、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading 内幕。"
     },
-    // S4 监管框架 (1)
+    {
+      id: "aml-bsa-ctr-sar",
+      section: "S3",
+      title: "反洗钱 AML / BSA 核心流程",
+      tag: "反洗钱 · S3",
+      img: "images/aml-bsa-ctr-sar.svg",
+      summary: "P-L-I 三阶段；CTR 单日现金 >$10K 15 天报，SAR 可疑 ≥$5K 30 天报且严禁告知客户；CIP 四要素与 OFAC 冻结。"
+    },
+    {
+      id: "communications-rule-2210",
+      section: "S3",
+      title: "客户沟通分类（Rule 2210）& 招股书交付",
+      tag: "客户沟通 · S3",
+      img: "images/communications-rule-2210.svg",
+      summary: "30 天内 ≤25 散户为 Correspondence，>25 为 Retail（须事前审批）；招股书交付 IPO 上 25 下 90、增发上 0 下 40。"
+    },
+    {
+      id: "investment-tax-pairs",
+      section: "S3",
+      title: "投资税务四大易混对",
+      tag: "税务基础 · S3",
+      img: "images/investment-tax-pairs.svg",
+      summary: "赠与 Carryover vs 继承 Step-Up(自动长期)；卖股 FIFO vs 年金 LIFO；税务 Wash Sale(±30天) vs 监管对倒；亏钱每年抵 $3K。"
+    },
+    {
+      id: "discretionary-regbi-seniors",
+      section: "S3",
+      title: "全权 3A vs Time/Price & 客户保护",
+      tag: "合规保护 · S3",
+      img: "images/discretionary-regbi-seniors.svg",
+      summary: "动 3A(Asset/Action/Amount) 须书面授权；只定时间/价格当日有效免全权；Reg BI D-C-C-C 与老人保护 2165 冻结 15 营业日。"
+    },
+    // S4 监管框架 (2)
     {
       id: "u4-u5-arbitration-mediation",
       section: "S4",
       title: "从业注册 U4/U5 与仲裁 vs 调解",
       tag: "监管框架 · S4",
       img: "images/u4-u5-arbitration-mediation.svg",
-      summary: "U4/U5 均 30 天、重罪禁业 10 年、送礼上限 $100/年；仲裁终局有约束力，调解自愿无约束力。"
+      summary: "U4/U5 均 30 天、重罪禁业 10 年、2026 新规送礼上限 $300/年；仲裁终局有约束力，调解自愿无约束力。"
+    },
+    {
+      id: "employee-rules-oba-pst-records",
+      section: "S4",
+      title: "员工行为红线与档案保存（S4）",
+      tag: "员工合规 · S4",
+      img: "images/employee-rules-oba-pst-records.svg",
+      summary: "OBA 事先通知 vs PST 事先批准；Rule 5130/5131 新股禁令；MSRB G-37 $250/2年；未注册禁接单；档案 3-4-6-终身。"
     }
   ];
 
