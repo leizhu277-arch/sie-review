@@ -958,6 +958,20 @@
 
   const VISUAL_CARDS = [
     {
+      id: "etf-vs-etn",
+      title: "ETF vs ETN（真资产篮子 vs 银行欠条）",
+      tag: "金融产品 · S2",
+      img: "images/etf-vs-etn.jpg",
+      summary: "ETF 持有隔离托管的一篮子真资产，不怕发行方倒闭；ETN 是银行打的无担保欠条，几乎 0 追踪误差但要扛银行违约风险。"
+    },
+    {
+      id: "traditional-vs-roth-ira",
+      title: "Traditional IRA vs Roth IRA（退休账户税务）",
+      tag: "退休账户 · S3",
+      img: "images/traditional-vs-roth-ira.jpg",
+      summary: "传统 IRA 先省税后交税（73 岁有 RMD）；Roth IRA 先交税后全免（满足 59.5+ 且满 5 年，终身无 RMD）。"
+    },
+    {
       id: "jtwros-vs-tic",
       title: "JTWROS vs TIC（联名账户对比）",
       tag: "账户类型 · S3",

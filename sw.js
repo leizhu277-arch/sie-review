@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v2";
+const CACHE_NAME = "sie-review-pwa-v3";
 
 const PRECACHE_URLS = [
   "./",
@@ -10,6 +10,8 @@ const PRECACHE_URLS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./images/jtwros-vs-tic.jpg",
+  "./images/etf-vs-etn.jpg",
+  "./images/traditional-vs-roth-ira.jpg",
   "./data/meta.js",
   "./data/glossary.js",
   "./data/glossary_extra.js",
