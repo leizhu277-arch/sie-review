@@ -1035,6 +1035,30 @@
       img: "images/financial-statements-ratios.svg",
       summary: "资产负债表(照片) vs 利润表(视频) vs 现金流表；营运资金、流动/速动比率、P/E 及 10-K/10-Q/8-K。"
     },
+    {
+      id: "underwriting-process-timeline",
+      section: "S1",
+      title: "承销发行流程与价差构成",
+      tag: "承销发行 · S1",
+      img: "images/underwriting-process-timeline.svg",
+      summary: "IPO 注册三阶段(冷静期 20 天发红鲱鱼)；承销团 vs 分销团；绿鞋 15%；Rule 415 货架注册 3 年。"
+    },
+    {
+      id: "macro-inflation-fx-bop",
+      section: "S1",
+      title: "通胀 · 美元强弱 · 国际收支",
+      tag: "宏观经济 · S1",
+      img: "images/macro-inflation-fx-bop.svg",
+      summary: "CPI/PPI、需求拉动 vs 成本推动、滞胀；强美元利进口、弱美元利出口/ADR；凯恩斯 vs 供应学派。"
+    },
+    {
+      id: "market-participants-roles",
+      section: "S1",
+      title: "市场参与角色（一站分清）",
+      tag: "市场角色 · S1",
+      img: "images/market-participants-roles.svg",
+      summary: "Introducing vs Clearing 券商、IA(Fiduciary) vs BD(Reg BI)、投行信息墙、过户代理、托管银行、暗池。"
+    },
     // S2 产品与风险 (12)
     {
       id: "etf-vs-etn",
@@ -1050,7 +1074,15 @@
       title: "Fixed vs Variable Annuity（固定 vs 变额年金）",
       tag: "保险年金 · S2",
       img: "images/fixed-vs-variable-annuity.svg",
-      summary: "固定年金不是证券、进总账、保险公司扛风险；变额年金是证券、进独立账户、客户自扛市场波动（费用高）。"
+      summary: "固定年金不是证券、公司扛风险但最怕通胀；变额年金是证券、抗通胀但客户自扛波动（费用高）。"
+    },
+    {
+      id: "annuity-advanced-1035-payout",
+      section: "S2",
+      title: "年金进阶（单位 · 领取方式 · 1035 交换）",
+      tag: "保险年金 · S2",
+      img: "images/annuity-advanced-1035-payout.svg",
+      summary: "积累单位变动、年金单位固定；Life Only 每月领最多；除外比率；1035 免税交换禁“年金换寿险”。"
     },
     {
       id: "bond-seesaw-yields",
@@ -1077,6 +1109,22 @@
       summary: "GO 靠征税还钱且须选民投票；Revenue 靠项目收费还钱、无需选民投票。两者利息均免联邦所得税。"
     },
     {
+      id: "muni-advanced-tey-os",
+      section: "S2",
+      title: "市政债进阶（TEY · OS · 特殊债）",
+      tag: "市政债 · S2",
+      img: "images/muni-advanced-tey-os.svg",
+      summary: "TEY = 免税收益率 ÷ (1−税率)；官方声明 OS 与法律意见书；预再融资最稳 AAA；IDR 可能触发 AMT。"
+    },
+    {
+      id: "bonds-advanced-curve-agency-mbs",
+      section: "S2",
+      title: "收益率曲线 · 评级 · 机构债/MBS",
+      tag: "固定收益 · S2",
+      img: "images/bonds-advanced-curve-agency-mbs.svg",
+      summary: "正常/平坦/倒挂曲线；投资级 BBB/Baa；久期与应计利息；GNMA 政府直接保，MBS 月付全应税。"
+    },
+    {
       id: "corporate-debt-seniority",
       section: "S2",
       title: "公司债类型与破产清偿顺位",
@@ -1090,7 +1138,15 @@
       title: "普通股 vs 优先股（权益与清算）",
       tag: "股票 · S2",
       img: "images/common-vs-preferred-stock.svg",
-      summary: "普通股有投票权但清算排最后；优先股通常无投票权但优先领固定股息（利率敏感度高）。"
+      summary: "普通股有投票权、清算第 5 顺位垫底；优先股无投票权优先领固定股息、清算第 4 顺位。"
+    },
+    {
+      id: "shareholder-rights-equity-terms",
+      section: "S2",
+      title: "股本术语、投票权与优先股变体",
+      tag: "股票进阶 · S2",
+      img: "images/shareholder-rights-equity-terms.svg",
+      summary: "已发减库藏 = 流通股（库藏无息无票）；法定 vs 累积投票(护小股)；累积/非累积/可赎回/可转比率。"
     },
     {
       id: "derp-dividend-dates",
@@ -1117,6 +1173,14 @@
       summary: "Call 上加、Put 下减；买方亏损最多为权利金，裸卖 Call 理论亏损无限（BEP 不分买卖）。"
     },
     {
+      id: "options-mechanics-strategies",
+      section: "S2",
+      title: "期权机制、价值与常用策略",
+      tag: "期权进阶 · S2",
+      img: "images/options-mechanics-strategies.svg",
+      summary: "Premium = IV + TV；ITM/ATM/OTM；OCC 与 ODD(15天)；Covered Call / Protective Put / Straddle / Spread。"
+    },
+    {
       id: "open-closed-uit",
       section: "S2",
       title: "开放式基金 vs 封闭式基金 vs UIT",
@@ -1139,6 +1203,14 @@
       tag: "基金进阶 · S2",
       img: "images/mutual-fund-roa-loi-fees.svg",
       summary: "ROA 算当前市值含涨幅且无期限；LOI 13 个月(可追 90 天)只算新入金；销售费除以 POP 上限 8.5%，7 天赎回。"
+    },
+    {
+      id: "mutual-fund-operations-etf-ap",
+      section: "S2",
+      title: "共同基金运作、税务与 ETF 机制",
+      tag: "基金运作 · S2",
+      img: "images/mutual-fund-operations-etf-ap.svg",
+      summary: "4 PM 前瞻定价 NAV；四大角色；Subchapter M 分满 90% 免双税；ETF AP 申赎与杠杆反向每日重置。"
     },
     {
       id: "investment-risks-prime",
@@ -1164,6 +1236,14 @@
       tag: "账户类型 · S3",
       img: "images/jtwros-vs-tic.jpg",
       summary: "WROS 必须均分且去世自动归活着的一方（不走遗嘱）；TIC 比例自由，去世归死者遗产/继承人。"
+    },
+    {
+      id: "accounts-types-kyc-suitability",
+      section: "S3",
+      title: "账户类型全家桶 & 适当性 2111",
+      tag: "开户合规 · S3",
+      img: "images/accounts-types-kyc-suitability.svg",
+      summary: "公司决议/合伙/信托/遗产/TOD；CIP 四要素禁纯 PO Box；Rule 2111 合理基础/客户特定/定量适当性。"
     },
     {
       id: "limited-vs-full-poa",
@@ -1206,12 +1286,36 @@
       summary: "现金全款交易（T+1），Freeriding 冻结 90 天；保证金账户受美联储 Reg T 50% 首付约束，维持保证金最低 25%。"
     },
     {
+      id: "margin-calculations-short-selling",
+      section: "S3",
+      title: "保证金计算与卖空规则",
+      tag: "保证金卖空 · S3",
+      img: "images/margin-calculations-short-selling.svg",
+      summary: "LMV−DR=Equity；追保线 DR÷0.75；SMA 只增不减；空头 150%/30%、Reg SHO Locate、PDT $25,000。"
+    },
+    {
       id: "orders-types-slobs-bliss",
       section: "S3",
       title: "挂单位置 SLoBS / BLiSS 与四大订单",
       tag: "交易订单 · S3",
       img: "images/orders-types-slobs-bliss.svg",
       summary: "现价上方 SLoBS（Sell Limit / Buy Stop）；下方 BLiSS（Buy Limit / Sell Stop，除息自动减股息）。"
+    },
+    {
+      id: "order-tif-nbbo-circuit-breakers",
+      section: "S3",
+      title: "订单有效期、NBBO 报价与熔断",
+      tag: "交易执行 · S3",
+      img: "images/order-tif-nbbo-circuit-breakers.svg",
+      summary: "Day/GTC/FOK/IOC/AON/MOO/MOC；Bid/Ask/NBBO；DMM 与做市商；标普熔断 7% / 13% / 20%。"
+    },
+    {
+      id: "settlement-corporate-actions-adr",
+      section: "S3",
+      title: "交收周期、公司行动与 ADR",
+      tag: "交收与行动 · S3",
+      img: "images/settlement-corporate-actions-adr.svg",
+      summary: "常规 T+1、Reg T 付款 T+3、Cash/Seller's Option；要约开放 20 营业日；ADR 怕汇率通常无投票权。"
     },
     {
       id: "prohibited-activities",
@@ -1269,6 +1373,14 @@
       tag: "员工合规 · S4",
       img: "images/employee-rules-oba-pst-records.svg",
       summary: "OBA 事先通知 vs PST 事先批准；Rule 5130/5131 新股禁令；MSRB G-37 $250/2年；未注册禁接单；档案 3-4-6-终身。"
+    },
+    {
+      id: "s4-enforcement-supervision",
+      section: "S4",
+      title: "FINRA 纪律程序、CE 与监督",
+      tag: "纪律监督 · S4",
+      img: "images/s4-enforcement-supervision.svg",
+      summary: "8210 调查→听证/AWC→NAC(25天)→SEC(30天)；CE 每年做、SIE 4 年有效；OSJ/WSP 与 Rule 4530。"
     }
   ];
 

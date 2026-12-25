@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v10";
+const CACHE_NAME = "sie-review-pwa-v11";
 
 const PRECACHE_URLS = [
   "./",
@@ -46,6 +46,20 @@ const PRECACHE_URLS = [
   "./images/investment-tax-pairs.svg",
   "./images/discretionary-regbi-seniors.svg",
   "./images/financial-statements-ratios.svg",
+  "./images/options-mechanics-strategies.svg",
+  "./images/margin-calculations-short-selling.svg",
+  "./images/order-tif-nbbo-circuit-breakers.svg",
+  "./images/settlement-corporate-actions-adr.svg",
+  "./images/underwriting-process-timeline.svg",
+  "./images/muni-advanced-tey-os.svg",
+  "./images/bonds-advanced-curve-agency-mbs.svg",
+  "./images/mutual-fund-operations-etf-ap.svg",
+  "./images/accounts-types-kyc-suitability.svg",
+  "./images/s4-enforcement-supervision.svg",
+  "./images/shareholder-rights-equity-terms.svg",
+  "./images/annuity-advanced-1035-payout.svg",
+  "./images/macro-inflation-fx-bop.svg",
+  "./images/market-participants-roles.svg",
   "./data/meta.js",
   "./data/glossary.js",
   "./data/glossary_extra.js",

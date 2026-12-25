@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：市场参与角色（一站分清）</text>
+  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">Introducing vs Clearing 券商 · 投顾 IA (Fiduciary) vs BD (Reg BI) · 过户/托管/投行</text>
+
+  <!-- 2x3 Clean Grid -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="128" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 128 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+  </g>
+  <text x="90" y="190" font-size="22" font-weight="800" fill="#1E3A8A">Introducing vs Clearing 券商</text>
+  <text x="90" y="230" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">Introducing（介绍券商）</tspan>：</text>
+  <text x="104" y="256" font-size="15" fill="#475569">只管接单与拉客户，不碰钱不托管</text>
+  <text x="90" y="294" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#059669">Clearing（清算/托管券商）</tspan>：</text>
+  <text x="104" y="320" font-size="15" fill="#475569">真正管交收、发对账单、保管客户资产</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="128" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M475 128 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
+  </g>
+  <text x="483" y="190" font-size="22" font-weight="800" fill="#065F46">IA（投顾） vs BD（券商）</text>
+  <text x="483" y="230" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#059669">IA 投资顾问 (1940 法案)</tspan>：</text>
+  <text x="497" y="256" font-size="15" fill="#475569">收固定资产管理费 · <tspan font-weight="700">Fiduciary 信义义务</tspan></text>
+  <text x="483" y="294" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">BD 券商 (1934 法案)</tspan>：</text>
+  <text x="497" y="320" font-size="15" fill="#475569">收交易佣金/价差 · <tspan font-weight="700">Reg BI 最佳利益</tspan></text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="128" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M868 128 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+  </g>
+  <text x="876" y="190" font-size="22" font-weight="800" fill="#92400E">Investment Banker（投行）</text>
+  <text x="876" y="234" font-size="16" fill="#334155">• 帮公司和政府做 <tspan font-weight="800">一级市场融资</tspan></text>
+  <text x="876" y="268" font-size="16" fill="#334155">• IPO / 增发 / 发债 / 并购顾问</text>
+  <text x="876" y="302" font-size="16" fill="#334155">• 须与研究部门设「信息墙」</text>
+  <text x="876" y="330" font-size="14" fill="#92400E">  （Chinese Wall / Information Barrier）</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="382" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M82 382 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#7C3AED"/>
+  </g>
+  <text x="90" y="444" font-size="22" font-weight="800" fill="#5B21B6">Transfer Agent（过户代理）</text>
+  <text x="90" y="488" font-size="16" fill="#334155">• 管上市公司 <tspan font-weight="800">官方股东名册</tspan></text>
+  <text x="90" y="522" font-size="16" fill="#334155">• 注销旧股票、签发新股票</text>
+  <text x="90" y="556" font-size="16" fill="#334155">• 派发现金股息、邮寄代理投票书</text>
+  <text x="90" y="586" font-size="14" fill="#64748B">• 确保不超发股份（防重复登记）</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="382" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2.5"/>
+    <path d="M475 382 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#0F766E"/>
+  </g>
+  <text x="483" y="444" font-size="22" font-weight="800" fill="#115E59">Custodian（托管银行）</text>
+  <text x="483" y="488" font-size="16" fill="#334155">• 独立保管现金与证券（防挪用）</text>
+  <text x="483" y="522" font-size="16" fill="#334155">• 共同基金 / ETF 强制要求独立托管</text>
+  <text x="483" y="556" font-size="16" fill="#334155">• 不负责选股、不负责买卖推荐</text>
+  <text x="483" y="586" font-size="14" fill="#64748B">• 关键作用：破产资产隔离</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="382" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M868 382 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#DC2626"/>
+  </g>
+  <text x="876" y="444" font-size="22" font-weight="800" fill="#991B1B">Prime Broker &amp; Dark Pool</text>
+  <text x="876" y="488" font-size="16" fill="#334155">• <tspan font-weight="800">Prime Broker</tspan>：专门服务对冲基金</text>
+  <text x="890" y="514" font-size="14" fill="#475569">（提供融券、融资与清算打包服务）</text>
+  <text x="876" y="554" font-size="16" fill="#334155">• <tspan font-weight="800">Dark Pool（暗池）</tspan>：机构大宗交易平台，</text>
+  <text x="890" y="580" font-size="14" fill="#475569">成交前不公开挂单，减少市场冲击</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：IA 信义收管理费(ABC 测试)，过户管名册，托管锁金库，暗池防泄大单！</text>
+</svg>

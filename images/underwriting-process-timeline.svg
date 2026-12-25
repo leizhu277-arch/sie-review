@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：承销发行流程与价差构成</text>
+  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">S1 题量最大单项（14 题）：IPO 冷静期三阶段 · 承销团 vs 分销团 · 绿鞋 15% · 货架发行 415</text>
+
+  <!-- Top: 3 Stages of IPO Registration -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="122" width="1152" height="170" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  </g>
+  <text x="94" y="158" font-size="20" font-weight="800" fill="#1E3A8A">新股 IPO 注册三阶段（1933 年证券法）：</text>
+
+  <rect x="94" y="176" width="340" height="96" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="264" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">① Pre-Filing 注册前</text>
+  <text x="264" y="236" text-anchor="middle" font-size="14" fill="#475569">静默期：禁打广告、禁收钱</text>
+  <text x="264" y="258" text-anchor="middle" font-size="14" fill="#DC2626">不可接受任何订单或 IOI</text>
+
+  <text x="456" y="232" text-anchor="middle" font-size="24" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="478" y="176" width="340" height="96" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="648" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#991B1B">② Cooling-Off 冷静期(20天)</text>
+  <text x="648" y="236" text-anchor="middle" font-size="14" fill="#059669">✅ 可发红鲱鱼(Red Herring)+收意向 IOI</text>
+  <text x="648" y="258" text-anchor="middle" font-size="14" fill="#DC2626">❌ 仍禁收钱/禁正式成交/禁定终价</text>
+
+  <text x="840" y="232" text-anchor="middle" font-size="24" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="862" y="176" width="324" height="96" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1024" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#065F46">③ Post-Effective 生效后</text>
+  <text x="1024" y="236" text-anchor="middle" font-size="14" fill="#059669">✅ 发正式招股书 + 可正式卖股收钱</text>
+  <text x="1024" y="258" text-anchor="middle" font-size="14" fill="#475569">可登墓碑广告（Tombstone Ad）</text>
+
+  <!-- Bottom Left: Syndicate & Spread -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="312" width="556" height="300" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+  </g>
+  <text x="94" y="352" font-size="22" font-weight="800" fill="#5B21B6">承销团分工与价差构成 (Spread)</text>
+  <text x="94" y="390" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">承销团 Syndicate</tspan>：签包销协议，共同承担卖不掉的风险</text>
+  <text x="94" y="424" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">分销团 Selling Group</tspan>：只代销赚销售折让，无财务风险</text>
+
+  <rect x="94" y="446" width="496" height="142" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="342" y="476" text-anchor="middle" font-size="17" font-weight="800" fill="#5B21B6">承销总价差 Spread = 发行价(POP) − 公司实收</text>
+  <rect x="114" y="494" width="120" height="44" rx="8" fill="#7C3AED"/>
+  <text x="174" y="522" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">管理费 Manager</text>
+  <rect x="240" y="494" width="144" height="44" rx="8" fill="#6366F1"/>
+  <text x="312" y="522" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">承销费 Risk</text>
+  <rect x="390" y="494" width="180" height="44" rx="8" fill="#3B82F6"/>
+  <text x="480" y="522" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">销售折让 Concession</text>
+  <text x="342" y="568" text-anchor="middle" font-size="14" fill="#475569">销售折让 (Concession) 通常是三项里最大的一块！</text>
+
+  <!-- Bottom Right: Key Underwriting Rules -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="312" width="556" height="300" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+  </g>
+  <text x="690" y="352" font-size="22" font-weight="800" fill="#92400E">4 个高频承销专用名词</text>
+  <text x="690" y="394" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">绿鞋条款 Greenshoe</tspan>：超额配售最多 <tspan fill="#DC2626" font-weight="900">15%</tspan> 用来稳股价</text>
+  <text x="690" y="438" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">货架注册 Rule 415</tspan>：一次注册，未来 <tspan fill="#059669" font-weight="900">3 年</tspan> 内择机分批发行</text>
+  <text x="690" y="482" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">Competitive 竞价承销</tspan>：多用于市政 GO 债（谁价低给谁）</text>
+  <text x="690" y="526" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Negotiated 协商承销</tspan>：多用于公司债与市政 Revenue 债</text>
+  <text x="690" y="570" font-size="15" fill="#475569">• 承销稳定 (Stabilizing)：唯一合法的“护盘”，仅限不高于发行价 (POP)</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：冷静 20 天发红鲱鱼只收意向；绿鞋 15%、货架 415 管 3 年！</text>
+</svg>

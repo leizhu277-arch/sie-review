@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：FINRA 纪律程序、CE 与监督</text>
+  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">补齐 S4 监管框架（55 题）核心缺口：Code of Procedure · 处罚权限 · 继续教育 · WSP/OSJ</text>
+
+  <!-- Top: Disciplinary Pipeline (Code of Procedure) -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="122" width="1152" height="170" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+  </g>
+  <text x="94" y="158" font-size="20" font-weight="800" fill="#991B1B">FINRA 纪律处罚流程（Code of Procedure · Rule 9000）：</text>
+
+  <rect x="94" y="176" width="212" height="96" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="200" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">① 调查 8210</text>
+  <text x="200" y="232" text-anchor="middle" font-size="13" fill="#475569">Wells Notice 提醒</text>
+  <text x="200" y="254" text-anchor="middle" font-size="13" fill="#DC2626">拒答可永久禁入!</text>
+
+  <text x="322" y="232" text-anchor="middle" font-size="22" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="338" y="176" width="212" height="96" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+  <text x="444" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#92400E">② 听证会 OHO</text>
+  <text x="444" y="232" text-anchor="middle" font-size="13" fill="#475569">可签 AWC 认罚</text>
+  <text x="444" y="254" text-anchor="middle" font-size="13" fill="#475569">(无错也接受处罚)</text>
+
+  <text x="566" y="232" text-anchor="middle" font-size="22" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="582" y="176" width="212" height="96" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="688" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#1E3A8A">③ 上诉至 NAC</text>
+  <text x="688" y="232" text-anchor="middle" font-size="13" fill="#475569">25 天内可提起上诉</text>
+  <text x="688" y="254" text-anchor="middle" font-size="13" fill="#475569">FINRA 内部复审</text>
+
+  <text x="810" y="232" text-anchor="middle" font-size="22" font-weight="900" fill="#94A3B8">→</text>
+
+  <rect x="826" y="176" width="166" height="96" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="909" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#5B21B6">④ SEC 复核</text>
+  <text x="909" y="232" text-anchor="middle" font-size="13" fill="#475569">30 天内上诉 SEC</text>
+  <text x="909" y="254" text-anchor="middle" font-size="13" fill="#475569">再不服上联邦法院</text>
+
+  <text x="1008" y="232" text-anchor="middle" font-size="22" font-weight="900" fill="#94A3B8">｜</text>
+
+  <rect x="1024" y="176" width="162" height="96" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="1105" y="206" text-anchor="middle" font-size="15" font-weight="800" fill="#991B1B">FINRA 处罚权</text>
+  <text x="1105" y="232" text-anchor="middle" font-size="13" fill="#334155">训诫/罚款/暂停/开除</text>
+  <text x="1105" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">❌ 不能判坐牢!</text>
+
+  <!-- Bottom Left: CE & Registration / Disqualification -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="312" width="556" height="300" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 312 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+  </g>
+  <text x="94" y="370" font-size="22" font-weight="800" fill="#1E3A8A">继续教育 CE &amp; 注册失格规则</text>
+  <text x="94" y="410" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">Regulatory Element</tspan>：FINRA 线上课，<tspan fill="#DC2626">每年 12/31 前完成</tspan></text>
+  <text x="94" y="446" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Firm Element</tspan>：券商每年自订培训（如新产品/合规重点）</text>
+  <text x="94" y="482" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">SIE 成绩有效期</tspan>：<tspan font-weight="900">4 年</tspan>（无需公司赞助即可先考！）</text>
+  <text x="94" y="518" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">离职停牌</tspan>：2 年内回行业免重考；MQP 续考可延至 5 年</text>
+  <text x="94" y="554" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">法定禁业 (Stat. Disq.)</tspan>：过去 10 年【任何重罪】或【金融轻罪】</text>
+  <text x="94" y="588" font-size="15" fill="#64748B">• 未注册人员绝不可做销售推荐、拿佣金或接任何客户订单</text>
+
+  <!-- Bottom Right: Supervision OSJ / WSP / 4530 -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="312" width="556" height="300" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M680 312 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#059669"/>
+  </g>
+  <text x="690" y="370" font-size="22" font-weight="800" fill="#065F46">监督架构：OSJ · WSP · Rule 4530</text>
+  <text x="690" y="410" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">OSJ（监督办公室）</tspan>：必须驻有主管 Principal，审批订单/广告</text>
+  <text x="690" y="446" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">WSP（书面监督程序）</tspan>：券商必须建立并执行的内控手册</text>
+  <text x="690" y="482" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">Rule 4530 上报</tspan>：书面客户投诉【季末后 15 天内】季报；</text>
+  <text x="708" y="514" font-size="16" fill="#475569">重大受罚/舞弊事件【30 天内】上报 FINRA</text>
+  <text x="690" y="550" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">仲裁赔付</tspan>：裁决书下来后必须在 <tspan fill="#DC2626">30 天内</tspan> 赔付到位</text>
+  <text x="690" y="586" font-size="15" fill="#64748B">• BCP（业务连续性计划）：开户时、变更时交付客户并挂官网</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：8210 拒答永久禁，上诉 25 天 NAC→30 天 SEC；CE 每年做、SIE 管 4 年！</text>
+</svg>

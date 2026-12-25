@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：账户类型全家桶 &amp; 适当性 2111</text>
+  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">题库第一大主题（Customer Accounts 39 题）：公司/合伙/信托/遗产/TOD · 开户必填 · KYC</text>
+
+  <!-- Top Left: Non-Individual Accounts -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="124" width="556" height="292" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 124 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+  </g>
+  <text x="94" y="182" font-size="22" font-weight="800" fill="#1E3A8A">非个人 &amp; 特殊账户开户必备文件</text>
+  <text x="94" y="220" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">公司 Corporate</tspan>：公司章程 + <tspan font-weight="800">董事会决议 Corporate Resolution</tspan></text>
+  <text x="94" y="256" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">合伙 Partnership</tspan>：合伙协议（明确谁有权下单交易）</text>
+  <text x="94" y="292" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">信托 Trust</tspan>：信托文件（明确受托人 Trustee 权限；不可混放）</text>
+  <text x="94" y="328" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706">遗产 Estate</tspan>：死亡证明 + 遗嘱任命书（Letters Testamentary）</text>
+  <text x="94" y="364" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669">TOD 身故转移</tspan>：仅用于【个人账户】指定受益人，绕开遗嘱认证</text>
+  <text x="94" y="396" font-size="14" fill="#64748B">注：JTWROS 联名账户本身就自动给生存者，不需要也不使用 TOD！</text>
+
+  <!-- Top Right: Account Opening Info & Fiduciary -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="124" width="556" height="292" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M680 124 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#059669"/>
+  </g>
+  <text x="690" y="182" font-size="22" font-weight="800" fill="#065F46">开户必填要素（CIP）&amp; 客户核对</text>
+  <text x="690" y="220" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">CIP 四项核心身份</tspan>：法定姓名、出生日期、物理地址、SSN/TIN</text>
+  <text x="690" y="256" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626">不能只填 P.O. Box（邮政信箱）</tspan>当开户法定住址！</text>
+  <text x="690" y="292" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E">签字要求</tspan>：开立现金账户只需【主管签字】（客户可不签）</text>
+  <text x="690" y="328" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">受托账户 Fiduciary</tspan>：必须以受益人利益为先，禁投机/亏本</text>
+  <text x="690" y="364" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED">客户拒绝提供财务信息</tspan>：仍可开户，但【不能主动推荐股票】</text>
+  <text x="690" y="396" font-size="14" fill="#64748B">信息寄回核对：开户后 30 天内发确认，之后每 36 个月更新一次</text>
+
+  <!-- Bottom: Rule 2111 Suitability 3 Prongs -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="436" width="1152" height="176" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+  </g>
+  <text x="94" y="474" font-size="22" font-weight="800" fill="#5B21B6">FINRA Rule 2111 适当性三大义务（Suitability）+ Rule 2090 KYC：</text>
+
+  <rect x="94" y="492" width="346" height="100" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="267" y="524" text-anchor="middle" font-size="18" font-weight="800" fill="#5B21B6">① 合理基础 Reasonable-Basis</text>
+  <text x="267" y="556" text-anchor="middle" font-size="14" fill="#334155">推产品前，自己得先搞懂产品风险</text>
+  <text x="267" y="578" text-anchor="middle" font-size="13" fill="#64748B">（至少适合“某一部分”投资者）</text>
+
+  <rect x="467" y="492" width="346" height="100" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="640" y="524" text-anchor="middle" font-size="18" font-weight="800" fill="#1E3A8A">② 客户特定 Customer-Specific</text>
+  <text x="640" y="556" text-anchor="middle" font-size="14" fill="#334155">必须匹配该客户的年龄/收入/税率/</text>
+  <text x="640" y="578" text-anchor="middle" font-size="13" fill="#64748B">风险承受能力与投资期限</text>
+
+  <rect x="840" y="492" width="346" height="100" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="1013" y="524" text-anchor="middle" font-size="18" font-weight="800" fill="#991B1B">③ 定量适当性 Quantitative</text>
+  <text x="1013" y="556" text-anchor="middle" font-size="14" fill="#334155">就算单笔合适，也不能过度频繁交易</text>
+  <text x="1013" y="578" text-anchor="middle" font-size="13" fill="#DC2626">（违反这一条 = Churning 刷佣金！）</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：公司看决议、遗产看死亡证、TOD 只给个人；2111 懂产品→配客户→别乱刷！</text>
+</svg>

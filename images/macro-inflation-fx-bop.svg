@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：通胀 · 美元强弱 · 国际收支</text>
+  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">CPI / PPI · 需求拉动 vs 成本推动 · 滞胀 · 强弱美元利好谁 · 贸易逆差与资本流入</text>
+
+  <!-- Top Left: Inflation -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="124" width="556" height="248" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M84 124 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#DC2626"/>
+  </g>
+  <text x="94" y="182" font-size="22" font-weight="800" fill="#991B1B">通胀指标与两大成因</text>
+  <text x="94" y="220" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">CPI（消费者物价）</tspan>：最常用通胀指标（老百姓买菜物价）</text>
+  <text x="94" y="254" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">PPI（生产者物价）</tspan>：工厂出厂价（常领先于 CPI 变化）</text>
+  <text x="94" y="288" font-size="16" fill="#334155">• <tspan font-weight="700">Demand-Pull 需求拉动</tspan>：钱太多、抢货涨价</text>
+  <text x="94" y="320" font-size="16" fill="#334155">• <tspan font-weight="700">Cost-Push 成本推动</tspan>：油价/工资暴涨推高价格</text>
+  <text x="94" y="352" font-size="15" font-weight="700" fill="#991B1B">• 滞胀 Stagflation = 高通胀 + 高失业 + 经济停滞</text>
+
+  <!-- Top Right: Strong vs Weak Dollar -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="124" width="556" height="248" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M680 124 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+  </g>
+  <text x="690" y="182" font-size="22" font-weight="800" fill="#1E3A8A">强美元 vs 弱美元（影响进出口）</text>
+  <text x="690" y="224" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">强美元（USD ↑ 升值）</tspan>：</text>
+  <text x="708" y="256" font-size="15" fill="#334155">✅ 利好<tspan font-weight="700">美国进口</tspan> / 出国旅游（外国货变便宜）</text>
+  <text x="708" y="282" font-size="15" fill="#DC2626">❌ 利空美国出口 / 压低美国人持有的外国股票收益</text>
+  <text x="690" y="318" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">弱美元（USD ↓ 贬值）</tspan>：</text>
+  <text x="708" y="350" font-size="15" fill="#059669">✅ 利好<tspan font-weight="700">美国出口</tspan> / 提升美国人持有的外国股票(ADR)收益</text>
+
+  <!-- Bottom: Balance of Payments & Keynes vs Supply-Side -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="392" width="1152" height="220" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="94" y="430" font-size="22" font-weight="800" fill="#1E3A5F">国际收支与财政学派速记：</text>
+
+  <rect x="94" y="450" width="536" height="140" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="116" y="484" font-size="19" font-weight="800" fill="#065F46">国际收支 Balance of Payments</text>
+  <text x="116" y="518" font-size="16" fill="#1E293B">• <tspan font-weight="800">经常账户 Current</tspan>：商品贸易(进出口) + 服务 + 利息</text>
+  <text x="116" y="548" font-size="16" fill="#1E293B">• <tspan font-weight="800">资本账户 Capital</tspan>：外资买美股/美债/建厂</text>
+  <text x="116" y="576" font-size="14" fill="#047857">美国长期贸易逆差（买得多），靠外资买美债(顺差)抵消</text>
+
+  <rect x="650" y="450" width="536" height="140" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+  <text x="672" y="484" font-size="19" font-weight="800" fill="#92400E">两大经济政策学派</text>
+  <text x="672" y="518" font-size="16" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">凯恩斯 Keynesian</tspan>：政府多花钱拉动需求（偏需求端）</text>
+  <text x="672" y="548" font-size="16" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">供应学派 Supply-Side</tspan>：大幅减税少监管（偏供给端）</text>
+  <text x="672" y="576" font-size="14" fill="#475569">附：Deflation(通缩) = 物价持续跌；Disinflation = 通胀增速放缓</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：强美元利进口、弱美元利出口和 ADR；通胀增速放缓叫 Disinflation！</text>
+</svg>
