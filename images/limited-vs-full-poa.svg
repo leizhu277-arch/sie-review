@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="tealTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8FD3C8"/>
+      <stop offset="100%" stop-color="#60B8C9"/>
+    </linearGradient>
+    <linearGradient id="coralTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8B185"/>
+      <stop offset="100%" stop-color="#EF8B76"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <!-- Header -->
+  <text x="640" y="68" text-anchor="middle" font-size="40" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：Limited POA vs Full POA</text>
+  <text x="640" y="106" text-anchor="middle" font-size="22" font-weight="500" fill="#64748B">授权别人管账户，到底给了哪把钥匙？</text>
+
+  <!-- Left Card: Limited POA -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#D5ECEA" stroke-width="2"/>
+    <path d="M86 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#tealTop)"/>
+  </g>
+  <text x="340" y="212" text-anchor="middle" font-size="30" font-weight="800" fill="#155E63">Limited POA（有限授权）</text>
+  <rect x="245" y="226" width="190" height="36" rx="18" fill="#E6F6F4"/>
+  <text x="340" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">只给「下单键」</text>
+
+  <!-- Left Illustration Panel -->
+  <rect x="96" y="278" width="488" height="122" rx="16" fill="#F1F9F8"/>
+  <!-- Phone trading app -->
+  <rect x="150" y="294" width="110" height="90" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+  <rect x="164" y="308" width="82" height="28" rx="6" fill="#10B981"/>
+  <text x="205" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">买入 / 卖出</text>
+  <circle cx="242" cy="304" r="13" fill="#059669"/>
+  <path d="M236 304 l4 4 l8 -9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="205" y="362" text-anchor="middle" font-size="13" font-weight="600" fill="#0F766E">允许下单</text>
+
+  <!-- Divider dot -->
+  <line x1="305" y1="339" x2="355" y2="339" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- Locked Vault -->
+  <rect x="390" y="298" width="116" height="82" rx="12" fill="#E2E8F0" stroke="#64748B" stroke-width="3"/>
+  <text x="448" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">提现 / 转出</text>
+  <!-- Padlock -->
+  <path d="M435 349 v-8 a13 13 0 0 1 26 0 v8" fill="none" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/>
+  <rect x="427" y="348" width="42" height="26" rx="6" fill="#DC2626"/>
+  <circle cx="448" cy="359" r="3.5" fill="#FFFFFF"/>
+  <rect x="446.5" y="360" width="3" height="7" fill="#FFFFFF"/>
+
+  <!-- Left Bullets -->
+  <text x="112" y="438" font-size="20" font-weight="600" fill="#1E293B">• 买卖交易：<tspan fill="#059669" font-weight="800">✅ 可以操作</tspan></text>
+  <text x="112" y="476" font-size="20" font-weight="600" fill="#1E293B">• 取钱 / 转资产：<tspan fill="#DC2626" font-weight="800">❌ 绝对不行</tspan></text>
+  <text x="112" y="514" font-size="19" font-weight="500" fill="#475569">• 常见场景：投顾代操作、家人帮忙盯盘下单</text>
+
+  <!-- Center VS badge -->
+  <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
+  <text x="640" y="344" text-anchor="middle" font-size="20" font-weight="800" fill="#1E3A5F">VS</text>
+
+  <!-- Right Card: Full POA -->
+  <g filter="url(#cardShadow)">
+    <rect x="664" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#F8D8CA" stroke-width="2"/>
+    <path d="M686 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#coralTop)"/>
+  </g>
+  <text x="940" y="212" text-anchor="middle" font-size="30" font-weight="800" fill="#9A3412">Full POA（完全授权）</text>
+  <rect x="815" y="226" width="250" height="36" rx="18" fill="#FFF0E9"/>
+  <text x="940" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#C2410C">下单键 + 提现密码</text>
+
+  <!-- Right Illustration Panel -->
+  <rect x="696" y="278" width="488" height="122" rx="16" fill="#FFF7F2"/>
+  <!-- Phone trading app -->
+  <rect x="750" y="294" width="110" height="90" rx="12" fill="#FFFFFF" stroke="#C2410C" stroke-width="3"/>
+  <rect x="764" y="308" width="82" height="28" rx="6" fill="#10B981"/>
+  <text x="805" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">买入 / 卖出</text>
+  <circle cx="842" cy="304" r="13" fill="#059669"/>
+  <path d="M836 304 l4 4 l8 -9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="805" y="362" text-anchor="middle" font-size="13" font-weight="600" fill="#C2410C">允许下单</text>
+
+  <!-- Plus icon -->
+  <text x="920" y="348" text-anchor="middle" font-size="34" font-weight="800" fill="#EA580C">+</text>
+
+  <!-- Unlocked Vault -->
+  <rect x="980" y="298" width="122" height="82" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <text x="1041" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">提现 / 转出</text>
+  <circle cx="1090" cy="304" r="13" fill="#D97706"/>
+  <path d="M1084 304 l4 4 l8 -9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden Key -->
+  <circle cx="1026" cy="356" r="10" fill="none" stroke="#B45309" stroke-width="4"/>
+  <line x1="1036" y1="356" x2="1064" y2="356" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1054" y1="356" x2="1054" y2="365" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1062" y1="356" x2="1062" y2="363" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Bullets -->
+  <text x="712" y="438" font-size="20" font-weight="600" fill="#1E293B">• 买卖交易：<tspan fill="#059669" font-weight="800">✅ 可以操作</tspan></text>
+  <text x="712" y="476" font-size="20" font-weight="600" fill="#1E293B">• 取钱 / 转资产：<tspan fill="#D97706" font-weight="800">✅ 可以（高信任）</tspan></text>
+  <text x="712" y="514" font-size="19" font-weight="500" fill="#475569">• 常见场景：极度信任的直系亲属全权打理</text>
+
+  <!-- Warning Strip -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#991B1B">⚠️ 必考铁律：普通 POA 在失能或去世时失效；Durable POA 失能仍有效，但人一去世全部 POA 自动作废！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：Limited 只动交易不动钱；人一走，权就丢！</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="blueTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="amberTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="68" text-anchor="middle" font-size="40" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：GO Bond vs Revenue Bond</text>
+  <text x="640" y="106" text-anchor="middle" font-size="22" font-weight="500" fill="#64748B">市政债（Muni）两大王牌：靠「收税」还钱，还是靠「项目赚钱」还钱？</text>
+
+  <!-- Left Card: GO Bond -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2"/>
+    <path d="M86 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#blueTop)"/>
+  </g>
+  <text x="340" y="212" text-anchor="middle" font-size="28" font-weight="800" fill="#1E3A8A">GO Bond（一般责任债）</text>
+  <rect x="215" y="226" width="250" height="36" rx="18" fill="#EFF6FF"/>
+  <text x="340" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#2563EB">政府信用 · 收税兜底</text>
+
+  <!-- Illustration: City Hall + Vote box -->
+  <rect x="96" y="278" width="488" height="118" rx="16" fill="#F0F7FF"/>
+  <!-- City hall -->
+  <polygon points="210,294 140,324 280,324" fill="#3B82F6"/>
+  <rect x="155" y="324" width="16" height="44" fill="#93C5FD"/>
+  <rect x="184" y="324" width="16" height="44" fill="#93C5FD"/>
+  <rect x="218" y="324" width="16" height="44" fill="#93C5FD"/>
+  <rect x="247" y="324" width="16" height="44" fill="#93C5FD"/>
+  <rect x="140" y="368" width="140" height="10" rx="3" fill="#1D4ED8"/>
+  <text x="210" y="391" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">州/市政府税收</text>
+
+  <!-- Vote card -->
+  <rect x="355" y="302" width="160" height="72" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+  <text x="435" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#1E3A8A">🗳️ 必须投票</text>
+  <text x="435" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">Voter Approval</text>
+
+  <!-- Left Bullets -->
+  <text x="108" y="432" font-size="20" font-weight="600" fill="#1E293B">• 靠啥还钱：<tspan fill="#2563EB" font-weight="800">税收（房产税 / 所得税）</tspan></text>
+  <text x="108" y="470" font-size="20" font-weight="600" fill="#1E293B">• 要选民投票：<tspan fill="#059669" font-weight="800">✅ 需要（动了纳税人的钱）</tspan></text>
+  <text x="108" y="508" font-size="20" font-weight="600" fill="#1E293B">• 典型项目：公立学校、公园、市政大楼</text>
+
+  <!-- VS -->
+  <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
+  <text x="640" y="344" text-anchor="middle" font-size="20" font-weight="800" fill="#1E3A5F">VS</text>
+
+  <!-- Right Card: Revenue Bond -->
+  <g filter="url(#cardShadow)">
+    <rect x="664" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#FFEDD5" stroke-width="2"/>
+    <path d="M686 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#amberTop)"/>
+  </g>
+  <text x="940" y="212" text-anchor="middle" font-size="28" font-weight="800" fill="#9A3412">Revenue Bond（收益债）</text>
+  <rect x="815" y="226" width="250" height="36" rx="18" fill="#FFF7ED"/>
+  <text x="940" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#EA580C">项目自负盈亏 · 收费还债</text>
+
+  <!-- Illustration: Bridge + Toll booth -->
+  <rect x="696" y="278" width="488" height="118" rx="16" fill="#FFF9F2"/>
+  <!-- Suspension Bridge -->
+  <path d="M738 358 Q818 286 898 358" fill="none" stroke="#F97316" stroke-width="6"/>
+  <line x1="730" y1="358" x2="906" y2="358" stroke="#C2410C" stroke-width="7" stroke-linecap="round"/>
+  <line x1="778" y1="322" x2="778" y2="358" stroke="#FB923C" stroke-width="3"/>
+  <line x1="818" y1="306" x2="818" y2="358" stroke="#FB923C" stroke-width="3"/>
+  <line x1="858" y1="322" x2="858" y2="358" stroke="#FB923C" stroke-width="3"/>
+  <text x="818" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#9A3412">大桥/机场/水电收费</text>
+
+  <!-- Feasibility Card -->
+  <rect x="952" y="302" width="180" height="72" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"/>
+  <text x="1042" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#9A3412">📋 看可行性报告</text>
+  <text x="1042" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">不需选民投票</text>
+
+  <!-- Right Bullets -->
+  <text x="708" y="432" font-size="20" font-weight="600" fill="#1E293B">• 靠啥还钱：<tspan fill="#EA580C" font-weight="800">特定项目收费（过路费/门票）</tspan></text>
+  <text x="708" y="470" font-size="20" font-weight="600" fill="#1E293B">• 要选民投票：<tspan fill="#DC2626" font-weight="800">❌ 不需要</tspan>（看债务限额豁免）</text>
+  <text x="708" y="508" font-size="20" font-weight="600" fill="#1E293B">• 典型项目：收费公路、机场、水厂、医院</text>
+
+  <!-- Common Rule Strip -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#065F46">共同优点：利息免联邦所得税！（若买自己所在州发行的市政债，通常州/地方税也免）· MSRB 制定规则但不执法</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：GO 靠收税要投票（更稳），Revenue 靠收费看盈利（风险略高）！</text>
+</svg>

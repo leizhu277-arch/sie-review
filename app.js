@@ -965,6 +965,34 @@
       summary: "ETF 持有隔离托管的一篮子真资产，不怕发行方倒闭；ETN 是银行打的无担保欠条，几乎 0 追踪误差但要扛银行违约风险。"
     },
     {
+      id: "fixed-vs-variable-annuity",
+      title: "Fixed vs Variable Annuity（固定 vs 变额年金）",
+      tag: "保险年金 · S2",
+      img: "images/fixed-vs-variable-annuity.svg",
+      summary: "固定年金不是证券、进总账、保险公司扛风险；变额年金是证券、进独立账户、客户自扛市场波动（费用高）。"
+    },
+    {
+      id: "go-vs-revenue-muni",
+      title: "GO Bond vs Revenue Bond（市政债对比）",
+      tag: "债券 · S2",
+      img: "images/go-vs-revenue-muni.svg",
+      summary: "GO 靠征税还钱且须选民投票；Revenue 靠项目收费还钱、无需选民投票。两者利息均免联邦所得税。"
+    },
+    {
+      id: "options-four-quadrants",
+      title: "期权四象限（Options 盈亏与方向）",
+      tag: "期权 · S2",
+      img: "images/options-four-quadrants.svg",
+      summary: "Call 上加、Put 下减；买方亏损最多为权利金，裸卖 Call 理论亏损无限（BEP 不分买卖）。"
+    },
+    {
+      id: "mutual-fund-abc",
+      title: "共同基金 A / B / C 类份额",
+      tag: "基金 · S2",
+      img: "images/mutual-fund-abc.svg",
+      summary: "A 类大额长持享断点折扣，B 类后端递减后转 A，C 类每年扣高额 12b-1 费适合短持。严禁 Breakpoint Sale。"
+    },
+    {
       id: "traditional-vs-roth-ira",
       title: "Traditional IRA vs Roth IRA（退休账户税务）",
       tag: "退休账户 · S3",
@@ -977,6 +1005,13 @@
       tag: "账户类型 · S3",
       img: "images/jtwros-vs-tic.jpg",
       summary: "WROS 必须均分且去世自动归活着的一方（不走遗嘱）；TIC 比例自由，去世归死者遗产/继承人。"
+    },
+    {
+      id: "limited-vs-full-poa",
+      title: "Limited POA vs Full POA（授权书对比）",
+      tag: "账户授权 · S3",
+      img: "images/limited-vs-full-poa.svg",
+      summary: "Limited 只能下单不能取钱；Full 既能下单也能取钱。Durable 失能有效，但人一去世全部 POA 自动作废。"
     }
   ];
 

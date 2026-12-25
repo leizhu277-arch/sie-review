@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A5F" flood-opacity="0.07"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：期权四象限（Options 必考）</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">记住两句：买方（Long）权利大亏损有限；卖方（Short）赚权利金扛风险！</text>
+
+  <!-- Column headers -->
+  <rect x="210" y="122" width="460" height="44" rx="12" fill="#E6F6F4"/>
+  <text x="440" y="151" text-anchor="middle" font-size="21" font-weight="800" fill="#0F766E">CALL（看涨期权 · 买权）</text>
+
+  <rect x="698" y="122" width="460" height="44" rx="12" fill="#FFF0E9"/>
+  <text x="928" y="151" text-anchor="middle" font-size="21" font-weight="800" fill="#C2410C">PUT（看跌期权 · 卖权）</text>
+
+  <!-- Row headers -->
+  <rect x="64" y="182" width="126" height="206" rx="14" fill="#EFF6FF"/>
+  <text x="127" y="274" text-anchor="middle" font-size="22" font-weight="800" fill="#1D4ED8">买方</text>
+  <text x="127" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#3B82F6">LONG</text>
+  <text x="127" y="330" text-anchor="middle" font-size="14" fill="#475569">花钱买权利</text>
+
+  <rect x="64" y="406" width="126" height="206" rx="14" fill="#FEF2F2"/>
+  <text x="127" y="498" text-anchor="middle" font-size="22" font-weight="800" fill="#B91C1C">卖方</text>
+  <text x="127" y="528" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">SHORT</text>
+  <text x="127" y="554" text-anchor="middle" font-size="14" fill="#475569">收钱担义务</text>
+
+  <!-- Quadrant 1: Long Call -->
+  <g filter="url(#cardShadow)">
+    <rect x="210" y="182" width="460" height="206" rx="18" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2.5"/>
+  </g>
+  <text x="238" y="220" font-size="24" font-weight="800" fill="#0F766E">Long Call（买看涨）</text>
+  <rect x="520" y="196" width="126" height="34" rx="17" fill="#DCFCE7"/>
+  <text x="583" y="220" text-anchor="middle" font-size="16" font-weight="800" fill="#15803D">📈 看涨</text>
+  <text x="238" y="264" font-size="18" font-weight="600" fill="#1E293B">• 最大收益：<tspan fill="#059669" font-weight="800">无限 Unlimited</tspan></text>
+  <text x="238" y="298" font-size="18" font-weight="600" fill="#1E293B">• 最大亏损：<tspan fill="#0F766E" font-weight="800">权利金 Premium</tspan></text>
+  <text x="238" y="332" font-size="18" font-weight="600" fill="#1E293B">• 盈亏平衡：<tspan fill="#1E3A5F" font-weight="800">Strike + Premium</tspan></text>
+  <text x="238" y="366" font-size="15" font-weight="500" fill="#64748B">大白话：花小钱押大涨，亏最多亏门票钱</text>
+
+  <!-- Quadrant 2: Long Put -->
+  <g filter="url(#cardShadow)">
+    <rect x="698" y="182" width="460" height="206" rx="18" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2.5"/>
+  </g>
+  <text x="726" y="220" font-size="24" font-weight="800" fill="#C2410C">Long Put（买看跌）</text>
+  <rect x="1008" y="196" width="126" height="34" rx="17" fill="#FEE2E2"/>
+  <text x="1071" y="220" text-anchor="middle" font-size="16" font-weight="800" fill="#B91C1C">📉 看跌</text>
+  <text x="726" y="264" font-size="18" font-weight="600" fill="#1E293B">• 最大收益：<tspan fill="#059669" font-weight="800">Strike − Premium</tspan></text>
+  <text x="726" y="298" font-size="18" font-weight="600" fill="#1E293B">• 最大亏损：<tspan fill="#C2410C" font-weight="800">权利金 Premium</tspan></text>
+  <text x="726" y="332" font-size="18" font-weight="600" fill="#1E293B">• 盈亏平衡：<tspan fill="#1E3A5F" font-weight="800">Strike − Premium</tspan></text>
+  <text x="726" y="366" font-size="15" font-weight="500" fill="#64748B">大白话：给股票买跌价保险，跌到0赚最多</text>
+
+  <!-- Quadrant 3: Short Call -->
+  <g filter="url(#cardShadow)">
+    <rect x="210" y="406" width="460" height="206" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+  </g>
+  <text x="238" y="444" font-size="24" font-weight="800" fill="#991B1B">Short Call（卖看涨）</text>
+  <rect x="520" y="420" width="126" height="34" rx="17" fill="#FEE2E2"/>
+  <text x="583" y="444" text-anchor="middle" font-size="16" font-weight="800" fill="#B91C1C">📉 看跌/盘整</text>
+  <text x="238" y="488" font-size="18" font-weight="600" fill="#1E293B">• 最大收益：<tspan fill="#059669" font-weight="800">权利金 Premium</tspan></text>
+  <text x="238" y="522" font-size="18" font-weight="600" fill="#1E293B">• 最大亏损：<tspan fill="#DC2626" font-weight="800">⚠️ 无限 Unlimited</tspan></text>
+  <text x="238" y="556" font-size="18" font-weight="600" fill="#1E293B">• 盈亏平衡：<tspan fill="#1E3A5F" font-weight="800">Strike + Premium</tspan></text>
+  <text x="238" y="590" font-size="15" font-weight="500" fill="#64748B">大白话：裸卖涨极度危险，股价飞天亏无底</text>
+
+  <!-- Quadrant 4: Short Put -->
+  <g filter="url(#cardShadow)">
+    <rect x="698" y="406" width="460" height="206" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+  </g>
+  <text x="726" y="444" font-size="24" font-weight="800" fill="#92400E">Short Put（卖看跌）</text>
+  <rect x="1008" y="420" width="126" height="34" rx="17" fill="#DCFCE7"/>
+  <text x="1071" y="444" text-anchor="middle" font-size="16" font-weight="800" fill="#15803D">📈 看涨/盘整</text>
+  <text x="726" y="488" font-size="18" font-weight="600" fill="#1E293B">• 最大收益：<tspan fill="#059669" font-weight="800">权利金 Premium</tspan></text>
+  <text x="726" y="522" font-size="18" font-weight="600" fill="#1E293B">• 最大亏损：<tspan fill="#D97706" font-weight="800">Strike − Premium</tspan></text>
+  <text x="726" y="556" font-size="18" font-weight="600" fill="#1E293B">• 盈亏平衡：<tspan fill="#1E3A5F" font-weight="800">Strike − Premium</tspan></text>
+  <text x="726" y="590" font-size="15" font-weight="500" fill="#64748B">大白话：收钱答应接盘，最惨跌到0全价买单</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：Call 上加、Put 下减；买方亏门票，裸卖 Call 亏上天！（BEP 不分买卖）</text>
+</svg>

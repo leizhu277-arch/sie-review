@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v3";
+const CACHE_NAME = "sie-review-pwa-v4";
 
 const PRECACHE_URLS = [
   "./",
@@ -12,6 +12,11 @@ const PRECACHE_URLS = [
   "./images/jtwros-vs-tic.jpg",
   "./images/etf-vs-etn.jpg",
   "./images/traditional-vs-roth-ira.jpg",
+  "./images/limited-vs-full-poa.svg",
+  "./images/fixed-vs-variable-annuity.svg",
+  "./images/go-vs-revenue-muni.svg",
+  "./images/options-four-quadrants.svg",
+  "./images/mutual-fund-abc.svg",
   "./data/meta.js",
   "./data/glossary.js",
   "./data/glossary_extra.js",
