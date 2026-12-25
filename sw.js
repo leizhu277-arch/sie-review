@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v6";
+const CACHE_NAME = "sie-review-pwa-v7";
 
 const PRECACHE_URLS = [
   "./",
@@ -66,10 +66,32 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Network-first for HTML/JS/CSS so deployed updates appear immediately when online
+  const isCodeOrPage = event.request.mode === "navigate" ||
+    /\.(html|js|css|json)(\?|$)/i.test(url.pathname);
+
+  if (isCodeOrPage) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Cache-first with background refresh for static images/icons
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) {
-        // Refresh cache in background for freshness when online
         fetch(event.request)
           .then((res) => {
             if (res && res.ok) {
@@ -81,7 +103,7 @@ self.addEventListener("fetch", (event) => {
         return cached;
       }
       return fetch(event.request).then((res) => {
-        if (res && res.ok && event.request.url.startsWith(self.location.origin)) {
+        if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
         }
