@@ -1398,8 +1398,11 @@
     let idx = Math.max(0, Math.min(startIndex, cardList.length - 1));
     let touchStartX = 0;
     let touchStartY = 0;
+    let lastTapTs = 0;
     let isRotated = false;
+    let isZoomed = false;
 
+    document.body.classList.add("modal-open");
     const el = document.createElement("div");
     el.id = "visualLightbox";
     el.className = "visual-lightbox";
@@ -1409,6 +1412,7 @@
       const isDone = state.masteredCards.includes(c.id);
       const hasMany = cardList.length > 1;
       el.classList.toggle("is-rotated", isRotated);
+      el.classList.toggle("is-zoomed", isZoomed);
       el.innerHTML = `
         <button type="button" class="visual-lightbox-close" aria-label="关闭大图">✕</button>
         <button type="button" class="visual-lightbox-rotate ${isRotated ? "active" : ""}" data-vlb-action="rotate" aria-label="横屏旋转图卡">${isRotated ? "↩ 竖看" : "🔄 横屏看"}</button>
@@ -1429,21 +1433,24 @@
               ${isDone ? "✅ 已掌握" : "☆ 标记已掌握"}
             </button>
             <button type="button" class="vlb-btn" data-vlb-action="rotate">${isRotated ? "↩ 还原竖屏" : "🔄 横屏旋转"}</button>
+            <button type="button" class="vlb-btn" data-vlb-action="zoom">${isZoomed ? "🔍 还原 1x" : "🔍 放大 2x"}</button>
             <button type="button" class="vlb-btn" data-vlb-action="copy">📋 复制摘要</button>
             <a class="vlb-btn" href="${esc(c.img)}" download>⬇ 下载图卡</a>
           </div>
-          <div class="visual-lightbox-hint">快捷键：← / → 切换 · R 旋转 · ESC 关闭 · 手机支持自然横屏与滑动</div>
+          <div class="visual-lightbox-hint">快捷键：← / → 切换 · R 旋转 · ESC 关闭 · 手机双击放大 / 左右滑动切换</div>
         </div>
       `;
     };
 
     const go = (delta) => {
       if (cardList.length <= 1) return;
+      isZoomed = false;
       idx = (idx + delta + cardList.length) % cardList.length;
       renderContent();
     };
 
     const close = () => {
+      document.body.classList.remove("modal-open");
       el.remove();
       document.removeEventListener("keydown", onKey);
       render(); // sync mastered badges in grid
@@ -1453,7 +1460,7 @@
       if (ev.key === "Escape") close();
       else if (ev.key === "ArrowLeft") go(-1);
       else if (ev.key === "ArrowRight") go(1);
-      else if (ev.key === "r" || ev.key === "R") { isRotated = !isRotated; renderContent(); }
+      else if (ev.key === "r" || ev.key === "R") { isRotated = !isRotated; isZoomed = false; renderContent(); }
     };
 
     el.addEventListener("click", (ev) => {
@@ -1465,6 +1472,10 @@
         const c = cardList[idx];
         if (actionBtn.dataset.vlbAction === "rotate") {
           isRotated = !isRotated;
+          isZoomed = false;
+          renderContent();
+        } else if (actionBtn.dataset.vlbAction === "zoom") {
+          isZoomed = !isZoomed;
           renderContent();
         } else if (actionBtn.dataset.vlbAction === "master") {
           const added = toggleMasteredCard(c.id);
@@ -1477,6 +1488,13 @@
       }
     });
 
+    el.addEventListener("dblclick", (ev) => {
+      if (ev.target.tagName === "IMG") {
+        isZoomed = !isZoomed;
+        renderContent();
+      }
+    });
+
     el.addEventListener("touchstart", (ev) => {
       touchStartX = ev.changedTouches[0]?.screenX || 0;
       touchStartY = ev.changedTouches[0]?.screenY || 0;
@@ -1484,6 +1502,19 @@
     el.addEventListener("touchend", (ev) => {
       const dx = (ev.changedTouches[0]?.screenX || 0) - touchStartX;
       const dy = (ev.changedTouches[0]?.screenY || 0) - touchStartY;
+      // Double-tap on image to toggle 2x zoom
+      if (ev.target.tagName === "IMG" && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+        const now = Date.now();
+        if (now - lastTapTs < 280) {
+          isZoomed = !isZoomed;
+          renderContent();
+          lastTapTs = 0;
+          return;
+        }
+        lastTapTs = now;
+        return;
+      }
+      if (isZoomed) return; // allow panning when zoomed
       if (isRotated && Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx)) {
         go(dy < 0 ? 1 : -1);
       } else if (Math.abs(dx) > 48 && Math.abs(dx) >= Math.abs(dy)) {
@@ -1953,6 +1984,21 @@
     }));
     $("#prevQBtn")?.addEventListener("click", () => { if (practiceIdx > 0) { practiceIdx--; revealZhTemp = false; render(); } });
     $("#nextQBtn")?.addEventListener("click", () => { if (practiceIdx < filteredList.length - 1) { practiceIdx++; revealZhTemp = false; render(); } });
+
+    // Mobile swipe navigation on question card & flashcard
+    const qCard = $(".question-card");
+    if (qCard && ($("#prevQBtn") || $("#nextQBtn"))) {
+      let sx = 0, sy = 0;
+      qCard.addEventListener("touchstart", (e) => { sx = e.changedTouches[0]?.screenX || 0; sy = e.changedTouches[0]?.screenY || 0; }, { passive: true });
+      qCard.addEventListener("touchend", (e) => {
+        const dx = (e.changedTouches[0]?.screenX || 0) - sx;
+        const dy = (e.changedTouches[0]?.screenY || 0) - sy;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && !$("#nextQBtn")?.disabled) $("#nextQBtn")?.click();
+          else if (dx > 0 && !$("#prevQBtn")?.disabled) $("#prevQBtn")?.click();
+        }
+      }, { passive: true });
+    }
     $$("[data-jump-idx]").forEach((btn) => btn.addEventListener("click", () => { practiceIdx = Number(btn.dataset.jumpIdx); revealZhTemp = false; render(); }));
 
     // Mock
@@ -2049,6 +2095,20 @@
     $$("[data-known]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleKnownWord(b.dataset.known); }));
     $("#flashCardBox")?.addEventListener("click", () => { flashFlipped = !flashFlipped; render(); });
     $("#flashPrevBtn")?.addEventListener("click", () => { if (flashIdx > 0) { flashIdx--; flashFlipped = false; render(); } });
+
+    const fBox = $("#flashCardBox");
+    if (fBox) {
+      let sx = 0, sy = 0;
+      fBox.addEventListener("touchstart", (e) => { sx = e.changedTouches[0]?.screenX || 0; sy = e.changedTouches[0]?.screenY || 0; }, { passive: true });
+      fBox.addEventListener("touchend", (e) => {
+        const dx = (e.changedTouches[0]?.screenX || 0) - sx;
+        const dy = (e.changedTouches[0]?.screenY || 0) - sy;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && !$("#flashNextBtn")?.disabled) $("#flashNextBtn")?.click();
+          else if (dx > 0 && !$("#flashPrevBtn")?.disabled) $("#flashPrevBtn")?.click();
+        }
+      }, { passive: true });
+    }
     $("#flashNextBtn")?.addEventListener("click", () => {
       const len = getFilteredGlossary().length;
       if (flashIdx < len - 1) { flashIdx++; flashFlipped = false; render(); }
