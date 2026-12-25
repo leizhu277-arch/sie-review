@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="skyTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="tealTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="68" text-anchor="middle" font-size="40" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：SIPC vs FDIC</text>
+  <text x="640" y="106" text-anchor="middle" font-size="22" font-weight="500" fill="#64748B">两大「兜底保险」：一个保券商倒闭，一个保银行倒闭！</text>
+
+  <!-- Left Card: SIPC -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+    <path d="M86 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#skyTop)"/>
+  </g>
+  <text x="340" y="212" text-anchor="middle" font-size="30" font-weight="800" fill="#0C4A6E">SIPC（证券投资者保护）</text>
+  <rect x="235" y="226" width="210" height="36" rx="18" fill="#E0F2FE"/>
+  <text x="340" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#0284C7">保「券商」倒闭</text>
+
+  <rect x="96" y="278" width="488" height="106" rx="16" fill="#F0F9FF"/>
+  <text x="340" y="324" text-anchor="middle" font-size="38" font-weight="900" fill="#0284C7">$500,000 总额</text>
+  <text x="340" y="362" text-anchor="middle" font-size="18" font-weight="700" fill="#0369A1">其中现金上限：$250,000</text>
+
+  <text x="108" y="424" font-size="20" font-weight="600" fill="#1E293B">• 保的对象：股票、债券、共同基金、现金</text>
+  <text x="108" y="462" font-size="20" font-weight="600" fill="#1E293B">• 按啥计算：<tspan fill="#0284C7" font-weight="800">Separate Capacity（不同账户类别）</tspan></text>
+  <text x="108" y="500" font-size="20" font-weight="600" fill="#1E293B">• 绝对不保：<tspan fill="#DC2626" font-weight="800">❌ 炒股亏损 / 市场下跌 / 期货</tspan></text>
+
+  <!-- VS -->
+  <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
+  <text x="640" y="344" text-anchor="middle" font-size="20" font-weight="800" fill="#1E3A5F">VS</text>
+
+  <!-- Right Card: FDIC -->
+  <g filter="url(#cardShadow)">
+    <rect x="664" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+    <path d="M686 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#tealTop)"/>
+  </g>
+  <text x="940" y="212" text-anchor="middle" font-size="30" font-weight="800" fill="#115E59">FDIC（联邦存款保险）</text>
+  <rect x="835" y="226" width="210" height="36" rx="18" fill="#CCFBF1"/>
+  <text x="940" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">保「银行」倒闭</text>
+
+  <rect x="696" y="278" width="488" height="106" rx="16" fill="#F0FDFA"/>
+  <text x="940" y="324" text-anchor="middle" font-size="38" font-weight="900" fill="#0D9488">$250,000 上限</text>
+  <text x="940" y="362" text-anchor="middle" font-size="18" font-weight="700" fill="#0F766E">每家银行 · 每个存户 · 每类账户</text>
+
+  <text x="708" y="424" font-size="20" font-weight="600" fill="#1E293B">• 保的对象：活期、储蓄、定存 CD</text>
+  <text x="708" y="462" font-size="20" font-weight="600" fill="#1E293B">• 后台撑腰：<tspan fill="#0F766E" font-weight="800">美国政府完全信用担保</tspan></text>
+  <text x="708" y="500" font-size="20" font-weight="600" fill="#1E293B">• 绝对不保：<tspan fill="#DC2626" font-weight="800">❌ 股票、基金、债券、保险箱</tspan></text>
+
+  <!-- Trap strip -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#991B1B">⚠️ 高频陷阱：SIPC 既不是政府机构，也不防股票跌到 0！股票亏损只能自己扛，它只管「券商倒闭丢资产」。</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：券商倒找 SIPC（50万含25万现），银行倒找 FDIC（25万）！</text>
+</svg>

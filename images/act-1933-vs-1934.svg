@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="indigoTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="emeraldTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="68" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：1933 法案 vs 1934 法案</text>
+  <text x="640" y="106" text-anchor="middle" font-size="22" font-weight="500" fill="#64748B">美国证券界最核心的两部宪法：一个管「发新股」，一个管「平时买卖」</text>
+
+  <!-- Left Card: 1933 Act -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="2"/>
+    <path d="M86 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#indigoTop)"/>
+  </g>
+  <text x="340" y="212" text-anchor="middle" font-size="28" font-weight="800" fill="#3730A3">1933 Securities Act</text>
+  <rect x="220" y="226" width="240" height="36" rx="18" fill="#EEF2FF"/>
+  <text x="340" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#4F46E5">Paper Act · 管纸面与发行</text>
+
+  <rect x="96" y="278" width="488" height="96" rx="16" fill="#F5F7FF"/>
+  <text x="340" y="318" text-anchor="middle" font-size="26" font-weight="800" fill="#3730A3">📄 一级市场 · 新股 IPO</text>
+  <text x="340" y="352" text-anchor="middle" font-size="16" font-weight="600" fill="#475569">公司第一次卖股票给公众，必须先把家底摊开讲清楚</text>
+
+  <text x="108" y="416" font-size="20" font-weight="600" fill="#1E293B">• 必须提交：<tspan fill="#4F46E5" font-weight="800">注册登记 + 招股书 Prospectus</tspan></text>
+  <text x="108" y="454" font-size="20" font-weight="600" fill="#1E293B">• 冷静期：<tspan fill="#1E3A5F" font-weight="700">20 天 Cooling-off（可发红鲱鱼）</tspan></text>
+  <text x="108" y="492" font-size="20" font-weight="600" fill="#1E293B">• 墓碑广告：<tspan fill="#475569" font-weight="700">Tombstone Ad（仅基础事实）</tspan></text>
+
+  <!-- VS -->
+  <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
+  <text x="640" y="344" text-anchor="middle" font-size="20" font-weight="800" fill="#1E3A5F">VS</text>
+
+  <!-- Right Card: 1934 Act -->
+  <g filter="url(#cardShadow)">
+    <rect x="664" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="2"/>
+    <path d="M686 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#emeraldTop)"/>
+  </g>
+  <text x="940" y="212" text-anchor="middle" font-size="28" font-weight="800" fill="#065F46">1934 Securities Exchange Act</text>
+  <rect x="815" y="226" width="250" height="36" rx="18" fill="#ECFDF5"/>
+  <text x="940" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#059669">People Act · 管人与交易</text>
+
+  <rect x="696" y="278" width="488" height="96" rx="16" fill="#F0FDF4"/>
+  <text x="940" y="318" text-anchor="middle" font-size="26" font-weight="800" fill="#065F46">👥 二级市场 · 交易所与监管</text>
+  <text x="940" y="352" text-anchor="middle" font-size="16" font-weight="600" fill="#475569">创立了 SEC，把交易所、券商和内幕交易全管起来</text>
+
+  <text x="708" y="416" font-size="20" font-weight="600" fill="#1E293B">• 诞生机构：<tspan fill="#059669" font-weight="800">SEC 正式成立</tspan></text>
+  <text x="708" y="454" font-size="20" font-weight="600" fill="#1E293B">• 核心打击：<tspan fill="#DC2626" font-weight="800">内幕交易、市场操纵、欺诈</tspan></text>
+  <text x="708" y="492" font-size="20" font-weight="600" fill="#1E293B">• 其他内容：<tspan fill="#475569" font-weight="700">上市公司定期财报、Fed Reg T</tspan></text>
+
+  <!-- Note Strip -->
+  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#FEF3C7" stroke="#FDE68A" stroke-width="2"/>
+  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#92400E">常考豁免证券（1933 年免注册）：美国国债、市政债、商业票据 (≤270天)、银行证券、固定年金等</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：33 年管「纸」（新股发行交招股书），34 年管「人」（建 SEC 抓内幕）！</text>
+</svg>

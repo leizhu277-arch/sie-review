@@ -1012,6 +1012,48 @@
       tag: "账户授权 · S3",
       img: "images/limited-vs-full-poa.svg",
       summary: "Limited 只能下单不能取钱；Full 既能下单也能取钱。Durable 失能有效，但人一去世全部 POA 自动作废。"
+    },
+    {
+      id: "cash-vs-margin-reg-t",
+      title: "现金账户 vs 保证金账户（Reg T）",
+      tag: "账户与杠杆 · S3",
+      img: "images/cash-vs-margin-reg-t.svg",
+      summary: "现金全款交易（T+1），Freeriding 冻结 90 天；保证金账户受美联储 Reg T 50% 首付约束，维持保证金最低 25%。"
+    },
+    {
+      id: "common-vs-preferred-stock",
+      title: "普通股 vs 优先股（权益与清算）",
+      tag: "股票 · S2",
+      img: "images/common-vs-preferred-stock.svg",
+      summary: "普通股有投票权但清算排最后；优先股通常无投票权但优先领固定股息（利率敏感度高）。"
+    },
+    {
+      id: "act-1933-vs-1934",
+      title: "1933 法案 vs 1934 法案",
+      tag: "监管法规 · S1/S4",
+      img: "images/act-1933-vs-1934.svg",
+      summary: "33 年 Paper Act 管一级市场新股发行与招股书；34 年 People Act 成立 SEC，管二级市场、内幕交易与 Reg T。"
+    },
+    {
+      id: "sipc-vs-fdic",
+      title: "SIPC vs FDIC（两大兜底保险）",
+      tag: "市场保护 · S1",
+      img: "images/sipc-vs-fdic.svg",
+      summary: "SIPC 保券商倒闭 $500k（含 $250k 现金），不保炒股亏损；FDIC 保银行存款 $250k。"
+    },
+    {
+      id: "ugma-utma-vs-529",
+      title: "UGMA/UTMA vs 529（教育与托管）",
+      tag: "家庭账户 · S3",
+      img: "images/ugma-utma-vs-529.svg",
+      summary: "UGMA/UTMA 不可撤销且不可改受益人，成年归娃；529 由家长掌握控制权、可改受益人且合格教育免税。"
+    },
+    {
+      id: "prohibited-activities",
+      title: "6 大高频违禁行为速辨",
+      tag: "合规红线 · S3",
+      img: "images/prohibited-activities.svg",
+      summary: "Churning 刷佣金、Front Running 抢跑、Freeriding 搭便车、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading 内幕。"
     }
   ];
 

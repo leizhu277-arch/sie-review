@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A5F" flood-opacity="0.07"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：6 大高频违禁行为（红线速辨）</text>
+  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">考场情景题最爱出！记住每个英文词背后的「坏心思」就能秒选</text>
+
+  <!-- Row 1 -->
+  <!-- Card 1: Churning -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="130" width="366" height="226" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+    <path d="M82 130 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#EF4444"/>
+  </g>
+  <text x="90" y="192" font-size="24" font-weight="800" fill="#991B1B">Churning（过度交易）</text>
+  <rect x="90" y="206" width="150" height="30" rx="15" fill="#FEF2F2"/>
+  <text x="165" y="227" text-anchor="middle" font-size="15" font-weight="700" fill="#DC2626">🔄 疯狂刷佣金</text>
+  <text x="90" y="272" font-size="17" font-weight="600" fill="#334155">不顾客户利益频繁买卖，</text>
+  <text x="90" y="298" font-size="17" font-weight="600" fill="#334155">只为了多赚交易手续费。</text>
+  <text x="90" y="334" font-size="14" font-weight="700" fill="#64748B">关键特征：高换手率 + 无合理理由</text>
+
+  <!-- Card 2: Front Running -->
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="130" width="366" height="226" rx="18" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+    <path d="M475 130 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#F97316"/>
+  </g>
+  <text x="483" y="192" font-size="24" font-weight="800" fill="#9A3412">Front Running（抢跑）</text>
+  <rect x="483" y="206" width="150" height="30" rx="15" fill="#FFF7ED"/>
+  <text x="558" y="227" text-anchor="middle" font-size="15" font-weight="700" fill="#EA580C">🏃 偷偷先插队</text>
+  <text x="483" y="272" font-size="17" font-weight="600" fill="#334155">知道客户马上要下大单，</text>
+  <text x="483" y="298" font-size="17" font-weight="600" fill="#334155">先帮自己账户下单坐轿子。</text>
+  <text x="483" y="334" font-size="14" font-weight="700" fill="#64748B">关键特征：提前抢在客户大单之前</text>
+
+  <!-- Card 3: Freeriding -->
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="130" width="366" height="226" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+    <path d="M868 130 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+  </g>
+  <text x="876" y="192" font-size="24" font-weight="800" fill="#92400E">Freeriding（搭便车）</text>
+  <rect x="876" y="206" width="150" height="30" rx="15" fill="#FFFBEB"/>
+  <text x="951" y="227" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">🪂 空手套白狼</text>
+  <text x="876" y="272" font-size="17" font-weight="600" fill="#334155">现金账户没交钱就买进，</text>
+  <text x="876" y="298" font-size="17" font-weight="600" fill="#334155">还没付款就先卖掉套差价。</text>
+  <text x="876" y="334" font-size="14" font-weight="700" fill="#64748B">处罚铁律：账户冻结 90 天！</text>
+
+  <!-- Row 2 -->
+  <!-- Card 4: Selling Away -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="382" width="366" height="226" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+    <path d="M82 382 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#7C3AED"/>
+  </g>
+  <text x="90" y="444" font-size="24" font-weight="800" fill="#5B21B6">Selling Away（卖飞单）</text>
+  <rect x="90" y="458" width="160" height="30" rx="15" fill="#F5F3FF"/>
+  <text x="170" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#7C3AED">🤫 私下接私活</text>
+  <text x="90" y="524" font-size="17" font-weight="600" fill="#334155">未经所属券商书面批准，</text>
+  <text x="90" y="550" font-size="17" font-weight="600" fill="#334155">私下卖公司账外的证券产品。</text>
+  <text x="90" y="586" font-size="14" font-weight="700" fill="#64748B">对比：OBA(非证券)只需提前书面通知</text>
+
+  <!-- Card 5: Breakpoint Sale -->
+  <g filter="url(#cardShadow)">
+    <rect x="457" y="382" width="366" height="226" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+    <path d="M475 382 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+  </g>
+  <text x="483" y="444" font-size="23" font-weight="800" fill="#1E3A8A">Breakpoint Sale（卡折扣）</text>
+  <rect x="483" y="458" width="160" height="30" rx="15" fill="#EFF6FF"/>
+  <text x="563" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2563EB">💸 坑客户高佣</text>
+  <text x="483" y="524" font-size="17" font-weight="600" fill="#334155">故意把基金购买额卡在</text>
+  <text x="483" y="550" font-size="17" font-weight="600" fill="#334155">断点折扣线下方多赚手续费。</text>
+  <text x="483" y="586" font-size="14" font-weight="700" fill="#64748B">常见陷阱：买 $49,500 而不告知 $50K 折</text>
+
+  <!-- Card 6: Insider Trading -->
+  <g filter="url(#cardShadow)">
+    <rect x="850" y="382" width="366" height="226" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+    <path d="M868 382 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#0F766E"/>
+  </g>
+  <text x="876" y="444" font-size="24" font-weight="800" fill="#115E59">Insider Trading（内幕）</text>
+  <rect x="876" y="458" width="160" height="30" rx="15" fill="#F0FDFA"/>
+  <text x="956" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#0F766E">🕵️ 听密报交易</text>
+  <text x="876" y="524" font-size="17" font-weight="600" fill="#334155">利用重大非公开信息交易，</text>
+  <text x="876" y="550" font-size="17" font-weight="600" fill="#334155">Tipper(泄密)与 Tippee(听者)同罪！</text>
+  <text x="876" y="586" font-size="14" font-weight="700" fill="#64748B">关键：MNPI (Material Nonpublic Info)</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：反洗钱 SAR（≥$5,000）严禁告诉客户！CTR（&gt;$10,000）报现金大额！</text>
+</svg>
