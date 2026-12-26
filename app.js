@@ -1554,6 +1554,14 @@
       summary: "货币归美联储（OMO 买放卖收、贴现率、准备金率、Reg T）；财政归国会和总统（税收与支出）。"
     },
     {
+      id: "four-interest-rates",
+      section: "S1",
+      title: "利率 4 兄弟（Discount / Fed Funds / Prime / Call）",
+      tag: "利率基准 · S1",
+      img: "images/four-interest-rates.svg",
+      summary: "贴现率是唯一由 FRB 直接设定的利率；联邦基金利率银行间隔夜拆借、波动最剧烈；Call 管 Margin 融资。"
+    },
+    {
       id: "economic-cycle-indicators",
       section: "S1",
       title: "经济周期与三大宏观指标",
