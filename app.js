@@ -1715,6 +1715,14 @@
       summary: "Secured → Debenture → Subordinated → 优先股 → 普通股；投资级分界线 BBB / Baa。"
     },
     {
+      id: "bond-ratings-ig-vs-junk",
+      section: "S2",
+      title: "债券信用评级与「垃圾债及格线」",
+      tag: "债券评级 · S2",
+      img: "images/bond-ratings-ig-vs-junk.svg",
+      summary: "S&P 全大写、Moody's 一大两小；3 字母 BBB/Baa 守投资级底线，掉成 2 字母 BB/Ba 及以下变垃圾债。"
+    },
+    {
       id: "common-vs-preferred-stock",
       section: "S2",
       title: "普通股 vs 优先股（权益与清算）",

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="igGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="junkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="60" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 生动图解：债券信用评级与「垃圾债及格线」</text>
+  <text x="640" y="94" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">认清两家打分制：S&amp;P 全大写，Moody's 一大两小；3 个字母守及格，掉成 2 个字母变垃圾！</text>
+
+  <!-- Main Rating Ladder Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="118" width="772" height="494" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+
+  <!-- Table headers -->
+  <rect x="92" y="140" width="230" height="42" rx="10" fill="#1E3A5F"/>
+  <text x="207" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">S&amp;P 标普（全大写）</text>
+
+  <rect x="336" y="140" width="236" height="42" rx="10" fill="#1E3A5F"/>
+  <text x="454" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">Moody's 穆迪（首大写）</text>
+
+  <rect x="586" y="140" width="222" height="42" rx="10" fill="#1E3A5F"/>
+  <text x="697" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">大白话解读</text>
+
+  <!-- Investment Grade Rows -->
+  <rect x="92" y="196" width="716" height="46" rx="10" fill="#ECFDF5"/>
+  <text x="207" y="226" text-anchor="middle" font-size="22" font-weight="900" fill="#065F46">AAA</text>
+  <text x="454" y="226" text-anchor="middle" font-size="22" font-weight="900" fill="#065F46">Aaa</text>
+  <text x="697" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">👑 最稳优等生（预再融资债）</text>
+
+  <rect x="92" y="250" width="716" height="46" rx="10" fill="#F0FDFA"/>
+  <text x="207" y="280" text-anchor="middle" font-size="21" font-weight="800" fill="#0F766E">AA / A</text>
+  <text x="454" y="280" text-anchor="middle" font-size="21" font-weight="800" fill="#0F766E">Aa / A</text>
+  <text x="697" y="279" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">✅ 优良级（违约风险低）</text>
+
+  <rect x="92" y="304" width="716" height="52" rx="10" fill="#DCFCE7" stroke="#10B981" stroke-width="2.5"/>
+  <text x="207" y="338" text-anchor="middle" font-size="24" font-weight="900" fill="#065F46">BBB</text>
+  <text x="454" y="338" text-anchor="middle" font-size="24" font-weight="900" fill="#065F46">Baa</text>
+  <text x="697" y="337" text-anchor="middle" font-size="16" font-weight="800" fill="#065F46">🎯 投资级底线（3 个字母！）</text>
+
+  <!-- BRIGHT CUTOFF LINE -->
+  <line x1="80" y1="376" x2="820" y2="376" stroke="#DC2626" stroke-width="4" stroke-dasharray="10,7"/>
+  <rect x="242" y="359" width="420" height="32" rx="16" fill="#DC2626"/>
+  <text x="452" y="381" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">══ 投资级 vs 垃圾债 生死及格线 ══</text>
+
+  <!-- Junk Bond Rows -->
+  <rect x="92" y="400" width="716" height="52" rx="10" fill="#FEF2F2" stroke="#F87171" stroke-width="2.5"/>
+  <text x="207" y="434" text-anchor="middle" font-size="24" font-weight="900" fill="#B91C1C">BB</text>
+  <text x="454" y="434" text-anchor="middle" font-size="24" font-weight="900" fill="#B91C1C">Ba</text>
+  <text x="697" y="433" text-anchor="middle" font-size="16" font-weight="800" fill="#B91C1C">⚠️ 垃圾债起点（掉成 2 字母！）</text>
+
+  <rect x="92" y="460" width="716" height="46" rx="10" fill="#FFF7ED"/>
+  <text x="207" y="490" text-anchor="middle" font-size="20" font-weight="800" fill="#C2410C">B / CCC / CC / C</text>
+  <text x="454" y="490" text-anchor="middle" font-size="20" font-weight="800" fill="#C2410C">B / Caa / Ca / C</text>
+  <text x="697" y="489" text-anchor="middle" font-size="15" font-weight="700" fill="#9A3412">🔥 高收益 / 高风险投机级</text>
+
+  <rect x="92" y="514" width="716" height="46" rx="10" fill="#FEE2E2"/>
+  <text x="207" y="544" text-anchor="middle" font-size="21" font-weight="900" fill="#991B1B">D (Default)</text>
+  <text x="454" y="544" text-anchor="middle" font-size="21" font-weight="900" fill="#991B1B">（最低 C）</text>
+  <text x="697" y="543" text-anchor="middle" font-size="16" font-weight="800" fill="#991B1B">💥 已经违约 / 赖账</text>
+
+  <!-- Subtle footer inside ladder card -->
+  <text x="450" y="592" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">注：S&amp;P 用 +/- 细调（如 BBB- 仍是投资级，BB+ 已是垃圾债）；Moody's 用 1/2/3 细调（Baa3 及格，Ba1 垃圾）。</text>
+
+  <!-- Right Column: 3 Vivid Memory Cards -->
+  <g filter="url(#cardShadow)">
+    <rect x="856" y="118" width="360" height="156" rx="18" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+    <rect x="856" y="118" width="12" height="156" rx="6" fill="url(#igGrad)"/>
+  </g>
+  <text x="886" y="156" font-size="20" font-weight="800" fill="#065F46">🛡️ 为什么机构盯死及格线？</text>
+  <text x="886" y="190" font-size="15" fill="#334155">很多养老金、保险公司规矩写死了：</text>
+  <text x="886" y="216" font-size="15" font-weight="700" fill="#047857">只能买投资级（BBB/Baa 及以上）！</text>
+  <text x="886" y="246" font-size="14" fill="#64748B">跌破及格线 = 被迫抛售（堕落天使 Fallen Angel）</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="856" y="290" width="360" height="156" rx="18" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2.5"/>
+    <rect x="856" y="290" width="12" height="156" rx="6" fill="url(#junkGrad)"/>
+  </g>
+  <text x="886" y="328" font-size="20" font-weight="800" fill="#991B1B">💰 垃圾债为什么也有人买？</text>
+  <text x="886" y="362" font-size="15" fill="#334155">它有个好听的别名：<tspan font-weight="800" fill="#DC2626">High-Yield Bond</tspan></text>
+  <text x="886" y="388" font-size="15" fill="#334155">违约风险高 → 只能靠<tspan font-weight="700" fill="#DC2626">高利息</tspan>吸引买家</text>
+  <text x="886" y="418" font-size="14" fill="#64748B">本质：风险越低利息越薄，风险越高利息越厚</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="856" y="462" width="360" height="150" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2.5"/>
+  </g>
+  <text x="886" y="500" font-size="20" font-weight="800" fill="#1E3A8A">⚡ 考场 3 秒秒辨法</text>
+  <text x="886" y="534" font-size="16" font-weight="700" fill="#1E293B">① 全大写 (BBB / BB) → <tspan fill="#2563EB">S&amp;P</tspan></text>
+  <text x="886" y="564" font-size="16" font-weight="700" fill="#1E293B">② 一大两小 (Baa / Ba) → <tspan fill="#2563EB">Moody's</tspan></text>
+  <text x="886" y="594" font-size="16" font-weight="700" fill="#059669">③ 数个数：3 字母及格，2 字母垃圾！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：三 B（BBB / Baa）守及格，两 B（BB / Ba）变垃圾！</text>
+</svg>
