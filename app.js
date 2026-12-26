@@ -1699,6 +1699,14 @@
       summary: "正常/平坦/倒挂曲线；投资级 BBB/Baa；久期与应计利息；GNMA 政府直接保，MBS 月付全应税。"
     },
     {
+      id: "yield-curve-inverted-vivid",
+      section: "S2",
+      title: "为什么「收益率曲线倒挂」预示衰退？",
+      tag: "宏观/债券 · S2",
+      img: "images/yield-curve-inverted-vivid.svg",
+      summary: "加息推高短端 + 市场预期未来降息疯抢长债压低长端 = 短>长倒挂，历史上常预示经济放缓或衰退。"
+    },
+    {
       id: "corporate-debt-seniority",
       section: "S2",
       title: "公司债类型与破产清偿顺位",

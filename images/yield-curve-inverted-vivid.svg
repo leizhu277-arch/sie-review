@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 生动图解：为什么「收益率曲线倒挂」预示衰退？</text>
+  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">核心逻辑：借钱时间越长本来利息越高；一旦「短期比长期还高」，说明市场在赌未来要降息救经济！</text>
+
+  <!-- Left Large Chart: Normal vs Inverted -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="124" width="676" height="404" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <text x="402" y="164" text-anchor="middle" font-size="22" font-weight="800" fill="#1E3A5F">美国国债收益率曲线对比（纵轴：利率 % / 横轴：期限）</text>
+
+  <!-- Gridlines -->
+  <line x1="146" y1="204" x2="690" y2="204" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <line x1="146" y1="284" x2="690" y2="284" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <line x1="146" y1="364" x2="690" y2="364" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <line x1="146" y1="444" x2="690" y2="444" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+  <!-- Axes -->
+  <line x1="146" y1="190" x2="146" y2="454" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="146" y1="454" x2="700" y2="454" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="128" y="210" text-anchor="end" font-size="14" font-weight="700" fill="#64748B">5%</text>
+  <text x="128" y="290" text-anchor="end" font-size="14" font-weight="700" fill="#64748B">4%</text>
+  <text x="128" y="370" text-anchor="end" font-size="14" font-weight="700" fill="#64748B">3%</text>
+  <text x="128" y="450" text-anchor="end" font-size="14" font-weight="700" fill="#64748B">2%</text>
+
+  <!-- X-axis labels -->
+  <text x="190" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">3个月</text>
+  <text x="320" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">2年</text>
+  <text x="480" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">10年</text>
+  <text x="645" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">30年</text>
+
+  <!-- Flat line (subtle dashed amber) -->
+  <line x1="190" y1="312" x2="645" y2="306" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="9,6" opacity="0.75"/>
+  <text x="676" y="311" font-size="12" font-weight="700" fill="#D97706">平坦</text>
+
+  <!-- Normal curve (Green, upward sloping) -->
+  <path d="M190,418 C270,368 380,296 645,236" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="190" cy="418" r="8" fill="#059669"/>
+  <circle cx="645" cy="236" r="8" fill="#059669"/>
+  <rect x="490" y="196" width="176" height="30" rx="15" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="578" y="216" text-anchor="middle" font-size="14" font-weight="800" fill="#065F46">✅ 正常 Normal（长 &gt; 短）</text>
+  <text x="205" y="440" font-size="13" font-weight="700" fill="#059669">短期低</text>
+
+  <!-- Inverted curve (Red, downward sloping) -->
+  <path d="M190,214 C275,260 390,342 645,392" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="190" cy="214" r="9" fill="#B91C1C"/>
+  <circle cx="645" cy="392" r="9" fill="#B91C1C"/>
+  <rect x="198" y="182" width="194" height="30" rx="15" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="295" y="202" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">🚨 倒挂 Inverted（短 &gt; 长）</text>
+  <text x="520" y="424" font-size="13" font-weight="700" fill="#DC2626">大家疯抢长债 → 压低长期利率</text>
+
+  <!-- Right Column: 4-Step Story of Why It Inverts -->
+  <g filter="url(#cardShadow)">
+    <rect x="760" y="124" width="456" height="404" rx="22" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M782 124 h412 a22 22 0 0 1 22 22 v10 h-456 v-10 a22 22 0 0 1 22 -22 z" fill="#DC2626"/>
+  </g>
+  <text x="988" y="184" text-anchor="middle" font-size="22" font-weight="800" fill="#991B1B">倒挂是怎么一步步发生的？</text>
+
+  <rect x="790" y="204" width="396" height="62" rx="12" fill="#FEF2F2"/>
+  <text x="812" y="232" font-size="16" font-weight="800" fill="#991B1B">① 美联储激进加息（抗通胀）</text>
+  <text x="812" y="254" font-size="14" fill="#475569">短期利率（3 个月 / 2 年）被直接顶得很高</text>
+
+  <text x="988" y="284" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">↓</text>
+
+  <rect x="790" y="292" width="396" height="62" rx="12" fill="#FFFBEB"/>
+  <text x="812" y="320" font-size="16" font-weight="800" fill="#92400E">② 市场担心：经济要被加凉了</text>
+  <text x="812" y="342" font-size="14" fill="#475569">预期未来美联储不得不【降息救经济】</text>
+
+  <text x="988" y="372" text-anchor="middle" font-size="18" font-weight="900" fill="#D97706">↓</text>
+
+  <rect x="790" y="380" width="396" height="62" rx="12" fill="#EFF6FF"/>
+  <text x="812" y="408" font-size="16" font-weight="800" fill="#1E3A8A">③ 投资者疯抢 10/30 年期长债锁高息</text>
+  <text x="812" y="430" font-size="14" fill="#475569">买的人多 → 长债价格↑ → 长期收益率↓</text>
+
+  <text x="988" y="460" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">↓</text>
+
+  <rect x="790" y="468" width="396" height="44" rx="12" fill="#1E3A5F"/>
+  <text x="988" y="497" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">④ 短期 &gt; 长期 = 倒挂 → 历史上常预示衰退</text>
+
+  <!-- Analogy Strip -->
+  <rect x="64" y="548" width="1152" height="64" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="640" y="576" text-anchor="middle" font-size="18" font-weight="800" fill="#1E40AF">生活大白话：平时银行 5 年定存利息一定比活期高（正常）；如果哪天 5 年定存利息反而比活期低（倒挂），</text>
+  <text x="640" y="601" text-anchor="middle" font-size="17" font-weight="700" fill="#1D4ED8">说明大家都在抢着锁定现在的长期高息，觉得过两年经济差、利息会大降！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：右上正常（长&gt;短），水平平坦（拐点），右下倒挂（短&gt;长，预警衰退）！</text>
+</svg>
