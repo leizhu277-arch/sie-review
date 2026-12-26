@@ -133,8 +133,43 @@
 
   // Precompute accurate word-boundary term -> matching question IDs index
   const GLOSSARY_COUNTS = new Map();
+  const GLOSSARY_LAYERED = new Map(); // { stem, opt, expOnly, total, optOnlyWrong }
   const GLOSSARY_MATCHES = new Map();
   const GLOSSARY_MATCHERS = new Map();
+
+  // Explicit disambiguation rules for multi-sense terms (avoid false positives like Private Placement -> AML Placement!)
+  const GLOSSARY_EXACT_RULES = {
+    "Placement / Layering / Integration": {
+      rx: [/money laundering/i, /\bplacement\b.*\blayering\b|\blayering\b.*\bintegration\b|\bintegration\b.*\bplacement\b/i, /\bthree stages\b/i]
+    },
+    "Principal (capacity)": {
+      rx: [/\bas (?:a )?principal\b|\bprincipal capacity\b|\bacts as principal\b|\bmarkup\b|\bmarkdown\b/i]
+    },
+    "Margin / Leverage": {
+      rx: [/\bmargin\b|\bleverag(?:e|ed|ing)\b/i]
+    },
+    "Cash Settlement (T+0)": {
+      rx: [/\bcash settlement\b|\bsame[- ]day settlement\b|\bT\+0\b/i]
+    },
+    "Indication of Interest (IOI)": {
+      rx: [/\bindications? of interest\b|\bIOIs?\b/i]
+    },
+    "Greenshoe Option": {
+      rx: [/\bgreenshoe\b|\bover[- ]allotment\b/i]
+    },
+    "WORM Format": {
+      rx: [/\bWORM\b|\bwrite[- ]once,? read[- ]many\b/i]
+    },
+    "Buy-In": {
+      rx: [/\bbuy[- ]?ins?\b/i]
+    },
+    "Qualified Institutional Buyer (QIB)": {
+      rx: [/\bqualified institutional buyers?\b|\bQIBs?\b/i]
+    },
+    "Load / No-Load": {
+      rx: [/\bno[- ]load\b|\bfront[- ]end load\b|\bback[- ]end load\b/i]
+    }
+  };
 
   const KEEP_ALT_PAREN = /^(smurfing|nominal yield|offer|repurchase agreement|exchange-traded fund|exercise price|flow-through|sell-out)$/i;
   const SKIP_ACRONYM_PAREN = /^(IRS|FINRA|SEC|MSRB|CBOE|OCC|NYSE|FED|US|U\.S\.)$/;
@@ -208,25 +243,44 @@
 
   function rebuildGlossaryIndex() {
     GLOSSARY_COUNTS.clear();
+    GLOSSARY_LAYERED.clear();
     GLOSSARY_MATCHES.clear();
-    const corpus = ALL_QUESTIONS.map((q) => ({
-      id: q.id,
-      text: [q.qEn, q.expEn, ...(q.options || []).map((o) => o.en)].join(" ")
-    }));
+    const corpus = ALL_QUESTIONS.map((q) => {
+      const stem = q.qEn || "";
+      const opt = (q.options || []).map((o) => o.en || "").join(" ");
+      const ansOpt = ((q.options || []).find((o) => o.key === q.answer) || {}).en || "";
+      const wrongOpt = (q.options || []).filter((o) => o.key !== q.answer).map((o) => o.en || "").join(" ");
+      const exp = q.expEn || "";
+      return { id: q.id, stem, opt, ansOpt, wrongOpt, exp };
+    });
     GLOSSARY.forEach((w) => {
       let matchers = GLOSSARY_MATCHERS.get(w.term);
       if (!matchers) {
         matchers = buildTermMatchers(w.term);
         GLOSSARY_MATCHERS.set(w.term, matchers);
       }
+      const override = GLOSSARY_EXACT_RULES[w.term];
+      const activeRx = override ? override.rx : matchers;
       const ids = [];
-      if (matchers.length) {
+      let stemHits = 0, optHits = 0, expOnlyHits = 0, wrongOnlyHits = 0;
+      if (activeRx.length) {
         for (const c of corpus) {
-          if (matchers.some((rx) => rx.test(c.text))) ids.push(c.id);
+          const inStem = activeRx.some((rx) => rx.test(c.stem));
+          const inOpt = activeRx.some((rx) => rx.test(c.opt));
+          const inAns = activeRx.some((rx) => rx.test(c.ansOpt));
+          const inExp = activeRx.some((rx) => rx.test(c.exp));
+          if (inStem || inOpt || inExp) {
+            ids.push(c.id);
+            if (inStem) stemHits++;
+            if (inOpt) optHits++;
+            if (!inStem && !inOpt && inExp) expOnlyHits++;
+            if (!inStem && inOpt && !inAns && !inExp) wrongOnlyHits++;
+          }
         }
       }
       GLOSSARY_MATCHES.set(w.term, ids);
       GLOSSARY_COUNTS.set(w.term, ids.length);
+      GLOSSARY_LAYERED.set(w.term, { stem: stemHits, opt: optHits, expOnly: expOnlyHits, wrongOnly: wrongOnlyHits, total: ids.length });
     });
   }
   rebuildGlossaryIndex();
@@ -3219,12 +3273,21 @@
   }
 
   // Event Binding
+  // Explicit acronyms & real comparison pairs (no naive slash-list false positives!)
+  const EXPLICIT_ACRONYM_EXTRA = /\b(STRIPS|JTWROS|Form U4|Form U5|Form BD|Form CRS|Form ADV|REIT|DPP|CDSC|BDC|QIB|ROA|LOI|RMD|FINRA|SEC|SIPC|FDIC|MSRB|OCC|DTCC|SRO|NYSE|GNMA|FNMA|FHLMC|MBS|ABLE|LGIP|AML|CIP|MNPI|FinCEN|Reg BI|Reg T|CD|ETF|ETN|ADR|IPO|NAV|POP|YTM|YTC|YTW|CY|EPS|DRD|MLP|FOK|IOC|AON|GTC|DNR|NH|NBBO|MWCB|LULD|WI|GFV|PDT|SMA|IRA|HSA|UGMA|UTMA|TOD|TIC|POA|OBA|PST|AWC|OSJ|BCP|CTR|SAR|OFAC|SDN|WORM|IOI|PPM|DMM|OMO|CPI|PPI|GDP|GNP|BA|CD|ETC|APR|AIR)\b/i;
+
   function isAcronymTerm(term) {
-    return /\([A-Z0-9][A-Z0-9+/&-]{1,7}\)/.test(term) || /\b[A-Z]{2,5}\b/.test(term.replace(/\([^)]*\)/g, ""));
+    return /\([A-Z0-9][A-Z0-9+/&-]{1,7}\)/.test(term) || EXPLICIT_ACRONYM_EXTRA.test(term);
   }
 
   function isPairTerm(term) {
-    return term.replace(/\([^)]*\)/g, "").includes("/");
+    const clean = term.replace(/\([^)]*\)/g, "").trim();
+    if (!clean.includes("/")) return false;
+    const parts = clean.split("/").map((s) => s.trim()).filter(Boolean);
+    // Real contrast pairs have 2 parts (excluding lists like A/I/O, Leading/Coincident/Lagging, D/E/R/P, P/L/I, TRACE/EMMA/EDGAR)
+    if (parts.length !== 2) return false;
+    if (/^(Exempt \/ Exemption|Form U4 \/ Form U5|W-8BEN \/ W-9|T-Bill \/ T-Note|403\(b\) \/ 457\(b\)|SEP-IRA \/ SIMPLE IRA|FOK \/ IOC|GO \/ Revenue)$/i.test(clean)) return true;
+    return true;
   }
 
   function getWrongHitCount(term) {
@@ -3243,6 +3306,11 @@
   }
 
   function rateWordSrs(term, level, advance = false) {
+    // Capture successor term BEFORE mutating state so filtering out the rated card NEVER skips the next card!
+    const prevList = advance ? getFlashcardList() : [];
+    const prevPos = advance ? prevList.findIndex((x) => x.term === term) : -1;
+    const successorTerm = (advance && prevPos >= 0 && prevPos < prevList.length - 1) ? prevList[prevPos + 1].term : null;
+
     const now = Date.now();
     const DAY = 24 * 60 * 60 * 1000;
     const prev = state.wordProgress[term] || { level: 0, reviews: 0 };
@@ -3258,11 +3326,18 @@
     else if (level < 2 && ki >= 0) state.knownWords.splice(ki, 1);
 
     if (advance) {
-      const list = getFlashcardList();
-      if (flashIdx < list.length - 1) {
-        flashIdx++;
-        state.lastFlashTerm = list[flashIdx].term;
+      const nextList = getFlashcardList();
+      if (!nextList.length) {
+        flashIdx = 0;
+        state.lastFlashTerm = null;
+        showToast("🎉 当前词组已全部完成！");
+      } else if (successorTerm) {
+        const sIdx = nextList.findIndex((x) => x.term === successorTerm);
+        flashIdx = sIdx >= 0 ? sIdx : Math.min(Math.max(0, prevPos), nextList.length - 1);
+        state.lastFlashTerm = nextList[flashIdx].term;
       } else {
+        flashIdx = Math.min(Math.max(0, prevPos), nextList.length - 1);
+        state.lastFlashTerm = nextList[flashIdx].term;
         showToast("🎉 当前词组已刷完一轮！");
       }
       flashFlipped = false;
@@ -3280,16 +3355,24 @@
       if (glossaryOnlyDue && !isWordDue(w.term)) return false;
       if (glossaryOnlyAbbr && !isAcronymTerm(w.term)) return false;
       if (glossaryOnlyPair && !isPairTerm(w.term)) return false;
-      if (glossaryHideKnown && state.knownWords.includes(w.term)) return false;
+      // When explicitly reviewing due words, do NOT silently hide due known words unless user filters them out via non-due view
+      if (glossaryHideKnown && !glossaryOnlyDue && state.knownWords.includes(w.term)) return false;
       if (kw) {
-        const hay = `${w.term} ${w.zh} ${w.explain} ${w.example}`.toLowerCase();
+        const hay = `${w.term} ${w.zh} ${w.explain} ${w.example} ${w.fullName || ""}`.toLowerCase();
         if (!hay.includes(kw)) return false;
       }
       return true;
     });
     if (glossarySort === "freq" || glossarySort === "top50") {
-      arr.sort((a, b) => (GLOSSARY_COUNTS.get(b.term) || 0) - (GLOSSARY_COUNTS.get(a.term) || 0));
+      arr.sort((a, b) => {
+        const la = GLOSSARY_LAYERED.get(a.term) || { stem: 0, total: 0 };
+        const lb = GLOSSARY_LAYERED.get(b.term) || { stem: 0, total: 0 };
+        return (lb.stem - la.stem) || (lb.total - la.total);
+      });
       if (glossarySort === "top50") arr = arr.slice(0, 50);
+    } else {
+      const catOrder = new Map(GLOSSARY_CATS.map((c, i) => [c.id, i]));
+      arr.sort((a, b) => (catOrder.get(a.cat) ?? 99) - (catOrder.get(b.cat) ?? 99));
     }
     return arr;
   }
@@ -3341,13 +3424,17 @@
   };
 
   let cachedAudioEl = null;
+  let pendingAudioTimer = null;
 
   function normalizeSpeakText(raw, isSentence = false) {
     let s = String(raw || "").trim();
     if (!isSentence) {
+      // Look up explicit speakText from glossary entry first so REIT/DPP/CDSC/BDC never lose their headword!
+      const entry = GLOSSARY.find((w) => w.term === s);
+      if (entry && entry.speakText) return entry.speakText;
       const mParen = s.match(/^([A-Z0-9\/\-\s]{2,12})\s*\(([^)]+)\)$/);
       if (mParen && /[a-z]/.test(mParen[2])) {
-        s = mParen[2].trim();
+        s = `${mParen[1].trim()}, ${mParen[2].trim()}`;
       } else {
         s = s.replace(/\(([^)]*)\)/g, ", $1");
       }
@@ -3415,29 +3502,35 @@
     const cleanForAudio = normalizeSpeakText(text, isSentence);
     if (!cleanForAudio) return;
 
+    // Cancel any previous pending fallback timer so rapid next-clicks never let an old word steal audio!
+    if (pendingAudioTimer) {
+      clearTimeout(pendingAudioTimer);
+      pendingAudioTimer = null;
+    }
     try { window.speechSynthesis?.cancel(); } catch {}
     if (cachedAudioEl) {
       try { cachedAudioEl.pause(); cachedAudioEl.currentTime = 0; } catch {}
     }
 
-    // Prefer Youdao US English real-voice audio for short terms when online; fallback to best en-US TTS
-    const useOnlineAudio = !isSentence && navigator.onLine && cleanForAudio.length <= 48 && !/^\d/.test(cleanForAudio);
+    // Prefer Youdao US English real-voice audio for short single terms (skip acronyms with custom speakText expansions)
+    const entry = !isSentence ? GLOSSARY.find((w) => w.term === String(text || "").trim()) : null;
+    const useOnlineAudio = !isSentence && !entry?.speakText && navigator.onLine && cleanForAudio.length <= 48 && !/^\d/.test(cleanForAudio);
     if (useOnlineAudio) {
       try {
         const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanForAudio)}&type=2`);
         cachedAudioEl = audio;
         let fellBack = false;
         const fallback = () => {
-          if (fellBack) return;
+          if (fellBack || cachedAudioEl !== audio) return;
           fellBack = true;
           speakWithTTS(text, isSentence);
         };
-        const timer = setTimeout(fallback, 2200);
-        audio.addEventListener("canplaythrough", () => clearTimeout(timer), { once: true });
-        audio.addEventListener("error", () => { clearTimeout(timer); fallback(); }, { once: true });
+        pendingAudioTimer = setTimeout(fallback, 2200);
+        audio.addEventListener("canplaythrough", () => { if (cachedAudioEl === audio && pendingAudioTimer) { clearTimeout(pendingAudioTimer); pendingAudioTimer = null; } }, { once: true });
+        audio.addEventListener("error", () => { if (cachedAudioEl === audio && pendingAudioTimer) { clearTimeout(pendingAudioTimer); pendingAudioTimer = null; } fallback(); }, { once: true });
         const p = audio.play();
         if (p && typeof p.catch === "function") {
-          p.catch(() => { clearTimeout(timer); fallback(); });
+          p.catch(() => { if (cachedAudioEl === audio && pendingAudioTimer) { clearTimeout(pendingAudioTimer); pendingAudioTimer = null; } fallback(); });
         }
         return;
       } catch {}
@@ -3472,7 +3565,11 @@
   }
 
   function buildClozeText(w) {
-    const ex = String(w.example || "");
+    // 1. Prefer explicit curated clozeSentence + clozeAnswer (100% accurate, zero half-masked phrases!)
+    if (w && w.clozeSentence && String(w.clozeSentence).includes("{{BLANK}}")) {
+      return esc(w.clozeSentence).replace(/\{\{BLANK\}\}/g, `<span class="flash-blank">______</span>`);
+    }
+    const ex = String(w?.example || "");
     if (!ex) return "";
     const matchers = GLOSSARY_MATCHERS.get(w.term) || buildTermMatchers(w.term);
     let masked = ex;
@@ -3485,7 +3582,6 @@
       }
     }
     if (masked === ex) {
-      // Fallback: mask first meaningful word >= 4 chars from term
       const fallbackWord = w.term.replace(/\([^)]*\)/g, " ").split(/[\s/]+/).find((t) => t.length >= 4 && !/^(with|from|into|over|under|term)$/i.test(t));
       if (fallbackWord) {
         masked = ex.replace(new RegExp(`(^|[^A-Za-z0-9])(${escapeRegex(fallbackWord)}\\w*)`, "i"), "$1{{BLANK}}");
@@ -3494,9 +3590,14 @@
     return esc(masked).replace(/\{\{BLANK\}\}/g, `<span class="flash-blank">______</span>`);
   }
 
+  function getClozeAnswerLabel(w) {
+    return (w && w.clozeAnswer) ? w.clozeAnswer : w.term;
+  }
+
   function openTermQuestionsModal(term) {
     const ids = GLOSSARY_MATCHES.get(term) || [];
-    if (!ids.length) { showToast("当前题库暂未匹配到该词的英文题干"); return; }
+    const lay = GLOSSARY_LAYERED.get(term) || { stem: 0, opt: 0, expOnly: 0, total: ids.length };
+    if (!ids.length) { showToast("当前题库暂未匹配到该词"); return; }
     document.getElementById("termQuestionsModal")?.remove();
     const wrongSet = new Set(state.wrongBank);
     const qs = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
@@ -3507,8 +3608,8 @@
       <div class="modal-card" role="dialog" aria-modal="true" style="max-width:680px">
         <div class="modal-header">
           <div>
-            <h2 style="font-size:16px">关联真题：${esc(term)}</h2>
-            <div class="page-sub" style="margin:2px 0 0;font-size:12px">共匹配 ${qs.length} 道仿真题，点击任意题目直达练习</div>
+            <h2 style="font-size:16px">本站相关练习：${esc(term)}</h2>
+            <div class="page-sub" style="margin:2px 0 0;font-size:12px">题干 ${lay.stem} · 选项 ${lay.opt} · 仅解析 ${lay.expOnly}（共 ${qs.length} 题，点击直达）</div>
           </div>
           <button class="icon-btn" id="closeTermQBtn" aria-label="关闭">✕</button>
         </div>
@@ -3556,132 +3657,88 @@
     });
   }
 
-  // Curated SIE word roots & mnemonics + automatic Latin/Greek root analyzer
+  // Exact curated term-keyed mnemonics ONLY (NO unreliable substring ROOT_HINTS auto-matching!)
   const WORD_MNEMONICS = {
-    fiduciary: "词根 fid-（信任，同 confidence）→ 受托人必须以客户利益为绝对第一",
-    hypothecation: "词根 hypo-（在下方）+ thec（放）→ 把股票压在券商下面作抵押借款",
-    churning: "原意“搅动牛奶做黄油”→ 反复搅动客户账户只为刷佣金",
-    annuity: "词根 annu-（年，同 annual）→ 每年/定期发退休工资的保险合约",
-    debenture: "词根 deb-（欠债，同 debt）→ 纯靠信用打的欠条（无实物抵押公司债）",
-    subordinated: "sub-（在下面）+ ordin（顺序）→ 破产清偿排在普通债主后面的次级债",
-    arbitration: "arbitr-（裁判）→ 像法官拍板，终局有强制约束力不可上诉",
-    mediation: "medi-（中间，同 medium）→ 居中说和的和事佬，自愿无强制力",
-    prospectus: "pro-（向前）+ spect（看）→ 给投资者“往前看”的公司招股说明书",
-    underwriter: "under（下方）+ write（签字）→ 古代在船单下方签字兜底的人 → 投行承销商",
-    amortization: "a- + mort-（死亡）→ 让溢价或债务慢慢“消亡”到零（摊销）",
-    accrued: "ac-（向）+ cru-（生长）→ 每天悄悄长出来的应计利息",
-    preemptive: "pre-（预先）+ empt（买）→ 老股东“预先买断”新股防稀释的权利",
-    proxy: "prox-（近似/代替，同 approximate）→ 代替你出席投票的委托书",
-    escrow: "原指“卷起来的契约”→ 第三方托管账户，条件达成才放钱",
-    custodian: "custod-（看守）→ 看守未成年人或基金资产的托管人/银行",
-    discretionary: "discret-（自行分辨）→ 券商可自行决定 3A（买啥/买卖/多少）的全权委托",
-    "front-running": "front（前面）+ run（跑）→ 知道客户下大单，自己先抢跑插队",
-    freeriding: "free（免费）+ ride（搭车）→ 没交钱就买了又卖，空手套白狼（冻 90 天）",
-    "wash sale": "wash（水洗）→ 税务是 ±30 天亏卖重买；监管是左手倒右手洗成交量",
-    spoofing: "spoof（恶搞/欺骗）→ 挂大量假单骗盘口，成交前瞬间撤单",
-    liquidity: "liquid（液体）→ 资产像水一样快速变成现金且不打大折的能力",
-    volatility: "volat-（飞/挥发）→ 价格像酒精一样剧烈波动",
-    diversification: "di-（分开）+ vers（转）→ 鸡蛋不放一个篮子，消除非系统性风险",
-    maturity: "matur-（成熟）→ 债券“长熟了”到还本金的那一天",
-    callable: "call（叫回来）→ 降息时公司有权提前把高息债“叫回来”还钱",
-    convertible: "con- + vert（转）→ 能从债/优先股“转”成普通股",
-    cumulative: "cumul-（堆积，同 accumulate）→ 欠的股息会越堆越多，必须补齐",
-    syndicate: "syn-（一起）+ dic（说/做）→ 多家投行组团一起包销大单",
-    tombstone: "tombstone（墓碑）→ 黑框白字只列干巴巴事实的新股公告，像墓碑",
-    "red herring": "红鲱鱼 → 冷静期初版招股书，左侧印红字免责声明",
-    "blue sky": "蓝天法 → 防止骗子把“一片蓝天”吹成项目卖给本州老百姓",
-    accredited: "ac- + cred（信用）→ 资产/收入达标（>$1M 或 $200K）的合格大户",
-    beneficiary: "bene-（好/善）+ fic（做）→ 最终拿钱受益的人",
-    irrevocable: "ir-（不）+ re-（回）+ voc（叫）→ 泼出去“叫不回来”的不可撤销赠与",
-    probate: "prob-（证明）→ 法院核验遗嘱真伪的遗产认证程序（耗时耗钱）",
-    rollover: "roll（滚）+ over（过去）→ 把钱从旧退休账户“滚”进新账户（60 天/年 1 次）",
-    stagflation: "stagnation（停滞）+ inflation（通胀）→ 经济停滞 + 物价飞涨最难救",
-    disinflation: "dis-（减缓）+ inflation → 还在涨价，只是涨得慢了（别混成通缩 Deflation）",
-    recession: "re-（退）+ cess（走）→ 经济往后退（连续 2 季 GDP 负增长）",
-    fiscal: "fisc-（国库钱袋）→ 政府/国会管税收和财政支出",
-    monetary: "monet-（货币）→ 美联储 Fed 管利率和印钱放水",
-    indenture: "in- + dent（牙齿）→ 古代契约撕成锯齿状防伪 → 债券信托契约",
-    "sinking fund": "sink（下沉/削减）→ 公司定期存钱慢慢把债务“沉下去”还清",
-    jtwros: "WROS = With Right of Survivorship → 谁活着归谁（夫妻均分不走遗嘱）",
-    tic: "Tenants in Common → 按份共有，比例自由，死了各回各家进遗产",
-    etn: "Note = 欠条 → 银行打的无担保欠条，防银行倒闭风险",
-    etf: "Fund = 基金 → 隔离托管的一篮子真资产，不怕发行方倒",
-    rmd: "Required Minimum Distribution → 1951–59生 73 岁 / 1960+生 75 岁“必须最少取”交税（Roth 生前无）",
-    roa: "Rights of Accumulation → 靠“累积总市值(含涨幅)”拿折扣，无期限",
-    loi: "Letter of Intent → 签“意向书”13 个月内凑新入金（可追溯 90 天）",
-    oba: "Outside Business Activity → 非证券外部兼职，只需事先书面【通知】",
-    pst: "Private Securities Transaction → 私下卖证券，须事先书面【批准】",
-    sar: "Suspicious Activity Report → ≥$5,000 可疑交易 30 天报，严禁告客户",
-    ctr: "Currency Transaction Report → 单日纯现金 >$10,000，15 天报 FinCEN",
-    slobs: "Sell Limit / Buy Stop → 全部挂在现价上方（Above Market）",
-    bliss: "Buy Limit / Sell Stop → 全部挂在现价下方（Below Market，除息下调）",
-    derp: "Declaration → Ex-Date → Record → Payable（T+1 下 E 与 R 同天）",
-    prime: "Purchasing / Reinvestment / Interest / Market / Exchange → 5 大系统性风险"
+    "fiduciary": "词根 fid-（信任，同 confidence）→ 受托人必须以客户利益为第一",
+    "hypothecation": "词根 hypo-（在下方）+ thec（放）→ 把股票质押给券商作抵押借款",
+    "churning": "原意“搅动牛奶做黄油”→ 反复搅动客户账户只为刷佣金",
+    "variable annuity": "词根 annu-（年）→ 投资风险自担、按表现浮动给付的证券型年金",
+    "annuitization": "词根 annu-（年）→ 将积累价值转为固定期间或终身的定期给付",
+    "debenture": "词根 deb-（欠债，同 debt）→ 纯靠发行人信用的无担保公司债",
+    "subordinated": "sub-（下）+ ordin（顺序）→ 破产清偿排在高级债权后面的次级债",
+    "arbitration / mediation": "arbitr-（裁判）→ 仲裁终局有约束力；medi-（中间）→ 调解居中说和无约束力",
+    "prospectus": "pro-（向前）+ spect（看）→ 供投资者审查的注册公开发行披露文件",
+    "underwriter": "under（下方）+ write（签字）→ 古代在船单下方签字兜底 → 投行承销商",
+    "accrued interest": "ac-（向）+ cru-（生长）→ 上次付息日到交收日前一天积累的应计利息",
+    "preemptive right": "pre-（预先）+ empt（买）→ 老股东优先认购新股防稀释",
+    "proxy": "prox-（代替，同 approximate）→ 代替股东出席投票的委托书",
+    "escrow account": "原指“卷起的契约”→ 附条件发行等场景下暂存资金的托管安排",
+    "custodian": "custod-（看守）→ 看守未成年人或基金资产的托管人/银行",
+    "discretionary": "discret-（自行分辨）→ 券商自行决定 3A（标的/方向/数量）须书面授权",
+    "front-running": "front（前面）+ run（跑）→ 已知客户大单而提前抢跑交易",
+    "freeriding": "free（免费）+ ride（搭车）→ 现金账户未付清即卖出（可触发 90 天先付款限制）",
+    "wash sale (irs)": "wash（水洗）→ 亏卖前后各 30 天（共 61 天）买回实质相同证券，亏损暂不可抵",
+    "spoofing / layering": "spoof（欺骗）→ 挂假限价单并在成交前迅速撤单误导盘口",
+    "liquidity": "liquid（液体）→ 资产快速接近市价变现的能力",
+    "volatile / volatility": "volat-（飞/挥发）→ 价格波动剧烈程度",
+    "diversification": "di-（分开）+ vers（转）→ 分散配置以降低非系统性风险",
+    "maturity": "matur-（成熟）→ 债券到期还本的日期",
+    "callable": "call（叫回）→ 降息时发行人可按条款提前赎回债券",
+    "convertible": "con- + vert（转）→ 可按转股比率换成普通股",
+    "cumulative preferred": "cumul-（堆积）→ 欠付的优先股股息会累计，须先补齐再派普通股股息",
+    "statutory / cumulative voting": "Statutory 每席限按股投；Cumulative 可把“股数×待选席位”的总票数集中投给一人（勿与优先股欠息混淆）",
+    "treasury stock": "公司回购但未注销的本公司库藏股（无投票权无股息）— 切勿与美国国债 Treasury securities 混淆！",
+    "cash settlement (t+0)": "T+0 = 交易当日（Trade Date）完成交收，切勿套用常规 T+1",
+    "maintenance call": "保证金权益跌破维持标准后的补足通知（非看涨期权，也非债券赎回）",
+    "trusted contact person": "协助券商核实联系信息、健康状况、法定代理或疑似侵害的联系人 — 无交易、取款或托管权",
+    "short / long-term capital gain": "按持有期区分：≤1 年短期，>1 年长期 — 切勿与借股卖空 Short Sale 混淆",
+    "discount rate": "银行向美联储贴现窗口借款的利率（非债券折价发行；理事会还决定 IORB）",
+    "real vs nominal gdp": "Real = 剔除价格通胀变化；Nominal = 按当期价格计算（与债券面值无关）",
+    "broker call loan rate": "银行向券商提供的可要求偿还贷款利率，用于客户保证金融资（非期权/赎回）",
+    "liquidation priority": "破产清算时的受偿先后顺序（先债权后股权）— 切勿与变现速度 Liquidity 混淆",
+    "liquidation (sell-out)": "未付款交易的取消或强平（区别于资产流动性 Liquidity）",
+    "when-issued (wi)": "证券正式发行前附条件达成的交易，交收另依发行安排",
+    "authorized / issued / outstanding": "Authorized（章程上限）≥ Issued（已发）≥ Outstanding（流通 = 已发 − 库藏）",
+    "credit spread": "期限相仿、信用风险不同债券之间的收益率差（非买卖价差 Bid-Ask Spread）",
+    "syndicate": "syn-（一起）+ dic（做）→ 联合承销大单的投行团",
+    "tombstone ad": "黑框白字仅列基本发行事实的朴素公告，不可推荐买入",
+    "red herring": "冷静期内左侧带红字免责声明的初步招股书",
+    "blue sky laws": "防州内证券欺诈的州级法律（防止把“一片蓝天”吹成项目卖）",
+    "accredited investor": "净资产 >$1M（不含主要住宅）或近两年收入 >$200K/联合 $300K 且合理预期今年达标等路径",
+    "beneficiary": "bene-（善/好）+ fic（做）→ 受益拿钱的人",
+    "irrevocable": "ir-（不）+ re-（回）+ voc（叫）→ 不可撤销（如 UGMA/UTMA 赠与）",
+    "probate": "prob-（证明）→ 法院核验遗嘱分配遗产的认证程序",
+    "rollover": "roll（滚）+ over（过去）→ 退休账户转存；60 天/12 个月 1 次主要约束 IRA 到 IRA 间接转存",
+    "stagflation": "stagnation（停滞）+ inflation（通胀）→ 经济停滞叠加高通胀",
+    "disinflation": "dis-（减缓）+ inflation → 通胀率回落仍在涨价（别混通缩 Deflation）",
+    "recession": "re-（退）+ cess（走）→ 衰退（连续两季 GDP 下滑是常用经验法，非唯一硬定义）",
+    "fiscal policy": "fisc-（国库钱袋）→ 政府/国会管税收与支出",
+    "monetary policy": "monet-（货币）→ 美联储管货币政策工具与利率",
+    "indenture": "in- + dent（锯齿）→ 古代契约撕齿防伪 → 债券信托契约",
+    "sinking fund": "sink（下沉削减）→ 定期拨款分批偿还债务",
+    "jtwros": "WROS = Right of Survivorship → 在世联名人自动继承，绕过遗嘱认证",
+    "tenants in common (tic)": "按份共有，比例可不等，去世份额进入本人遗产",
+    "etn (exchange-traded note)": "Note = 欠条 → 无担保债务工具，承担发行银行信用风险",
+    "etf (exchange-traded fund)": "Fund = 基金 → 持有底层资产篮子（结构/风险仍依具体产品）",
+    "required minimum distribution (rmd)": "1951–1959 生 73 岁 / 1960+ 生 75 岁开始强制最低提取（Roth 原主生前无）",
+    "rights of accumulation (roa)": "依据基金招募书条款，计入合格既有持仓以争取销售费折扣",
+    "letter of intent (loi)": "意向书：常见 13 个月（可回溯 90 天），具体条款依招募书",
+    "outside business activity (oba)": "Rule 3270：非证券有偿外部活动须事先书面【通知】",
+    "selling away (pst)": "Rule 3280：均须事先书面通知；有/可能有报酬须书面【批准】，无报酬须公司书面【确认】",
+    "suspicious activity report (sar)": "≥$5,000 可疑交易 30 天报 FinCEN，严禁通知客户",
+    "currency transaction report (ctr)": "同一营业日同人同方向纯现金 >$10,000，15 天报 FinCEN"
   };
 
-  const ROOT_HINTS = [
-    [/\bmortg/i, "mort-（死/抵押）→ 还完贷款抵押才“消亡”（房贷）"],
-    [/\bannu/i, "annu-（年）→ 按年/定期支付的现金流"],
-    [/\bfiduc/i, "fid-（信任）→ 最高标准的客户利益优先义务"],
-    [/\bsubordin/i, "sub-（下）+ ordin（顺序）→ 排位靠后、风险更高"],
-    [/\bpreempt/i, "pre-（先）+ empt（买）→ 优先认购防稀释"],
-    [/\bprospect/i, "pro-（前）+ spect（看）→ 供投资者前瞻审查的披露文件"],
-    [/\bstatut/i, "stat-（立/法）→ 法律明文规定的（法定）"],
-    [/\bdiscret/i, "discret-（自行裁量）→ 无需逐笔请示即可决定"],
-    [/\bdivers/i, "di-（分）+ vers（转）→ 分散配置降风险"],
-    [/\bliquid/i, "liqu-（流动）→ 变现快慢程度"],
-    [/\binsolv|\bsolv/i, "solv-（解开/偿还）→ 能否还清到期债务"],
-    [/\bexempt/i, "ex-（出）+ empt（拿）→ 被“免除/豁免”在外"],
-    [/\bprohibit/i, "pro- + hibit（拉住）→ 牢牢拦住、明令禁止"],
-    [/\bindemn/i, "in-（不）+ damn（损害）→ 补偿损失免受损害"],
-    [/\bnegoti/i, "neg-（不）+ oti（闲）→ 可在市场自由议价转让"],
-    [/\bdenomin/i, "de- + nomin（名字/面额）→ 票面面额单位"],
-    [/\bmargin/i, "margin（边缘/余量）→ 融资买股自付的那部分保证金"],
-    [/\byield/i, "yield（产出）→ 债券或投资实际产生的回报率"],
-    [/\bcallable|\bcall\b/i, "call（唤回/看涨）→ 债=提前赎回；期权=买权看涨"],
-    [/\bput\b/i, "put（塞给别人卖）→ 期权=卖权看跌"],
-    [/\bconvert/i, "con- + vert（转换）→ 可按比率换成普通股"],
-    [/\bcumulat/i, "cumul-（累积）→ 票数或股息可累加"],
-    [/\bdividend/i, "divid-（分割）→ 公司把利润切分给股东的股息"],
-    [/\btrust|\bcustod/i, "trust/custod（托付看守）→ 第三方代管资产"],
-    [/\bredeem|\bredempt/i, "re-（回）+ em（买）→ 发行方/基金把份额买回（赎回）"],
-    [/\btender/i, "tend-（伸出/提出）→ 公开提出溢价收购股票（要约）"],
-    [/\bissuer|\bissue/i, "ex- + ire（走出去）→ 把证券发出去融资的公司/政府"],
-    [/\bunderwrit/i, "under + write（签字兜底）→ 承销新股/新债的投行"],
-    [/\bmunicipal|\bmuni\b/i, "muni-（市政公共职责）→ 州/市政府发行的免联邦税债"],
-    [/\btreasur/i, "treasur-（国库）→ 美国财政部发行的联邦国债"],
-    [/\binflat/i, "in- + flat（吹气膨胀）→ 货币多了物价膨胀"],
-    [/\bdeflat/i, "de-（向下）+ flat（放气）→ 物价持续下跌通缩"],
-    [/\bregulat|\breg\b/i, "reg-（直尺/规则）→ 监管规则条例"],
-    [/\bsettle/i, "settle（落定）→ 钱货两清完成交收（现行 T+1）"],
-    [/\bconfirm/i, "con- + firm（稳固）→ 成交后发给客户的书面确认单"],
-    [/\bleverag/i, "lever（杠杆）→ 用借来的钱放大盈亏"],
-    [/\bshort\b/i, "short（缺货/做空）→ 先借来卖、盼着跌了低价买回还"],
-    [/\bspread/i, "spread（张开的距离）→ 买一与卖一的价差 / 承销差价"],
-    [/\bpar\b|\bnominal/i, "par（平等）/ nom（名义）→ 债券票面标准价 $1,000"],
-    [/\bdiscount/i, "dis-（减去）+ count（算）→ 低于面值打折卖"],
-    [/\bpremium/i, "prae-（超前/奖励）→ 债券高于面值；期权则是权利金"]
-  ];
-
   function getWordMnemonic(term) {
-    const raw = String(term || "").trim();
-    const low = raw.toLowerCase();
-    for (const [k, v] of Object.entries(WORD_MNEMONICS)) {
-      if (low === k || low.startsWith(k + " ") || low.includes("(" + k + ")") || low.includes(" " + k + " ") || low.endsWith(" " + k)) {
-        return v;
-      }
-    }
-    for (const [rx, hint] of ROOT_HINTS) {
-      if (rx.test(raw)) return hint;
-    }
-    return "";
+    const key = String(term || "").trim().toLowerCase();
+    return WORD_MNEMONICS[key] || "";
   }
 
   function exportGlossaryAnki() {
     const list = getFilteredGlossary();
     if (!list.length) { showToast("当前筛选结果为空，无可导出词条"); return; }
     const cell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ").trim();
-    const header = "#separator:tab\n#html:false\n#columns:Front\tPhonetic\tChinese\tExplain\tExample\tCategory\tTags\n";
+    const header = "#separator:tab\n#html:false\n#tags column:7\n#columns:Front\tPhonetic\tChinese\tExplain\tExample\tCategory\tTags\n";
     const rows = list.map((w) => {
       const tags = [
         "SIE",
@@ -3694,35 +3751,35 @@
       return [cell(w.term), cell(w.phonetic), cell(w.zh), cell(w.explain), cell(w.example), cell(w.cat), tags].join("\t");
     });
     downloadFile("SIE_高频词汇_Anki.tsv", "\uFEFF" + header + rows.join("\n"), "text/tab-separated-values;charset=utf-8");
-    showToast(`已导出 ${list.length} 条（可直接导入 Anki / Excel）`);
+    showToast(`已导出 ${list.length} 条（第1–7列：正面/音标/中文/解析/例句/分类/标签）`);
   }
 
   function startGlossaryQuiz(customList = null, mode = "en2zh") {
     let pool = Array.isArray(customList) && customList.length ? customList : getFilteredGlossary();
     if (mode === "cloze") {
       const clozePool = pool.filter((w) => buildClozeText(w).includes("flash-blank"));
-      if (clozePool.length >= 4) pool = clozePool;
+      if (clozePool.length === 0) {
+        showToast("当前筛选下没有可用例句填空词");
+        return;
+      }
+      pool = clozePool;
     }
-    if (pool.length < 4) {
-      showToast("至少需要 4 个词才能生成 4 选 1 小测");
+    if (!pool.length) {
+      showToast("当前筛选没有可测词汇");
       return;
     }
-    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
     const allPool = GLOSSARY.length >= 4 ? GLOSSARY : pool;
-    const items = shuffled.map((w) => {
-      const distractors = allPool
-        .filter((x) => x.term !== w.term && (x.cat === w.cat || Math.random() < 0.35))
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3);
-      while (distractors.length < 3) {
-        const pick = allPool[Math.floor(Math.random() * allPool.length)];
-        if (pick.term !== w.term && !distractors.some((d) => d.term === pick.term)) distractors.push(pick);
-      }
-      const choices = [...distractors, w].sort(() => Math.random() - 0.5).map((c) => ({
+    const picked = shuffle(pool).slice(0, Math.min(10, pool.length));
+    const items = picked.map((w) => {
+      // Strictly prefer same-category distractors first, then fill from full bank using Fisher-Yates shuffle
+      const sameCat = shuffle(allPool.filter((x) => x.term !== w.term && x.cat === w.cat));
+      const others = shuffle(allPool.filter((x) => x.term !== w.term && x.cat !== w.cat));
+      const distractors = [...sameCat, ...others].slice(0, 3);
+      const choices = shuffle([...distractors, w]).map((c) => ({
         term: c.term,
-        label: mode === "en2zh" ? c.zh : c.term
+        label: mode === "en2zh" ? c.zh : getClozeAnswerLabel(c)
       }));
-      return { w, choices, answer: w.term, picked: null, mode };
+      return { w, choices, answer: w.term, picked: null, mode, showHint: false, usedHint: false };
     });
     gQuizSession = { mode, items, idx: 0, finished: false };
     glossaryMode = "quiz";
@@ -3734,7 +3791,7 @@
       return toolbar + `
         <div class="card empty-state">
           <h3>准备开始 4 选 1 词汇小测</h3>
-          <p class="page-sub">从当前筛选词表随机抽取最多 10 词，答错会自动标为「不熟」进入待复习。</p>
+          <p class="page-sub">从当前筛选词表随机抽取最多 10 词（优先同类别干扰项），答错自动标为「不熟」，答对后可自评巩固。</p>
           <div class="btn-group" style="justify-content:center;margin-top:12px">
             <button class="btn btn-primary" id="startGQuizEnBtn">英选中文 (10 题)</button>
             <button class="btn btn-secondary" id="startGQuizClozeBtn">例句填空选词 (10 题)</button>
@@ -3744,20 +3801,21 @@
     }
     if (gQuizSession.finished) {
       const total = gQuizSession.items.length;
-      const right = gQuizSession.items.filter((it) => it.picked === it.answer).length;
+      const rightNoHint = gQuizSession.items.filter((it) => it.picked === it.answer && !it.usedHint).length;
+      const rightWithHint = gQuizSession.items.filter((it) => it.picked === it.answer && it.usedHint).length;
       const wrongWords = gQuizSession.items.filter((it) => it.picked !== it.answer).map((it) => it.w);
       return toolbar + `
         <div class="gquiz-wrap">
           <div class="card gquiz-card" style="text-align:center">
-            <h2 style="margin:0 0 6px">本轮小测完成：${right} / ${total}</h2>
-            <p class="page-sub">${wrongWords.length ? `已将答错的 ${wrongWords.length} 个词自动标为「不熟」，方便稍后集中复习。` : "全部答对，掌握非常稳！"}</p>
+            <h2 style="margin:0 0 6px">本轮小测完成：独立答对 ${rightNoHint} / ${total}${rightWithHint ? `（另提示后对 ${rightWithHint}）` : ""}</h2>
+            <p class="page-sub">${wrongWords.length ? `已将答错的 ${wrongWords.length} 个词自动标为「不熟」，可立即单独重测。` : "全部答对！建议给靠猜的词点选「模糊」。"}</p>
             ${wrongWords.length ? `
               <div style="text-align:left;margin:14px 0;display:flex;flex-direction:column;gap:6px">
                 ${wrongWords.map((w) => `<div class="glossary-ex" style="font-style:normal"><span><strong>${esc(w.term)}</strong> — ${esc(w.zh)}</span><button class="glossary-ex-speak" data-speak="${esc(w.term)}" title="朗读">🔊</button></div>`).join("")}
               </div>
             ` : ""}
             <div class="btn-group" style="justify-content:center;margin-top:14px">
-              ${wrongWords.length >= 4 ? `<button class="btn btn-danger btn-sm" id="retryGQuizWrongBtn">重测错词 (${wrongWords.length})</button>` : ""}
+              ${wrongWords.length >= 1 ? `<button class="btn btn-danger btn-sm" id="retryGQuizWrongBtn">重测错词 (${wrongWords.length})</button>` : ""}
               <button class="btn btn-primary btn-sm" id="startGQuizEnBtn">再来一轮英选中</button>
               <button class="btn btn-secondary btn-sm" id="startGQuizClozeBtn">挑战例句填空</button>
             </div>
@@ -3779,7 +3837,11 @@
         <div class="card gquiz-card">
           ${gQuizSession.mode === "cloze" ? `
             <div class="flash-cloze" style="text-align:left;max-width:none">${buildClozeText(it.w)}</div>
-            <div class="page-sub" style="margin:6px 0 0;font-size:13px">提示：${esc(it.w.zh)}</div>
+            <div style="margin-top:8px">
+              ${it.showHint || isAnswered
+                ? `<div class="page-sub" style="margin:0;font-size:13px">中文提示：${esc(it.w.zh)}</div>`
+                : `<button type="button" class="btn btn-ghost btn-sm" id="gQuizShowHintBtn" style="padding:2px 8px;font-size:12px">💡 需要中文提示</button>`}
+            </div>
           ` : `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <div>
@@ -3797,11 +3859,16 @@
           </div>
           ${isAnswered ? `
             <div class="gquiz-rationale">
-              <strong style="color:${isRight ? "var(--correct)" : "var(--wrong)"}">${isRight ? "✓ 回答正确" : `✗ 正确答案：${esc(gQuizSession.mode === "en2zh" ? it.w.zh : it.w.term)}`}</strong>
-              <div style="margin-top:5px">${esc(it.w.explain)}</div>
+              <strong style="color:${isRight ? "var(--correct)" : "var(--wrong)"}">${isRight ? (it.usedHint ? "✓ 借助提示答对" : "✓ 独立回答正确") : `✗ 正确答案：${esc(gQuizSession.mode === "en2zh" ? it.w.zh : getClozeAnswerLabel(it.w))}`}</strong>
+              <div style="margin-top:5px">${escRich(it.w.explain)}</div>
               <div style="margin-top:5px;color:var(--text-muted);font-style:italic">${esc(it.w.example)}</div>
             </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px">
+              <div class="btn-group">
+                <button class="btn btn-ghost btn-sm" data-gqrate="0" data-gqterm="${esc(it.w.term)}">标不熟</button>
+                <button class="btn btn-ghost btn-sm" data-gqrate="1" data-gqterm="${esc(it.w.term)}">模糊(3天)</button>
+                <button class="btn btn-ghost btn-sm" data-gqrate="2" data-gqterm="${esc(it.w.term)}">稳了(10天)</button>
+              </div>
               <button class="btn btn-primary btn-sm" id="gQuizNextBtn">${gQuizSession.idx >= gQuizSession.items.length - 1 ? "查看成绩" : "下一题 →"}</button>
             </div>
           ` : ""}
@@ -3821,13 +3888,13 @@
       <div class="section-header">
         <div>
           <h1 class="page-title">SIE 高频英语词汇 (${GLOSSARY.length})</h1>
-          <p class="page-sub">含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于 ${ALL_QUESTIONS.length} 题词边界精准统计）</p>
+          <p class="page-sub">含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于本站 ${ALL_QUESTIONS.length} 题分层统计：题干 / 选项 / 仅解析）</p>
         </div>
         <div class="glossary-toolbar-actions">
           <div class="segmented" title="排序方式">
-            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">词频</button>
-            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">Top 50</button>
-            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">考纲</button>
+            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">本站词频</button>
+            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">本站 Top 50</button>
+            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">考纲分类</button>
           </div>
           <div class="segmented">
             <button class="seg-btn ${glossaryMode === "list" ? "active" : ""}" data-gmode="list">列表</button>
@@ -3851,6 +3918,7 @@
         <label class="glossary-check"><input type="checkbox" id="gHideKnown" ${glossaryHideKnown ? "checked" : ""} /> 隐藏已会</label>
         ${glossaryMode === "list" ? `<label class="glossary-check"><input type="checkbox" id="gMaskZh" ${glossaryMaskZh ? "checked" : ""} /> 遮住中文自测</label>` : ""}
       </div>
+      ${glossaryOnlyDue && glossaryHideKnown ? `<div class="page-sub" style="font-size:12px;margin:-4px 0 10px;color:var(--primary)">提示：「待复习」模式下已优先显示全部到期词（包括已会但到期的词），防止漏复习。</div>` : ""}
 
       <div class="cheat-tabs">
         ${GLOSSARY_CATS.map((c) => `<button class="chip-tab ${glossaryCat === c.id ? "active" : ""}" data-gcat="${c.id}">${esc(c.label)}</button>`).join("")}
@@ -3910,11 +3978,11 @@
               <div class="flash-answer">
                 ${flashDir !== "en2zh" ? `<div class="flash-term" style="font-size:24px">${renderPairedTermHtml(w.term)}</div><div class="flash-phonetic" style="margin-bottom:8px">${esc(w.phonetic || "")}</div>` : ""}
                 <div class="flash-zh">${esc(w.zh)}</div>
-                <div class="flash-exp">${esc(w.explain)}</div>
-                ${getWordMnemonic(w.term) ? `<div class="glossary-mnemonic">🧠 <strong>词根/助记：</strong>${esc(getWordMnemonic(w.term))}</div>` : ""}
+                <div class="flash-exp">${escRich(w.explain)}</div>
+                ${getWordMnemonic(w.term) ? `<div class="glossary-mnemonic">🧠 <strong>助记：</strong>${esc(getWordMnemonic(w.term))}</div>` : ""}
                 <div class="flash-ex"><span><em>例句：</em>${esc(w.example)}</span><button class="glossary-ex-speak" data-speak-ex="${esc(w.example)}" title="朗读例句">🔊</button></div>
                 <div class="flash-answer-actions">
-                  ${hits > 0 ? `<button class="glossary-hit-btn" data-open-term-q="${esc(w.term)}">🔗 查看 ${hits} 道关联真题</button>` : ""}
+                  ${hits > 0 ? `<button class="glossary-hit-btn" data-open-term-q="${esc(w.term)}">🔗 查看 ${hits} 道本站练习</button>` : ""}
                 </div>
               </div>
             ` : ""}
@@ -3938,6 +4006,7 @@
         ${list.map((w, idx) => {
           const isKnown = state.knownWords.includes(w.term);
           const hits = GLOSSARY_COUNTS.get(w.term) || 0;
+          const lay = GLOSSARY_LAYERED.get(w.term) || { stem: 0, opt: 0, expOnly: 0, total: hits };
           const wrongHits = getWrongHitCount(w.term);
           const due = isWordDue(w.term);
           const srs = state.wordProgress[w.term];
@@ -3952,7 +4021,8 @@
                     <span class="glossary-phonetic">${esc(w.phonetic || "")}</span>
                   </div>
                   <div class="glossary-meta-row">
-                    ${hits > 0 ? `<button type="button" class="glossary-hit-btn" data-open-term-q="${esc(w.term)}" title="点击查看关联真题">${hits} 题出现</button>` : `<span class="tag" style="font-size:10.5px">补充词</span>`}
+                    ${hits > 0 ? `<button type="button" class="glossary-hit-btn" data-open-term-q="${esc(w.term)}" title="题干 ${lay.stem} / 选项 ${lay.opt} / 仅解析 ${lay.expOnly}">题干 ${lay.stem} · 共 ${hits} 题</button>` : `<span class="tag" style="font-size:10.5px">补充词</span>`}
+                    ${lay.expOnly > 0 && lay.stem === 0 && lay.opt === 0 ? `<span class="tag" style="font-size:10.5px">仅解析提及</span>` : ""}
                     ${wrongHits > 0 ? `<span class="tag tag-wrong-hit">错题 ${wrongHits}</span>` : ""}
                     ${w.hard ? `<span class="tag tag-tricky">易错</span>` : ""}
                     ${isAbbrHelper(w.term) ? `<span class="tag tag-abbr">缩写</span>` : ""}
@@ -3969,8 +4039,8 @@
                 <div class="glossary-mask-hint">点击卡片显示中文释义与例句</div>
               ` : `
                 <div class="glossary-zh">${esc(w.zh)}</div>
-                <div class="glossary-exp">${esc(w.explain)}</div>
-                ${getWordMnemonic(w.term) ? `<div class="glossary-mnemonic">🧠 <strong>词根/助记：</strong>${esc(getWordMnemonic(w.term))}</div>` : ""}
+                <div class="glossary-exp">${escRich(w.explain)}</div>
+                ${getWordMnemonic(w.term) ? `<div class="glossary-mnemonic">🧠 <strong>助记：</strong>${esc(getWordMnemonic(w.term))}</div>` : ""}
                 <div class="glossary-ex"><span>${esc(w.example)}</span><button type="button" class="glossary-ex-speak" data-speak-ex="${esc(w.example)}" title="朗读例句">🔊</button></div>
               `}
             </div>
@@ -4283,6 +4353,15 @@
       startGlossaryQuiz(wrongs, gQuizSession?.mode || "en2zh");
     });
     $("#exitGQuizBtn")?.addEventListener("click", () => { gQuizSession = null; render(); });
+    $("#gQuizShowHintBtn")?.addEventListener("click", () => {
+      if (!gQuizSession) return;
+      const it = gQuizSession.items[gQuizSession.idx];
+      if (it) { it.showHint = true; it.usedHint = true; render(); }
+    });
+    $$("[data-gqrate]").forEach((b) => b.addEventListener("click", () => {
+      rateWordSrs(b.dataset.gqterm, Number(b.dataset.gqrate), false);
+      showToast("已更新该词复习节奏");
+    }));
     $$("[data-gqpick]").forEach((b) => b.addEventListener("click", () => {
       if (!gQuizSession) return;
       const it = gQuizSession.items[gQuizSession.idx];
