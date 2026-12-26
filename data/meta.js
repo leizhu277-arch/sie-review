@@ -2,6 +2,7 @@ window.SIE_META = {
   examName: "FINRA Securities Industry Essentials (SIE)",
   defaultExamDate: "2026-12-28",
   mockConfig: {
+    official80: { total: 80, scored: 75, pretest: 5, minutes: 105, passScore: 70, blind: true, counts: { 1: 12, 2: 33, 3: 23, 4: 7 } },
     full: { total: 75, minutes: 105, passScore: 70, counts: { 1: 12, 2: 33, 3: 23, 4: 7 } },
     mini: { total: 25, minutes: 35, passScore: 70, counts: { 1: 4, 2: 11, 3: 8, 4: 2 } }
   },

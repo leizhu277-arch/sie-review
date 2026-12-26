@@ -10,18 +10,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The right to vote on corporate matters and limited liability",
-        "zh": "对公司重大事项的投票权以及有限责任"
+        "en": "The right to vote on corporate matters",
+        "zh": "对公司重大事项的投票权"
       },
       {
         "key": "B",
-        "en": "Guaranteed fixed annual dividends",
-        "zh": "保证获得固定的年度股息"
+        "en": "A fixed, cumulative annual dividend payment",
+        "zh": "固定且可累积的年度股息"
       },
       {
         "key": "C",
-        "en": "The right to inspect daily employee payroll records",
-        "zh": "随时查阅员工日常工资单的权利"
+        "en": "The right to vote directly on cash dividend declarations",
+        "zh": "对现金股息宣告进行直接投票的权利"
       },
       {
         "key": "D",
@@ -87,8 +87,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "200 votes per candidate only (cannot combine)",
-        "zh": "每位候选人最多只能投 200 票（不可叠加）"
+        "en": "200 votes per candidate only",
+        "zh": "每位候选人最多只能投 200 票"
       },
       {
         "key": "C",
@@ -97,8 +97,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "800 votes total (can all be cast for one candidate)",
-        "zh": "总计 800 票（可全部投给同一位候选人）"
+        "en": "800 votes total",
+        "zh": "总计 800 票"
       }
     ],
     "answer": "D",
@@ -128,13 +128,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Held inside a corporate pension fund",
-        "zh": "存放在公司养老金计划中的股票"
+        "en": "Issued and held inside a corporate pension fund",
+        "zh": "公司发行并存放在养老金计划中的股票"
       },
       {
         "key": "D",
-        "en": "Issued and subsequently repurchased by the issuing corporation",
-        "zh": "公司已发行但随后回购的股票"
+        "en": "Issued and repurchased by the corporation",
+        "zh": "公司发行后又自行回购的股票"
       }
     ],
     "answer": "D",
@@ -154,23 +154,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It has superior voting rights in board elections",
-        "zh": "它在董事会选举中拥有超级投票权"
+        "en": "Superior voting rights in board elections",
+        "zh": "在董事会选举中拥有超级投票权"
       },
       {
         "key": "B",
-        "en": "It has a fixed dividend rate, causing it to behave similarly to a bond",
-        "zh": "它具有固定的股息率，表现特征类似债券"
+        "en": "It pays a fixed dividend, similar to a bond",
+        "zh": "它支付固定股息，特征类似债券"
       },
       {
         "key": "C",
-        "en": "Its dividends are guaranteed by the FDIC",
-        "zh": "其股息受 FDIC 担保"
+        "en": "Par value resets with market yields",
+        "zh": "面值随市场收益率重置"
       },
       {
         "key": "D",
-        "en": "It always matures in 5 years",
-        "zh": "它通常在 5 年内到期"
+        "en": "Mandatory short-term maturity date",
+        "zh": "设有强制性短期到期日"
       }
     ],
     "answer": "B",
@@ -262,23 +262,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Tax-exempt municipal default risk",
-        "zh": "免税市政债违约风险"
+        "en": "Interest rate risk on U.S. Treasury bonds",
+        "zh": "美国国债的利率风险"
       },
       {
         "key": "B",
-        "en": "Reinvestment risk only",
-        "zh": "仅面临再投资风险"
+        "en": "Reinvestment risk on fixed bond coupons",
+        "zh": "固定债券票息的再投资风险"
       },
       {
         "key": "C",
-        "en": "No foreign risk at all",
-        "zh": "完全不存在任何境外风险"
+        "en": "Call risk on mandatory bond redemptions",
+        "zh": "债券强制赎回引发的赎回风险"
       },
       {
         "key": "D",
-        "en": "Currency exchange rate risk and political/sovereign risk",
-        "zh": "汇率风险与政治/主权风险"
+        "en": "Currency and foreign political risk",
+        "zh": "汇率与境外政治风险"
       }
     ],
     "answer": "D",
@@ -298,8 +298,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Both rights and warrants pay regular quarterly dividends",
-        "zh": "两者均派发季度股息"
+        "en": "Both rights and warrants pay fixed dividends until they expire",
+        "zh": "Rights 和 Warrants 在到期前均派发固定股息"
       },
       {
         "key": "B",
@@ -308,13 +308,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Rights are short-term (30–45 days) with a subscription price BELOW market; warrants are long-term (years) with an exercise price ABOVE market",
-        "zh": "Rights 为短期（约30-45天）且认购价低于市价；Warrants 为长期（数年）且行权价高于市价"
+        "en": "Rights are short-term and issued below market price; warrants are long-term and issued above market price",
+        "zh": "Rights 为短期且认购价低于市价；Warrants 为长期且行权价高于市价"
       },
       {
         "key": "D",
-        "en": "Neither rights nor warrants may trade in the secondary market",
-        "zh": "两者均不能在二级市场交易"
+        "en": "Rights trade on exchanges, whereas warrants are non-transferable",
+        "zh": "Rights 可在交易所交易，而 Warrants 不可转让"
       }
     ],
     "answer": "C",
@@ -658,28 +658,28 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A tax-free capital gain at maturity",
-        "zh": "到期时免税的资本利得"
+        "en": "A deferred capital gain taxed only when sold",
+        "zh": "仅在卖出时确认纳税的递延资本利得"
       },
       {
         "key": "B",
-        "en": "Annual imputed interest (accreted discount) that is taxable each year even though no cash coupon is received",
-        "zh": "虽然未收到现金利息，但每年仍须按摊销折价申报纳税的“隐含利息”"
+        "en": "Annual accreted discount taxed with no cash received",
+        "zh": "未收到现金但每年仍须纳税的折价摊销额"
       },
       {
         "key": "C",
-        "en": "Dividend income from preferred stock",
-        "zh": "来自优先股的股息收入"
+        "en": "Interest exempt from federal tax until maturity",
+        "zh": "到期前免征联邦税的利息"
       },
       {
         "key": "D",
-        "en": "A refund check sent by the IRS every year",
-        "zh": "IRS 每年寄来的退税支票"
+        "en": "The discount below par taxed only at maturity",
+        "zh": "仅在到期时纳税的折价差额"
       }
     ],
     "answer": "B",
-    "expEn": "Zero-coupon bonds are issued at a deep discount and pay no periodic interest. However, holders in taxable accounts must pay federal tax each year on the annual accreted discount ('phantom income'). Thus they are ideal for tax-deferred accounts like IRAs.",
-    "expZh": "零息债折价发行、期间不付息、到期一次性兑付面值。但在应税账户中，投资者每年仍须就折价摊销额（Accreted Discount）缴纳联邦所得税，称为幽灵收入。因此零息债更适合放在 **IRA 等免税/延税账户** 中。",
+    "expEn": "Zero-coupon bonds are issued at a deep discount and pay no periodic interest. However, holders in taxable accounts must pay federal tax each year on the annual imputed interest (accreted discount, known as 'phantom income'). Thus they are ideal for tax-deferred accounts like IRAs.",
+    "expZh": "零息债折价发行、期间不付息、到期一次性兑付面值。但在应税账户中，投资者每年仍须就折价摊销的隐含利息（Accreted Discount）缴纳联邦所得税，称为“幽灵收入”。因此零息债更适合放在 IRA 等免税/延税账户中。",
     "corePoint": "零息债 = 无再投资风险 + 利率敏感度极高 + 产生 Phantom Income（适合放 IRA/529）。",
     "tip": "例外：市政零息债（Municipal Zero）的折价摊销免联邦税！"
   },
@@ -735,13 +735,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "When inflation reaches 10%",
-        "zh": "当通胀达到 10% 时"
+        "en": "When inflation surges sharply above expectations",
+        "zh": "当通胀远超预期大幅飙升时"
       },
       {
         "key": "C",
-        "en": "When the company is filing for bankruptcy",
-        "zh": "当公司即将申请破产时"
+        "en": "When the issuer's credit rating is downgraded",
+        "zh": "当发行人的信用评级被下调时"
       },
       {
         "key": "D",
@@ -802,13 +802,13 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The principal adjusts daily based on the CPI Index Ratio while the coupon rate stays fixed (interest paid semi-annually)",
-        "zh": "本金按每日 CPI 指数比率调整，票面利率固定（每半年付息）"
+        "en": "Principal adjusts daily by the CPI Index Ratio; coupon rate stays fixed",
+        "zh": "本金按每日 CPI 指数比率调整；票面利率保持固定"
       },
       {
         "key": "B",
-        "en": "It converts into gold bullion at maturity",
-        "zh": "到期时兑换为实物黄金"
+        "en": "Principal adjusts semi-annually; the coupon rate resets daily to CPI",
+        "zh": "本金每半年调整一次；票面利率每日随 CPI 重置"
       },
       {
         "key": "C",
@@ -817,8 +817,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "The bond is exempt from federal income tax",
-        "zh": "免征联邦所得税"
+        "en": "Both principal and coupon are fixed, with interest exempt from federal tax",
+        "zh": "本金与票面利率均固定，且利息免征联邦税"
       }
     ],
     "answer": "A",
@@ -951,13 +951,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "The interest is generally exempt from federal, state, and local income taxes ('triple tax-exempt')",
-        "zh": "利息通常同时免征联邦、州及地方所得税（三重免税）"
+        "en": "Interest is generally exempt from federal, state, and local taxes",
+        "zh": "利息通常免征联邦、州及地方所得税"
       },
       {
         "key": "C",
-        "en": "Municipal bonds are recommended inside a Traditional IRA",
-        "zh": "强烈建议把市政债放进传统 IRA 账户"
+        "en": "Interest becomes taxable if held outside a Traditional IRA",
+        "zh": "若不放入传统 IRA 账户，利息将变为应税收入"
       },
       {
         "key": "D",
@@ -1018,8 +1018,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "International import/export trade transactions",
-        "zh": "国际进出口贸易融资"
+        "en": "International import and export trade",
+        "zh": "国际进出口贸易"
       },
       {
         "key": "B",
@@ -1090,28 +1090,28 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "They are FDIC insured up to $500,000",
-        "zh": "享有最高 $500,000 的 FDIC 保险"
+        "en": "Reinvestment risk on fixed monthly coupons",
+        "zh": "固定月度票息带来的再投资风险"
       },
       {
         "key": "B",
-        "en": "Daily mutual fund NAV redemption guarantee",
-        "zh": "享有共同基金每日净值赎回保证"
+        "en": "Sovereign default risk of the U.S. Treasury",
+        "zh": "美国财政部的主权违约风险"
       },
       {
         "key": "C",
-        "en": "Credit risk of the issuing bank plus illiquidity and complex payoff formulas",
-        "zh": "发行银行的信用违约风险、缺乏流动性以及复杂的收益公式"
+        "en": "Default risk of the issuing financial institution",
+        "zh": "发行金融机构的违约风险"
       },
       {
         "key": "D",
-        "en": "Complete elimination of downside loss",
-        "zh": "完全消除本金下跌风险"
+        "en": "Prepayment risk from underlying mortgage pools",
+        "zh": "底层按揭贷款池的提前还款风险"
       }
     ],
     "answer": "C",
-    "expEn": "Structured notes are unsecured debt obligations issued by banks/financial institutions whose return depends on a derivative/underlying index. If the issuer defaults, investors may lose principal even if the underlying index performs well; secondary markets are often illiquid.",
-    "expZh": "结构性票据是银行等金融机构发行的无担保债务，其收益挂钩底层指数或衍生品。即便挂钩指数大涨，如果发行银行违约，投资者仍可能本金受损，且二手市场流动性极差。",
+    "expEn": "Structured notes are unsecured debt obligations issued by banks/financial institutions whose return depends on a derivative/underlying index with complex payoff formulas. If the issuer defaults, investors may lose principal even if the underlying index performs well; secondary markets are often illiquid.",
+    "expZh": "结构性票据是银行等金融机构发行的无担保债务，其收益挂钩底层指数或衍生品，并带有复杂的收益公式。即便挂钩指数大涨，如果发行银行违约，投资者仍可能本金受损，且二手市场流动性极差。",
     "corePoint": "Structured Notes = 无担保债 + 发行人信用风险 + 流动性差 + 结构复杂。",
     "tip": "牢记：任何“看似保本挂钩股市”的银行票据，其本质还是**债券**，都怕发行银行倒闭！"
   },
@@ -1126,23 +1126,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It eliminates interest rate risk for all tranches",
-        "zh": "为所有分层彻底消除利率风险"
+        "en": "It eliminates interest rate and prepayment risk for investors",
+        "zh": "为投资者消除利率风险与提前还款风险"
       },
       {
         "key": "B",
-        "en": "It converts mortgage bonds into common stock",
-        "zh": "将抵押债券转化为普通股"
+        "en": "It converts fixed-rate mortgages into corporate equity shares",
+        "zh": "将固定利率抵押贷款转换为公司股权"
       },
       {
         "key": "C",
-        "en": "It creates classes with different maturities and priority levels for receiving principal repayments",
-        "zh": "创造出不同期限和本金受偿顺位的债券类别"
+        "en": "It sets different maturities and principal payout priorities",
+        "zh": "设定不同的期限与本金偿付顺位"
       },
       {
         "key": "D",
-        "en": "It provides FDIC deposit insurance to investors",
-        "zh": "为投资者提供 FDIC 存款保险"
+        "en": "It backs each class with explicit U.S. government guarantees",
+        "zh": "为每个分层提供明确的美国政府信用担保"
       }
     ],
     "answer": "C",
@@ -1208,8 +1208,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "EPS becomes negative",
-        "zh": "EPS 变为负数"
+        "en": "EPS cannot be determined",
+        "zh": "无法确定 EPS 变化"
       },
       {
         "key": "D",
@@ -1347,22 +1347,22 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "To eliminate all interest rate risk",
-        "zh": "彻底消除所有利率风险"
+        "en": "To insure investors against rising interest rates",
+        "zh": "为投资者提供防范利率上升的保险"
       },
       {
         "key": "C",
-        "en": "To defer federal taxes until maturity",
-        "zh": "将联邦税递延至到期日"
+        "en": "To defer federal income tax on coupon payments",
+        "zh": "将债券票息的联邦所得税递延"
       },
       {
         "key": "D",
-        "en": "To require the issuer to periodically set aside funds to retire portions of the debt before maturity",
-        "zh": "要求发行人定期留存资金并在到期前分批偿还部分债务"
+        "en": "To retire portions of the debt before maturity",
+        "zh": "在到期前分批偿还部分债务"
       }
     ],
     "answer": "D",
-    "expEn": "A sinking fund lowers credit/default risk by forcing the issuer to systematically pay down debt over time rather than facing one massive balloon payment at maturity.",
+    "expEn": "A sinking fund requires the issuer to periodically set aside funds to systematically pay down debt over time, lowering credit/default risk rather than facing one massive balloon payment at maturity.",
     "expZh": "偿债基金要求发行人定期划拨资金分批回购或偿还债券，避免到期日出现巨额集中兑付压力，从而显著降低**违约风险（Credit Risk）**。",
     "corePoint": "Sinking Fund = 分批还本，降低信用/违约风险（但可能带来部分 Call Risk）。",
     "tip": "对比：Term Bond（一次性到期还本）风险更高，若配 Sinking Fund 则更安全；Serial Bond（分期到期）则天然分年还本。"
@@ -1414,23 +1414,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Private Activity Bond (e.g., Industrial Development Revenue Bond)",
-        "zh": "私人活动债券（如工业发展收益债 IDR）"
+        "en": "Industrial Development Revenue bond",
+        "zh": "工业发展收益债 (IDR)"
       },
       {
         "key": "B",
-        "en": "General Obligation bond",
-        "zh": "一般责任债"
+        "en": "Limited-tax General Obligation bond",
+        "zh": "有限税一般责任债"
       },
       {
         "key": "C",
-        "en": "Double-barreled GO bond",
-        "zh": "双重担保一般责任债"
+        "en": "Double-barreled municipal bond",
+        "zh": "双重担保市政债"
       },
       {
         "key": "D",
-        "en": "Treasury Note",
-        "zh": "美国中期国债"
+        "en": "Public-purpose municipal revenue bond",
+        "zh": "公共用途市政收益债"
       }
     ],
     "answer": "A",
@@ -1455,8 +1455,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Interest doubles until the bondholder submits the certificate",
-        "zh": "利息加倍直至持有人提交债券证书"
+        "en": "Interest continues at half the coupon rate until redeemed",
+        "zh": "在兑付前按原票面利率的一半继续计息"
       },
       {
         "key": "C",
@@ -1522,23 +1522,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Zero volatility in bear markets",
-        "zh": "在熊市中零波动"
+        "en": "Low beta and low price volatility",
+        "zh": "低 Beta 值与低价格波动"
       },
       {
         "key": "B",
-        "en": "High dividend payout ratio and low P/E ratio",
-        "zh": "高股息派发率、低市盈率 (P/E)"
+        "en": "High dividend payout and low P/E ratio",
+        "zh": "高股息派发率与低市盈率 (P/E)"
       },
       {
         "key": "C",
-        "en": "Fixed redemption date and principal guarantee",
-        "zh": "有固定赎回日和本金保证"
+        "en": "High book-to-market and dividend yield",
+        "zh": "高账面市值比与高股息率"
       },
       {
         "key": "D",
-        "en": "Low or no dividend payout, reinvesting earnings into expansion, and a higher P/E ratio",
-        "zh": "低分红或不分红（利润再投资扩张）、市盈率 (P/E) 较高"
+        "en": "Low dividend payout and a higher P/E ratio",
+        "zh": "低分红比例与较高的市盈率 (P/E)"
       }
     ],
     "answer": "D",
@@ -1558,23 +1558,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Municipal revenue bonds",
-        "zh": "市政收益债券"
+        "en": "Tax-exempt municipal bonds",
+        "zh": "免税市政债券"
       },
       {
         "key": "B",
-        "en": "High-dividend preferred stock",
-        "zh": "高股息优先股"
+        "en": "Callable government agency bonds",
+        "zh": "可赎回政府机构债"
       },
       {
         "key": "C",
-        "en": "Zero-coupon U.S. government securities",
-        "zh": "零息美国政府证券"
+        "en": "Zero-coupon Treasury securities",
+        "zh": "零息美国国债"
       },
       {
         "key": "D",
-        "en": "Convertible corporate bonds",
-        "zh": "可转换公司债券"
+        "en": "Convertible corporate debentures",
+        "zh": "可转换公司信用债"
       }
     ],
     "answer": "C",

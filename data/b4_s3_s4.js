@@ -10,23 +10,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The customer's spouse",
-        "zh": "客户配偶"
+        "en": "The customer's designated trusted contact person",
+        "zh": "客户指定的信任联系人"
       },
       {
         "key": "B",
-        "en": "SIPC",
-        "zh": "SIPC"
+        "en": "The Securities Investor Protection Corporation",
+        "zh": "证券投资者保护公司 (SIPC)"
       },
       {
         "key": "C",
-        "en": "The registered representative verbally",
-        "zh": "注册代表口头批准"
+        "en": "The assigned registered representative verbally",
+        "zh": "负责该账户的注册代表口头批准"
       },
       {
         "key": "D",
-        "en": "The firm's SRO (e.g., FINRA / exchange) upon broker-dealer request",
-        "zh": "由券商向其自律组织（SRO，如 FINRA 或交易所）申请批准"
+        "en": "The firm's SRO, such as FINRA or an exchange",
+        "zh": "券商所属自律组织（如 FINRA 或交易所）"
       }
     ],
     "answer": "D",
@@ -46,23 +46,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It is canceled immediately",
-        "zh": "立即撤销"
+        "en": "It is canceled automatically on the ex-date",
+        "zh": "在除息日自动撤单"
       },
       {
         "key": "B",
-        "en": "It drops to $39",
-        "zh": "自动下调至 $39"
+        "en": "It is reduced by the dividend to $39.00",
+        "zh": "按股息金额自动下调至 $39.00"
       },
       {
         "key": "C",
-        "en": "It remains at $40 (DNR prevents automatic reduction for cash dividends)",
-        "zh": "保持 $40 不变（DNR 阻止了现金分红引起的自动下调）"
+        "en": "It remains open at the $40.00 limit price",
+        "zh": "继续保持在 $40.00 限价不变"
       },
       {
         "key": "D",
-        "en": "It rises to $41",
-        "zh": "自动上调至 $41"
+        "en": "It is increased by the dividend to $41.00",
+        "zh": "按股息金额自动上调至 $41.00"
       }
     ],
     "answer": "C",
@@ -82,22 +82,22 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Buy stop at $50",
-        "zh": "买入止损单 $50"
+        "en": "Buy Stop order at $50.00",
+        "zh": "买入止损单 $50.00"
       },
       {
         "key": "B",
-        "en": "Market-on-Open (MOO) order",
-        "zh": "开盘市价单 (MOO)"
+        "en": "Market-on-Open (MOO) buy order",
+        "zh": "开盘市价买单 (MOO)"
       },
       {
         "key": "C",
-        "en": "Market-on-Close (MOC) order",
-        "zh": "收盘市价单 (MOC)"
+        "en": "Market-on-Close (MOC) buy order",
+        "zh": "收盘市价买单 (MOC)"
       },
       {
         "key": "D",
-        "en": "Limit-on-Close (LOC) buy order at $50",
+        "en": "Limit-on-Close (LOC) at $50",
         "zh": "收盘限价买单 (LOC @ $50)"
       }
     ],
@@ -118,23 +118,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "At the best available market price near $38 (because a triggered Stop becomes a Market Order)",
-        "zh": "在 $38 附近的最优可得市价成交（因止损单触发后变成市价单）"
+        "en": "Near $38, at the best available market price",
+        "zh": "在 $38 附近按最优可得市价成交"
       },
       {
         "key": "B",
-        "en": "Guaranteed $45",
-        "zh": "保证按 $45 成交"
+        "en": "At the guaranteed $45 stop price or higher",
+        "zh": "保证按 $45 止损价或更高价成交"
       },
       {
         "key": "C",
-        "en": "At $50",
-        "zh": "按 $50 成交"
+        "en": "At the prior $50 closing reference price",
+        "zh": "按前收盘价 $50 成交"
       },
       {
         "key": "D",
-        "en": "It will not execute at all",
-        "zh": "完全不会成交"
+        "en": "It remains unexecuted until price hits $45",
+        "zh": "不会成交，直至股价反弹至 $45"
       }
     ],
     "answer": "A",
@@ -154,23 +154,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Anyone with a driver's license",
-        "zh": "任何有驾照者"
+        "en": "Any individual holding a brokerage account for 90 days with no prior trading",
+        "zh": "持有证券账户满 90 天但无交易记录的任何个人"
       },
       {
         "key": "B",
-        "en": "Someone who opened their account yesterday with $1,000",
-        "zh": "昨天刚开户存入 $1,000 的新客户"
+        "en": "A client who bought the same penny stock issuer on three consecutive days",
+        "zh": "连续三天购买同一家低价股发行人的客户"
       },
       {
         "key": "C",
-        "en": "Any college student",
-        "zh": "任何大学生"
+        "en": "A customer who deposited $50,000 in cash into a new margin account yesterday",
+        "zh": "昨天向新保证金账户存入 $50,000 现金的客户"
       },
       {
         "key": "D",
-        "en": "A client whose account has had securities transactions or deposits of funds/securities for more than 1 year, OR who purchased penny stocks of 3 different issuers on 3 different days",
-        "zh": "在该券商账户有入金/交易超过 1 年，或此前在 3 个不同日期买过 3 家不同发行人的低价股"
+        "en": "Account >1 yr (deposits/trades), or 3 different penny stock issuers on 3 days",
+        "zh": "账户满 1 年以上（有入金/交易），或 3 个不同日买过 3 家不同低价股发行人"
       }
     ],
     "answer": "D",
@@ -190,23 +190,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Letter of Intent",
-        "zh": "投资意向书"
+        "en": "Limited trading authorization",
+        "zh": "有限交易授权书"
       },
       {
         "key": "B",
-        "en": "Transfer on Death",
-        "zh": "身故转移"
+        "en": "Transfer on Death designation",
+        "zh": "身故转移 (TOD) 指定"
       },
       {
         "key": "C",
-        "en": "Durable Power of Attorney (Durable POA)",
+        "en": "Durable Power of Attorney",
         "zh": "持久授权委托书 (Durable POA)"
       },
       {
         "key": "D",
-        "en": "Regular non-durable POA",
-        "zh": "普通非持久授权书"
+        "en": "Non-durable Power of Attorney",
+        "zh": "非持久授权委托书"
       }
     ],
     "answer": "C",
@@ -226,23 +226,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Place a temporary freeze on the account and require BOTH spouses' written instructions (or a court order)",
-        "zh": "暂停执行并冻结账户，要求双方共同书面指令或法院裁定"
+        "en": "Freeze account pending joint written instructions",
+        "zh": "冻结账户并要求双方共同书面指令"
       },
       {
         "key": "B",
-        "en": "Follow whichever spouse called first",
-        "zh": "听谁先打电话就照做"
+        "en": "Execute whichever spouse's instruction came first",
+        "zh": "执行最先联系券商一方的指令"
       },
       {
         "key": "C",
-        "en": "Follow the spouse with the higher salary",
-        "zh": "听收入高的一方"
+        "en": "Follow the instruction of the primary tax ID",
+        "zh": "遵循主税号持有人一方的指令"
       },
       {
         "key": "D",
-        "en": "Close the account and wire cash to the representative",
-        "zh": "转给代表保管"
+        "en": "Liquidate positions and hold cash until final",
+        "zh": "强平持仓并在离婚终结前保留现金"
       }
     ],
     "answer": "A",
@@ -262,23 +262,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The ex-spouse named on the IRA beneficiary designation form (beneficiary forms override wills!)",
-        "zh": "IRA 受益人表格上登记的前配偶（受益人指定优先于遗嘱！）"
+        "en": "The ex-spouse named on the IRA beneficiary form",
+        "zh": "IRA 受益人表格上登记的前配偶"
       },
       {
         "key": "B",
-        "en": "Seized by the IRS",
-        "zh": "由 IRS 没收"
+        "en": "The estate's creditors in probate court",
+        "zh": "经遗嘱认证程序的遗产债权人"
       },
       {
         "key": "C",
-        "en": "The children named in the will",
-        "zh": "遗嘱中指定的子女"
+        "en": "The children designated in the client's will",
+        "zh": "客户遗嘱中指定的子女"
       },
       {
         "key": "D",
-        "en": "Split 50/50",
-        "zh": "对半分"
+        "en": "Split equally among ex-spouse and children",
+        "zh": "由前配偶与子女平均分配"
       }
     ],
     "answer": "A",
@@ -344,8 +344,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "5 years (plus a qualifying trigger such as age 59½)",
-        "zh": "5 年（并须同时满足 59½ 岁等合格条件）"
+        "en": "5 years",
+        "zh": "5 年"
       },
       {
         "key": "D",
@@ -370,13 +370,13 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "UGMA",
-        "zh": "UGMA 托管账户"
+        "en": "Uniform Gifts to Minors Act (UGMA)",
+        "zh": "未成年人赠与统一法托管账户 (UGMA)"
       },
       {
         "key": "B",
-        "en": "529 Plan",
-        "zh": "529 教育计划"
+        "en": "Section 529 Education Savings Plan",
+        "zh": "529 教育储蓄计划"
       },
       {
         "key": "C",
@@ -385,8 +385,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Traditional IRA",
-        "zh": "传统 IRA"
+        "en": "Traditional Individual Retirement Account",
+        "zh": "传统个人退休账户 (Traditional IRA)"
       }
     ],
     "answer": "C",
@@ -406,23 +406,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Neither until age 65",
-        "zh": "65 岁前都不归属"
+        "en": "Neither portion until normal retirement age",
+        "zh": "达到正常退休年龄前均不归属"
       },
       {
         "key": "B",
         "en": "The employee's own salary-deferral contributions",
-        "zh": "员工自己从工资中缴纳的供款部分"
+        "zh": "员工自己从工资中缴纳的供款"
       },
       {
         "key": "C",
-        "en": "Only the investment gains",
-        "zh": "仅投资收益部分"
+        "en": "Only the unrealized investment gains in the plan",
+        "zh": "仅计划内的未实现投资收益"
       },
       {
         "key": "D",
-        "en": "The employer's matching contributions always",
-        "zh": "雇主配比部分永远立即归属"
+        "en": "The employer's matching contributions in all cases",
+        "zh": "雇主配比供款在任何情况下"
       }
     ],
     "answer": "B",
@@ -442,23 +442,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Only if the client is over age 65",
-        "zh": "仅在客户超 65 岁时违规"
+        "en": "Yes, but only if the client is a senior investor",
+        "zh": "违规，但仅限客户为老年投资者时"
       },
       {
         "key": "B",
-        "en": "No—no harm, no foul since the client made money",
-        "zh": "不违规，因为帮客户赚钱了"
+        "en": "No, because the client realized a net $15,000 gain",
+        "zh": "不违规，因为客户净赚了 $15,000"
       },
       {
         "key": "C",
-        "en": "Only if the commission exceeds $500",
-        "zh": "仅在佣金超 $500 时违规"
+        "en": "Yes, but only if the firm charged over $500 fees",
+        "zh": "违规，但仅限佣金费用超过 $500 时"
       },
       {
         "key": "D",
-        "en": "Yes—unauthorized trading is strictly prohibited regardless of whether the trade is profitable",
-        "zh": "构成违规——无论是否盈利，未经授权交易都是严禁的"
+        "en": "Yes, regardless of whether the trade gained",
+        "zh": "违规，无论该笔交易最终是否盈利"
       }
     ],
     "answer": "D",
@@ -478,23 +478,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A public press release issued on CNBC yesterday",
-        "zh": "昨天已在 CNBC 公开播报的新闻"
+        "en": "A press release broadcast on financial news",
+        "zh": "昨天已在财经新闻播报的新闻稿"
       },
       {
         "key": "B",
-        "en": "The office cafeteria is switching coffee brands next week",
-        "zh": "公司食堂下周换咖啡品牌"
+        "en": "An analyst upgrade using public SEC filings",
+        "zh": "基于公开财报发布的分析师上调评级"
       },
       {
         "key": "C",
-        "en": "An upcoming unannounced earnings miss, dividend cut, or merger/acquisition agreement",
-        "zh": "即将公布但尚未公告的业绩暴雷、削减股息或并购协议"
+        "en": "An unannounced earnings miss or merger deal",
+        "zh": "尚未公告的业绩暴雷或并购协议"
       },
       {
         "key": "D",
-        "en": "The CEO's favorite football team",
-        "zh": "CEO 最喜欢的橄榄球队"
+        "en": "Routine notice of a minor office relocation",
+        "zh": "关于小型办公室搬迁的例行通知"
       }
     ],
     "answer": "C",
@@ -514,27 +514,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Selling $15,000 of Apple stock",
-        "zh": "卖出 $15,000 苹果股票"
+        "en": "Selling $15,000 of NYSE-listed common stock",
+        "zh": "卖出 $15,000 的纽交所上市普通股"
       },
       {
         "key": "B",
-        "en": "A customer purchasing multiple $3,000 money orders or cashier's checks with cash at different branches over two days",
-        "zh": "客户两天内在不同网点用现金分批购买多张 $3,000 的汇票或银行本票"
+        "en": "Buying multiple $3,000 cash money orders",
+        "zh": "用现金分批购买多张 $3,000 的汇票"
       },
       {
         "key": "C",
-        "en": "A single $50,000 personal wire from a verified payroll bank account",
-        "zh": "从核实过的工资银行账户单笔电汇 $50,000"
+        "en": "A $50,000 wire from a verified payroll bank",
+        "zh": "从核实的工资银行单笔电汇 $50,000"
       },
       {
         "key": "D",
-        "en": "A $200 monthly auto-investment",
-        "zh": "每月 $200 自动定投"
+        "en": "A $200 monthly ACH automatic fund purchase",
+        "zh": "每月 $200 的 ACH 自动定投基金"
       }
     ],
     "answer": "B",
-    "expEn": "Structuring/smurfing often involves breaking cash into smaller deposits, **money orders, traveler's checks, or cashier's checks** (e.g., $3,000+ cash equivalents) to dodge the $10,000 CTR—immediately triggering **SAR** review.",
+    "expEn": "Structuring/smurfing often involves breaking cash into smaller deposits, **money orders, traveler's checks, or cashier's checks** (e.g., $3,000+ cash equivalents at different branches over two days) to dodge the $10,000 CTR—immediately triggering **SAR** review.",
     "expZh": "用现金分批购买 **$3,000+** 的汇票/本票/旅行支票以逃避 $10,000 CTR 报告，是典型 **Structuring / Smurfing**，须立即评估报送 **SAR**！",
     "corePoint": "Structuring = 刻意拆分规避 **$10,000 CTR** → 触发 **SAR（≥ $5,000）**。",
     "tip": "记住：**Wire Transfer（电汇）**本身不触发 CTR（只针对现钞），但可疑电汇仍可触发 SAR！"
@@ -550,8 +550,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "25% (plus one significant control person)",
-        "zh": "25%（外加一名具有重大控制权的高管）"
+        "en": "25%",
+        "zh": "25%"
       },
       {
         "key": "B",
@@ -586,23 +586,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Adoption (endorsing third-party content after publication)",
+        "en": "Adoption",
         "zh": "采纳/背书 (Adoption)"
       },
       {
         "key": "B",
-        "en": "Arbitrage",
-        "zh": "套利"
+        "en": "Entanglement",
+        "zh": "纠葛 (Entanglement)"
       },
       {
         "key": "C",
-        "en": "Freeriding",
-        "zh": "空手套白狼"
+        "en": "Correspondence",
+        "zh": "一般函件 (Correspondence)"
       },
       {
         "key": "D",
-        "en": "Churning",
-        "zh": "过度交易"
+        "en": "Solicitation",
+        "zh": "招揽 (Solicitation)"
       }
     ],
     "answer": "A",
@@ -622,8 +622,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "3 years (first 2 years in an easily accessible place)",
-        "zh": "3 年（前 2 年须置于随时可调取处）"
+        "en": "3 years",
+        "zh": "3 年"
       },
       {
         "key": "B",
@@ -637,8 +637,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Lifetime",
-        "zh": "终身"
+        "en": "6 years",
+        "zh": "6 年"
       }
     ],
     "answer": "A",
@@ -658,23 +658,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "0 days",
-        "zh": "0 天"
+        "en": "10 business days",
+        "zh": "10 个营业日"
       },
       {
         "key": "B",
-        "en": "5 years",
-        "zh": "5 年"
+        "en": "90 calendar days",
+        "zh": "90 个自然日"
       },
       {
         "key": "C",
-        "en": "30 calendar days from delivery of the notice",
-        "zh": "自通知发出起 30 个自然日"
+        "en": "30 calendar days",
+        "zh": "30 个自然日"
       },
       {
         "key": "D",
-        "en": "1 hour",
-        "zh": "1 小时"
+        "en": "15 business days",
+        "zh": "15 个营业日"
       }
     ],
     "answer": "C",
@@ -694,23 +694,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Deposit it in a joint account with the rep",
-        "zh": "存进与代表共有的联名户"
+        "en": "Deposit it into a joint account with the client",
+        "zh": "存入与客户共有的联名银行账户"
       },
       {
         "key": "B",
-        "en": "Politely accept it if the client is busy",
-        "zh": "礼貌代收"
+        "en": "Accept and endorse it over to the firm later",
+        "zh": "代收后再背书转让给券商公司"
       },
       {
         "key": "C",
-        "en": "Accept only cash instead",
-        "zh": "改收现金"
+        "en": "Refuse the check and ask for cash payment",
+        "zh": "拒绝支票并要求改付现钞"
       },
       {
         "key": "D",
-        "en": "Refuse immediately—customer checks must ALWAYS be made payable to the broker-dealer (or clearing firm), NEVER to an individual representative",
-        "zh": "立即拒绝——客户支票必须开给券商/清算公司抬头，严禁开给代表个人！"
+        "en": "Refuse; require a check payable to the firm",
+        "zh": "拒绝，要求支票抬头开给券商公司"
       }
     ],
     "answer": "D",
@@ -730,23 +730,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Trading halts for 15 minutes",
-        "zh": "停盘 15 分钟"
+        "en": "Trading halts market-wide for 15 minutes",
+        "zh": "全市场停盘 15 分钟"
       },
       {
         "key": "B",
-        "en": "Trading does NOT halt—only a 20% drop (Level 3) halts trading after 3:25 PM ET",
-        "zh": "不停盘——3:25 PM 之后仅 20%（三级熔断） 才会全天休市"
+        "en": "Trading continues with no halt triggered",
+        "zh": "不停盘，不触发熔断"
       },
       {
         "key": "C",
-        "en": "Market closes until next Monday",
-        "zh": "休市至下周一"
+        "en": "Trading closes immediately for the day",
+        "zh": "当日交易立即提前收市"
       },
       {
         "key": "D",
-        "en": "Only ETFs halt",
-        "zh": "仅 ETF 停盘"
+        "en": "Only equity ETFs and options pause trading",
+        "zh": "仅股票 ETF 与期权暂停交易"
       }
     ],
     "answer": "B",
@@ -766,23 +766,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "To eliminate dividends",
-        "zh": "取消分红"
+        "en": "To halt the entire market during index declines",
+        "zh": "在大盘指数下跌时触发全市场停盘"
       },
       {
         "key": "B",
-        "en": "To prevent extreme flash-crash price moves in INDIVIDUAL stocks by pausing trading briefly if price breaches dynamic bands",
-        "zh": "防止单只个股出现极端闪崩/暴涨，在突破动态价格带时短暂暂停交易（通常 5 分钟）"
+        "en": "To pause individual stocks breaching price bands",
+        "zh": "在单只股票突破价格带时短暂暂停交易"
       },
       {
         "key": "C",
-        "en": "To fix stock prices permanently for a year",
-        "zh": "全年固定股价"
+        "en": "To fix closing auction prices on listed shares",
+        "zh": "固定上市股票的每日收盘竞价价格"
       },
       {
         "key": "D",
-        "en": "To regulate bond yields",
-        "zh": "调控债券收益率"
+        "en": "To cap short-sale rebates on hard borrows",
+        "zh": "限制难借券卖空的融券返利"
       }
     ],
     "answer": "B",
@@ -802,23 +802,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Either 'Long' or 'Short' (or 'Short Exempt')",
-        "zh": "必须标记为 Long（多头卖出）、Short（融券卖空）（或 Short Exempt）"
+        "en": "Long, short, or short exempt",
+        "zh": "多头、空头或豁免卖空"
       },
       {
         "key": "B",
-        "en": "Marked 'GTC' always",
-        "zh": "一律标 GTC"
+        "en": "Solicited, unsolicited, or GTC",
+        "zh": "招揽、非招揽或 GTC"
       },
       {
         "key": "C",
-        "en": "No marking is needed",
-        "zh": "无需标记"
+        "en": "Principal, agency, or riskless",
+        "zh": "自营、代理或无风险自营"
       },
       {
         "key": "D",
-        "en": "Always marked 'Cash'",
-        "zh": "一律标 Cash"
+        "en": "Cash, margin, or discretionary",
+        "zh": "现金、融资或全权委托"
       }
     ],
     "answer": "A",
@@ -838,27 +838,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Change the beneficiary to another eligible family member (e.g., sibling) OR withdraw up to the scholarship amount penalty-free (earnings taxed)",
-        "zh": "将受益人变更为其他合格家庭成员（如兄弟姐妹），或在奖学金等额范围内免 10% 罚金取出（盈利缴所得税）"
+        "en": "Change beneficiary or withdraw scholarship sum",
+        "zh": "变更受益人，或在奖学金金额内免罚取出"
       },
       {
         "key": "B",
-        "en": "Pay a 50% penalty",
-        "zh": "缴纳 50% 罚金"
+        "en": "Forfeit unspent earnings to the state plan",
+        "zh": "将未用完的收益充公归州计划所有"
       },
       {
         "key": "C",
-        "en": "Funds are forfeited to the state immediately",
-        "zh": "资金立即充公"
+        "en": "Pay a 50% IRS excise tax on the full balance",
+        "zh": "就账户全部余额缴纳 50% 消费税"
       },
       {
         "key": "D",
-        "en": "Buy a yacht tax-free",
-        "zh": "免税买游艇"
+        "en": "Roll the full balance to a personal 401(k)",
+        "zh": "将全部余额直接转入个人 401(k)"
       }
     ],
     "answer": "A",
-    "expEn": "529 plan owners retain full control and can switch beneficiaries to qualifying relatives **tax- and penalty-free** (and under SECURE 2.0, eligible unused 529 funds can even roll over up to $35,000 lifetime to the beneficiary's Roth IRA subject to conditions!).",
+    "expEn": "529 plan owners retain full control and can switch beneficiaries to qualifying relatives **tax- and penalty-free**, or withdraw up to the scholarship amount without the 10% penalty (earnings remain subject to ordinary income tax). Under SECURE 2.0, eligible unused 529 funds can even roll over up to $35,000 lifetime to the beneficiary's Roth IRA subject to conditions.",
     "expZh": "529 持有人控制权极强：可免税免罚变更受益人给合格亲属，遇奖学金还可免 10% 罚金取出（或符合条件时按 SECURE 2.0 终身转入受益人 Roth IRA 最高 $35,000）。",
     "corePoint": "529 = 控制权在父母 + 可换受益人 + 无联邦收入上限。",
     "tip": "对比 UGMA/UTMA：UGMA **绝对不能**换受益人，也拿不回来！"
@@ -874,23 +874,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Required fiduciary duty",
-        "zh": "必需的信义义务"
+        "en": "Permissible sales meeting fiduciary standards",
+        "zh": "符合信义标准的合规销售行为"
       },
       {
         "key": "B",
-        "en": "Safe harbor under Reg BI",
-        "zh": "Reg BI 安全港"
+        "en": "Protected contact under Reg BI safe harbor",
+        "zh": "受 Reg BI 安全港保护的联络"
       },
       {
         "key": "C",
-        "en": "High-pressure / abusive sales tactics (violates FINRA Rule 2010)",
-        "zh": "高压/滥用式销售手段（违反 FINRA Rule 2010 公正公平交易原则）"
+        "en": "High-pressure tactics violating Rule 2010",
+        "zh": "违反 Rule 2010 的高压逼单手段"
       },
       {
         "key": "D",
-        "en": "Acceptable enthusiasm",
-        "zh": "可接受的销售热情"
+        "en": "Routine calls exempt from TCPA hour limits",
+        "zh": "豁免 TCPA 时段限制的例行致电"
       }
     ],
     "answer": "C",
@@ -946,23 +946,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "$20 gain ($80 − $60)",
-        "zh": "$20"
+        "en": "$20 per share ($80 minus $60)",
+        "zh": "每股 $20（$80 减 $60）"
       },
       {
         "key": "B",
-        "en": "$60 gain (carries over the donor's $20 original cost basis)",
-        "zh": "$60（沿用赠与人父母 $20 的原始成本基础）"
+        "en": "$60 per share ($80 minus $20)",
+        "zh": "每股 $60（$80 减 $20）"
       },
       {
         "key": "C",
-        "en": "$80 gain",
-        "zh": "$80"
+        "en": "$80 per share (zero basis)",
+        "zh": "每股 $80（零成本基础）"
       },
       {
         "key": "D",
-        "en": "$0 (tax-free)",
-        "zh": "$0 免税"
+        "en": "$0 per share (tax-exempt gift)",
+        "zh": "每股 $0（免税赠与）"
       }
     ],
     "answer": "B",
@@ -982,23 +982,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A Form U5",
-        "zh": "Form U5"
+        "en": "Corporate resolution and Form 10-K report",
+        "zh": "公司决议与 10-K 年报"
       },
       {
         "key": "B",
-        "en": "Corporate resolution AND corporate charter/articles of incorporation confirming margin trading is authorized",
-        "zh": "公司决议（Corporate Resolution） 与 公司章程（Corporate Charter）（确认章程允许融资交易）"
+        "en": "Corporate resolution and corporate charter",
+        "zh": "公司决议与公司章程"
       },
       {
         "key": "C",
-        "en": "A marriage certificate",
-        "zh": "结婚证"
+        "en": "Partnership agreement and credit agreement",
+        "zh": "合伙协议与签署的信贷协议"
       },
       {
         "key": "D",
-        "en": "Only the CEO's driver's license",
-        "zh": "仅 CEO 驾照"
+        "en": "Letters testamentary and death certificate",
+        "zh": "遗嘱执行授权书与死亡证明"
       }
     ],
     "answer": "B",
@@ -1018,23 +1018,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Only a verbal request",
-        "zh": "仅口头申请"
+        "en": "Verbal attestation from a close relative",
+        "zh": "近亲属出具的口头确认声明"
       },
       {
         "key": "B",
-        "en": "A death certificate",
-        "zh": "死亡证明"
+        "en": "Death certificate and letters testamentary",
+        "zh": "死亡证明与遗嘱执行授权书"
       },
       {
         "key": "C",
-        "en": "A Form 1099",
-        "zh": "Form 1099"
+        "en": "IRS Form 1099-DIV and completed Form W-9",
+        "zh": "IRS Form 1099-DIV 与填妥的 W-9 表"
       },
       {
         "key": "D",
-        "en": "Court-issued letters of guardianship / appointment confirming the guardian's authority",
-        "zh": "法院签发的监护任命书/授权文件"
+        "en": "Court-issued letters of guardianship",
+        "zh": "法院签发的监护任命授权书"
       }
     ],
     "answer": "D",
@@ -1054,23 +1054,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "TCPA cold calling rules",
-        "zh": "TCPA 规则"
+        "en": "TCPA telephone and Do-Not-Call rules",
+        "zh": "TCPA 电话招揽与拒接名单规则"
       },
       {
         "key": "B",
-        "en": "Rule 144A",
-        "zh": "Rule 144A"
+        "en": "SEC Rule 144A institutional resales",
+        "zh": "SEC Rule 144A 机构转售规则"
       },
       {
         "key": "C",
-        "en": "Regulation S-P",
-        "zh": "Reg S-P"
+        "en": "Regulation S-P privacy notice rules",
+        "zh": "Regulation S-P 隐私通知规则"
       },
       {
         "key": "D",
-        "en": "Reg BI (Regulation Best Interest — failing to act in the retail client's best interest / improper share-class recommendation)",
-        "zh": "Reg BI（零售客户最佳利益规则——份额类别选择不当）"
+        "en": "SEC Regulation Best Interest (Reg BI)",
+        "zh": "SEC 最佳利益规则 (Reg BI)"
       }
     ],
     "answer": "D",
@@ -1090,23 +1090,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Both are tax-saving strategies recommended by FINRA",
-        "zh": "两者都是合法节税策略"
+        "en": "Both describe legal tax-loss harvesting steps",
+        "zh": "两者均指合法的亏损收割策略"
       },
       {
         "key": "B",
-        "en": "Both mean the exact same criminal felony",
-        "zh": "两者完全是同一个重罪"
+        "en": "Both denote criminal volume manipulation",
+        "zh": "两者均指违法的虚假成交操纵"
       },
       {
         "key": "C",
-        "en": "Regulation: fake trades with no change in ownership to inflate volume (illegal). IRS: selling at a loss and rebuying within ±30 days (disallows immediate tax loss deduction).",
-        "zh": "监管：无所有权变更的虚假对倒虚增成交量（违法操纵）；IRS：亏本卖出前后 ±30 天内买回（当期亏损不得抵税）"
+        "en": "Reg: fake volume; IRS: ±30-day loss deferral",
+        "zh": "监管：虚假成交；IRS：±30 天亏损递延"
       },
       {
         "key": "D",
-        "en": "Neither applies to stocks",
-        "zh": "两者都不适用于股票"
+        "en": "Both apply strictly to fixed-income bonds",
+        "zh": "两者均仅适用于固定收益债券"
       }
     ],
     "answer": "C",
@@ -1126,23 +1126,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Disclose BOTH on Form U4 (they must be disclosed, though neither automatically causes statutory disqualification)",
-        "zh": "两项都必须如实披露（Disclose）（但不构成自动法定失格）"
+        "en": "Disclose both items truthfully on Form U4",
+        "zh": "在 Form U4 上如实披露两项信息"
       },
       {
         "key": "B",
-        "en": "Omit both since they are private",
-        "zh": "均不用披露，属于隐私"
+        "en": "Omit both as private personal matters",
+        "zh": "作为个人隐私两项均无需披露"
       },
       {
         "key": "C",
-        "en": "Disclose only the bankruptcy",
-        "zh": "只披露破产"
+        "en": "Disclose only the four-year-old bankruptcy",
+        "zh": "仅披露四年前的个人破产记录"
       },
       {
         "key": "D",
-        "en": "Neither—they are permanently barred",
-        "zh": "两者均导致永久禁入"
+        "en": "Withdraw, as either bars registration",
+        "zh": "撤回申请，任一项均导致永久失格"
       }
     ],
     "answer": "A",
@@ -1162,23 +1162,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "No, it is strictly confidential from the employee",
-        "zh": "不提供，对员工保密"
+        "en": "No, Form U5 filings remain confidential",
+        "zh": "不需要，Form U5 文件对员工保密"
       },
       {
         "key": "B",
-        "en": "Only after 2 years",
-        "zh": "2 年后才给"
+        "en": "Yes, within 30 days after FINRA filing",
+        "zh": "需要，在提交 FINRA 后 30 天内提供"
       },
       {
         "key": "C",
-        "en": "Yes, concurrently at the time of filing with FINRA (and concurrently for any subsequent U5 amendments)",
-        "zh": "必须——向 FINRA 提交时同步向本人提供副本（后续修订亦须同步交付）"
+        "en": "Yes, concurrently when filed with FINRA",
+        "zh": "需要，在向 FINRA 提交时同步提供"
       },
       {
         "key": "D",
-        "en": "Only if the employee pays $500",
-        "zh": "员工付 $500 才给"
+        "en": "Yes, only upon former employee request",
+        "zh": "需要，仅在离职员工主动索取时提供"
       }
     ],
     "answer": "C",
@@ -1198,18 +1198,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Regulation S",
-        "zh": "Regulation S"
+        "en": "SEC Regulation S",
+        "zh": "SEC Regulation S"
       },
       {
         "key": "B",
-        "en": "Rule 415",
-        "zh": "Rule 415"
+        "en": "SEC Rule 415",
+        "zh": "SEC Rule 415"
       },
       {
         "key": "C",
-        "en": "Rule 144",
-        "zh": "Rule 144"
+        "en": "SEC Rule 144",
+        "zh": "SEC Rule 144"
       },
       {
         "key": "D",
@@ -1234,23 +1234,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Yes, if disclosed only to the rep",
-        "zh": "合法，只要只告诉代表"
+        "en": "Yes, if disclosed solely to the representative",
+        "zh": "合法，只要仅向注册代表披露"
       },
       {
         "key": "B",
-        "en": "Allowed only for municipal bonds",
-        "zh": "仅限市政债"
+        "en": "Yes, but only for municipal bond offerings",
+        "zh": "合法，但仅限市政债券发行"
       },
       {
         "key": "C",
-        "en": "Yes, as long as the hotel is under $5,000",
-        "zh": "合法，只要酒店低于 $5,000"
+        "en": "Yes, if the prize value is under $5,000",
+        "zh": "合法，只要奖品价值低于 $5,000"
       },
       {
         "key": "D",
-        "en": "No—product-specific sales contests offering non-cash compensation (trips/prizes) that bias recommendations are strictly prohibited",
-        "zh": "禁止——严禁针对单一产品的非现金销售竞赛（如旅游/大奖），以免扭曲客户利益"
+        "en": "No, product-specific contests are barred",
+        "zh": "禁止，严禁针对单一产品的销售竞赛"
       }
     ],
     "answer": "D",
@@ -1306,23 +1306,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The SEC Chairman",
-        "zh": "SEC 主席"
+        "en": "A single FINRA Enforcement hearing officer",
+        "zh": "一名 FINRA 执法听证官"
       },
       {
         "key": "B",
-        "en": "12-person criminal jury",
-        "zh": "12 人刑事陪审团"
+        "en": "A six-person public civil arbitration panel",
+        "zh": "六人公众民事仲裁小组"
       },
       {
         "key": "C",
-        "en": "1 arbitrator (usually decided on written pleadings alone unless the customer requests a hearing)",
-        "zh": "1 名仲裁员（通常仅凭书面材料裁决，除非客户要求开庭）"
+        "en": "One arbitrator, typically on written papers",
+        "zh": "一名仲裁员，通常仅凭书面材料裁决"
       },
       {
         "key": "D",
-        "en": "3 arbitrators always",
-        "zh": "始终 3 名"
+        "en": "A three-arbitrator panel in all cases",
+        "zh": "所有案件均由三名仲裁员组成仲裁庭"
       }
     ],
     "answer": "C",
@@ -1342,23 +1342,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Seize 100% of the account",
-        "zh": "没收 100% 账户"
+        "en": "Freeze all assets and forfeit dividends",
+        "zh": "冻结全部资产并没收股息"
       },
       {
         "key": "B",
-        "en": "Pay them tax-free",
-        "zh": "免税照发"
+        "en": "Pay distributions with no IRS reporting",
+        "zh": "照常派息且不向 IRS 申报"
       },
       {
         "key": "C",
-        "en": "Send money to SIPC",
-        "zh": "汇给 SIPC"
+        "en": "Remit the full payout directly to FINRA",
+        "zh": "将全部派息直接汇给 FINRA"
       },
       {
         "key": "D",
-        "en": "Apply mandatory 'backup withholding' (currently 24%) and remit it to the IRS",
-        "zh": "执行强制性“备用预扣税（Backup Withholding，现行 24%）”并上缴 IRS"
+        "en": "Apply 24% backup withholding for the IRS",
+        "zh": "执行 24% 备用预扣税并上缴 IRS"
       }
     ],
     "answer": "D",
@@ -1378,23 +1378,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Borrowing from any client who promises confidentiality",
-        "zh": "向任何答应保密的客户借钱"
+        "en": "Borrowing from any client with a written waiver",
+        "zh": "向任何签署书面豁免书的客户借钱"
       },
       {
         "key": "B",
-        "en": "Borrowing $20,000 from an elderly retiree client to pay personal gambling debts",
-        "zh": "向老年退休客户借 $20,000 还赌债"
+        "en": "Borrowing from a retiree at above-market rates",
+        "zh": "向退休客户按高于市场利率借钱"
       },
       {
         "key": "C",
-        "en": "Obtaining a standard market-rate mortgage from a bank that happens to be a customer of the representative",
-        "zh": "向刚好是自己客户的银行（专门从事放贷的金融机构）按市场利率申请常规房贷"
+        "en": "A market-rate mortgage from a bank customer",
+        "zh": "向作为客户的银行申请市场利率房贷"
       },
       {
         "key": "D",
-        "en": "Borrowing from a client who is a high school friend's uncle with no firm notice",
-        "zh": "不通知公司向远房熟人客户借钱"
+        "en": "Borrowing from a neighbor without firm notice",
+        "zh": "未通知公司即向作为客户的邻居借钱"
       }
     ],
     "answer": "C",
@@ -1414,23 +1414,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Nothing happens",
-        "zh": "无任何影响"
+        "en": "Only Firm Element is required to reactivate",
+        "zh": "仅需完成公司内部培训即可恢复"
       },
       {
         "key": "B",
-        "en": "They automatically get promoted to Principal",
-        "zh": "自动升任主管"
+        "en": "A 90-day grace period opens with no exam",
+        "zh": "自动进入 90 天免考宽限期"
       },
       {
         "key": "C",
-        "en": "They receive a FINRA bonus",
-        "zh": "领取奖励"
+        "en": "A $100 late fee keeps the license active",
+        "zh": "缴纳 $100 滞纳金即可保持有效"
       },
       {
         "key": "D",
-        "en": "Their registration is administratively terminated, and they generally must re-qualify (retake exams) before re-entering",
-        "zh": "其注册将被行政终止，重新执业通常须重新考试拿证"
+        "en": "Registration terminates and exams are required",
+        "zh": "注册被行政终止，通常须重新考试"
       }
     ],
     "answer": "D",

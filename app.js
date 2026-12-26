@@ -38,6 +38,7 @@
     wrongBank: [], // [qId]
     lastQuestionId: null,
     mockHistory: [], // [{ date, mode, score, total, passed, bySection }]
+    mockSeenIds: [], // [qId] used in previous official80 blind mocks to prioritize fresh sets
     knownWords: [], // [term]
     wordProgress: {}, // { [term]: { level: 0|1|2, due: ms, reviews: n } }
     lastFlashTerm: null,
@@ -60,6 +61,7 @@
         bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
         wrongBank: Array.isArray(parsed.wrongBank) ? parsed.wrongBank : [],
         mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
+        mockSeenIds: Array.isArray(parsed.mockSeenIds) ? parsed.mockSeenIds : [],
         knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : [],
         wordProgress: parsed.wordProgress && typeof parsed.wordProgress === "object" ? parsed.wordProgress : {},
         lastFlashTerm: typeof parsed.lastFlashTerm === "string" ? parsed.lastFlashTerm : null,
@@ -639,6 +641,12 @@
       .replace(/'/g, "&#39;");
   }
 
+  function escRich(str) {
+    return esc(str)
+      .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`\n]+)`/g, "<code class=\"inline-code\">$1</code>");
+  }
+
   function showToast(msg) {
     const el = $("#toast");
     el.textContent = msg;
@@ -1131,8 +1139,8 @@
             ${answered && state.practiceMode === "quiz" ? `<button class="btn btn-ghost btn-sm" id="redoQBtn" style="color:inherit;padding:2px 8px">重做此题</button>` : ""}
           </div>
           <div class="exp-content">
-            ${showEn ? `<p class="exp-rationale-en"><strong>Rationale:</strong> ${esc(q.expEn)}</p>` : ""}
-            <p class="exp-rationale-zh"><strong>解析：</strong>${esc(q.expZh)}</p>
+            ${showEn ? `<p class="exp-rationale-en"><strong>Rationale:</strong> ${escRich(q.expEn)}</p>` : ""}
+            <p class="exp-rationale-zh"><strong>解析：</strong>${escRich(q.expZh)}</p>
             <div class="insight-grid">
               <div class="insight-card insight-core">
                 <strong>📌 核心考点 Core Point</strong>
@@ -1189,11 +1197,11 @@
             </div>
           </div>
 
-          ${showEn ? `<h2 class="q-stem-en">${esc(q.qEn)}</h2>` : ""}
+          ${showEn ? `<h2 class="q-stem-en">${escRich(q.qEn)}</h2>` : ""}
           ${state.langMode === "en" && !revealZhTemp
             ? `<button class="btn btn-secondary zh-reveal-btn" id="revealZhBtn">查看中文对照 (快捷键 Z)</button>`
             : ""}
-          ${showZh ? `<p class="q-stem-zh ${!showEn ? "solo" : ""}">${esc(q.qZh)}</p>` : ""}
+          ${showZh ? `<p class="q-stem-zh ${!showEn ? "solo" : ""}">${escRich(q.qZh)}</p>` : ""}
 
           <div class="options-list">${optsHtml}</div>
 
@@ -1219,19 +1227,47 @@
     return a;
   }
 
+  function pickPrioritized(pool, want, preferUnseen) {
+    if (!preferUnseen) return shuffle(pool).slice(0, Math.min(want, pool.length));
+    const seen = new Set(state.mockSeenIds || []);
+    const tier1 = shuffle(pool.filter((q) => !state.answers[q.id] && !seen.has(q.id))); // never practiced & never blind-mocked
+    const tier2 = shuffle(pool.filter((q) => !state.answers[q.id] && seen.has(q.id)));  // never practiced
+    const tier3 = shuffle(pool.filter((q) => state.answers[q.id] && !seen.has(q.id)));  // practiced, not yet blind-mocked
+    const tier4 = shuffle(pool.filter((q) => state.answers[q.id] && seen.has(q.id)));   // fallback
+    return [...tier1, ...tier2, ...tier3, ...tier4].slice(0, Math.min(want, pool.length));
+  }
+
   function startMock(type) {
     const cfg = META.mockConfig[type];
-    let picked = [];
+    const isBlind = !!cfg.blind;
+    const pretestTarget = cfg.pretest || 0;
+    let scoredPicked = [];
     META.sections.forEach((s) => {
-      const pool = shuffle(ALL_QUESTIONS.filter((q) => q.section === s.id));
+      const pool = ALL_QUESTIONS.filter((q) => q.section === s.id);
       const want = Math.min(cfg.counts[s.id], pool.length);
-      picked = picked.concat(pool.slice(0, want));
+      scoredPicked = scoredPicked.concat(pickPrioritized(pool, want, isBlind));
     });
-    picked = shuffle(picked);
+    const usedIds = new Set(scoredPicked.map((q) => q.id));
+    let pretestPicked = [];
+    if (pretestTarget > 0) {
+      const remPool = ALL_QUESTIONS.filter((q) => !usedIds.has(q.id));
+      pretestPicked = pickPrioritized(remPool, pretestTarget, isBlind);
+    }
+    const pretestIds = new Set(pretestPicked.map((q) => q.id));
+    const allPicked = shuffle([...scoredPicked, ...pretestPicked]);
+    const freshCount = allPicked.filter((q) => !state.answers[q.id] && !(state.mockSeenIds || []).includes(q.id)).length;
+    const titles = {
+      official80: "全真盲测模拟考 (80 题 · 75 计分 + 5 隐藏试验题)",
+      full: "全真模拟考 (75 题)",
+      mini: "迷你速测卷 (25 题)"
+    };
     mockSession = {
       type,
-      title: type === "full" ? "全真模拟考 (75 题)" : "迷你速测卷 (25 题)",
-      questions: picked,
+      blind: isBlind,
+      title: titles[type] || "模拟考试",
+      questions: allPicked,
+      pretestIds,
+      freshCount,
       idx: 0,
       answers: {}, // { [qId]: 'A'..'D' }
       flagged: new Set(),
@@ -1274,20 +1310,26 @@
     stopMockTimer();
     mockSession.finished = true;
     let correct = 0;
+    let scoredTotal = 0;
     const bySec = {};
     META.sections.forEach((s) => { bySec[s.id] = { total: 0, correct: 0 }; });
+    const pretestIds = mockSession.pretestIds || new Set();
     mockSession.questions.forEach((q) => {
-      bySec[q.section].total++;
+      const isPretest = pretestIds.has(q.id);
       const ch = mockSession.answers[q.id];
       const ok = ch === q.answer;
+      if (isPretest) return; // hidden unscored pretest items do NOT affect score
+      scoredTotal++;
+      bySec[q.section].total++;
       if (ok) { correct++; bySec[q.section].correct++; }
       // sync wrong answers to wrong bank (do not overwrite existing correct mastery)
       if (!ok && !state.wrongBank.includes(q.id)) state.wrongBank.push(q.id);
     });
-    const total = mockSession.questions.length;
+    const total = scoredTotal;
+    const pretestCount = pretestIds.size;
     const score = total ? Math.round((correct / total) * 100) : 0;
     const passed = score >= 70;
-    mockSession.result = { correct, total, score, passed, bySec, autoSubmitted };
+    mockSession.result = { correct, total, pretestCount, score, passed, bySec, autoSubmitted };
     state.mockHistory.unshift({
       date: new Date().toLocaleDateString("zh-CN"),
       mode: mockSession.type,
@@ -1296,6 +1338,13 @@
       total,
       passed
     });
+    if (mockSession.blind) {
+      const nextSeen = new Set(state.mockSeenIds || []);
+      mockSession.questions.forEach((q) => nextSeen.add(q.id));
+      state.mockSeenIds = nextSeen.size >= ALL_QUESTIONS.length
+        ? mockSession.questions.map((q) => q.id)
+        : Array.from(nextSeen);
+    }
     if (state.mockHistory.length > 10) state.mockHistory = state.mockHistory.slice(0, 10);
     saveState();
     render();
@@ -1303,17 +1352,19 @@
 
   function renderMock() {
     if (!mockSession) {
+      const unseenCount = ALL_QUESTIONS.filter((q) => !state.answers[q.id] && !(state.mockSeenIds || []).includes(q.id)).length;
+      const modeLabel = (m) => m === "official80" ? "盲测 80 题 (75 计分)" : m === "full" ? "全真 75 题" : "迷你 25 题";
       const historyRows = state.mockHistory.length
         ? `<div class="card" style="margin-top:16px">
             <h3 style="margin:0 0 12px;font-size:16px">历史模考记录</h3>
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>日期</th><th>试卷类型</th><th>答对/总题</th><th>得分</th><th>结果</th></tr></thead>
+                <thead><tr><th>日期</th><th>试卷类型</th><th>答对/计分</th><th>原始得分</th><th>结果</th></tr></thead>
                 <tbody>
                   ${state.mockHistory.map((h) => `
                     <tr>
                       <td>${esc(h.date)}</td>
-                      <td>${h.mode === "full" ? "全真 75 题" : "迷你 25 题"}</td>
+                      <td>${modeLabel(h.mode)}</td>
                       <td>${h.correct} / ${h.total}</td>
                       <td><strong>${h.score}%</strong></td>
                       <td style="color:${h.passed ? "var(--correct)" : "var(--wrong)"};font-weight:700">${h.passed ? "通过 ✓" : "未及格"}</td>
@@ -1329,24 +1380,37 @@
         <div class="section-header">
           <div>
             <h1 class="page-title">仿真模拟考试</h1>
-            <p class="page-sub">严格按 FINRA SIE 考纲权重随机组卷（S1 16% / S2 44% / S3 31% / S4 9%），默认全英界面，交卷后自动评分并归入错题本</p>
+            <p class="page-sub">严格按 FINRA SIE 考纲权重组卷（S1 16% / S2 44% / S3 31% / S4 9%）。正式考前强烈建议使用「80 题全真盲测」检验真实水平</p>
           </div>
         </div>
         <div class="mock-setup-grid">
+          <div class="card mock-option-card featured">
+            <div class="tag tag-high-yield" style="align-self:flex-start">★ 对标正式考制 · 强烈推荐</div>
+            <h3>🎯 80 题全真盲测模考</h3>
+            <p class="page-sub">最贴近 FINRA 考场规则：隐藏 5 道不计分试验题，全程锁死全英文与模块提示</p>
+            <ul class="mock-spec-list">
+              <li>共 <strong>80 题</strong> = <strong>75 道计分题</strong>（12/33/23/7）+ <strong>5 道随机混入的隐藏试验题</strong></li>
+              <li>倒计时 <strong>105 分钟</strong>（平均 <strong>78.75 秒/题</strong>）</li>
+              <li><strong>全程强制英文</strong>：关闭中文辅助、隐藏章节/考点/难度标签与试验题标识</li>
+              <li><strong>优先从题库抽取未刷过的生题</strong>（当前未做且未盲测：<strong>${unseenCount}</strong> / ${ALL_QUESTIONS.length} 道；刷完后轮换）</li>
+              <li>交卷后才统一评分（按 75 题原始正确率 <strong>≥ 70% / 53 题</strong>）并揭晓 5 道试验题</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" id="startOfficial80Btn">开始 80 题全真盲测</button>
+          </div>
           <div class="card mock-option-card">
-            <h3>🏆 全真模拟考（推荐考前测试）</h3>
-            <p class="page-sub">完全对标正式考试题数与时长</p>
+            <h3>🏆 标准模考（75 题练习版）</h3>
+            <p class="page-sub">适合复习中期练手，可按需切看中文</p>
             <ul class="mock-spec-list">
               <li>共 <strong>75 道计分题</strong>（S1: 12 · S2: 33 · S3: 23 · S4: 7）</li>
               <li>倒计时 <strong>105 分钟</strong>（1 小时 45 分钟）</li>
               <li>及格标准：<strong>70%（≥ 53 题）</strong></li>
               <li>考中可标记 Flag、可随时切换中英双语提示</li>
             </ul>
-            <button class="btn btn-primary btn-lg" id="startFullMockBtn">开始 75 题全真模考</button>
+            <button class="btn btn-secondary btn-lg" id="startFullMockBtn">开始 75 题标准模考</button>
           </div>
           <div class="card mock-option-card">
-            <h3>⚡ 迷你速测卷（碎片时间）</h3>
-            <p class="page-sub">半小时检验掌握情况与答题节奏</p>
+            <h3>⚡ 迷你速测卷（25 题）</h3>
+            <p class="page-sub">碎片时间检验掌握情况与答题节奏</p>
             <ul class="mock-spec-list">
               <li>共 <strong>25 题</strong>（S1: 4 · S2: 11 · S3: 8 · S4: 2）</li>
               <li>倒计时 <strong>35 分钟</strong></li>
@@ -1356,6 +1420,11 @@
             <button class="btn btn-secondary btn-lg" id="startMiniMockBtn">开始 25 题速测</button>
           </div>
         </div>
+        <div class="card" style="padding:14px 18px;font-size:13px;color:var(--text-secondary)">
+          <strong>校准提示：</strong>本站点 70% 为<strong>原始正确率参考线</strong>，而 FINRA 正式考试成绩经过等值调整（equated scaled score）。临考前请务必独立完成一次
+          <a href="https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test" target="_blank" rel="noopener">FINRA 官方 75 题模拟测试</a>
+          交叉校准真实水平。
+        </div>
         ${historyRows}
       `;
     }
@@ -1363,6 +1432,7 @@
     if (mockSession.finished) {
       const r = mockSession.result;
       const usedSec = mockSession.totalSeconds - Math.max(0, mockSession.secondsLeft);
+      const pretestIds = mockSession.pretestIds || new Set();
       const breakdown = META.sections.map((s) => {
         const bs = r.bySec[s.id];
         const pct = bs.total ? Math.round((bs.correct / bs.total) * 100) : 0;
@@ -1376,14 +1446,21 @@
         `;
       }).join("");
 
-      const wrongItems = mockSession.questions.filter((q) => mockSession.answers[q.id] !== q.answer);
+      const wrongItems = mockSession.questions.filter((q) => !pretestIds.has(q.id) && mockSession.answers[q.id] !== q.answer);
+      const pretestItems = mockSession.questions
+        .map((q, idx) => ({ q, num: idx + 1 }))
+        .filter(({ q }) => pretestIds.has(q.id));
 
       return `
         <div class="card result-hero">
           <div class="page-sub" style="margin-bottom:8px">${esc(mockSession.title)}${r.autoSubmitted ? " · 时间到自动交卷" : ""} · 用时 ${formatClock(usedSec)}</div>
           <div class="result-score ${r.passed ? "result-pass" : "result-fail"}">${r.score}%</div>
-          <h2 style="margin:10px 0 6px">${r.passed ? "🎉 恭喜通过 70% 及格线！" : "未达 70% 及格线，再巩固一下错题！"}</h2>
-          <p class="page-sub">答对 ${r.correct} / ${r.total} 题 · 错题 ${wrongItems.length} 道已自动同步至「错题本」</p>
+          <h2 style="margin:10px 0 6px">${r.passed ? "🎉 恭喜达到 70% 原始分参考线！" : "未达 70% 及格参考线，再巩固一下错题！"}</h2>
+          <p class="page-sub">
+            计分题答对 <strong>${r.correct} / ${r.total}</strong> 题${r.pretestCount ? `（另 ${r.pretestCount} 道隐藏试验题已剔除不计分）` : ""}
+            · 计分错题 ${wrongItems.length} 道已同步至「错题本」
+          </p>
+          ${mockSession.blind ? `<p class="page-sub" style="font-size:12.5px;margin-top:6px">注：70% 为原始正确率参考，FINRA 正式考试采用等值处理后的 scaled score。本次抽卷含 ${mockSession.freshCount} 道未刷过生题。</p>` : ""}
           <div class="btn-group" style="justify-content:center;margin-top:18px">
             <button class="btn btn-primary" id="exitMockBtn">返回模考大厅</button>
             <button class="btn btn-secondary" id="goWrongAfterMockBtn">去刷错题本</button>
@@ -1391,18 +1468,41 @@
         </div>
 
         <div class="card" style="margin-bottom:16px">
-          <h3 style="margin:0 0 12px">四大模块得分诊断</h3>
+          <h3 style="margin:0 0 12px">四大模块得分诊断（仅计分题）</h3>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>模块</th><th>官方权重</th><th>答对/题数</th><th>正确率</th></tr></thead>
+              <thead><tr><th>模块</th><th>官方权重</th><th>答对/计分</th><th>正确率</th></tr></thead>
               <tbody>${breakdown}</tbody>
             </table>
           </div>
         </div>
 
+        ${pretestItems.length ? `
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="margin:0 0 8px">🧪 本场揭晓：5 道隐藏非计分试验题（Unscored Pretest Items）</h3>
+            <p class="page-sub" style="margin-bottom:12px">这些题在考场内无法识别，且不影响最终分数或及格判断，仅供参考复盘。</p>
+            ${pretestItems.map(({ q, num }) => {
+              const userPick = mockSession.answers[q.id] || "未作答";
+              const ok = userPick === q.answer;
+              return `
+                <div class="review-item" style="flex-direction:column;gap:8px">
+                  <div class="q-tags">
+                    <span class="tag tag-id">原卷第 ${num} 题 · ${esc(q.id)}</span>
+                    <span class="tag">不计分试验题</span>
+                    <span class="tag ${ok ? "" : "tag-tricky"}">你的答案：${esc(userPick)} · 参考答案：${q.answer}</span>
+                  </div>
+                  <div class="review-q-title">${escRich(q.qEn)}</div>
+                  <div class="review-q-sub">${escRich(q.qZh)}</div>
+                  <div style="font-size:13.5px;line-height:1.55">${escRich(q.expZh)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
+
         ${wrongItems.length ? `
           <div class="card">
-            <h3 style="margin:0 0 12px">本场错题 / 未答题逐题复盘（${wrongItems.length} 题）</h3>
+            <h3 style="margin:0 0 12px">本场计分错题 / 未答题逐题复盘（${wrongItems.length} 题）</h3>
             ${wrongItems.map((q) => {
               const userPick = mockSession.answers[q.id] || "未作答";
               return `
@@ -1411,15 +1511,15 @@
                     <span class="tag tag-id">${esc(q.id)}</span>
                     <span class="tag tag-tricky">你的答案：${esc(userPick)} · 正确答案：${q.answer}</span>
                   </div>
-                  <div class="review-q-title">${esc(q.qEn)}</div>
-                  <div class="review-q-sub">${esc(q.qZh)}</div>
-                  <div style="font-size:13.5px;line-height:1.55">${esc(q.expZh)}</div>
+                  <div class="review-q-title">${escRich(q.qEn)}</div>
+                  <div class="review-q-sub">${escRich(q.qZh)}</div>
+                  <div style="font-size:13.5px;line-height:1.55">${escRich(q.expZh)}</div>
                   <div class="review-core">📌 ${esc(q.corePoint)}</div>
                 </div>
               `;
             }).join("")}
           </div>
-        ` : `<div class="card empty-state"><h3>满分通关！无错题！</h3></div>`}
+        ` : `<div class="card empty-state"><h3>计分题满分通关！无错题！</h3></div>`}
       `;
     }
 
@@ -1428,19 +1528,22 @@
     const picked = mockSession.answers[q.id];
     const isFlagged = mockSession.flagged.has(q.id);
     const doneCount = Object.keys(mockSession.answers).length;
-    const showZh = mockSession.lang === "bilingual";
+    const isBlind = !!mockSession.blind;
+    const showZh = !isBlind && mockSession.lang === "bilingual";
 
     return `
       <div class="mock-topbar">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          <strong>${esc(mockSession.title)}</strong>
-          <span class="tag">已答 ${doneCount} / ${mockSession.questions.length}</span>
-          <span class="tag">已标记 ${mockSession.flagged.size}</span>
+          <strong>${isBlind ? "FINRA SIE Blind Exam (80 Questions)" : esc(mockSession.title)}</strong>
+          <span class="tag">${isBlind ? `Answered ${doneCount} / ${mockSession.questions.length}` : `已答 ${doneCount} / ${mockSession.questions.length}`}</span>
+          <span class="tag">${isBlind ? `Flagged ${mockSession.flagged.size}` : `已标记 ${mockSession.flagged.size}`}</span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-secondary btn-sm" id="mockToggleLangBtn">${showZh ? "切回全英考场" : "显示中文辅助"}</button>
+          ${isBlind
+            ? `<span class="tag">English-Only Blind Mode</span>`
+            : `<button class="btn btn-secondary btn-sm" id="mockToggleLangBtn">${showZh ? "切回全英考场" : "显示中文辅助"}</button>`}
           <span class="timer-badge ${mockSession.secondsLeft <= 300 ? "urgent" : ""}" id="mockTimerDisplay">${formatClock(mockSession.secondsLeft)}</span>
-          <button class="btn btn-primary btn-sm" id="submitMockBtn">交卷评分</button>
+          <button class="btn btn-primary btn-sm" id="submitMockBtn">${isBlind ? "Submit Exam" : "交卷评分"}</button>
         </div>
       </div>
 
@@ -1448,14 +1551,14 @@
         <article class="card question-card">
           <div class="q-meta">
             <div class="q-tags">
-              <span class="tag tag-id">第 ${mockSession.idx + 1} / ${mockSession.questions.length} 题</span>
-              <span class="tag">S${q.section}</span>
+              <span class="tag tag-id">${isBlind ? `Question ${mockSession.idx + 1} of ${mockSession.questions.length}` : `第 ${mockSession.idx + 1} / ${mockSession.questions.length} 题`}</span>
+              ${isBlind ? "" : `<span class="tag">S${q.section}</span>`}
             </div>
-            <button class="btn ${isFlagged ? "btn-danger" : "btn-secondary"} btn-sm" id="mockFlagBtn">${isFlagged ? "⚑ 已标记复查" : "⚐ 标记复查"}</button>
+            <button class="btn ${isFlagged ? "btn-danger" : "btn-secondary"} btn-sm" id="mockFlagBtn">${isFlagged ? (isBlind ? "⚑ Marked for Review" : "⚑ 已标记复查") : (isBlind ? "⚐ Mark for Review" : "⚐ 标记复查")}</button>
           </div>
 
-          <h2 class="q-stem-en">${esc(q.qEn)}</h2>
-          ${showZh ? `<p class="q-stem-zh">${esc(q.qZh)}</p>` : ""}
+          <h2 class="q-stem-en">${escRich(q.qEn)}</h2>
+          ${showZh ? `<p class="q-stem-zh">${escRich(q.qZh)}</p>` : ""}
 
           <div class="options-list">
             ${q.options.map((opt) => `
@@ -1470,18 +1573,18 @@
           </div>
 
           <div class="q-nav-bar">
-            <button class="btn btn-secondary" id="mockPrevBtn" ${mockSession.idx === 0 ? "disabled" : ""}>← 上一题</button>
-            <button class="btn btn-ghost btn-sm" id="mockAbortBtn">放弃本次模考</button>
-            <button class="btn btn-primary" id="mockNextBtn" ${mockSession.idx >= mockSession.questions.length - 1 ? "disabled" : ""}>下一题 →</button>
+            <button class="btn btn-secondary" id="mockPrevBtn" ${mockSession.idx === 0 ? "disabled" : ""}>${isBlind ? "← Previous" : "← 上一题"}</button>
+            <button class="btn btn-ghost btn-sm" id="mockAbortBtn">${isBlind ? "End Without Saving" : "放弃本次模考"}</button>
+            <button class="btn btn-primary" id="mockNextBtn" ${mockSession.idx >= mockSession.questions.length - 1 ? "disabled" : ""}>${isBlind ? "Next →" : "下一题 →"}</button>
           </div>
         </article>
 
         <aside class="card palette-card">
           <div class="palette-title">
-            <span>答题卡</span>
+            <span>${isBlind ? "Item Map" : "答题卡"}</span>
             <span>${doneCount}/${mockSession.questions.length}</span>
           </div>
-          <div class="palette-grid">
+          <div class="palette-grid ${mockSession.questions.length >= 75 ? "compact" : ""}">
             ${mockSession.questions.map((item, idx) => {
               const cls = [
                 "pal-dot",
@@ -1493,9 +1596,9 @@
             }).join("")}
           </div>
           <div class="palette-legend">
-            <span>蓝=已选</span>
-            <span>黄点=Flag</span>
-            <span>灰=未答</span>
+            <span>${isBlind ? "Blue = Answered" : "蓝=已选"}</span>
+            <span>${isBlind ? "Amber = Flagged" : "黄点=Flag"}</span>
+            <span>${isBlind ? "Gray = Unanswered" : "灰=未答"}</span>
           </div>
         </aside>
       </div>
@@ -1517,8 +1620,8 @@
                   <span class="tag" style="color:${sec.color};font-weight:700">${sec.code} ${esc(sec.titleZh)}</span>
                   <span class="tag">答案：${q.answer}</span>
                 </div>
-                <div class="review-q-title">${esc(q.qZh)}</div>
-                <div class="review-q-sub">${esc(q.qEn)}</div>
+                <div class="review-q-title">${escRich(q.qZh)}</div>
+                <div class="review-q-sub">${escRich(q.qEn)}</div>
                 <div class="review-core">📌 ${esc(q.corePoint)}</div>
               </div>
               <div class="btn-group" style="flex-direction:column;align-items:flex-end">
@@ -3534,6 +3637,7 @@
     $$("[data-jump-idx]").forEach((btn) => btn.addEventListener("click", () => { practiceIdx = Number(btn.dataset.jumpIdx); revealZhTemp = false; render(); }));
 
     // Mock
+    $("#startOfficial80Btn")?.addEventListener("click", () => startMock("official80"));
     $("#startFullMockBtn")?.addEventListener("click", () => startMock("full"));
     $("#startMiniMockBtn")?.addEventListener("click", () => startMock("mini"));
     $("#mockToggleLangBtn")?.addEventListener("click", () => {
@@ -3906,6 +4010,7 @@
       state.bookmarks = [];
       state.lastQuestionId = null;
       state.mockHistory = [];
+      state.mockSeenIds = [];
       saveState();
       render();
       showToast("学习进度已清空");

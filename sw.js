@@ -1,4 +1,4 @@
-const CACHE_NAME = "sie-review-pwa-v30";
+const CACHE_NAME = "sie-review-pwa-v31";
 
 const PRECACHE_URLS = [
   "./",
@@ -79,7 +79,8 @@ const PRECACHE_URLS = [
   "./data/b4_s3_s4.js",
   "./data/b5_s1_s2.js",
   "./data/b5_s3_s4.js",
-  "./data/b6_final_gaps.js"
+  "./data/b6_final_gaps.js",
+  "./data/b7_audit_gaps.js"
 ];
 
 self.addEventListener("install", (event) => {

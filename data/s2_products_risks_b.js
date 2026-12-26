@@ -10,23 +10,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Set permanently at $10 per share",
-        "zh": "永久固定为每股 $10"
+        "en": "Fixed at the fund's initial offering price",
+        "zh": "固定为基金初始发行价"
       },
       {
         "key": "B",
-        "en": "Forward pricing based on the Net Asset Value (NAV) calculated once daily at 4:00 PM ET",
-        "zh": "采用“远期定价”，每日美东时间 4:00 PM 计算一次资产净值（NAV）"
+        "en": "Forward pricing at the next daily NAV calculation",
+        "zh": "采用远期定价，按每日下一时点计算的 NAV 成交"
       },
       {
         "key": "C",
-        "en": "Using the previous business day's closing price",
-        "zh": "使用前一营业日的收盘价"
+        "en": "Previous business day's closing share price",
+        "zh": "前一营业日的收盘份额价格"
       },
       {
         "key": "D",
-        "en": "Continuous intraday supply and demand on the NYSE",
-        "zh": "在纽交所盘中随供求关系实时撮合"
+        "en": "Continuous intraday NYSE supply and demand",
+        "zh": "纽交所盘中随供求实时变动"
       }
     ],
     "answer": "B",
@@ -190,23 +190,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Closed-end funds continuously issue new shares every day",
-        "zh": "封闭式基金每天持续不断发行新份额"
+        "en": "They continuously issue new shares each day",
+        "zh": "每天持续不断地发行新份额"
       },
       {
         "key": "B",
-        "en": "Closed-end funds are priced only once a day at 4:00 PM ET",
-        "zh": "封闭式基金每天仅在 4:00 PM ET 定价一次"
+        "en": "They are priced once daily at 4:00 PM ET",
+        "zh": "每日仅在 4:00 PM ET 定价一次"
       },
       {
         "key": "C",
-        "en": "Closed-end funds cannot be bought on margin or sold short",
-        "zh": "封闭式基金不可融资买入或融券卖空"
+        "en": "They cannot be bought on margin or shorted",
+        "zh": "不可融资买入或融券卖空"
       },
       {
         "key": "D",
-        "en": "Closed-end funds trade intraday on exchanges based on supply and demand and may trade at a premium or discount to NAV",
-        "zh": "封闭式基金在交易所盘中按供求交易，可能相对 NAV 溢价或折价"
+        "en": "They trade intraday at supply-and-demand prices",
+        "zh": "在盘中按供求决定的价格实时交易"
       }
     ],
     "answer": "D",
@@ -226,27 +226,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "ETFs cannot track bond or commodity indexes",
-        "zh": "ETF 不能追踪债券或大宗商品指数"
+        "en": "ETFs cannot track fixed-income or commodity indexes",
+        "zh": "ETF 不能追踪固定收益或大宗商品指数"
       },
       {
         "key": "B",
-        "en": "ETFs charge an 8.5% front-end sales charge",
-        "zh": "ETF 收取 8.5% 前端销售费"
+        "en": "ETFs charge front-end loads of up to 8.5% per purchase",
+        "zh": "ETF 每次买入收取最高 8.5% 的前端销售费"
       },
       {
         "key": "C",
-        "en": "ETFs are priced only once per day at 4:00 PM ET",
-        "zh": "ETF 每天仅在 4:00 PM ET 定价一次"
+        "en": "ETFs are priced once daily by forward pricing at 4:00 PM ET",
+        "zh": "ETF 每日仅在 4:00 PM ET 按远期定价计价一次"
       },
       {
         "key": "D",
-        "en": "ETFs trade intraday on exchanges, can be sold short or bought on margin, and generally offer higher tax efficiency than actively managed mutual funds",
-        "zh": "ETF 在交易所盘中交易，支持融资融券，且通常比主动管理共同基金更具税务效率"
+        "en": "ETFs trade intraday on exchanges and are marginable",
+        "zh": "ETF 在交易所盘中实时交易且支持融资买入"
       }
     ],
     "answer": "D",
-    "expEn": "ETFs combine stock-like trading flexibility (intraday pricing, limit/stop orders, margin, shorting) with diversified baskets and low expense ratios. Note: Leveraged/inverse ETFs reset DAILY and are generally unsuitable for buy-and-hold retail investors.",
+    "expEn": "ETFs combine stock-like trading flexibility (intraday pricing, limit/stop orders, margin, shorting) with diversified baskets, low expense ratios, and generally higher tax efficiency than actively managed mutual funds. Note: Leveraged/inverse ETFs reset DAILY and are generally unsuitable for buy-and-hold retail investors.",
     "expZh": "ETF 兼顾股票交易灵活性（盘中实时价、限价/止损单、融资融券）与低费率分散化优势，税务效率通常高于主动基金。注意：**杠杆/反向 ETF 每日重置（Daily Reset）**，不适合长期持有！",
     "corePoint": "ETF：盘中交易 + 低费率 + 高税务效率；杠杆/反向 ETF = 仅限短线/每日重置。",
     "tip": "SIE 极爱考：给保守长期退休客户推荐“2x/3x Leveraged ETF”是绝对不适当的！"
@@ -272,13 +272,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "It never distributes interest or dividends",
-        "zh": "从不分配利息或股息"
+        "en": "It issues an unlimited number of shares continuously",
+        "zh": "持续不断地发行无限数量的新份额"
       },
       {
         "key": "D",
-        "en": "It holds a fixed, unmanaged portfolio of securities and terminates on a predetermined date",
-        "zh": "持有固定、非主动管理的证券组合，并在预定日期清算终止"
+        "en": "It holds a fixed, unmanaged portfolio of securities",
+        "zh": "持有固定、非主动管理的证券组合"
       }
     ],
     "answer": "D",
@@ -298,22 +298,22 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "No, taxes are deferred until the shares are finally sold",
-        "zh": "不需要，税款递延至最终卖出份额时"
+        "en": "No, taxes are deferred until shares are sold",
+        "zh": "不需要，税款递延至卖出份额时"
       },
       {
         "key": "B",
-        "en": "Reinvested distributions reduce cost basis to zero",
-        "zh": "再投资会使成本基础降为零"
+        "en": "No, they reduce the investor's cost basis",
+        "zh": "不需要，这会降低投资者的成本基础"
       },
       {
         "key": "C",
-        "en": "Yes, they are taxable in the year received, and they increase the investor's cost basis",
-        "zh": "需要，当年即须纳税，同时会提高投资者的成本基础（Cost Basis）"
+        "en": "Yes, they are taxable that year and raise cost basis",
+        "zh": "需要，当年即须纳税并提高成本基础"
       },
       {
         "key": "D",
-        "en": "Only capital gains are taxable; dividends are tax-free",
+        "en": "Only capital gains are taxed; dividends are exempt",
         "zh": "只有资本利得需纳税，股息免税"
       }
     ],
@@ -344,8 +344,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Buyers have the RIGHT to exercise; sellers have the OBLIGATION to fulfill if assigned",
-        "zh": "买方享有行权权利；卖方在被指派时负有履约义务"
+        "en": "Buyers have a right; sellers have an obligation",
+        "zh": "买方享有权利；卖方负有义务"
       },
       {
         "key": "D",
@@ -401,8 +401,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Options Payoff",
     "topicZh": "卖看涨期权 Short Call",
     "difficulty": "high-yield",
-    "qEn": "Which of the following basic options positions exposes an investor to UNLIMITED maximum loss?",
-    "qZh": "以下哪一种基础期权头寸会让投资者面临**无限（Unlimited）**的最大亏损？",
+    "qEn": "Which of the following basic uncovered options positions exposes an investor to UNLIMITED maximum loss?",
+    "qZh": "以下哪一种基础无担保（裸）期权头寸会让投资者面临无限的最大亏损？",
     "options": [
       {
         "key": "A",
@@ -411,8 +411,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Uncovered (naked) Short Call",
-        "zh": "裸卖出看涨期权 (Short Call)"
+        "en": "Short Call",
+        "zh": "卖出看涨期权 (Short Call)"
       },
       {
         "key": "C",
@@ -591,8 +591,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Buy 5 Puts (Protective Put)",
-        "zh": "买入 5 张看跌期权（保护性看跌）"
+        "en": "Buy 5 Puts",
+        "zh": "买入 5 张看跌期权"
       },
       {
         "key": "C",
@@ -606,7 +606,7 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "Buying 1 Put per 100 shares (500 ÷ 100 = 5 Puts) locks in a minimum selling price (the strike), acting like portfolio insurance while keeping unlimited upside.",
+    "expEn": "Buying 1 Put per 100 shares (500 ÷ 100 = 5 Puts, a protective put) locks in a minimum selling price (the strike), acting like portfolio insurance while keeping unlimited upside.",
     "expZh": "每 100 股买入 1 张 Put（500 股买 **5 张 Put**）即为保护性看跌期权，如同给股票买保险，锁定了最低卖出价，同时保留上涨潜力。",
     "corePoint": "保护多头股票 = Buy Put；保护空头股票 = Buy Call。",
     "tip": "别忘了合约乘数！500 股 = 5 张合约。"
@@ -622,8 +622,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "European options carry no premium",
-        "zh": "欧式期权没有权利金"
+        "en": "American options settle in cash; European options settle in shares",
+        "zh": "美式期权以现金交割；欧式期权以实物股票交割"
       },
       {
         "key": "B",
@@ -637,8 +637,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "American options may be exercised any time up to expiration; European options only at expiration",
-        "zh": "美式期权可在到期前随时行权；欧式期权仅限到期日行权"
+        "en": "American can be exercised anytime; European only at expiration",
+        "zh": "美式可随时行权；欧式仅限到期日行权"
       }
     ],
     "answer": "D",
@@ -658,18 +658,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Corporate annual report (10-K)",
-        "zh": "公司年报 (10-K)"
+        "en": "Issuer annual report on Form 10-K",
+        "zh": "发行人 Form 10-K 年度报告"
       },
       {
         "key": "B",
-        "en": "Form U4",
-        "zh": "Form U4"
+        "en": "Statement of Additional Information (SAI)",
+        "zh": "附加信息声明 (SAI)"
       },
       {
         "key": "C",
-        "en": "Options Disclosure Document (ODD / 'Characteristics and Risks of Standardized Options')",
-        "zh": "期权披露文件（ODD）"
+        "en": "Options Disclosure Document (ODD)",
+        "zh": "期权披露文件 (ODD)"
       },
       {
         "key": "D",
@@ -678,7 +678,7 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "The Options Disclosure Document (ODD) must be delivered AT OR PRIOR to account approval for options trading. The signed Options Account Agreement must be returned within 15 calendar days AFTER account approval.",
+    "expEn": "The Options Disclosure Document (ODD, titled 'Characteristics and Risks of Standardized Options') must be delivered AT OR PRIOR to account approval for options trading. The signed Options Account Agreement must be returned within 15 calendar days AFTER account approval.",
     "expZh": "期权披露文件（ODD）必须在**批准期权账户时或之前**交付客户；客户签署的期权账户协议则须在批准后 **15 个自然日内**寄回券商。",
     "corePoint": "期权开户流程：① 收集财务信息 → ② 批准前/时交付 ODD → ③ 分支主管/ROP 批准 → ④ 15 天内签回协议。",
     "tip": "记住关键时间点：**15 calendar days**（签回协议）。且所有期权订单交收现在均为 **T+1**！"
@@ -694,8 +694,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It increases exponentially",
-        "zh": "呈指数级增加"
+        "en": "It increases steadily toward expiration",
+        "zh": "随着到期日临近稳步增加"
       },
       {
         "key": "B",
@@ -704,17 +704,17 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "It decays and reaches $0 at expiration (time decay)",
-        "zh": "不断衰减并在到期时归零（时间损耗）"
+        "en": "It decays to $0 at expiration",
+        "zh": "不断衰减并在到期时归零"
       },
       {
         "key": "D",
-        "en": "It converts into dividend income",
-        "zh": "转化为股息收入"
+        "en": "It converts into intrinsic value at expiration",
+        "zh": "在到期时转化为内在价值"
       }
     ],
     "answer": "C",
-    "expEn": "Option Premium = Intrinsic Value + Time Value. Time value erodes continuously (accelerating sharply in the last 30 days) and becomes $0 at expiration—which hurts option buyers and helps option sellers.",
+    "expEn": "Option Premium = Intrinsic Value + Time Value. Time value erodes continuously (time decay, accelerating sharply in the last 30 days) and becomes $0 at expiration—which hurts option buyers and helps option sellers.",
     "expZh": "期权权利金 = 内在价值 + 时间价值。时间价值随时间不断衰减（到期前 30 天加速），到期时归零——因此时间损耗是**买方的敌人、卖方的朋友**。",
     "corePoint": "Premium = Intrinsic + Time Value；Time Value 到期必归零。",
     "tip": "如果题干给出 Stock Price、Strike 和 Premium，让你算 Time Value：先算 Intrinsic（≥0），再用 Premium 减 Intrinsic！"
@@ -730,23 +730,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "DPPs pay corporate income tax at the partnership level",
-        "zh": "DPP 必须在合伙企业层面缴纳企业所得税"
+        "en": "DPPs pay corporate tax at the partnership level",
+        "zh": "DPP 在合伙企业层面缴纳企业所得税"
       },
       {
         "key": "B",
-        "en": "GP manages operations and has unlimited liability; LP provides capital and has limited liability (passive)",
-        "zh": "GP 负责日常管理并承担无限责任；LP 提供资金且仅承担有限责任（不得参与管理）"
+        "en": "GP manages with unlimited liability; LP is passive",
+        "zh": "GP 负责管理并承担无限责任；LP 为被动投资方"
       },
       {
         "key": "C",
-        "en": "Both GP and LP enjoy liquid daily NYSE trading",
-        "zh": "GP 和 LP 份额均在纽交所每日高流动性交易"
+        "en": "Both GP and LP trade daily on stock exchanges",
+        "zh": "GP 与 LP 份额均在证券交易所每日交易"
       },
       {
         "key": "D",
-        "en": "GP has limited liability; LP manages day-to-day operations",
-        "zh": "GP 承担有限责任；LP 负责日常经营"
+        "en": "GP has limited liability; LP manages operations",
+        "zh": "GP 承担有限责任；LP 负责日常管理"
       }
     ],
     "answer": "B",
@@ -802,8 +802,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Because the investor bears the investment risk inside the separate account",
-        "zh": "因为投资者自行承担独立账户（Separate Account）的投资风险"
+        "en": "Because the investor bears the investment risk",
+        "zh": "因为投资者自行承担投资风险"
       },
       {
         "key": "B",
@@ -817,8 +817,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Because they are insured by the FDIC",
-        "zh": "因为它们受 FDIC 保险"
+        "en": "Because they pay dividends guaranteed by the issuer",
+        "zh": "因为它们派发由发行人担保的股息"
       }
     ],
     "answer": "A",
@@ -838,8 +838,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "They are forfeited to the insurer",
-        "zh": "自动作废归保险公司所有"
+        "en": "They remain accumulation units indefinitely",
+        "zh": "永久保留为积累单位不变"
       },
       {
         "key": "B",
@@ -874,23 +874,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Eliminating surrender charges",
-        "zh": "免除退保费用"
+        "en": "Waiving early surrender and withdrawal fees",
+        "zh": "免除提前退保与取款费用"
       },
       {
         "key": "B",
-        "en": "Guaranteeing positive stock market returns",
-        "zh": "保证股市获得正收益"
+        "en": "Guaranteeing positive subaccount returns",
+        "zh": "保证子账户获得正收益"
       },
       {
         "key": "C",
-        "en": "Paying federal income taxes on behalf of the client",
-        "zh": "替客户代缴联邦所得税"
+        "en": "Covering the subaccount investment advisory fees",
+        "zh": "承担独立账户子基金的投资顾问费"
       },
       {
         "key": "D",
-        "en": "Guaranteeing lifetime payout obligations (if annuitant lives longer than expected) and the death benefit",
-        "zh": "承担被保险人长寿导致的终身给付风险以及身故保障"
+        "en": "Lifetime payout and death benefit guarantees",
+        "zh": "终身给付与身故保障承诺"
       }
     ],
     "answer": "D",
@@ -910,13 +910,13 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "They are prohibited from using leverage or short selling",
-        "zh": "严禁使用杠杆或卖空"
+        "en": "They are prohibited from using leverage, derivatives, or short selling",
+        "zh": "严禁使用杠杆、衍生品或卖空"
       },
       {
         "key": "B",
-        "en": "They must offer daily liquidity at NAV",
-        "zh": "必须提供按每日净值的赎回流动性"
+        "en": "They must offer daily redemptions calculated at 4:00 PM ET NAV",
+        "zh": "必须按每日 4:00 PM ET 的 NAV 提供赎回"
       },
       {
         "key": "C",
@@ -925,8 +925,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "They are generally unregistered private partnerships limited to accredited/qualified investors, with high fees and limited liquidity",
-        "zh": "通常为未注册的私募合伙企业，仅限合格投资者参与，费率高且流动性受限"
+        "en": "They are generally unregistered private funds for qualified investors",
+        "zh": "通常为面向合格投资者的未注册私募基金"
       }
     ],
     "answer": "D",
@@ -951,18 +951,18 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "An ETN is an unsecured debt obligation of the issuing bank, carrying issuer credit/default risk",
-        "zh": "ETN 是发行银行的无担保债务凭证，承担发行人信用违约风险"
+        "en": "An ETN is unsecured debt carrying issuer credit risk",
+        "zh": "ETN 是承担发行人信用风险的无担保债务"
       },
       {
         "key": "C",
-        "en": "An ETN cannot trade intraday",
-        "zh": "ETN 无法盘中交易"
+        "en": "An ETN cannot trade intraday on a national exchange",
+        "zh": "ETN 无法在全国性交易所盘中交易"
       },
       {
         "key": "D",
-        "en": "An ETN is insured by SIPC against bank bankruptcy",
-        "zh": "ETN 受 SIPC 保险以防范银行倒闭"
+        "en": "An ETN is backed by FDIC insurance against issuer default",
+        "zh": "ETN 享有 FDIC 保险以防范发行人违约"
       }
     ],
     "answer": "B",
@@ -982,28 +982,28 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Funds are forfeited if the beneficiary chooses not to attend college",
-        "zh": "如果受益人不读大学，资金将被没收"
+        "en": "Funds are forfeited if the beneficiary skips college",
+        "zh": "若受益人不读大学，资金将被没收"
       },
       {
         "key": "B",
-        "en": "Earnings grow tax-deferred and qualified education withdrawals are federally tax-free, with no federal income cap",
-        "zh": "收益延税增长，用于合格教育支出的提取免联邦税，且无联邦收入上限限制"
+        "en": "Qualified withdrawals are federally tax-free",
+        "zh": "合格教育支出提取免征联邦税"
       },
       {
         "key": "C",
-        "en": "Contributions are tax-deductible on the federal income tax return",
+        "en": "Contributions are federally tax-deductible",
         "zh": "供款可在联邦所得税中抵扣"
       },
       {
         "key": "D",
-        "en": "They are strictly capped at $2,000 per year",
-        "zh": "每年供款严格限制在 $2,000"
+        "en": "Annual contributions are capped at $2,000",
+        "zh": "每年供款上限为 $2,000"
       }
     ],
     "answer": "B",
-    "expEn": "529 plans use after-tax federal dollars (some states offer state deductions), grow tax-deferred, and come out tax-free for qualified education expenses (starting 2026 under IRS Topic 313, up to $20,000/yr per beneficiary aggregated across all 529 plans for qualified K-12 expenses—previously $10,000—plus certain limited Roth IRA rollovers). Account owners retain control and can change beneficiaries.",
-    "expZh": "529 计划使用税后资金投入（联邦不可抵扣，部分州可抵州税），延税增长，用于合格教育支出提取全免税，无收入限制，且账户持有人可变更受益人。2026 年起（IRS Topic 313），同一受益人所有 529 计划合计每年最多 $20,000 可用于合格 K–12 支出（原 $10,000）。每年限额 $2,000 的是 Coverdell ESA！",
+    "expEn": "529 plans use after-tax federal dollars (some states offer state deductions) with no federal income cap on contributors, grow tax-deferred, and come out tax-free for qualified education expenses (starting 2026 under IRS Topic 313, up to $20,000/yr per beneficiary aggregated across all 529 plans for qualified K-12 expenses—previously $10,000—plus certain limited Roth IRA rollovers). Account owners retain control and can change beneficiaries.",
+    "expZh": "529 计划使用税后资金投入（联邦不可抵扣，部分州可抵州税），无联邦收入上限限制，延税增长，用于合格教育支出提取全免税，且账户持有人可变更受益人。2026 年起（IRS Topic 313），同一受益人所有 529 计划合计每年最多 $20,000 可用于合格 K–12 支出（原 $10,000）。每年限额 $2,000 的是 Coverdell ESA！",
     "corePoint": "529：联邦税后供款 + 合格支出免税 + K–12 2026 年起 $20,000/年；Coverdell ESA 限 $2,000/年。",
     "tip": "记住常考对比：529 是市政基金证券（Municipal Fund Security），由 MSRB 监管。"
   },
@@ -1029,12 +1029,12 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Broad market recession risk",
-        "zh": "整体经济衰退导致的市场风险"
+        "zh": "整体市场衰退风险"
       },
       {
         "key": "D",
-        "en": "Business risk from a single company losing its largest patent",
-        "zh": "某家公司失去核心专利导致的经营风险"
+        "en": "Business risk from losing a patent",
+        "zh": "因失去专利引发的经营风险"
       }
     ],
     "answer": "D",
@@ -1162,7 +1162,7 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Non-traded Direct Participation Program (DPP)",
+        "en": "Non-traded DPP",
         "zh": "非上市直接参与计划 (DPP)"
       },
       {
@@ -1182,7 +1182,7 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "Non-traded DPPs, hedge funds, private placements (Reg D), and non-traded REITs lack active secondary markets, creating high liquidity risk.",
+    "expEn": "Non-traded Direct Participation Programs (DPPs), hedge funds, private placements (Reg D), and non-traded REITs lack active secondary markets, creating high liquidity risk.",
     "expZh": "非上市 DPP、对冲基金、私募发行（Reg D）以及非上市 REIT 缺乏活跃的二级市场，很难快速以合理价格变现，因此流动性风险最高。",
     "corePoint": "流动性极差四巨头：DPP / Hedge Fund / Private Placement / Non-traded REIT。",
     "tip": "排除法：T-Bill 和大盘蓝筹股、ETF 都是全球流动性最好的资产。"
@@ -1234,28 +1234,28 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It eliminates all market risk",
-        "zh": "彻底消除市场风险"
+        "en": "It reduces systematic risk across cycles",
+        "zh": "跨经济周期降低系统性风险"
       },
       {
         "key": "B",
-        "en": "It guarantees a profit in declining markets",
-        "zh": "在下跌市场中保证盈利"
+        "en": "It prevents losses in prolonged downturns",
+        "zh": "在长期下跌中防止出现亏损"
       },
       {
         "key": "C",
-        "en": "It buys more shares when prices are low and fewer when high, resulting in an average cost per share lower than the average share price",
-        "zh": "低价买更多股、高价买更少股，使每股平均成本低于股票平均价格"
+        "en": "It lowers average cost below average price",
+        "zh": "使平均成本低于平均市价"
       },
       {
         "key": "D",
-        "en": "It exempts all dividends from taxes",
-        "zh": "使所有股息免税"
+        "en": "It defers capital gains taxes until sale",
+        "zh": "将资本利得税递延至卖出时"
       }
     ],
     "answer": "C",
-    "expEn": "In Dollar-Cost Averaging, a fixed dollar amount purchases more shares at lower prices and fewer shares at higher prices, yielding an average cost lower than the simple average price. It does NOT guarantee a profit or prevent losses.",
-    "expZh": "固定金额定投在低价时买入更多份额、高价时买入较少份额，长期下来**平均持股成本 < 平均市价**。但定投**不能保证盈利**，也不消除亏损风险。",
+    "expEn": "In Dollar-Cost Averaging, a fixed dollar amount purchases more shares at lower prices and fewer shares at higher prices in fluctuating markets, yielding an average cost lower than the simple average price. It does NOT guarantee a profit or prevent losses.",
+    "expZh": "在波动市场中，固定金额定投会在低价时买入更多份额、高价时买入较少份额，长期下来平均持股成本低于平均市价。但定投不能保证盈利，也不消除亏损风险。",
     "corePoint": "DCA 核心结论：Average Cost Per Share < Average Market Price；不保证盈利！",
     "tip": "凡是选项里出现“Guarantees a profit / Eliminates all risk”的，在 SIE 考试里 99.9% 直接排除！"
   },
@@ -1270,27 +1270,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Close the account immediately",
-        "zh": "立即销户"
+        "en": "Hold cash until equities decline",
+        "zh": "持有现金等待股票回调"
       },
       {
         "key": "B",
-        "en": "Convert the entire portfolio into options",
-        "zh": "全部转为期权"
+        "en": "Replace bonds with equity options",
+        "zh": "将债券替换为股票期权"
       },
       {
         "key": "C",
-        "en": "Rebalance by selling some equities and buying bonds to return to 60/40",
-        "zh": "进行再平衡（Rebalancing）：卖出部分股票并买入债券，回归 60/40"
+        "en": "Sell some equities and buy bonds",
+        "zh": "卖出部分股票并买入债券"
       },
       {
         "key": "D",
-        "en": "Sell more bonds and buy stocks",
-        "zh": "继续卖债买股"
+        "en": "Sell bonds and buy more equities",
+        "zh": "卖出债券并增持更多股票"
       }
     ],
     "answer": "C",
-    "expEn": "Rebalancing periodically trims overweighted assets (sell high) and adds to underweighted assets (buy low) to maintain the investor's target asset allocation and risk tolerance.",
+    "expEn": "Rebalancing periodically trims overweighted assets (sell high) and adds to underweighted assets (buy low)—here returning to 60/40—to maintain the investor's target asset allocation and risk tolerance.",
     "expZh": "再平衡（Rebalancing）通过定期减持超配资产（高卖）、增持低配资产（低买），使组合回到目标比例并控制风险暴露。",
     "corePoint": "Rebalancing = 被动高抛低吸，维持既定风险偏好。",
     "tip": "在应税账户里再平衡可能产生资本利得税，这一点也常作为补充考量点！"
@@ -1357,8 +1357,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Political / Legislative / Sovereign risk",
-        "zh": "政治 / 立法 / 主权风险"
+        "en": "Political risk",
+        "zh": "政治风险"
       }
     ],
     "answer": "D",
@@ -1522,23 +1522,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "FIFO (principal comes out first tax-free)",
-        "zh": "先进先出 FIFO（本金先出免税）"
+        "en": "FIFO (principal distributed first)",
+        "zh": "先进先出 FIFO（本金先出）"
       },
       {
         "key": "B",
-        "en": "All withdrawals are tax-exempt",
-        "zh": "所有取款完全免税"
+        "en": "Average cost basis across all units",
+        "zh": "按全部单位的平均成本法计税"
       },
       {
         "key": "C",
-        "en": "LIFO (earnings come out first, taxed as ordinary income plus a 10% IRS penalty)",
-        "zh": "后进先出 LIFO（盈利部分先出，按普通所得税计税并加收 10% 罚金）"
+        "en": "LIFO (earnings distributed first)",
+        "zh": "后进先出 LIFO（盈利先出）"
       },
       {
         "key": "D",
-        "en": "Taxed strictly at 15% capital gains rate",
-        "zh": "统一按 15% 资本利得税计税"
+        "en": "Pro-rata split of principal and earnings",
+        "zh": "按本金与盈利比例分摊计税"
       }
     ],
     "answer": "C",
@@ -1558,23 +1558,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "They generally serve as an inflation hedge but produce no current income and carry storage/volatility risks",
-        "zh": "通常可作为通胀对冲，但不产生当期现金流收入，且存在储存/高波动风险"
+        "en": "They hedge inflation but generate no current income",
+        "zh": "可对冲通胀但不产生当期收入"
       },
       {
         "key": "B",
-        "en": "Commodity futures are regulated exclusively by MSRB",
-        "zh": "商品期货完全由 MSRB 监管"
+        "en": "Commodity futures are regulated solely by the SEC",
+        "zh": "商品期货完全由 SEC 监管"
       },
       {
         "key": "C",
-        "en": "They pay high quarterly dividends",
-        "zh": "派发高额季度股息"
+        "en": "They typically pay steady quarterly cash dividends",
+        "zh": "通常派发稳定的季度现金股息"
       },
       {
         "key": "D",
-        "en": "They are covered by SIPC protection",
-        "zh": "受 SIPC 破产保险保护"
+        "en": "They are protected by SIPC up to $500,000",
+        "zh": "受 SIPC 最高 $500,000 保护"
       }
     ],
     "answer": "A",

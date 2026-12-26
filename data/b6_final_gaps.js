@@ -46,18 +46,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "CPI",
-        "zh": "CPI"
+        "en": "CPI index",
+        "zh": "CPI 指数"
       },
       {
         "key": "B",
-        "en": "SOFR (Secured Overnight Financing Rate)",
-        "zh": "SOFR（有担保隔夜融资利率）"
+        "en": "SOFR",
+        "zh": "SOFR"
       },
       {
         "key": "C",
-        "en": "SIPC Rate",
-        "zh": "SIPC 利率"
+        "en": "Prime rate",
+        "zh": "最优惠利率 (Prime Rate)"
       },
       {
         "key": "D",
@@ -66,8 +66,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "**SOFR** (published daily by the NY Fed based on actual overnight Treasury repo transactions) officially replaced LIBOR (which was phased out due to bank rate-rigging scandals) as the key USD benchmark for floating-rate bonds and loans.",
-    "expZh": "**SOFR** 由纽约联储基于真实国债隔夜回购成交发布，已全面取代因操纵丑闻退场的 **LIBOR**，成为浮息债与贷款的新美元基准。",
+    "expEn": "**SOFR** (Secured Overnight Financing Rate, published daily by the NY Fed based on actual overnight Treasury repo transactions) officially replaced LIBOR (which was phased out due to bank rate-rigging scandals) as the key USD benchmark for floating-rate bonds and loans.",
+    "expZh": "**SOFR（有担保隔夜融资利率）** 由纽约联储基于真实国债隔夜回购成交发布，已全面取代因操纵丑闻退场的 **LIBOR**，成为浮息债与贷款的新美元基准。",
     "corePoint": "**SOFR** = 取代 LIBOR 的现行美元基准利率（挂钩国债隔夜 Repo）。",
     "tip": "遇到 floating-rate note (FRN) 基准利率题，找 **SOFR**！"
   },
@@ -82,23 +82,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Keep it secret so nobody else finds out",
-        "zh": "保守秘密不让别人知道"
+        "en": "Disclose the figures only on the next Form 10-Q",
+        "zh": "仅在下一次 Form 10-Q 季报中披露"
       },
       {
         "key": "B",
-        "en": "Tell only the company's top 10 institutional shareholders",
-        "zh": "只补告诉前 10 大机构股东"
+        "en": "Notify only the top 10 institutional shareholders",
+        "zh": "仅向前 10 大机构股东补发消息"
       },
       {
         "key": "C",
-        "en": "Promptly make public disclosure (e.g., via Form 8-K or press release)—no later than the later of 24 hours or the start of the next NYSE trading day",
-        "zh": "尽快向全市场公开披露（如发 Form 8-K 或新闻稿；无意泄露不得晚于得知后 24 小时与纽交所下一交易日开盘两者较晚者）"
+        "en": "Promptly make public disclosure of the earnings",
+        "zh": "尽快向全市场公开披露该业绩信息"
       },
       {
         "key": "D",
-        "en": "File Form U5",
-        "zh": "提交 Form U5"
+        "en": "File Form 144 within 4 business days",
+        "zh": "在 4 个营业日内提交 Form 144"
       }
     ],
     "answer": "C",
@@ -154,23 +154,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Trust Indenture Act (1939) and SIPA (1970)",
-        "zh": "1939 信托契约法 与 1970 SIPA"
+        "en": "Trust Indenture Act of 1939 and SIPA of 1970",
+        "zh": "《1939 年信托契约法》与《1970 年 SIPA》"
       },
       {
         "key": "B",
-        "en": "ERISA (1974) and Williams Act (1968)",
-        "zh": "ERISA 与 威廉姆斯法案"
+        "en": "ERISA of 1974 and the Williams Act of 1968",
+        "zh": "《1974 年 ERISA》与《1968 年威廉姆斯法案》"
       },
       {
         "key": "C",
-        "en": "Sarbanes-Oxley Act of 2002 (SOX) and Dodd-Frank Act of 2010",
-        "zh": "《2002 年萨班斯-奥克斯利法案》(SOX) 与 《2010 年多德-弗兰克法案》(Dodd-Frank)"
+        "en": "Sarbanes-Oxley (2002) and Dodd-Frank (2010)",
+        "zh": "《2002 年 SOX 法案》与《2010 年 Dodd-Frank 法案》"
       },
       {
         "key": "D",
-        "en": "Securities Act (1933) and TCPA",
-        "zh": "1933 证券法 与 TCPA"
+        "en": "Securities Act of 1933 and Investment Co. Act",
+        "zh": "《1933 年证券法》与《投资公司法》"
       }
     ],
     "answer": "C",
@@ -190,23 +190,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Term life insurance",
-        "zh": "定期寿险 (Term Life)"
+        "en": "Term life insurance policy",
+        "zh": "定期寿险保单 (Term Life)"
       },
       {
         "key": "B",
-        "en": "Whole life insurance",
-        "zh": "传统终身寿险 (Whole Life)"
+        "en": "Whole life insurance policy",
+        "zh": "传统终身寿险保单 (Whole Life)"
       },
       {
         "key": "C",
-        "en": "Fixed annuity",
-        "zh": "固定年金"
+        "en": "Fixed annuity contract",
+        "zh": "固定年金合约"
       },
       {
         "key": "D",
-        "en": "Variable life / Variable universal life insurance (VUL)",
-        "zh": "变额寿险 / 变额万能寿险 (Variable Life / VUL)"
+        "en": "Variable life insurance",
+        "zh": "变额寿险 (Variable Life)"
       }
     ],
     "answer": "D",
@@ -262,23 +262,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "UGMA allows margin trading",
-        "zh": "UGMA 允许融资"
+        "en": "UGMA allows margin; UTMA is cash only",
+        "zh": "UGMA 允许融资；UTMA 仅限现金"
       },
       {
         "key": "B",
-        "en": "UTMA permits a broader range of assets—including real estate, fine art, and patents—whereas UGMA is limited to cash and securities",
-        "zh": "UTMA 允许持有更广泛的资产（包括房地产、艺术品、专利等），而 UGMA 仅限现金与证券"
+        "en": "UTMA allows broader assets than UGMA",
+        "zh": "UTMA 可持有比 UGMA 更广泛的资产"
       },
       {
         "key": "C",
-        "en": "UTMA gifts are revocable by the parents",
-        "zh": "UTMA 父母可随时反悔收回"
+        "en": "UTMA gifts are revocable by parents",
+        "zh": "UTMA 赠与可由父母随时撤销"
       },
       {
         "key": "D",
-        "en": "UGMA allows 5 minors per account",
-        "zh": "UGMA 可放 5 名未成年人"
+        "en": "UGMA permits multiple minors per account",
+        "zh": "UGMA 允许一个账户登记多名未成年人"
       }
     ],
     "answer": "B",
@@ -298,18 +298,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "FINRA Rule 3220 (Gifts)",
-        "zh": "FINRA Rule 3220（礼品）"
+        "en": "FINRA Rule 3220",
+        "zh": "FINRA Rule 3220"
       },
       {
         "key": "B",
-        "en": "FINRA Rule 5130 (IPOs)",
-        "zh": "FINRA Rule 5130（新股）"
+        "en": "FINRA Rule 5130",
+        "zh": "FINRA Rule 5130"
       },
       {
         "key": "C",
-        "en": "FINRA Rule 2090 (Know Your Customer / KYC)",
-        "zh": "FINRA Rule 2090（了解你的客户 / KYC）"
+        "en": "FINRA Rule 2090",
+        "zh": "FINRA Rule 2090"
       },
       {
         "key": "D",
@@ -334,23 +334,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Only verbal rules never written down",
-        "zh": "仅口头规定"
+        "en": "Verbal guidelines reviewed every three years",
+        "zh": "每三年复审一次的口头监管准则"
       },
       {
         "key": "B",
-        "en": "Letting reps supervise themselves",
-        "zh": "允许代表自我监督"
+        "en": "Annual FINRA pre-approval of every new trade",
+        "zh": "每笔新交易须经 FINRA 年度事前审批"
       },
       {
         "key": "C",
-        "en": "Inspecting OSJs once every 20 years",
-        "zh": "每 20 年检查一次 OSJ"
+        "en": "OSJ branch inspections every five years",
+        "zh": "每五年检查一次监督办公室 (OSJ)"
       },
       {
         "key": "D",
-        "en": "Written Supervisory Procedures (WSPs), assigning every registered rep to a supervisor, and an annual compliance meeting",
-        "zh": "书面监管程序（WSPs）、为每位注册代表指派主管，以及每年召开年度合规会议（Annual Compliance Meeting）"
+        "en": "WSPs and an annual compliance meeting",
+        "zh": "书面监管程序 (WSPs) 及年度合规会议"
       }
     ],
     "answer": "D",

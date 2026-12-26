@@ -82,23 +82,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "No violation since the position was closed",
-        "zh": "因已平仓故无违规"
+        "en": "No violation if the sale settles before payment due",
+        "zh": "只要卖出交收早于付款截止日即无违规"
       },
       {
         "key": "B",
-        "en": "Front-running; 30-day suspension",
-        "zh": "抢跑；暂停 30 天"
+        "en": "Front-running; 30-calendar-day suspension",
+        "zh": "抢跑交易；暂停交易 30 个自然日"
       },
       {
         "key": "C",
-        "en": "Freeriding; the cash account is frozen for 90 calendar days (must have cash on hand before buying)",
-        "zh": "空手套白狼（Freeriding）；账户冻结 90 个自然日（买入前须全额备足现金）"
+        "en": "Freeriding; 90-calendar-day cash account freeze",
+        "zh": "空手套白狼（Freeriding）；现金账户冻结 90 个自然日"
       },
       {
         "key": "D",
-        "en": "Churning; permanent account closure",
-        "zh": "过度交易；永久销户"
+        "en": "Churning; mandatory permanent account closure",
+        "zh": "过度交易；强制永久销户"
       }
     ],
     "answer": "C",
@@ -226,27 +226,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It is reduced by $1.00 (unless marked DNR — Do Not Reduce)",
-        "zh": "自动下调 $1.00（除非客户特别注明 DNR“不调整”）"
+        "en": "It is reduced by $1.00, unless marked DNR",
+        "zh": "自动下调 $1.00（除非注明 DNR）"
       },
       {
         "key": "B",
-        "en": "It is increased by $1.00",
-        "zh": "自动上调 $1.00"
+        "en": "It is increased by $1.00 on the payable date",
+        "zh": "在派息日自动上调 $1.00"
       },
       {
         "key": "C",
-        "en": "It is automatically canceled",
-        "zh": "自动撤销"
+        "en": "It is canceled on the dividend record date",
+        "zh": "在股权登记日自动撤销"
       },
       {
         "key": "D",
-        "en": "It converts into a market order",
-        "zh": "自动转为市价单"
+        "en": "It converts into a day market order",
+        "zh": "自动转为当日市价单"
       }
     ],
     "answer": "A",
-    "expEn": "Remember **OBaLoSS**: Open Buy Limits, Sell Stops, and Sell Stop-Limits placed below the market are automatically reduced by the dividend amount on the ex-dividend date (rounded down to the nearest penny), unless marked DNR. Orders ABOVE the market (Sell Limits, Buy Stops) are NOT adjusted.",
+    "expEn": "Remember **OBaLoSS**: Open Buy Limits, Sell Stops, and Sell Stop-Limits placed below the market are automatically reduced by the dividend amount on the ex-dividend date (rounded down to the nearest penny), unless marked DNR (Do Not Reduce). Orders ABOVE the market (Sell Limits, Buy Stops) are NOT adjusted.",
     "expZh": "记住 **OBaLoSS**（现价下方的挂单）：Buy Limit、Sell Stop、Sell Stop-Limit 在除息日自动按股息额**下调**（除非注明 **DNR / Do Not Reduce**）。现价上方的挂单（Sell Limit、Buy Stop）**不调整**！",
     "corePoint": "OBaLoSS：Open Below = Buy Limit / Sell Stop / Sell Stop-Limit 除息自动下调。",
     "tip": "只要记住“现价下面的单会下调，上面的不动”，秒杀全部除息挂单题！"
@@ -406,23 +406,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Open-end mutual fund shares and IPO new issues",
+        "en": "Open-end mutual funds and IPO new issues",
         "zh": "开放式共同基金份额与新股 IPO"
       },
       {
         "key": "B",
-        "en": "Closed-end funds",
-        "zh": "封闭式基金"
+        "en": "Closed-end funds listed on an exchange",
+        "zh": "在交易所上市的封闭式基金"
       },
       {
         "key": "C",
-        "en": "NYSE-listed blue-chip stock",
-        "zh": "纽交所上市蓝筹股"
+        "en": "NYSE-listed common and preferred stocks",
+        "zh": "纽交所上市普通股与优先股"
       },
       {
         "key": "D",
-        "en": "Listed ETFs",
-        "zh": "上市 ETF"
+        "en": "Listed exchange-traded funds (ETFs)",
+        "zh": "上市交易型开放式指数基金 (ETF)"
       }
     ],
     "answer": "A",
@@ -442,27 +442,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Locate the shares to be borrowed (reasonable grounds to believe the stock can be borrowed and delivered)",
-        "zh": "落实券源定位（Locate requirement：有合理理由相信能借到并交割股票）"
+        "en": "Locate shares available to be borrowed",
+        "zh": "确认落实可借用的券源（Locate）"
       },
       {
         "key": "B",
-        "en": "Wait until the market closes",
-        "zh": "等待收盘后再下单"
+        "en": "Obtain prior written consent from the issuer",
+        "zh": "事先获得证券发行人的书面同意"
       },
       {
         "key": "C",
-        "en": "Obtain SEC pre-approval for every trade",
-        "zh": "逐笔获取 SEC 事先批准"
+        "en": "Obtain SEC pre-approval for the short order",
+        "zh": "就该笔卖空订单取得 SEC 事先批准"
       },
       {
         "key": "D",
-        "en": "Notify the company's CEO",
-        "zh": "通知上市公司的 CEO"
+        "en": "Hold the trade until the closing auction",
+        "zh": "将订单暂留至收盘集合竞价时执行"
       }
     ],
     "answer": "A",
-    "expEn": "Regulation SHO's 'locate' rule requires broker-dealers to locate borrowable shares before entering a short sale—preventing 'naked short selling' and fails-to-deliver.",
+    "expEn": "Regulation SHO's 'locate' rule requires broker-dealers to locate borrowable shares (having reasonable grounds to believe the stock can be borrowed and delivered) before entering a short sale—preventing 'naked short selling' and fails-to-deliver.",
     "expZh": "Regulation SHO 的“券源定位（Locate）”要求券商在卖空前确认有可借证券，以杜绝裸卖空（Naked Short Selling）和交割失败。",
     "corePoint": "Reg SHO = 卖空前必须 Locate（防裸卖空）；所有卖空订单须标记“Short”。",
     "tip": "卖空风险提示：空头最大亏损理论**无限**；且卖空期间公司派发的**现金股息**须由卖空者自己掏腰包赔付给借出股票的原股东！"
@@ -478,22 +478,22 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The short seller must pay the $100 ('payment in lieu of dividend') to the lender",
-        "zh": "卖空者必须自掏腰包向出借方支付 $100（股息补偿款）"
+        "en": "The short seller pays $100 to the share lender",
+        "zh": "卖空者向出借方支付 $100 股息补偿"
       },
       {
         "key": "B",
-        "en": "Nobody; the lender forfeits the dividend",
-        "zh": "无人支付，出借方放弃股息"
+        "en": "Nobody pays; the lender forfeits the dividend",
+        "zh": "无人支付，出借方放弃本次股息"
       },
       {
         "key": "C",
-        "en": "The broker-dealer absorbs the dividend",
-        "zh": "券商自行承担"
+        "en": "The broker-dealer absorbs the $100 dividend cost",
+        "zh": "券商自行承担这 $100 股息成本"
       },
       {
         "key": "D",
-        "en": "ABC Corporation pays both the new buyer and the lender",
+        "en": "ABC pays both the buyer and the share lender",
         "zh": "ABC 公司同时向新买家和出借方各付一次"
       }
     ],
@@ -514,13 +514,13 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Individual taxable account",
-        "zh": "个人应税账户"
+        "en": "Individual taxable brokerage accounts",
+        "zh": "个人应税证券账户"
       },
       {
         "key": "B",
-        "en": "Corporate brokerage account",
-        "zh": "公司证券账户"
+        "en": "Corporate cash and investment accounts",
+        "zh": "公司现金与投资证券账户"
       },
       {
         "key": "C",
@@ -529,8 +529,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "UGMA / UTMA custodial accounts for minors and most IRAs",
-        "zh": "未成年人托管账户 (UGMA/UTMA) 及大多数 IRA"
+        "en": "UGMA/UTMA custodial accounts and most IRAs",
+        "zh": "UGMA/UTMA 托管账户及大多数 IRA"
       }
     ],
     "answer": "D",
@@ -550,23 +550,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Client's high school GPA and favorite sports team",
-        "zh": "客户高中 GPA 与喜爱的球队"
+        "en": "Beneficiary designations and a signed living trust",
+        "zh": "受益人指定文件及已签署的生前信托"
       },
       {
         "key": "B",
-        "en": "Client's name, address, date of birth, tax ID/SSN, and whether associated with another FINRA firm",
-        "zh": "客户姓名、住址、出生日期、税号/SSN，以及是否受雇于其他 FINRA 会员券商"
+        "en": "Name, address, birth date, SSN, and firm affiliation",
+        "zh": "姓名、住址、出生日期、SSN 及会员关联情况"
       },
       {
         "key": "C",
-        "en": "Customer's signature on the cash account form (mandatory before first trade)",
-        "zh": "客户在现金账户开户表上的亲笔签名（首笔交易前强制要求）"
+        "en": "Customer's signature on the cash account agreement",
+        "zh": "客户在现金账户协议上的亲笔签名"
       },
       {
         "key": "D",
-        "en": "Full copy of client's last 10 tax returns",
-        "zh": "过去 10 年的完整报税单"
+        "en": "Copies of the client's last three tax returns",
+        "zh": "客户过去三年的联邦纳税申报表副本"
       }
     ],
     "answer": "B",
@@ -586,8 +586,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It is seized by FINRA",
-        "zh": "由 FINRA 没收"
+        "en": "It is placed in a court-supervised trust for 30 days",
+        "zh": "转入法院监管的信托账户冻结 30 天"
       },
       {
         "key": "B",
@@ -601,8 +601,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "It is split 50/50 between the broker and the survivor",
-        "zh": "由券商与在世合伙人平分"
+        "en": "It is split 50/50 between the estate and the survivor",
+        "zh": "在已故方遗产与在世合伙人之间平分"
       }
     ],
     "answer": "B",
@@ -622,23 +622,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Form U4",
-        "zh": "Form U4"
+        "en": "Form U4 registration application",
+        "zh": "Form U4 注册申请表"
       },
       {
         "key": "B",
-        "en": "Full Power of Attorney (Full POA)",
+        "en": "Full Power of Attorney authorization",
         "zh": "全权授权书 (Full POA)"
       },
       {
         "key": "C",
-        "en": "Limited Power of Attorney (Limited POA)",
+        "en": "Limited Power of Attorney",
         "zh": "有限授权书 (Limited POA)"
       },
       {
         "key": "D",
-        "en": "Letter of Intent (LOI)",
-        "zh": "投资意向书 (LOI)"
+        "en": "Letter of Intent (LOI) agreement",
+        "zh": "投资意向书 (LOI) 协议"
       }
     ],
     "answer": "C",
@@ -658,23 +658,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Account number, Address, and Age",
-        "zh": "账号、地址、年龄"
+        "en": "Account number, Address, and Account age",
+        "zh": "账号、地址与开户年限"
       },
       {
         "key": "B",
-        "en": "Asset (security), Action (buy/sell), and Amount (quantity)",
-        "zh": "标的（Asset）、方向（Action）、数量（Amount）"
+        "en": "Asset, Action, and Amount",
+        "zh": "标的、方向与数量"
       },
       {
         "key": "C",
-        "en": "Amount, Ask price, and Approval",
-        "zh": "数量、卖价、审批"
+        "en": "Amount, Ask price, and Approval date",
+        "zh": "数量、卖价与审批日期"
       },
       {
         "key": "D",
-        "en": "Time and Price only",
-        "zh": "仅限时间与价格"
+        "en": "Account type, Time, and Execution price",
+        "zh": "账户类型、时间与成交价格"
       }
     ],
     "answer": "B",
@@ -694,23 +694,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "For someone born 1951–1959, Traditional IRA RMDs start at age 73 (age 75 for born 1960+); Roth IRA has NO RMDs during the original owner's lifetime",
-        "zh": "1951–1959 年出生者的传统 IRA 自 73 岁起有 RMD（1960 年及以后出生为 75 岁）；Roth IRA 在原持有人生前无 RMD"
+        "en": "Traditional RMDs start at 73 (75 for 1960+); Roth has no owner RMDs",
+        "zh": "传统 IRA 的 RMD 始于 73 岁（1960+ 为 75 岁）；Roth 原持有人生前无 RMD"
       },
       {
         "key": "B",
-        "en": "Traditional IRA has tax-free withdrawals; Roth IRA has tax-deductible contributions",
-        "zh": "传统 IRA 提取免税；Roth IRA 供款抵税"
+        "en": "Traditional offers tax-free withdrawals; Roth contributions are deductible",
+        "zh": "传统 IRA 提取免税；Roth IRA 供款可以抵税"
       },
       {
         "key": "C",
-        "en": "Only corporate employees may open an IRA",
-        "zh": "仅公司雇员可开立 IRA"
+        "en": "Traditional has no owner RMDs; Roth RMDs begin at age 59½ for all owners",
+        "zh": "传统 IRA 原持有人无 RMD；Roth IRA 均自 59½ 岁起须提 RMD"
       },
       {
         "key": "D",
-        "en": "Both allow unlimited annual contributions with no earned income requirement",
-        "zh": "两者均无供款上限且无需劳动收入"
+        "en": "Both allow unlimited annual contributions with no earned income",
+        "zh": "两者均无年度供款上限且无需劳动收入"
       }
     ],
     "answer": "A",
@@ -730,23 +730,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Paying off credit card bills from shopping",
-        "zh": "偿还购物信用卡账单"
+        "en": "Buying a second vacation home or paying auto loans",
+        "zh": "购买度假房产或偿还汽车贷款"
       },
       {
         "key": "B",
-        "en": "Funding a regular brokerage stock account",
-        "zh": "转入普通股票账户炒股"
+        "en": "Funding a regular taxable brokerage or money market account",
+        "zh": "转入普通应税证券账户或货币市场账户"
       },
       {
         "key": "C",
-        "en": "Buying a luxury vacation boat",
-        "zh": "购买豪华游艇度假"
+        "en": "Covering routine rent and ordinary monthly living costs",
+        "zh": "支付日常房租及普通月度生活开销"
       },
       {
         "key": "D",
-        "en": "Up to $10,000 for a qualified first-time home purchase or qualified higher education expenses",
-        "zh": "最高 $10,000 用于首次购房，或用于合格高等教育支出"
+        "en": "Qualified first-time home (up to $10,000) or higher education",
+        "zh": "首次购房（最高 $10,000）或合格高等教育支出"
       }
     ],
     "answer": "D",
@@ -802,28 +802,28 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "To allow the trusted contact to place buy and sell orders in the account",
-        "zh": "允许可信联系人代为买卖股票"
+        "en": "To place unsolicited orders while the client travels",
+        "zh": "在客户外出旅行期间代为下达非主动委托单"
       },
       {
         "key": "B",
-        "en": "To pay the customer's margin calls",
-        "zh": "替客户补足保证金追缴"
+        "en": "To receive and satisfy margin calls for the owner",
+        "zh": "代表账户持有人接收并补足保证金追缴"
       },
       {
         "key": "C",
         "en": "To automatically inherit the account upon death",
-        "zh": "在客户去世后自动继承账户资产"
+        "zh": "在账户持有人去世后自动继承账户资产"
       },
       {
         "key": "D",
-        "en": "To serve as a resource to address possible financial exploitation, confirm contact info, health status, or legal representative identity",
-        "zh": "在疑似发生金融诈骗/剥削时用于核实情况、确认联系方式、健康状况或法定代理人身份"
+        "en": "To confirm contact info or address possible exploitation",
+        "zh": "核实联系方式或协助处理疑似金融剥削风险"
       }
     ],
     "answer": "D",
-    "expEn": "A Trusted Contact Person (must be age 18+) is NOT a POA and CANNOT trade or withdraw funds. The firm makes a reasonable effort to obtain one (customer may decline). Under Rule 2165, firms may place a temporary hold on disbursements for up to 15 business days (extendable) if senior (65+) exploitation is suspected.",
-    "expZh": "可信联系人（须满 18 岁）**没有**交易权、提现权或继承权！客户也可拒绝提供（券商只需尽合理努力询问）。在怀疑 65 岁以上老人遭遇金融诈骗时，根据 **Rule 2165** 券商可**临时冻结出金最多 15 个营业日**（必要时可再延长）。",
+    "expEn": "A Trusted Contact Person (must be age 18+) is NOT a POA and CANNOT trade or withdraw funds. The firm makes a reasonable effort to obtain one (customer may decline) to address possible financial exploitation, confirm contact info, health status, or the identity of any legal representative. Under Rule 2165, firms may place a temporary hold on disbursements for up to 15 business days (extendable) if senior (65+) exploitation is suspected.",
+    "expZh": "可信联系人（须满 18 岁）**没有**交易权、提现权或继承权！客户也可拒绝提供（券商只需尽合理努力询问，以便在疑似剥削时核实情况、确认联系方式、健康状况或法定代理人身份）。在怀疑 65 岁以上老人遭遇金融诈骗时，根据 **Rule 2165** 券商可**临时冻结出金最多 15 个营业日**（必要时可再延长）。",
     "corePoint": "Trusted Contact ≠ POA；Rule 2165 临时冻结：先 15 个营业日（可再延 10/30 个营业日）。",
     "tip": "选项说“Trusted contact can trade/withdraw”直接判错！"
   },
@@ -874,27 +874,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Never, since customer info is public record",
-        "zh": "无需交付，因为客户资料是公开记录"
+        "en": "Every five years, with no opt-out for non-affiliated sharing",
+        "zh": "每五年交付一次，对向非关联第三方共享不设退出权"
       },
       {
         "key": "B",
-        "en": "Only upon customer death",
-        "zh": "仅在客户去世时"
+        "en": "After a data breach, offering an opt-in right for sharing",
+        "zh": "仅在发生数据泄露后交付，并提供选择加入权"
       },
       {
         "key": "C",
-        "en": "At account opening (and annually if practices change/sharing occurs), offering an 'opt-out' right before sharing nonpublic info with non-affiliated third parties",
-        "zh": "开户时交付（符合条件时每年更新），并在向非关联第三方共享非公开信息前提供“选择退出（Opt-Out）”权"
+        "en": "At opening, with an opt-out for non-affiliated third parties",
+        "zh": "开户时交付，对向非关联第三方共享提供选择退出权"
       },
       {
         "key": "D",
-        "en": "Firms may freely sell SSNs without notifying customers",
-        "zh": "券商可自由出售客户 SSN 而无需通知"
+        "en": "Upon written request, allowing opt-out from SEC subpoenas",
+        "zh": "仅在书面要求时交付，允许对 SEC 传票选择退出"
       }
     ],
     "answer": "C",
-    "expEn": "Reg S-P protects customers' nonpublic personal information (NPI). Firms must deliver an initial privacy notice at account opening and give customers a reasonable opportunity to **opt out** before sharing NPI with non-affiliated third parties.",
+    "expEn": "Reg S-P protects customers' nonpublic personal information (NPI). Firms must deliver an initial privacy notice at account opening (and annually when required if practices change or non-excepted sharing occurs) and give customers a reasonable opportunity to **opt out** before sharing NPI with non-affiliated third parties.",
     "expZh": "Reg S-P 保护客户的非公开个人信息（NPI）。券商必须在开户时提供隐私声明，并在向**非关联第三方**披露信息前给予客户**选择退出（Opt-Out）**的权利。",
     "corePoint": "Reg S-P = 保护 NPI + Opt-Out（选择退出权）。",
     "tip": "记住：如果是**监管机构（SEC/FINRA/IRS）**或法院传票调取信息，不需要客户 Opt-Out！"
@@ -910,23 +910,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Recommend only proprietary firm products",
-        "zh": "仅推荐公司自有产品"
+        "en": "Recommend only proprietary products offered by the firm",
+        "zh": "仅推荐券商自营金融产品"
       },
       {
         "key": "B",
-        "en": "Guarantee positive annual returns",
-        "zh": "保证每年取得正收益"
+        "en": "Ensure the customer receives the lowest commission rate",
+        "zh": "确保客户获得市场最低交易佣金"
       },
       {
         "key": "C",
-        "en": "Act in the retail customer's best interest without placing the firm's or rep's financial interest ahead of the customer's",
-        "zh": "以零售客户的最佳利益行事，不得将券商或自身的财务利益置于客户之上"
+        "en": "Act in the customer's best interest ahead of firm interests",
+        "zh": "以客户最佳利益行事，不将券商利益置于其上"
       },
       {
         "key": "D",
-        "en": "Place the broker-dealer's commission revenue first",
-        "zh": "优先考虑券商佣金收入"
+        "en": "Follow suitability rules without disclosing conflicts",
+        "zh": "仅遵守适当性规则而无需披露利益冲突"
       }
     ],
     "answer": "C",
@@ -946,23 +946,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The Trust Indenture Act",
-        "zh": "《1939 年信托契约法》"
+        "en": "Reasonable-basis suitability",
+        "zh": "合理基础适当性"
       },
       {
         "key": "B",
-        "en": "Rule 144",
-        "zh": "Rule 144"
+        "en": "Customer-specific suitability",
+        "zh": "特定客户适当性"
       },
       {
         "key": "C",
-        "en": "Regulation S-P",
-        "zh": "Reg S-P"
+        "en": "Regulation S-P privacy rule",
+        "zh": "Regulation S-P 隐私规则"
       },
       {
         "key": "D",
-        "en": "Quantitative suitability (prohibition against churning / excessive trading)",
-        "zh": "定量适当性（禁止过度交易 / Churning）"
+        "en": "Quantitative suitability",
+        "zh": "定量适当性"
       }
     ],
     "answer": "D",
@@ -982,8 +982,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Short-to-intermediate-term investment-grade corporate/Treasury bond fund",
-        "zh": "中短期投资级公司债/国债基金"
+        "en": "Investment-grade bond fund",
+        "zh": "投资级债券基金"
       },
       {
         "key": "B",
@@ -1018,18 +1018,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Investment experience, risk tolerance, age, and time horizon",
-        "zh": "投资经验、风险承受能力、年龄与投资期限"
+        "en": "Risk tolerance and time horizon",
+        "zh": "风险承受能力与投资期限"
       },
       {
         "key": "B",
-        "en": "Tax bracket",
-        "zh": "边际税率档位"
+        "en": "Marginal federal tax bracket",
+        "zh": "联邦边际税率档位"
       },
       {
         "key": "C",
-        "en": "Liquid assets available",
-        "zh": "可变现流动资产"
+        "en": "Liquid assets available today",
+        "zh": "当前可变现流动资产"
       },
       {
         "key": "D",
@@ -1054,23 +1054,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Hold mail only upon WRITTEN customer instruction stating the time period, generally limited (no more than 3 months without acceptable reason)",
-        "zh": "须凭客户书面指示及明确期限暂存，通常不得超过 3 个月（无合理理由不可无限延期）"
+        "en": "Hold mail up to 3 months on written request",
+        "zh": "凭书面指示暂存，通常不超过 3 个月"
       },
       {
         "key": "B",
-        "en": "Mail them to the registered representative's home address",
-        "zh": "寄送到注册代表的家庭住址"
+        "en": "Redirect statements to the rep's home address",
+        "zh": "将对账单改寄至注册代表的家庭住址"
       },
       {
         "key": "C",
-        "en": "Hold the mail indefinitely upon verbal request",
-        "zh": "凭口头要求无限期暂存"
+        "en": "Hold all mail indefinitely on verbal request",
+        "zh": "凭客户口头要求无限期暂存全部邮件"
       },
       {
         "key": "D",
-        "en": "Throw away the statements after 30 days",
-        "zh": "30 天后直接销毁"
+        "en": "Hold mail up to 6 months without written notice",
+        "zh": "无需书面通知即可暂存邮件最长 6 个月"
       }
     ],
     "answer": "A",
@@ -1126,23 +1126,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Trading (or tipping others) while aware of material, nonpublic information in breach of a fiduciary duty",
-        "zh": "在违反信义义务的前提下，利用重大非公开信息（MNPI）进行交易或泄密给他人"
+        "en": "Trading on material, nonpublic information in breach of duty",
+        "zh": "违反义务利用重大非公开信息交易或泄密"
       },
       {
         "key": "B",
-        "en": "Only applies to corporate CEOs, never to friends or relatives",
-        "zh": "仅适用于公司 CEO，从不适用于亲友"
+        "en": "Trading by a corporate CEO based on published analyst reports",
+        "zh": "公司高管依据公开分析师报告进行交易"
       },
       {
         "key": "C",
-        "en": "Buying stock just before a dividend announcement using technical charts",
-        "zh": "通过技术图表在分红公告前买入"
+        "en": "Buying ahead of a dividend using published technical charts",
+        "zh": "依据公开技术图表在分红公告前买入"
       },
       {
         "key": "D",
-        "en": "Trading solely based on publicly available SEC 10-K reports",
-        "zh": "仅依据公开的 SEC 10-K 年报进行交易"
+        "en": "Trading solely on disclosures in filed SEC Form 10-K reports",
+        "zh": "仅依据已提交的 SEC 10-K 年报披露进行交易"
       }
     ],
     "answer": "A",
@@ -1162,23 +1162,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Short covering",
-        "zh": "空头回补"
+        "en": "Short covering transactions",
+        "zh": "空头回补交易"
       },
       {
         "key": "B",
-        "en": "Arbitrage",
-        "zh": "套利交易"
+        "en": "Riskless arbitrage trades",
+        "zh": "无风险套利交易"
       },
       {
         "key": "C",
-        "en": "Matched orders / Wash sales (Painting the tape)",
-        "zh": "对倒 / 洗盘操纵（画线操纵 Painting the Tape）"
+        "en": "Matched orders / Wash sales",
+        "zh": "对倒 / 洗盘操纵"
       },
       {
         "key": "D",
-        "en": "Dollar-cost averaging",
-        "zh": "定投"
+        "en": "Dollar-cost averaging plans",
+        "zh": "定期定额投资计划"
       }
     ],
     "answer": "C",
@@ -1198,23 +1198,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Yes, if the client is a close friend",
-        "zh": "合规，只要客户是好朋友"
+        "en": "Yes, if the customer is an immediate family member",
+        "zh": "合规，只要客户是直系亲属"
       },
       {
         "key": "B",
-        "en": "No—guaranteeing against loss or promising specific performance is strictly prohibited",
-        "zh": "违规——严禁向客户承诺保本、免亏或保证收益"
+        "en": "No, guaranteeing against loss is prohibited",
+        "zh": "违规，严禁向客户承诺保本或免亏"
       },
       {
         "key": "C",
-        "en": "Yes, as long as the promise is only verbal",
-        "zh": "合规，只要是口头承诺"
+        "en": "Yes, if the promise is verbal and not written",
+        "zh": "合规，只要承诺仅为口头而非书面"
       },
       {
         "key": "D",
-        "en": "Yes, if the loss is under $5,000",
-        "zh": "合规，只要亏损低于 $5,000"
+        "en": "Yes, if the loss cap is approved by a principal",
+        "zh": "合规，只要亏损上限经主管批准"
       }
     ],
     "answer": "B",
@@ -1306,23 +1306,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A software engineer at a non-financial company",
-        "zh": "非金融企业的软件工程师"
+        "en": "A software engineer at a technology company",
+        "zh": "科技公司的软件工程师"
       },
       {
         "key": "B",
-        "en": "A registered representative of a FINRA member firm (and their immediate family members supported by them)",
-        "zh": "FINRA 会员券商的注册代表（及其受扶养直系亲属）"
+        "en": "A member firm's registered representative",
+        "zh": "FINRA 会员券商的注册代表"
       },
       {
         "key": "C",
-        "en": "A public school teacher with no brokerage affiliation",
+        "en": "A public school teacher with no affiliation",
         "zh": "无券商关联的公立学校教师"
       },
       {
         "key": "D",
-        "en": "A retired nurse",
-        "zh": "退休护士"
+        "en": "A retired nurse living on pension income",
+        "zh": "依靠养老金生活的退休护士"
       }
     ],
     "answer": "B",
@@ -1378,23 +1378,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Form U5; notify FINRA only",
-        "zh": "Form U5；仅通知 FINRA"
+        "en": "Form U5 within 30 days; notify FINRA and client",
+        "zh": "30 天内提交 Form U5；通知 FINRA 与客户"
       },
       {
         "key": "B",
-        "en": "SAR within 30 days; STRICTLY PROHIBITED from tipping off the customer",
-        "zh": "30 天内提交 SAR；严禁通知客户（No Tipping Off）"
+        "en": "SAR within 30 days; do not notify the customer",
+        "zh": "30 天内提交 SAR；严禁通知客户"
       },
       {
         "key": "C",
-        "en": "CTR within 15 days; must inform the customer in writing",
+        "en": "CTR within 15 days; notify customer in writing",
         "zh": "15 天内提交 CTR；须书面通知客户"
       },
       {
         "key": "D",
-        "en": "No report required since each deposit was under $10,000",
-        "zh": "无需上报，因为单笔未超 $10,000"
+        "en": "No report required; each deposit is below $10,000",
+        "zh": "无需上报；单笔存款均低于 $10,000"
       }
     ],
     "answer": "B",
@@ -1450,23 +1450,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Name, Date of Birth, Residential Address, and Taxpayer ID (SSN)",
-        "zh": "姓名、出生日期、居住地址、税号 (SSN)"
+        "en": "Name, birth date, address, and taxpayer ID",
+        "zh": "姓名、出生日期、住址与税号"
       },
       {
         "key": "B",
-        "en": "Name, Driver's License, Bank Balance, and Political Party",
-        "zh": "姓名、驾照、银行余额、政治党派"
+        "en": "Name, driver's license, income, and bank name",
+        "zh": "姓名、驾照号码、年收入与开户银行"
       },
       {
         "key": "C",
-        "en": "Name, Phone Number, Email, and Preferred Broker",
-        "zh": "姓名、电话、邮箱、偏好券商"
+        "en": "Name, phone number, email, and risk tolerance",
+        "zh": "姓名、电话、电子邮箱与风险偏好"
       },
       {
         "key": "D",
-        "en": "Name, Employer, Net Worth, and Credit Score",
-        "zh": "姓名、雇主、净资产、信用分"
+        "en": "Name, employer, net worth, and credit history",
+        "zh": "姓名、雇主、净资产与信用记录"
       }
     ],
     "answer": "A",
@@ -1522,23 +1522,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Private placement memorandum",
-        "zh": "私募备忘录"
+        "en": "Private placement memorandum for institutions",
+        "zh": "面向机构的私募备忘录"
       },
       {
         "key": "B",
-        "en": "Correspondence (requires no pre-use principal approval)",
-        "zh": "一般函件 Correspondence（无需事前主管审批）"
+        "en": "Correspondence, with no principal pre-approval",
+        "zh": "一般函件，无需主管事前审批"
       },
       {
         "key": "C",
-        "en": "Retail communication (requires principal pre-approval before first use)",
-        "zh": "零售沟通 Retail Communication（使用前必须经主管事前批准）"
+        "en": "Retail communication, with principal pre-approval",
+        "zh": "零售沟通，须经主管事前审批"
       },
       {
         "key": "D",
-        "en": "Institutional communication",
-        "zh": "机构沟通 Institutional Communication"
+        "en": "Institutional communication (no pre-approval)",
+        "zh": "机构沟通文件（无需主管事前审批）"
       }
     ],
     "answer": "C",
@@ -1558,27 +1558,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Institutional communication",
-        "zh": "机构沟通"
+        "en": "Institutional communication exempt from review",
+        "zh": "机构沟通，豁免主管审查"
       },
       {
         "key": "B",
-        "en": "Permitted as long as hashtags are avoided",
-        "zh": "只要不加话题标签就完全合规"
+        "en": "Correspondence needing only annual spot-checks",
+        "zh": "一般函件，仅需每年事后抽查"
       },
       {
         "key": "C",
-        "en": "Private personal speech exempt from FINRA",
-        "zh": "私人言论，豁免 FINRA 监管"
+        "en": "Personal speech outside FINRA supervision",
+        "zh": "私人言论，不受 FINRA 监督约束"
       },
       {
         "key": "D",
-        "en": "Retail communication (static content) requiring prior principal approval and record retention for 3 years",
-        "zh": "零售沟通（静态内容），须经主管事前批准并留档保存 3 年"
+        "en": "Retail communication requiring pre-approval",
+        "zh": "零售沟通，须经主管事前批准"
       }
     ],
     "answer": "D",
-    "expEn": "Static social media posts (profile, blog post, public status) are treated as **Retail Communications** needing pre-use principal approval. Interactive posts (live chat, real-time replies) are treated like public appearances / correspondence.",
+    "expEn": "Static social media posts (profile, blog post, public status) are treated as **Retail Communications** needing pre-use principal approval and 3-year record retention. Interactive posts (live chat, real-time replies) are treated like public appearances / correspondence.",
     "expZh": "社交媒体上的静态内容（个人简介、公开发帖、博客）视为 **Retail Communication**，须经主管**事前审批**并存档 **3 年**；实时互动聊天则类似公开露面/函件，事后监督存档。",
     "corePoint": "Static Post = Retail Communication（事前审批）；Interactive Forum = 事后监督；全部留档 3 年。",
     "tip": "另外记住：若券商成立**不到 1 年**，其零售沟通通常须提前 **10 个营业日** 报送 FINRA 预审！"
@@ -1666,23 +1666,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "New IPO primary offerings sold with a prospectus",
+        "en": "Primary IPO offerings sold with a prospectus",
         "zh": "附带招股书的一级市场 IPO 发行"
       },
       {
         "key": "B",
-        "en": "Secondary market equity and corporate bond transactions (OTC/listed)",
+        "en": "Secondary market equity and corporate bonds",
         "zh": "二级市场股票及公司债交易"
       },
       {
         "key": "C",
-        "en": "Open-end mutual fund shares",
-        "zh": "开放式共同基金（上限为 8.5%）"
+        "en": "Open-end mutual fund shares sold at NAV",
+        "zh": "按净值销售的开放式共同基金份额"
       },
       {
         "key": "D",
-        "en": "Municipal bonds (regulated by MSRB)",
-        "zh": "市政债券（归 MSRB 管）"
+        "en": "Municipal bond trades governed by MSRB",
+        "zh": "受 MSRB 监管的市政债券交易"
       }
     ],
     "answer": "B",
@@ -1738,23 +1738,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Only valid for odd-lot trades of 17 shares",
-        "zh": "仅限 17 股的零股交易"
+        "en": "Signed by the issuer's transfer agent and CFO",
+        "zh": "由发行公司的过户代理与 CFO 共同签署"
       },
       {
         "key": "B",
-        "en": "Co-signed by the SEC chair",
-        "zh": "由 SEC 主席联合签署"
+        "en": "Delivered only in odd-lot certificates of 50 shares",
+        "zh": "仅以 50 股的零股证书形式进行交割"
       },
       {
         "key": "C",
-        "en": "Laminated in plastic",
-        "zh": "进行塑封处理"
+        "en": "Notarized by a bank without owner endorsement",
+        "zh": "未经持有人背书但经银行公证"
       },
       {
         "key": "D",
-        "en": "Signed properly by the registered owner (or accompanied by a signed stock power) matching the name on the front",
-        "zh": "由登记持有人正确背书签名（或附已签字的股票转让授权书 Stock Power），且签名与正面姓名一致"
+        "en": "Properly endorsed by the registered owner",
+        "zh": "由登记持有人正确背书签名"
       }
     ],
     "answer": "D",
@@ -1774,23 +1774,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "At or before completion of the transaction (the settlement date, T+1)",
-        "zh": "不晚于交易完成时（即常规交收日 T+1）"
+        "en": "At or before the settlement date (T+1)",
+        "zh": "不晚于交收日（T+1）"
       },
       {
         "key": "B",
-        "en": "Only if the trade lost money",
-        "zh": "仅在交易亏损时发送"
+        "en": "Within 5 business days after trade date",
+        "zh": "成交日后 5 个营业日内"
       },
       {
         "key": "C",
-        "en": "Only once per year with tax forms",
-        "zh": "每年随税表寄送一次"
+        "en": "At quarter-end with account statements",
+        "zh": "季末随季度对账单一同寄送"
       },
       {
         "key": "D",
-        "en": "Within 30 days after month-end",
-        "zh": "月底后 30 天内"
+        "en": "Within 30 calendar days after month-end",
+        "zh": "月底后 30 个自然日内"
       }
     ],
     "answer": "A",
@@ -1810,23 +1810,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "FINRA's name",
-        "zh": "FINRA 的名称"
+        "en": "FINRA's registered clearing name",
+        "zh": "FINRA 的登记清算名称"
       },
       {
         "key": "B",
-        "en": "The broker-dealer's (or its nominee/DTCC's) name, while the customer remains the beneficial owner",
-        "zh": "券商（或其托管机构 DTCC）的名称，而客户仍是实际受益所有人（Beneficial Owner）"
+        "en": "The broker-dealer's name",
+        "zh": "券商（或其托管机构）的名称"
       },
       {
         "key": "C",
-        "en": "The SEC's name",
-        "zh": "SEC 的名称"
+        "en": "The SEC's custodial registry",
+        "zh": "SEC 的托管登记机构"
       },
       {
         "key": "D",
         "en": "The individual customer's name",
-        "zh": "客户本人姓名"
+        "zh": "客户本人的姓名"
       }
     ],
     "answer": "B",
@@ -1954,23 +1954,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The profit is donated to SIPC",
-        "zh": "捐赠给 SIPC"
+        "en": "It is paid as a civil penalty to SIPC",
+        "zh": "作为民事罚金上缴 SIPC 基金"
       },
       {
         "key": "B",
-        "en": "The officer only pays a 1% fee to FINRA",
-        "zh": "只需向 FINRA 缴纳 1% 费用"
+        "en": "A 10% fee is paid to FINRA by the officer",
+        "zh": "由高管向 FINRA 缴纳 10% 费用"
       },
       {
         "key": "C",
-        "en": "The profit must be returned (disgorged) to the issuing corporation",
-        "zh": "该利润必须全额吐出退还给发行公司"
+        "en": "It is returned to the issuing corporation",
+        "zh": "该利润必须退还给发行公司"
       },
       {
         "key": "D",
-        "en": "The officer keeps it tax-free",
-        "zh": "高管免税保留"
+        "en": "It is kept by the officer as ordinary income",
+        "zh": "由高管作为普通收入自行保留"
       }
     ],
     "answer": "C",
@@ -1990,23 +1990,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Discussing both potential risks and rewards of an ETF",
+        "en": "Discussing both risks and potential rewards of an ETF",
         "zh": "同时说明 ETF 的潜在风险与收益"
       },
       {
         "key": "B",
-        "en": "Stating that FINRA approval of a filing means FINRA endorses or guarantees the investment's merits",
-        "zh": "声称“某产品经过 SEC/FINRA 注册批准，说明监管机构担保其安全与质量”"
+        "en": "Claiming FINRA review endorses an investment's merits",
+        "zh": "声称 FINRA 审核即代表为其投资价值背书"
       },
       {
         "key": "C",
-        "en": "Delivering a prospectus prior to purchase",
-        "zh": "购买前交付招股说明书"
+        "en": "Delivering a final prospectus prior to the purchase",
+        "zh": "在购买前向客户交付最终招股说明书"
       },
       {
         "key": "D",
-        "en": "Explaining historical market volatility",
-        "zh": "解释历史市场波动性"
+        "en": "Explaining historical volatility of the target sector",
+        "zh": "解释目标行业的历史市场波动情况"
       }
     ],
     "answer": "B",
@@ -2026,23 +2026,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Dividends are automatically doubled",
-        "zh": "股息自动翻倍"
+        "en": "The issuer must suspend all cash dividends",
+        "zh": "发行人必须暂停发放全部现金股息"
       },
       {
         "key": "B",
-        "en": "Short sales may only be executed above the National Best Bid (NBB) for the remainder of that day and the next trading day",
-        "zh": "在当日剩余时间及下一个交易日内，卖空成交价必须高于全国最优买价（NBB）"
+        "en": "Short sales must execute above the NBB",
+        "zh": "卖空成交价必须高于全国最优买价 (NBB)"
       },
       {
         "key": "C",
-        "en": "A permanent ban on buying the stock",
-        "zh": "永久禁止买入该股"
+        "en": "Trading is halted for the rest of the day",
+        "zh": "该股在当日剩余时间内停止交易"
       },
       {
         "key": "D",
-        "en": "Margin requirements drop to 10%",
-        "zh": "保证金比例降至 10%"
+        "en": "Initial margin drops to 10% for long buys",
+        "zh": "多头买入初始保证金降至 10%"
       }
     ],
     "answer": "B",
@@ -2062,23 +2062,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Only a verbal statement from an employee",
-        "zh": "仅需一名员工口头说明"
+        "en": "A signed Form U4 from the named trustee",
+        "zh": "受托人签署的 Form U4"
       },
       {
         "key": "B",
-        "en": "A personal birthday card",
-        "zh": "个人生日贺卡"
+        "en": "A signed margin hypothecation agreement",
+        "zh": "已签署的保证金质押协议"
       },
       {
         "key": "C",
-        "en": "The trust agreement (or certification of trust) / corporate resolution",
-        "zh": "信托协议（或信托证明书）/ 公司董事会决议（Corporate Resolution）"
+        "en": "Trust agreement or corporate resolution",
+        "zh": "信托协议或公司董事会决议"
       },
       {
         "key": "D",
-        "en": "A Form U5",
-        "zh": "Form U5"
+        "en": "A copy of the firm's filed Form U5 notice",
+        "zh": "公司提交的 Form U5 通知副本"
       }
     ],
     "answer": "C",
@@ -2103,22 +2103,22 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "ERISA (Employee Retirement Income Security Act of 1974)",
-        "zh": "《1974 年雇员退休收入保障法》(ERISA)"
+        "en": "ERISA of 1974",
+        "zh": "《1974 年 ERISA 法案》"
       },
       {
         "key": "C",
-        "en": "Blue Sky Laws",
+        "en": "State Blue Sky Laws",
         "zh": "州级蓝天法"
       },
       {
         "key": "D",
-        "en": "Glass-Steagall Act",
-        "zh": "格拉斯-斯蒂格尔法案"
+        "en": "Glass-Steagall Act of 1933",
+        "zh": "《1933 年格拉斯-斯蒂格尔法案》"
       }
     ],
     "answer": "B",
-    "expEn": "ERISA regulates private-sector employer retirement plans (NOT government plans or personal IRAs), setting strict fiduciary standards, participation, vesting, and reporting rules.",
+    "expEn": "ERISA (the Employee Retirement Income Security Act of 1974) regulates private-sector employer retirement plans (NOT government plans or personal IRAs), setting strict fiduciary standards, participation, vesting, and reporting rules.",
     "expZh": "ERISA 监管**私营雇主**发起的退休计划（401(k)、传统养老金等），制定严格的受托人责任、归属（Vesting）及披露规则。注意：**不适用于政府员工计划或个人自建 IRA**。",
     "corePoint": "ERISA = 私营雇主退休计划（管 401(k)/DB，不管政府计划与个人 IRA）。",
     "tip": "区分：Defined Benefit（固定给付，雇主担投资风险） vs Defined Contribution（固定缴费如 401k，**员工**担投资风险）。"
@@ -2134,23 +2134,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "More than 30 days (avoid buying within 30 days before OR 30 days after the sale)",
-        "zh": "超过 30 天（卖出前 30 天及卖出后 30 天内均不得买回）"
+        "en": "More than 30 days",
+        "zh": "超过 30 天"
       },
       {
         "key": "B",
-        "en": "7 days",
-        "zh": "7 天"
+        "en": "More than 7 days",
+        "zh": "超过 7 天"
       },
       {
         "key": "C",
-        "en": "60 days",
-        "zh": "60 天"
+        "en": "More than 60 days",
+        "zh": "超过 60 天"
       },
       {
         "key": "D",
-        "en": "1 year",
-        "zh": "1 年"
+        "en": "More than 1 year",
+        "zh": "超过 1 年"
       }
     ],
     "answer": "A",
@@ -2170,22 +2170,22 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "5 years or more",
+        "en": "Five years or more",
         "zh": "5 年及以上"
       },
       {
         "key": "B",
-        "en": "Exactly 1 year (12 months)",
-        "zh": "恰好 1 年（12 个月）"
+        "en": "Exactly one year",
+        "zh": "恰好 1 年"
       },
       {
         "key": "C",
-        "en": "More than 1 year (at least 1 year and 1 day)",
-        "zh": "超过 1 年（至少 1 年零 1 天）"
+        "en": "More than one year",
+        "zh": "超过 1 年"
       },
       {
         "key": "D",
-        "en": "6 months or more",
+        "en": "Six months or more",
         "zh": "6 个月及以上"
       }
     ],
@@ -2206,23 +2206,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Nothing; BCPs are strictly secret internal memos",
-        "zh": "无需披露，BCP 属于机密"
+        "en": "Nothing, since BCPs are confidential internal memos",
+        "zh": "无需披露，BCP 属于内部保密文件"
       },
       {
         "key": "B",
-        "en": "A guaranteed 10% disaster insurance payout",
-        "zh": "保证 10% 的灾难保险赔付"
+        "en": "A full copy of the firm's internal disaster budget",
+        "zh": "公司内部灾难应急预算的完整副本"
       },
       {
         "key": "C",
-        "en": "Backup physical gold bars in every branch",
-        "zh": "在每个分支存放备用金条"
+        "en": "Contact details for two emergency contact persons",
+        "zh": "两名应急联系人的详细联系方式"
       },
       {
         "key": "D",
-        "en": "A BCP disclosure at account opening (and on the firm's website, or by mail on request) explaining how significant business disruptions will be handled",
-        "zh": "在开户时书面披露（及官网刊登/应要求邮寄）重大业务中断应对方案说明"
+        "en": "A summary of how disruptions will be handled",
+        "zh": "重大业务中断应对方案的说明摘要"
       }
     ],
     "answer": "D",

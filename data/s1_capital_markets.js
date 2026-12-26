@@ -46,8 +46,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "To protect customer accounts in the event of a broker-dealer insolvency",
-        "zh": "在券商破产倒闭时保护客户账户资产"
+        "en": "To protect customer accounts against broker-dealer insolvency",
+        "zh": "在券商破产倒闭时保护客户账户"
       },
       {
         "key": "B",
@@ -56,8 +56,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "To regulate fraud in the primary securities market",
-        "zh": "监管一级市场的证券发行欺诈行为"
+        "en": "To mandate disclosure in primary securities offerings",
+        "zh": "要求一级市场证券发行进行信息披露"
       },
       {
         "key": "D",
@@ -190,13 +190,13 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "SEC",
-        "zh": "SEC"
+        "en": "Securities and Exchange Commission (SEC)",
+        "zh": "美国证券交易委员会 (SEC)"
       },
       {
         "key": "B",
-        "en": "FINRA",
-        "zh": "FINRA"
+        "en": "Financial Industry Regulatory Authority (FINRA)",
+        "zh": "美国金融业监管局 (FINRA)"
       },
       {
         "key": "C",
@@ -205,8 +205,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "MSRB",
-        "zh": "MSRB"
+        "en": "Municipal Securities Rulemaking Board (MSRB)",
+        "zh": "市政证券规则制定委员会 (MSRB)"
       }
     ],
     "answer": "C",
@@ -262,8 +262,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Unlisted municipal bonds sold by banks",
-        "zh": "银行销售的非上市市政债券"
+        "en": "Unlisted municipal bonds traded directly between banks",
+        "zh": "银行之间直接交易的非上市市政债券"
       },
       {
         "key": "B",
@@ -272,8 +272,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Exchange-listed securities traded over-the-counter (OTC)",
-        "zh": "已在交易所上市的证券在场外市场 (OTC) 交易"
+        "en": "Exchange-listed securities traded over-the-counter",
+        "zh": "已在交易所上市的证券在场外市场交易"
       },
       {
         "key": "D",
@@ -339,23 +339,23 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "To regulate trading on secondary exchanges and establish the SEC",
-        "zh": "监管二级交易所交易并设立 SEC"
+        "en": "To regulate secondary market trading and establish the SEC",
+        "zh": "监管二级市场交易并设立 SEC"
       },
       {
         "key": "C",
-        "en": "To insure investors against brokerage insolvency",
-        "zh": "为投资者提供券商破产保护"
+        "en": "To protect customer accounts in a broker-dealer insolvency",
+        "zh": "在券商破产倒闭时保护客户账户"
       },
       {
         "key": "D",
-        "en": "To require full and fair disclosure for new securities offerings to protect investors from fraud",
-        "zh": "要求新证券发行进行充分公平的信息披露，保护投资者免受欺诈"
+        "en": "To require full and fair disclosure for new securities offerings",
+        "zh": "要求新证券发行进行充分且公平的信息披露"
       }
     ],
     "answer": "D",
-    "expEn": "The Securities Act of 1933 ('Paper Act' / 'Truth in Securities Act') governs the primary market (new issues) and mandates registration and prospectus delivery for full and fair disclosure.",
-    "expZh": "《1933 年证券法》（又称“纸面法案”或“证券真实法案”）规范一级市场的新股发行，要求注册并交付招股说明书以实现充分与公平披露。",
+    "expEn": "The Securities Act of 1933 ('Paper Act' / 'Truth in Securities Act') governs the primary market (new issues) and mandates registration and prospectus delivery for full and fair disclosure to protect investors from fraud.",
+    "expZh": "《1933 年证券法》（又称“纸面法案”或“证券真实法案”）规范一级市场的新股发行，要求注册并交付招股说明书以实现充分与公平披露，从而保护投资者免受欺诈。",
     "corePoint": "1933 法案 = 一级市场 / 新股发行 / 招股说明书 (Prospectus) / 充分披露。",
     "tip": "数字联想：1933 在 1934 前面 → 先有“发行（1933）”，后有“交易（1934）”！"
   },
@@ -370,23 +370,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Publish tombstone ads guaranteeing the final offering price",
-        "zh": "发布保证最终发行价的墓碑广告"
+        "en": "Publish tombstone ads stating the projected offering price",
+        "zh": "发布载明预计发行价的墓碑广告"
       },
       {
         "key": "B",
-        "en": "Collect cash deposits from prospective buyers",
-        "zh": "向潜在买家收取购股定金"
+        "en": "Collect refundable cash deposits from interested investors",
+        "zh": "向有意向的投资者收取可退还的购股定金"
       },
       {
         "key": "C",
-        "en": "Distribute a preliminary prospectus (Red Herring) and take non-binding indications of interest",
-        "zh": "分发初步招股说明书（红鲱鱼文件）并收集无约束力的认购意向"
+        "en": "Distribute a preliminary prospectus and take indications of interest",
+        "zh": "分发初步招股说明书并收集认购意向"
       },
       {
         "key": "D",
-        "en": "Accept binding purchase orders from investors",
-        "zh": "接受投资者具有约束力的购买订单"
+        "en": "Accept binding purchase orders subject to final SEC approval",
+        "zh": "接受附带 SEC 最终批准条件的约束性购买订单"
       }
     ],
     "answer": "C",
@@ -457,8 +457,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "The SIPC reserve fund",
-        "zh": "SIPC 储备基金"
+        "en": "The clearing firm's proprietary settlement account",
+        "zh": "清算券商的自营交收账户"
       }
     ],
     "answer": "C",
@@ -478,23 +478,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The shares are freely tradable immediately on the NYSE",
-        "zh": "所发股份可立即在纽交所自由交易"
+        "en": "The shares become freely tradable without a holding period",
+        "zh": "所发股份无需锁定期即可自由交易"
       },
       {
         "key": "B",
-        "en": "It requires delivery of an SEC-approved statutory prospectus",
-        "zh": "必须交付经 SEC 批准的法定招股说明书"
+        "en": "It requires delivery of an SEC-registered statutory prospectus",
+        "zh": "必须交付经 SEC 注册的法定招股说明书"
       },
       {
         "key": "C",
-        "en": "It may be sold to an unlimited number of non-accredited retail investors",
-        "zh": "可以向无限数量的非合格散户投资者发售"
+        "en": "It may be publicly advertised to unlimited retail investors",
+        "zh": "可向无限数量的散户投资者公开宣传发售"
       },
       {
         "key": "D",
-        "en": "Under Rule 506(b), it may be sold to an unlimited number of accredited investors and up to 35 non-accredited sophisticated investors",
-        "zh": "根据 Rule 506(b)，可向无限数量的合格投资者及最多 35 名非合格的成熟投资者发售"
+        "en": "It allows unlimited accredited and up to 35 non-accredited buyers",
+        "zh": "可向无限数量的合格投资者及最多 35 名非合格投资者发售"
       }
     ],
     "answer": "D",
@@ -519,8 +519,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Rule 415 (Shelf Registration)",
-        "zh": "Rule 415（储架注册）"
+        "en": "Rule 415",
+        "zh": "Rule 415"
       },
       {
         "key": "C",
@@ -591,18 +591,18 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "It matches buyers and sellers without taking inventory risk and charges a commission",
-        "zh": "撮合买卖双方、不承担库存风险，并收取佣金"
+        "en": "It executes customer orders and charges a commission",
+        "zh": "代表客户执行订单并收取佣金"
       },
       {
         "key": "C",
-        "en": "It acts solely as the issuer's transfer agent",
-        "zh": "仅充当发行人的过户代理"
+        "en": "It maintains shareholder rosters and pays dividends",
+        "zh": "维护股东名册并负责派发股息"
       },
       {
         "key": "D",
-        "en": "It guarantees the issuer's bond interest payments",
-        "zh": "担保发行人的债券利息支付"
+        "en": "It underwrites new issues on a firm-commitment basis",
+        "zh": "以包销方式承销新发行证券"
       }
     ],
     "answer": "B",
@@ -658,22 +658,22 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "FINRA",
-        "zh": "FINRA"
+        "en": "Financial Industry Regulatory Authority (FINRA)",
+        "zh": "美国金融业监管局 (FINRA)"
       },
       {
         "key": "B",
-        "en": "SIPC",
-        "zh": "SIPC"
+        "en": "Securities Investor Protection Corporation (SIPC)",
+        "zh": "证券投资者保护公司 (SIPC)"
       },
       {
         "key": "C",
-        "en": "CBOE",
+        "en": "Chicago Board Options Exchange (CBOE)",
         "zh": "芝加哥期权交易所 (CBOE)"
       },
       {
         "key": "D",
-        "en": "OCC (Options Clearing Corporation)",
+        "en": "Options Clearing Corporation (OCC)",
         "zh": "期权清算公司 (OCC)"
       }
     ],
@@ -709,7 +709,7 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Introducing (fully disclosed) firm",
+        "en": "Introducing firm",
         "zh": "介绍券商 (Introducing Firm)"
       }
     ],
@@ -776,8 +776,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "S&P 500 stock index and building permits",
-        "zh": "标普 500 指数与建筑许可"
+        "en": "New building permits",
+        "zh": "新建建筑许可"
       },
       {
         "key": "D",
@@ -884,13 +884,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "The Options Clearing Corporation",
-        "zh": "期权清算公司"
+        "en": "The Federal Open Market Committee",
+        "zh": "联邦公开市场委员会 (FOMC)"
       },
       {
         "key": "D",
-        "en": "Congress and the President (taxation and government spending)",
-        "zh": "国会与总统（通过税收与政府支出）"
+        "en": "Congress and the President",
+        "zh": "国会与总统"
       }
     ],
     "answer": "D",
@@ -910,23 +910,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "U.S. exports become more expensive (decrease); imports become cheaper (increase)",
-        "zh": "美国出口更昂贵（减少）；进口更便宜（增加）"
+        "en": "U.S. exports become more expensive and fall; imports become cheaper and rise",
+        "zh": "美国出口商品变贵且出口减少；进口商品变便宜且进口增加"
       },
       {
         "key": "B",
-        "en": "U.S. exports become cheaper for foreign buyers (increase); imports become more expensive (decrease)",
-        "zh": "美国出口商品对海外更便宜（出口增加）；进口商品更昂贵（进口减少）"
+        "en": "U.S. exports increase; imports become more expensive and decline",
+        "zh": "美国出口增加；进口商品变贵且进口减少"
       },
       {
         "key": "C",
-        "en": "Currency fluctuations do not affect international trade balance",
-        "zh": "汇率波动不影响国际贸易收支"
+        "en": "Currency fluctuations have no material effect on trade balances",
+        "zh": "汇率波动对国际贸易收支没有实质影响"
       },
       {
         "key": "D",
-        "en": "Both U.S. exports and imports decrease",
-        "zh": "出口与进口同时减少"
+        "en": "Both U.S. exports and imports decline as global trade slows",
+        "zh": "随全球贸易放缓，美国出口与进口同时减少"
       }
     ],
     "answer": "B",
@@ -987,8 +987,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Utilities and pharmaceuticals",
-        "zh": "公用事业与医药行业"
+        "en": "Pharmaceuticals",
+        "zh": "医药行业"
       },
       {
         "key": "C",
@@ -1090,23 +1090,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "NYSE is exclusively a primary market; Nasdaq is secondary",
-        "zh": "NYSE 是一级市场，Nasdaq 是二级市场"
+        "en": "NYSE is primarily a primary market; Nasdaq is a secondary market",
+        "zh": "NYSE 主要是一级市场；Nasdaq 是二级市场"
       },
       {
         "key": "B",
-        "en": "NYSE securities cannot be traded electronically",
-        "zh": "NYSE 证券不能进行电子交易"
+        "en": "NYSE is a dealer market; Nasdaq is a floor-based auction market",
+        "zh": "NYSE 是交易商市场；Nasdaq 是大厅竞价市场"
       },
       {
         "key": "C",
-        "en": "NYSE uses a Designated Market Maker (auction model); Nasdaq is a dealer market with competing market makers",
-        "zh": "NYSE 采用指定做市商（竞价模式）；Nasdaq 是多家竞争性做市商的报价驱动市场"
+        "en": "NYSE is an auction market; Nasdaq is a dealer market",
+        "zh": "NYSE 是竞价市场；Nasdaq 是交易商市场"
       },
       {
         "key": "D",
-        "en": "Nasdaq only trades corporate bonds",
-        "zh": "Nasdaq 只交易公司债券"
+        "en": "NYSE uses competing market makers; Nasdaq uses one specialist per stock",
+        "zh": "NYSE 采用竞争性做市商；Nasdaq 每只股票仅有一名专家"
       }
     ],
     "answer": "C",

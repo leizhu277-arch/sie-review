@@ -10,23 +10,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Description of the company's business",
-        "zh": "公司主营业务介绍"
+        "en": "Description of the issuer's business operations",
+        "zh": "发行人的主营业务介绍"
       },
       {
         "key": "B",
-        "en": "The final public offering price (POP) and effective date",
-        "zh": "最终公开发行价（POP）与生效日期"
+        "en": "The final public offering price and effective date",
+        "zh": "最终公开发行价与生效日期"
       },
       {
         "key": "C",
-        "en": "Risk factors",
-        "zh": "风险因素披露"
+        "en": "Summary of material business and risk factors",
+        "zh": "重大业务与投资风险因素摘要"
       },
       {
         "key": "D",
-        "en": "The issuer's name",
-        "zh": "发行公司名称"
+        "en": "The issuer's legal name and principal office",
+        "zh": "发行公司的法定名称与总部地址"
       }
     ],
     "answer": "B",
@@ -46,27 +46,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Secretly without telling the SEC or investors",
-        "zh": "保密进行且不得告知投资者"
+        "en": "Without prospectus disclosure if approved by the SEC",
+        "zh": "经 SEC 批准后可不在招股书中披露"
       },
       {
         "key": "B",
-        "en": "AT OR BELOW the public offering price (POP) to prevent the price from collapsing, and it must be disclosed in the prospectus",
-        "zh": "仅限等于或低于公开发行价（POP），且必须在招股说明书中披露"
+        "en": "At or below the public offering price, with prospectus disclosure",
+        "zh": "等于或低于公开发行价，且须在招股书中披露"
       },
       {
         "key": "C",
-        "en": "Only for bankrupt issuers",
-        "zh": "仅限破产发行人"
+        "en": "Only during an all-or-none offering to meet the minimum",
+        "zh": "仅在全有或全无发行中用于凑足最低股数"
       },
       {
         "key": "D",
-        "en": "At ANY price above the public offering price",
-        "zh": "高于公开发行价的任何价格"
+        "en": "Above the public offering price to reward early buyers",
+        "zh": "高于公开发行价以奖励早期认购者"
       }
     ],
     "answer": "B",
-    "expEn": "Stabilizing bids (the only legal form of price manipulation during an offering!) may be placed **at or below the POP** (never above) and must be properly disclosed in the prospectus.",
+    "expEn": "Stabilizing bids (the only legal form of price manipulation during an offering!) may be placed **at or below the POP** (never above) to prevent the price from collapsing, and must be properly disclosed in the prospectus.",
     "expZh": "稳定股价买单是发行期**唯一合法的价格干预**，但价格必须 **≤ POP**（绝不可高于发行价！），且须在招股书中预先披露。",
     "corePoint": "Stabilization = 唯一合法护盘 | 价格 **≤ POP** | 须披露。",
     "tip": "看到“above the POP”直接判错！"
@@ -87,8 +87,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Private placements under Reg D",
-        "zh": "Reg D 私募"
+        "en": "Hospital facility revenue bonds",
+        "zh": "医院设施收益债"
       },
       {
         "key": "C",
@@ -97,8 +97,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Complex Revenue bonds",
-        "zh": "结构复杂的收益债"
+        "en": "Complex toll-road revenue bonds",
+        "zh": "结构复杂的收费公路收益债"
       }
     ],
     "answer": "C",
@@ -154,23 +154,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Municipal bonds (reported on MSRB RTRS/EMMA)",
-        "zh": "市政债券（由 MSRB 的 RTRS/EMMA 报告）"
+        "en": "General obligation and revenue municipal bonds",
+        "zh": "一般责任及收益市政债券"
       },
       {
         "key": "B",
-        "en": "NYSE-listed common stocks",
-        "zh": "纽交所上市普通股"
+        "en": "Exchange-listed common and preferred stocks",
+        "zh": "交易所上市普通股与优先股"
       },
       {
         "key": "C",
-        "en": "Corporate bonds and agency/securitized debt (fixed-income OTC trades)",
-        "zh": "公司债券及机构/资产支持债券（固定收益场外交易）"
+        "en": "Corporate, agency, and securitized debt trades",
+        "zh": "公司债、机构债及资产支持债券交易"
       },
       {
         "key": "D",
-        "en": "Standardized equity options",
-        "zh": "标准化个股期权"
+        "en": "Standardized equity and index options contracts",
+        "zh": "标准化个股与指数期权合约"
       }
     ],
     "answer": "C",
@@ -190,23 +190,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "EDGAR",
-        "zh": "EDGAR（SEC 公司财报库）"
+        "en": "EDGAR (Electronic Data Gathering, Analysis, and Retrieval)",
+        "zh": "EDGAR（电子数据收集、分析与检索系统）"
       },
       {
         "key": "B",
-        "en": "FINRA TRACE",
-        "zh": "FINRA TRACE"
+        "en": "FINRA TRACE (Trade Reporting and Compliance Engine)",
+        "zh": "FINRA TRACE（交易报告与合规引擎）"
       },
       {
         "key": "C",
         "en": "EMMA (Electronic Municipal Market Access)",
-        "zh": "EMMA（电子市政市场平台）"
+        "zh": "EMMA（电子市政市场访问平台）"
       },
       {
         "key": "D",
-        "en": "BrokerCheck",
-        "zh": "BrokerCheck"
+        "en": "FINRA BrokerCheck (Public Disclosure Program)",
+        "zh": "FINRA BrokerCheck（从业者背景公开查询）"
       }
     ],
     "answer": "C",
@@ -226,18 +226,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Gross Domestic Product (GDP), personal income, and industrial production",
-        "zh": "国内生产总值 (GDP)、个人收入与工业产出"
+        "en": "Gross Domestic Product (GDP)",
+        "zh": "国内生产总值 (GDP)"
       },
       {
         "key": "B",
-        "en": "Building permits",
-        "zh": "建筑许可"
+        "en": "New residential building permits",
+        "zh": "新建住宅建筑许可"
       },
       {
         "key": "C",
-        "en": "S&P 500 stock index",
-        "zh": "标普 500 指数"
+        "en": "Standard & Poor's 500 stock index",
+        "zh": "标准普尔 500 股票指数"
       },
       {
         "key": "D",
@@ -262,23 +262,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "FOMC (Federal Open Market Committee)",
+        "en": "Federal Open Market Committee (FOMC)",
         "zh": "联邦公开市场委员会 (FOMC)"
       },
       {
         "key": "B",
-        "en": "FinCEN",
-        "zh": "FinCEN"
+        "en": "Financial Crimes Enforcement Network (FinCEN)",
+        "zh": "金融犯罪执法网络 (FinCEN)"
       },
       {
         "key": "C",
-        "en": "OCC",
-        "zh": "OCC"
+        "en": "Office of the Comptroller of the Currency (OCC)",
+        "zh": "货币监理署 (OCC)"
       },
       {
         "key": "D",
-        "en": "FDIC",
-        "zh": "FDIC"
+        "en": "Federal Deposit Insurance Corporation (FDIC)",
+        "zh": "联邦存款保险公司 (FDIC)"
       }
     ],
     "answer": "A",
@@ -298,22 +298,22 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Fixed-income retirees",
-        "zh": "领取固定养老金的退休人员"
+        "en": "Retirees living on fixed-dollar pensions",
+        "zh": "领取固定金额养老金的退休人员"
       },
       {
         "key": "B",
-        "en": "Cash savers",
-        "zh": "现金储蓄者"
+        "en": "Savers holding cash in bank accounts",
+        "zh": "持有银行现金存款的储蓄者"
       },
       {
         "key": "C",
-        "en": "Borrowers/debtors repaying fixed-dollar loans (since each dollar repaid becomes MORE valuable in real terms)",
-        "zh": "背负固定金额贷款的借款人/债务人（因为要归还的每一美元实际购买力变贵了）"
+        "en": "Borrowers repaying fixed-dollar loans",
+        "zh": "偿还固定金额贷款的借款人"
       },
       {
         "key": "D",
-        "en": "Holders of fixed-rate long-term bonds",
+        "en": "Holders of long-term fixed-rate bonds",
         "zh": "长期固定利率债券持有人"
       }
     ],
@@ -334,23 +334,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Includes only stock market gains",
-        "zh": "仅统计股市涨幅"
+        "en": "Includes transfer payments and underground sales",
+        "zh": "包含转移支付及地下现金交易"
       },
       {
         "key": "B",
-        "en": "Ignores all consumer spending",
-        "zh": "忽略所有消费支出"
+        "en": "Counts only goods produced by U.S. citizens abroad",
+        "zh": "仅统计美国公民在海外生产的商品"
       },
       {
         "key": "C",
-        "en": "Includes only foreign exports",
-        "zh": "仅包含外国出口"
+        "en": "Uses current-year market prices without adjustment",
+        "zh": "按未经调整的当期市场价格计算"
       },
       {
         "key": "D",
-        "en": "Removes the distorting effects of inflation (measured in constant dollars)",
-        "zh": "剔除了通货膨胀的扭曲影响（按不变价格/恒定美元计算）"
+        "en": "Adjusts output to remove the effects of inflation",
+        "zh": "剔除通货膨胀影响以衡量真实产出"
       }
     ],
     "answer": "D",
@@ -370,23 +370,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Order of largest dollar value",
-        "zh": "按金额大小"
+        "en": "Descending order of dollar book value",
+        "zh": "按账面美元金额由高到低"
       },
       {
         "key": "B",
-        "en": "Alphabetical order",
-        "zh": "按字母顺序"
+        "en": "Alphabetical order by account title",
+        "zh": "按会计科目名称字母顺序"
       },
       {
         "key": "C",
-        "en": "Order of decreasing liquidity (cash first, then marketable securities, accounts receivable, inventory)",
-        "zh": "按流动性由高到低（现金最前 → 有价证券 → 应收账款 → 存货）"
+        "en": "Order of decreasing asset liquidity",
+        "zh": "按资产流动性由高到低"
       },
       {
         "key": "D",
-        "en": "Order of purchase date",
-        "zh": "按购买日期"
+        "en": "Chronological order of original purchase",
+        "zh": "按最初购入时间先后顺序"
       }
     ],
     "answer": "C",
@@ -406,23 +406,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Retained earnings and capital in excess of par (paid-in surplus)",
-        "zh": "留存收益（Retained Earnings）与资本公积（溢价）"
+        "en": "Retained earnings and paid-in surplus",
+        "zh": "留存收益与资本公积（溢价）"
       },
       {
         "key": "B",
-        "en": "Long-term mortgage bonds",
+        "en": "Long-term mortgage bonds payable",
         "zh": "长期抵押债券（长期负债）"
       },
       {
         "key": "C",
-        "en": "Inventory",
-        "zh": "存货（流动资产）"
+        "en": "Merchandise and raw-material inventory",
+        "zh": "商品与原材料存货（流动资产）"
       },
       {
         "key": "D",
-        "en": "Accounts payable",
-        "zh": "应付账款（流动负债）"
+        "en": "Short-term trade accounts payable",
+        "zh": "短期贸易应付账款（流动负债）"
       }
     ],
     "answer": "A",
@@ -447,8 +447,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Primary dealers",
-        "zh": "一级交易商 (Primary Dealers)"
+        "en": "Designated primary dealers",
+        "zh": "指定一级交易商 (Primary Dealers)"
       },
       {
         "key": "C",
@@ -457,8 +457,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "State insurance departments",
-        "zh": "州保险厅"
+        "en": "State-chartered credit unions",
+        "zh": "州特许信用社"
       }
     ],
     "answer": "B",
@@ -478,23 +478,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Guaranteed 10% annual return",
-        "zh": "保证 10% 年化回报"
+        "en": "A fixed coupon rate selected by the investor",
+        "zh": "由投资者自行指定的固定票面利率"
       },
       {
         "key": "B",
-        "en": "Exempt from federal income tax",
-        "zh": "免联邦所得税"
+        "en": "An exemption from federal income taxation",
+        "zh": "免除联邦所得税"
       },
       {
         "key": "C",
-        "en": "Guaranteed full allocation of securities at the auction's winning (average/high) yield",
-        "zh": "保证按拍卖成交收益率全额获配（但无法自己指定利率）"
+        "en": "Full allocation at the winning auction yield",
+        "zh": "按拍卖中标收益率获得全额配售"
       },
       {
         "key": "D",
-        "en": "They set their own arbitrary interest rate",
-        "zh": "可以任意自定利率"
+        "en": "Guaranteed resale price equal to par value",
+        "zh": "到期前保证可按面值转售"
       }
     ],
     "answer": "C",
@@ -514,23 +514,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "To maintain a fair and orderly market in assigned stocks—stepping in with capital when temporary buy/sell imbalances occur",
-        "zh": "维持所负责股票的公平有序市场，在买卖临时失衡时动用自有资金提供流动性"
+        "en": "Maintaining a fair and orderly market in assigned stocks",
+        "zh": "维持所负责股票的公平有序市场"
       },
       {
         "key": "B",
-        "en": "To audit the company's taxes",
-        "zh": "审计公司税务"
+        "en": "Auditing each assigned issuer's annual financial reports",
+        "zh": "审计所负责发行人的年度财务报告"
       },
       {
         "key": "C",
-        "en": "To replace the SEC",
-        "zh": "替代 SEC"
+        "en": "Approving new listings and enforcing securities statutes",
+        "zh": "审批新股上市并执行联邦证券法"
       },
       {
         "key": "D",
-        "en": "To guarantee the stock price never drops",
-        "zh": "保证股价永不下跌"
+        "en": "Guaranteeing that assigned stocks stay above IPO price",
+        "zh": "保证所负责股票不跌破发行价"
       }
     ],
     "answer": "A",
@@ -550,23 +550,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Setting corporate tax rates and managing Medicare",
-        "zh": "制定企业税率与管理医保"
+        "en": "Balancing the federal budget and setting tax rates",
+        "zh": "平衡联邦预算并制定税率"
       },
       {
         "key": "B",
-        "en": "Maximum employment and stable prices (controlled inflation)",
-        "zh": "充分就业与物价稳定（控制通胀）"
+        "en": "Maximum employment and stable long-run prices",
+        "zh": "充分就业与长期物价稳定"
       },
       {
         "key": "C",
-        "en": "Maximizing stock market prices and eliminating all debt",
-        "zh": "推高股市与消灭国债"
+        "en": "Sustaining equity gains and a strong U.S. dollar",
+        "zh": "推高股市并维持强势美元"
       },
       {
         "key": "D",
-        "en": "Insuring broker-dealers and printing corporate bonds",
-        "zh": "保险券商与印刷公司债"
+        "en": "Insuring banks and financing federal deficits",
+        "zh": "提供银行保险并融通联邦赤字"
       }
     ],
     "answer": "B",
@@ -586,27 +586,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Class B is a municipal bond",
-        "zh": "B 类股是市政债"
+        "en": "Class A has a front-end load while Class B has a CDSC",
+        "zh": "A 类收取前端费，B 类收取后端递减费"
       },
       {
         "key": "B",
-        "en": "Different voting rights (e.g., founders' Class B shares may carry 10 votes per share vs 1 vote for public Class A)",
-        "zh": "不同的投票权权重（如创始人 B 类股每股 10 票，公众 A 类股每股 1 票）"
+        "en": "Different voting rights per share between classes",
+        "zh": "两类股份的每股投票权权重不同"
       },
       {
         "key": "C",
-        "en": "Class A matures in 5 years",
-        "zh": "A 类股 5 年到期"
+        "en": "Class B shares mature and repay par after five years",
+        "zh": "B 类股五年后到期并偿还面值"
       },
       {
         "key": "D",
-        "en": "Class B is FDIC insured",
-        "zh": "B 类股受 FDIC 保险"
+        "en": "Class A shares carry cumulative preferred priority",
+        "zh": "A 类股享有累积优先股息权"
       }
     ],
     "answer": "B",
-    "expEn": "Dual-class stock lets founders raise public capital while retaining voting control (super-voting shares).",
+    "expEn": "Dual-class stock lets founders raise public capital while retaining voting control (super-voting shares; e.g., founders' Class B shares may carry 10 votes per share vs. 1 vote for public Class A shares).",
     "expZh": "双层股权（AB 股）让创始团队在上市融资的同时保留**超级投票权**与公司控制权。",
     "corePoint": "AB 普通股 = **投票权差异**（不同于共同基金 A/B/C 类份额的费率差异！）。",
     "tip": "审题分清：股票的 Class A/B 看**投票权**；共同基金的 Class A/B/C 看**销售费结构**！"
@@ -658,23 +658,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Nothing—they are taxed twice with zero relief",
-        "zh": "没有任何抵免，完全双重征税"
+        "en": "Nothing, since foreign taxes are never creditable",
+        "zh": "没有任何抵免，外国税款不可抵扣"
       },
       {
         "key": "B",
-        "en": "SIPC reimbursement",
-        "zh": "向 SIPC 申请赔付"
+        "en": "A direct cash rebate from the depositary bank",
+        "zh": "向存托银行申请直接现金退税"
       },
       {
         "key": "C",
-        "en": "A refund from FINRA",
-        "zh": "向 FINRA 申请退税"
+        "en": "An offsetting loss under the IRS wash sale rule",
+        "zh": "按 IRS 洗售规则申报抵扣亏损"
       },
       {
         "key": "D",
-        "en": "A foreign tax credit to offset U.S. taxes owed on that dividend",
-        "zh": "外国税收抵免（Foreign Tax Credit），以抵扣就该股息应缴的美国税款"
+        "en": "A foreign tax credit against U.S. dividend tax",
+        "zh": "外国税收抵免，以抵扣美国股息税"
       }
     ],
     "answer": "D",
@@ -731,22 +731,22 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Corporate/municipal: Actual/Actual; U.S. Treasuries: 30/360",
-        "zh": "刚好相反"
+        "zh": "公司债/市政债：Actual/Actual；美国国债：30/360"
       },
       {
         "key": "B",
         "en": "Corporate/municipal: 30/360; U.S. Treasuries: Actual/Actual",
-        "zh": "公司债/市政债：30/360；美国国债：Actual/Actual（实际天数）"
+        "zh": "公司债/市政债：30/360；美国国债：Actual/Actual"
       },
       {
         "key": "C",
-        "en": "No bond ever accrues interest",
-        "zh": "债券从不计算应计利息"
+        "en": "Corporate/municipal: Actual/365; U.S. Treasuries: Actual/360",
+        "zh": "公司债/市政债：Actual/365；美国国债：Actual/360"
       },
       {
         "key": "D",
-        "en": "Both use 30/365",
-        "zh": "两者均为 30/365"
+        "en": "Corporate/municipal: 30/365; U.S. Treasuries: 30/360",
+        "zh": "公司债/市政债：30/365；美国国债：30/360"
       }
     ],
     "answer": "B",
@@ -766,23 +766,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Default / D rating",
-        "zh": "违约 D 级"
+        "en": "D rating, indicating an imminent default",
+        "zh": "D 级，表明即将发生违约"
       },
       {
         "key": "B",
-        "en": "Junk / BB rating",
-        "zh": "垃圾债 BB 级"
+        "en": "BB rating, reflecting high-yield call risk",
+        "zh": "BB 级，反映高收益赎回风险"
       },
       {
         "key": "C",
-        "en": "Rating is permanently removed",
-        "zh": "永久取消评级"
+        "en": "Unrated status while held inside escrow",
+        "zh": "托管期间保持无评级状态"
       },
       {
         "key": "D",
-        "en": "AAA / Aaa (highest rating, because it is backed by U.S. Treasuries in escrow)",
-        "zh": "AAA / Aaa 最高评级（因为底层已由托管的美国国债全额担保）"
+        "en": "AAA/Aaa highest investment-grade rating",
+        "zh": "AAA / Aaa 最高投资级评级"
       }
     ],
     "answer": "D",
@@ -802,23 +802,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Taxed only in New York",
-        "zh": "只在纽约交税"
+        "en": "Taxable only in New York and exempt federally",
+        "zh": "联邦免税，仅在纽约州征税"
       },
       {
         "key": "B",
-        "en": "Taxable at federal level, exempt in California",
-        "zh": "联邦征税、加州免税"
+        "en": "Taxable federally, but exempt in California",
+        "zh": "联邦征税，在加州免税"
       },
       {
         "key": "C",
-        "en": "Triple tax-exempt",
-        "zh": "三重免税"
+        "en": "Exempt from federal, state, and local taxes",
+        "zh": "免除联邦、州及地方三重税"
       },
       {
         "key": "D",
-        "en": "Exempt from federal income tax, but generally taxable by California (out-of-state muni)",
-        "zh": "免联邦所得税，但通常须向居住地加州缴纳州税（外州市政债）"
+        "en": "Exempt federally, but taxable in California",
+        "zh": "联邦免税，但在居住地加州征税"
       }
     ],
     "answer": "D",
@@ -838,27 +838,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "They trade continuously on the NYSE",
-        "zh": "在纽交所实时交易"
+        "en": "They trade continuously on national exchanges",
+        "zh": "在全国性证券交易所连续交易"
       },
       {
         "key": "B",
-        "en": "They are NON-marketable (cannot be bought or sold on a secondary market—redeemable only through the U.S. Treasury)",
-        "zh": "它们是不可交易（Non-Marketable）的，不能在二级市场买卖，只能向美国财政部兑付"
+        "en": "They are non-marketable and not traded publicly",
+        "zh": "它们属于不可交易证券，无二级市场"
       },
       {
         "key": "C",
-        "en": "They are subject to default risk",
-        "zh": "存在高违约风险"
+        "en": "They carry default risk like corporate debt",
+        "zh": "它们像公司债一样承担违约风险"
       },
       {
         "key": "D",
-        "en": "They are issued by private corporations",
-        "zh": "由私营公司发行"
+        "en": "They are backed only by state tax revenues",
+        "zh": "它们仅由州级税收提供担保"
       }
     ],
     "answer": "B",
-    "expEn": "Series EE and Series I savings bonds are **non-marketable**—no secondary market, no price fluctuation risk, purchased directly through TreasuryDirect. (Series I earns a fixed rate + inflation adjustment.)",
+    "expEn": "Series EE and Series I savings bonds are **non-marketable**—no secondary market, redeemable only through the U.S. Treasury, no price fluctuation risk, purchased directly through TreasuryDirect. (Series I earns a fixed rate + inflation adjustment.)",
     "expZh": "储蓄国债（EE / I）属于**非流通证券（Non-Marketable）**，没有二级市场、只能向财政部赎回。Series I 收益挂钩通胀率。",
     "corePoint": "Marketable = T-Bill / T-Note / T-Bond / TIPS / STRIPS；Non-Marketable = Series EE / I。",
     "tip": "只要问“哪个国债**没有**二级市场？”→ **Series EE / Series I**！"
@@ -874,13 +874,13 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "30-year zero-coupon bond",
-        "zh": "30 年期零息债券"
+        "en": "30-year zero-coupon corporate bond",
+        "zh": "30 年期零息公司债"
       },
       {
         "key": "B",
-        "en": "30-year Treasury Bond",
-        "zh": "30 年期长期国债"
+        "en": "30-year fixed-rate Treasury Bond",
+        "zh": "30 年期固定利率国债"
       },
       {
         "key": "C",
@@ -889,12 +889,12 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Floating-rate note (FRN) or very short-term T-Bills",
-        "zh": "浮动利率票据 (FRN) 或超短期国库券 (T-Bills)"
+        "en": "Floating-rate note (FRN)",
+        "zh": "浮动利率票据 (FRN)"
       }
     ],
     "answer": "D",
-    "expEn": "When rates rise, fixed long-term bonds drop sharply. **Floating-rate notes (FRNs)** periodically reset their coupon upward with market rates, keeping prices near par and minimizing interest-rate risk.",
+    "expEn": "When rates rise, fixed long-term bonds drop sharply. **Floating-rate notes (FRNs)** periodically reset their coupon upward with market rates, keeping prices near par and minimizing interest-rate risk. Very short-term T-Bills also limit volatility and roll into higher yields.",
     "expZh": "加息周期中，**浮动利率票据（FRN）**随市场利率定期上调票息，价格紧贴面值，利率风险极低；短期 T-Bill 同样滚动再投资受益。",
     "corePoint": "加息避险 = **FRN（浮息债） / 短久期 T-Bills / 货币市场基金**。",
     "tip": "看到 “expects interest rates to rise” 就排除所有长期固定债与零息债！"
@@ -910,23 +910,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "High-yield bonds act identically to cash",
-        "zh": "垃圾债完全等同于现金"
+        "en": "High-yield bonds rally while Treasuries sell off",
+        "zh": "高收益债大幅上涨，国债遭抛售"
       },
       {
         "key": "B",
-        "en": "Both soar 50%",
-        "zh": "两者均暴涨 50%"
+        "en": "Both bond types rise sharply as stocks decline",
+        "zh": "股市下跌时两类债券均大幅上涨"
       },
       {
         "key": "C",
-        "en": "Treasuries default first",
-        "zh": "国债最先违约"
+        "en": "Treasuries decline as corporate spreads narrow",
+        "zh": "国债下跌且公司债信用利差收窄"
       },
       {
         "key": "D",
-        "en": "High-yield bonds tend to DROP along with equities (due to default fears), while U.S. Treasuries often RALLY (flight to quality)",
-        "zh": "高收益债常随股市下跌（违约担忧升温），而美国国债往往上涨（避险资金涌入）"
+        "en": "High-yield bonds drop while Treasuries rally",
+        "zh": "高收益债下跌，而美国国债上涨"
       }
     ],
     "answer": "D",
@@ -946,23 +946,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A bond that never pays interest",
-        "zh": "永不付息的债"
+        "en": "A discount bond paying no periodic coupon interest",
+        "zh": "不支付定期票息的折价债券"
       },
       {
         "key": "B",
-        "en": "A bond whose coupon rate increases according to a predetermined schedule over its life (often callable)",
-        "zh": "票面利率按预定时间表分阶段上调的债券（通常附带可赎回条款）"
+        "en": "A bond whose coupon rises on a predetermined schedule",
+        "zh": "票面利率按预定时间表上调的债券"
       },
       {
         "key": "C",
-        "en": "A bond that converts into preferred stock",
-        "zh": "可转为优先股的债"
+        "en": "A bond convertible into issuer preferred stock",
+        "zh": "可转换为发行人优先股的债券"
       },
       {
         "key": "D",
-        "en": "A bond issued only by states",
-        "zh": "仅州政府发行的债"
+        "en": "A municipal bond backed by highway toll revenues",
+        "zh": "由高速公路收费支持的市政债券"
       }
     ],
     "answer": "B",
@@ -982,23 +982,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Because it is secured by gold",
-        "zh": "因为它有黄金抵押"
+        "en": "It carries a junior mortgage lien on real estate",
+        "zh": "它对不动产享有次级抵押留置权"
       },
       {
         "key": "B",
-        "en": "Because it is taxed twice",
-        "zh": "因为会被征两次税"
+        "en": "Its interest is subject to a federal surtax",
+        "zh": "其票面利息须缴纳联邦附加税"
       },
       {
         "key": "C",
-        "en": "Because in liquidation, subordinated debenture holders are paid AFTER senior creditors",
-        "zh": "因为在破产清算时，次级信用债的受偿顺位排在高级债权人之后，风险更高"
+        "en": "It ranks behind senior debt in liquidation",
+        "zh": "破产清算时受偿顺位排在高级债务之后"
       },
       {
         "key": "D",
-        "en": "Because it has voting rights",
-        "zh": "因为它有投票权"
+        "en": "It converts mandatorily to stock on default",
+        "zh": "违约时强制转换为普通股"
       }
     ],
     "answer": "C",
@@ -1023,18 +1023,18 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "The exact intraday price at 4:05 PM",
-        "zh": "4:05 PM 的实时撮合价"
+        "en": "Tuesday's 4:05 PM ET intraday NAV",
+        "zh": "周二 4:05 PM 实时净值"
       },
       {
         "key": "C",
-        "en": "Wednesday's 4:00 PM ET NAV (the NEXT calculated NAV)",
-        "zh": "周三 4:00 PM 的 NAV（下一个计算出的净值）"
+        "en": "Wednesday's 4:00 PM ET NAV",
+        "zh": "周三 4:00 PM 的 NAV"
       },
       {
         "key": "D",
-        "en": "Monday's closing NAV",
-        "zh": "周一收盘 NAV"
+        "en": "Monday's 4:00 PM ET closing NAV",
+        "zh": "周一 4:00 PM 收盘 NAV"
       }
     ],
     "answer": "C",
@@ -1054,18 +1054,18 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Monthly",
-        "zh": "每月"
+        "en": "Quarterly",
+        "zh": "每季度"
       },
       {
         "key": "B",
-        "en": "Annually (every year)",
-        "zh": "每年一次"
+        "en": "Annually",
+        "zh": "每年"
       },
       {
         "key": "C",
-        "en": "Never—permanent once created",
-        "zh": "设立后永久生效"
+        "en": "Every 3 years",
+        "zh": "每 3 年"
       },
       {
         "key": "D",
@@ -1090,23 +1090,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The investor is charged the retroactive higher sales charge on the $35,000 invested (funded from shares held in escrow)",
-        "zh": "投资者须按实际投入的 $35,000 补缴较低断点对应的销售费差额（通常从托管 Escrow 份额中扣除）"
+        "en": "The higher sales charge applies to the $35,000",
+        "zh": "按实际投入的 $35,000 补收较高销售费"
       },
       {
         "key": "B",
-        "en": "The investor is fined $10,000 by FINRA",
-        "zh": "被 FINRA 罚款 $10,000"
+        "en": "FINRA levies a mandatory shortfall penalty fee",
+        "zh": "FINRA 处以强制未达标罚款"
       },
       {
         "key": "C",
-        "en": "All $35,000 is forfeited",
-        "zh": "$35,000 全部没收"
+        "en": "All shares held in escrow are fully forfeited",
+        "zh": "托管账户内的份额全部被没收"
       },
       {
         "key": "D",
-        "en": "The investor gets sued for breach of contract",
-        "zh": "被告违约赔偿"
+        "en": "The investor is sued for breach of contract",
+        "zh": "投资者因违约被起诉赔偿"
       }
     ],
     "answer": "A",
@@ -1126,23 +1126,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "It is a TAXABLE sale/redemption event—any capital gain or loss on the stock fund must be reported that year",
-        "zh": "构成应税卖出事件——股票基金上的盈亏须在当年报税"
+        "en": "A taxable sale triggering capital gain or loss",
+        "zh": "应税卖出事件，产生资本利得或亏损"
       },
       {
         "key": "B",
-        "en": "Completely tax-free because it stayed in the same fund family",
-        "zh": "完全免税，因为在同一家基金公司内"
+        "en": "Tax-free because it is within the same family",
+        "zh": "免税，因为在同一基金家族内转换"
       },
       {
         "key": "C",
         "en": "Triggers a 10% IRS early withdrawal penalty",
-        "zh": "触发 10% 提前取款罚金"
+        "zh": "触发 10% 的 IRS 提前支取罚金"
       },
       {
         "key": "D",
-        "en": "Tax-deferred until retirement",
-        "zh": "递延至退休"
+        "en": "Tax-deferred just like a 1035 exchange",
+        "zh": "如同 1035 置换一般递延纳税"
       }
     ],
     "answer": "A",
@@ -1198,23 +1198,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Standardized options contracts with expiration dates longer than 9 months (up to ~2–3 years)",
-        "zh": "到期期限超过 9 个月（最长约 2–3 年）的标准化长期期权合约"
+        "en": "Listed options expiring in over 9 months",
+        "zh": "到期期限超过 9 个月的上市期权"
       },
       {
         "key": "B",
-        "en": "Overnight bank loans",
-        "zh": "银行隔夜贷款"
+        "en": "Short-term warrants expiring within 90 days",
+        "zh": "90 天内到期的短期认股权证"
       },
       {
         "key": "C",
-        "en": "Short-term T-Bills",
-        "zh": "短期国库券"
+        "en": "ETNs tied to long-term Treasury bond yields",
+        "zh": "挂钩长期国债收益率的 ETN"
       },
       {
         "key": "D",
-        "en": "Municipal bonds maturing in 30 years",
-        "zh": "30 年期市政债"
+        "en": "Convertible debt maturing beyond 10 years",
+        "zh": "期限超过 10 年的可转债"
       }
     ],
     "answer": "A",
@@ -1270,23 +1270,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Investor must sell their 100 shares at $35 (called away), locking in a $700 total profit",
-        "zh": "必须按 $35 卖出 100 股（被叫走），锁定总盈利 $700"
+        "en": "Must sell shares at $35 for a $700 profit",
+        "zh": "必须按 $35 卖出 100 股，获利 $700"
       },
       {
         "key": "B",
-        "en": "Investor loses $1,300",
-        "zh": "亏损 $1,300"
+        "en": "Must buy shares at $48 for a $1,300 loss",
+        "zh": "必须按 $48 买入 100 股，亏损 $1,300"
       },
       {
         "key": "C",
-        "en": "Investor has unlimited loss",
-        "zh": "无限亏损"
+        "en": "Faces an unlimited loss above the $35 strike",
+        "zh": "在 $35 行权价上方承担无限亏损"
       },
       {
         "key": "D",
-        "en": "Investor keeps the shares and sells at $48",
-        "zh": "保留股票并按 $48 卖出"
+        "en": "Keeps shares and sells them at $48 market",
+        "zh": "保留股票并按 $48 市价卖出"
       }
     ],
     "answer": "A",
@@ -1306,23 +1306,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Buy 100 shares at $32",
-        "zh": "按市价 $32 买入"
+        "en": "Buy 100 shares of XYZ at the $32 market price",
+        "zh": "以 $32 市价买入 100 股 XYZ"
       },
       {
         "key": "B",
-        "en": "Sell 100 shares of XYZ at $40",
-        "zh": "以 $40 卖出 100 股 XYZ"
+        "en": "Sell 100 shares of XYZ at the $40 strike",
+        "zh": "以 $40 行权价卖出 100 股 XYZ"
       },
       {
         "key": "C",
-        "en": "Pay nothing and walk away",
-        "zh": "无须履约直接离开"
+        "en": "Let the option expire with no obligation",
+        "zh": "任期权到期且无任何履约义务"
       },
       {
         "key": "D",
-        "en": "Buy 100 shares of XYZ at $40 per share ($37 effective cost basis after premium)",
-        "zh": "以每股 $40 买入 100 股 XYZ（扣除 $3 权利金后净成本 $37）"
+        "en": "Buy 100 shares of XYZ at the $40 strike",
+        "zh": "以 $40 行权价买入 100 股 XYZ"
       }
     ],
     "answer": "D",
@@ -1378,27 +1378,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "U.S. Treasury Bills only",
-        "zh": "仅限美国短期国库券"
+        "en": "Short-term U.S. Treasury and agency debt",
+        "zh": "短期美国国债与机构债券"
       },
       {
         "key": "B",
-        "en": "Foreign municipal bonds",
-        "zh": "外国市政债"
+        "en": "Foreign sovereign and municipal obligations",
+        "zh": "外国主权债与市政债券"
       },
       {
         "key": "C",
-        "en": "Small, developing, or financially distressed private/middle-market U.S. businesses",
-        "zh": "美国中小型成长企业、私营企业或财务困境企业（通常提供高息贷款或股权）"
+        "en": "Small, developing, or distressed U.S. firms",
+        "zh": "美国中小型成长或困境企业"
       },
       {
         "key": "D",
-        "en": "FDIC-insured checking accounts",
-        "zh": "FDIC 支票账户"
+        "en": "Prime residential mortgage loan portfolios",
+        "zh": "优质住房抵押贷款组合"
       }
     ],
     "answer": "C",
-    "expEn": "BDCs lend to or invest in small/mid-sized private U.S. companies, must distribute ≥90% of taxable income (high yields), and carry elevated credit and leverage risk.",
+    "expEn": "BDCs lend to or invest in small, developing, mid-sized, or financially distressed private U.S. companies, must distribute ≥90% of taxable income (high yields), and carry elevated credit and leverage risk.",
     "expZh": "BDC 主要向美国中小私营企业放贷或参股，须分派 ≥90% 应税收益（股息高），但**信用风险、利率风险和杠杆风险较高**。",
     "corePoint": "BDC = 投向中小企业私募信贷 + 高分红（90%）+ 高风险。",
     "tip": "非上市（Non-traded）BDC 流动性极差，不适合需要随时取现的客户！"
@@ -1414,27 +1414,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A restriction limiting the percentage of fund assets that may be redeemed during a given window to prevent forced fire-sales",
-        "zh": "在特定赎回窗口期内限制可赎回总资产比例的条款，防止挤兑导致贱卖资产"
+        "en": "A limit on total redemptions in a given period",
+        "zh": "限制特定窗口期内的总赎回比例"
       },
       {
         "key": "B",
-        "en": "An FDIC insurance certificate",
-        "zh": "FDIC 保险凭证"
+        "en": "A hurdle above which performance fees apply",
+        "zh": "计提业绩报酬前须超越的收益门槛"
       },
       {
         "key": "C",
-        "en": "A guarantee of 20% annual profit",
-        "zh": "保证每年 20% 收益"
+        "en": "A minimum net worth test for new investors",
+        "zh": "新投资者须满足的最低净资产标准"
       },
       {
         "key": "D",
-        "en": "A free ATM withdrawal card",
-        "zh": "免费 ATM 取款卡"
+        "en": "A prior peak required before fees reset",
+        "zh": "重新计提激励费前须超越的历史高点"
       }
     ],
     "answer": "A",
-    "expEn": "**Gates** cap aggregate redemptions during market stress, adding **liquidity risk** on top of initial **lock-up periods**.",
+    "expEn": "**Gates** cap aggregate redemptions during market stress to prevent forced fire-sales, adding **liquidity risk** on top of initial **lock-up periods**.",
     "expZh": "**Gate 条款**在市场恐慌时限制总赎回比例，进一步降低了对冲基金的流动性。",
     "corePoint": "Hedge Fund 流动性两大枷锁：**Lock-Up Period** + **Gate**。",
     "tip": "看到 “limits redemptions” → **Gate**！"
@@ -1450,23 +1450,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "FDIC insurance",
-        "zh": "FDIC 保险"
+        "en": "Immediate redemption rights at daily NAV",
+        "zh": "按每日净值随时即时赎回"
       },
       {
         "key": "B",
-        "en": "Guaranteed positive returns",
-        "zh": "保证正收益"
+        "en": "Principal protection tied to real estate",
+        "zh": "与房产挂钩的本金保障"
       },
       {
         "key": "C",
-        "en": "Lower fees and instant NYSE trading",
-        "zh": "更低费率与纽交所即时交易"
+        "en": "Lower upfront fees and exchange liquidity",
+        "zh": "更低前期费用与交易所流动性"
       },
       {
         "key": "D",
-        "en": "Higher upfront fees, limited liquidity, and lack of transparent daily market pricing",
-        "zh": "更高的前期费用、极差的流动性以及缺乏透明的每日市场定价"
+        "en": "Higher upfront fees and limited liquidity",
+        "zh": "更高的前期费用与极差的流动性"
       }
     ],
     "answer": "D",
@@ -1486,23 +1486,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Only the M&E fee",
-        "zh": "仅退还 M&E 费"
+        "en": "Only the accumulated M&E risk fees paid",
+        "zh": "仅退还累计已收 M&E 风险费"
       },
       {
         "key": "B",
-        "en": "The GREATER of current account value OR total net premiums paid (minus withdrawals)",
-        "zh": "当前账户市值与净已交保费总额两者中的较高者"
+        "en": "Greater of account value or net premiums",
+        "zh": "账户市值与净已交保费的较高者"
       },
       {
         "key": "C",
-        "en": "Exactly 50% of account value",
-        "zh": "账户市值的一半"
+        "en": "Exactly half of the current account value",
+        "zh": "当前账户市值的一半"
       },
       {
         "key": "D",
-        "en": "$0",
-        "zh": "$0"
+        "en": "Nothing, as market losses void coverage",
+        "zh": "$0，因市值亏损导致保障失效"
       }
     ],
     "answer": "B",
@@ -1532,8 +1532,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "FINRA 12b-1 breakpoint refund",
-        "zh": "FINRA 12b-1 断点退费"
+        "en": "Mutual fund breakpoint sales charge",
+        "zh": "共同基金断点销售费"
       },
       {
         "key": "D",
@@ -1558,8 +1558,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Foreign currency risk",
-        "zh": "汇率风险"
+        "en": "Foreign currency exchange risk",
+        "zh": "外汇汇率风险"
       },
       {
         "key": "B",
@@ -1568,8 +1568,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Call risk",
-        "zh": "赎回风险"
+        "en": "Early bond call risk",
+        "zh": "早期赎回风险"
       },
       {
         "key": "D",
@@ -1604,8 +1604,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Interest rate risk and inflation (purchasing power) risk",
-        "zh": "利率风险 与 通胀（购买力）风险"
+        "en": "Interest rate risk and inflation risk",
+        "zh": "利率风险 与 通胀风险"
       },
       {
         "key": "D",
@@ -1630,23 +1630,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Short-term bank CDs only",
-        "zh": "仅短期银行存单"
+        "en": "Laddered short-term bank certificates of deposit",
+        "zh": "阶梯式短期银行存单"
       },
       {
         "key": "B",
-        "en": "Predominantly diversified growth/broad-equity ETFs or mutual funds",
-        "zh": "以多元化的成长股/宽基股票 ETF 或共同基金为主"
+        "en": "Diversified growth and broad-equity ETFs or funds",
+        "zh": "多元成长或宽基股票 ETF/基金"
       },
       {
         "key": "C",
-        "en": "100% money market funds",
-        "zh": "100% 货币市场基金"
+        "en": "Exclusively taxable retail money market funds",
+        "zh": "100% 应税零售货币市场基金"
       },
       {
         "key": "D",
-        "en": "100% Treasury Bills",
-        "zh": "100% 短期国库券"
+        "en": "Short-maturity U.S. Treasury Bills held to maturity",
+        "zh": "持有到期的短期国库券"
       }
     ],
     "answer": "B",
@@ -1666,23 +1666,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Shares are redeemable directly with the issuer at NAV every business day (continuous issuance/redemption)",
-        "zh": "份额每个营业日可直接向基金公司按 NAV 申购与赎回（规模不固定）"
+        "en": "Shares are redeemed directly at NAV each day",
+        "zh": "份额每个营业日按 NAV 直接赎回"
       },
       {
         "key": "B",
-        "en": "Diversified portfolio",
-        "zh": "多元化投资组合"
+        "en": "A professionally managed, diverse portfolio",
+        "zh": "专业管理且分散化的投资组合"
       },
       {
         "key": "C",
-        "en": "Regulated under the 1940 Act",
-        "zh": "受 1940 年投资公司法监管"
+        "en": "Registration under the 1940 Investment Act",
+        "zh": "受 1940 年投资公司法注册监管"
       },
       {
         "key": "D",
-        "en": "Professional management",
-        "zh": "专业基金经理管理"
+        "en": "Oversight by an independent fund board",
+        "zh": "由独立董事会进行监督治理"
       }
     ],
     "answer": "A",
@@ -1702,27 +1702,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A concise, plain-English front-end summary covering objectives, fees, strategies, risks, and past performance (with full prospectus available on request/online)",
-        "zh": "一份简明通俗的摘要文件，涵盖目标、费率、策略、风险与历史业绩（完整招股书可随时在线获取或索取）"
+        "en": "A concise summary of fees, risks, and objectives",
+        "zh": "涵盖费率、风险与目标的简明摘要"
       },
       {
         "key": "B",
-        "en": "A binding purchase guarantee",
-        "zh": "具有约束力的保本承诺书"
+        "en": "A binding contract guaranteeing minimum returns",
+        "zh": "保证最低回报的约束性合同"
       },
       {
         "key": "C",
-        "en": "An SEC approval certificate",
-        "zh": "SEC 价值背书证书"
+        "en": "A certificate showing SEC merit approval",
+        "zh": "证明 SEC 价值背书的批准证书"
       },
       {
         "key": "D",
-        "en": "A tax return form",
-        "zh": "报税单"
+        "en": "An annual IRS form reporting capital gains",
+        "zh": "申报资本利得的年度 IRS 税表"
       }
     ],
     "answer": "A",
-    "expEn": "The Summary Prospectus delivers essential investor info upfront in a standardized, readable format while allowing investors to request or view the full statutory prospectus anytime.",
+    "expEn": "The Summary Prospectus delivers essential investor info upfront—objectives, fees, strategies, risks, and past performance—in a standardized, readable format while allowing investors to request or view the full statutory prospectus online or by mail anytime.",
     "expZh": "Summary Prospectus 浓缩了目标、费用表、风险与业绩，便于散户快速阅读，且不免除投资者随时获取完整法定招股书的权利。",
     "corePoint": "Summary Prospectus = 合法的简版前端披露（须附完整版获取链接）。",
     "tip": "如果客户要求纸质完整版招股书，基金公司必须**免费**邮寄！"
@@ -1738,8 +1738,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "YTM is 0%",
-        "zh": "YTM 为 0%"
+        "en": "YTM is equal to 0%",
+        "zh": "YTM 等于 0%"
       },
       {
         "key": "B",
@@ -1774,27 +1774,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "A 5-year CDSC surrender charge",
-        "zh": "5 年后端递减费"
+        "en": "A five-year contingent deferred sales charge",
+        "zh": "5 年期后端递减销售费 (CDSC)"
       },
       {
         "key": "B",
-        "en": "A 1% annual 12b-1 sales load always",
-        "zh": "必然收取 1% 12b-1 费"
+        "en": "A mandatory 1% annual 12b-1 distribution fee",
+        "zh": "强制 1% 的年度 12b-1 分销费"
       },
       {
         "key": "C",
-        "en": "An 8.5% front-end sales load",
-        "zh": "8.5% 前端销售费"
+        "en": "An 8.5% statutory front-end sales charge",
+        "zh": "8.5% 法定上限前端销售费"
       },
       {
         "key": "D",
-        "en": "Any applicable brokerage commission (often $0 online) plus the bid-ask spread",
-        "zh": "券商佣金（网单常为 $0）以及市场买卖价差（Bid-Ask Spread）"
+        "en": "Bid-ask spread and any brokerage commission",
+        "zh": "买卖价差及适用的券商佣金"
       }
     ],
     "answer": "D",
-    "expEn": "ETFs have **no front-end or back-end sales loads**. Investors pay the bid-ask spread (and any brokerage commission), plus a low ongoing expense ratio.",
+    "expEn": "ETFs have **no front-end or back-end sales loads**. Investors pay the bid-ask spread (and any applicable brokerage commission, often $0 online), plus a low ongoing expense ratio.",
     "expZh": "ETF **没有**前后端申购赎回佣金（Load），投资者主要支付极低的年度管理费与**买卖价差（Spread）**（及可能的券商佣金）。",
     "corePoint": "ETF = 无 Load + 低 Expense Ratio + 承担 Bid-Ask Spread。",
     "tip": "对比：买 Open-End Mutual Fund 没有买卖价差（统一按 NAV 成交）！"
@@ -1825,8 +1825,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Expired",
-        "zh": "已到期"
+        "en": "Expired out-of-the-money",
+        "zh": "已到期虚值期权"
       }
     ],
     "answer": "B",
@@ -1851,17 +1851,17 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "All three carry identical risk",
-        "zh": "三者风险完全相同"
+        "en": "All three strategies carry identical theoretical loss",
+        "zh": "三种策略的理论最大亏损完全相同"
       },
       {
         "key": "C",
-        "en": "Short Put → Naked Call → Covered Call",
+        "en": "Short Put → Uncovered (Naked) Short Call → Covered Call",
         "zh": "卖看跌 → 裸卖看涨 → 备兑看涨"
       },
       {
         "key": "D",
-        "en": "Naked Call → Short Put → Covered Call",
+        "en": "Uncovered (Naked) Short Call → Short Put → Covered Call",
         "zh": "裸卖看涨 → 卖看跌 → 备兑看涨"
       }
     ],
@@ -1882,23 +1882,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Having to reinvest the cash proceeds at a much lower prevailing yield (~4%)",
-        "zh": "被迫将收回的现金按更低的市场利率（约 4%）重新投资"
+        "en": "Reinvesting proceeds at lower market yields",
+        "zh": "被迫以更低市场利率再投资收回的资金"
       },
       {
         "key": "B",
-        "en": "Paying double dividends",
-        "zh": "支付双倍股息"
+        "en": "Paying ordinary tax on returned par value",
+        "zh": "就返还的面值本金缴纳普通所得税"
       },
       {
         "key": "C",
-        "en": "Being forced to short the stock",
-        "zh": "被迫卖空股票"
+        "en": "Converting shares into common at a loss",
+        "zh": "被迫亏损转换为公司普通股"
       },
       {
         "key": "D",
-        "en": "Receiving zero par value",
-        "zh": "拿不到任何面值"
+        "en": "Forfeiting the stated par value at call",
+        "zh": "提前赎回时丧失票面价值本金"
       }
     ],
     "answer": "A",
@@ -1954,23 +1954,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Yes, every quarterly dividend adjusts the strike",
-        "zh": "会，每次季度分红都调整"
+        "en": "Yes, every quarterly cash dividend lowers strike",
+        "zh": "会，每次季度现金分红均下调行权价"
       },
       {
         "key": "B",
-        "en": "No—regular cash dividends do NOT adjust option contracts",
-        "zh": "不调整——常规现金股息不会调整期权合约"
+        "en": "No, ordinary cash dividends do not adjust options",
+        "zh": "不会，常规现金股息不调整期权合约"
       },
       {
         "key": "C",
-        "en": "Options are canceled immediately",
-        "zh": "期权立即作废"
+        "en": "No, contracts cancel on the ex-dividend date",
+        "zh": "不会，合约在除息日直接作废"
       },
       {
         "key": "D",
-        "en": "Contracts double in size",
-        "zh": "合约乘数翻倍"
+        "en": "Yes, share multipliers double automatically",
+        "zh": "会，合约乘数自动翻倍"
       }
     ],
     "answer": "B",
@@ -1990,27 +1990,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Gold-mining stocks carry company-specific operational, management, and debt risks in addition to gold price exposure",
-        "zh": "金矿股除了受金价影响外，还承担公司自身的经营、管理与负债等非系统性风险"
+        "en": "Mining stocks add company operational risks",
+        "zh": "金矿股还包含公司自身经营风险"
       },
       {
         "key": "B",
-        "en": "Gold-mining stocks are insured by FDIC",
-        "zh": "金矿股受 FDIC 保险"
+        "en": "Mining stocks have zero equity market beta",
+        "zh": "金矿股不存在股市系统性风险"
       },
       {
         "key": "C",
-        "en": "They have zero correlation with gold",
-        "zh": "与金价零相关"
+        "en": "Mining stocks lack correlation with gold",
+        "zh": "金矿股走势与金价毫无关联"
       },
       {
         "key": "D",
-        "en": "Gold bullion pays high quarterly dividends",
-        "zh": "实物黄金派发高股息"
+        "en": "Physical gold pays regular cash dividends",
+        "zh": "实物黄金派发定期现金股息"
       }
     ],
     "answer": "A",
-    "expEn": "Mining stocks expose investors to equity market risk and company-specific **business/financial risk** (plus may pay dividends), unlike direct bullion.",
+    "expEn": "Mining stocks expose investors to equity market risk and company-specific **operational, management, debt, and business/financial risk** (plus may pay dividends), unlike direct bullion.",
     "expZh": "金矿股属于股票，会受大盘和公司管理/成本/负债风险影响；而实物黄金没有公司违约风险，但也不派息且有托管费。",
     "corePoint": "商品关联股票 ≠ 商品本身（多了 **Business Risk + Market Risk**）。",
     "tip": "同理，买石油公司股票也不等于直接买原油期货！"
@@ -2026,23 +2026,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "SIPC insurance",
-        "zh": "SIPC 保险"
+        "en": "SIPC protection against market price loss",
+        "zh": "SIPC 对市价下跌损失的保障"
       },
       {
         "key": "B",
-        "en": "Its intrinsic value as a straight fixed-income bond (the 'investment value' floor)",
-        "zh": "它作为普通固定收益债券的内在价值（债底/投资价值下限）"
+        "en": "Its value as a straight corporate bond",
+        "zh": "其作为普通公司债的投资价值（债底）"
       },
       {
         "key": "C",
-        "en": "Stock voting rights",
-        "zh": "股票投票权"
+        "en": "Voting rights attached to the indenture",
+        "zh": "信托契约附带的股东投票权"
       },
       {
         "key": "D",
-        "en": "Nothing—it drops to $1 too",
-        "zh": "没有支撑，也跌至 $1"
+        "en": "Nothing, as it falls directly to $1 too",
+        "zh": "无支撑，同样会同步跌至 $1"
       }
     ],
     "answer": "B",
@@ -2098,27 +2098,27 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Guaranteed outperformance every year",
-        "zh": "保证每年跑赢大盘"
+        "en": "Guaranteed annual outperformance vs active funds",
+        "zh": "保证每年跑赢主动管理基金"
       },
       {
         "key": "B",
-        "en": "Zero market risk",
-        "zh": "零市场风险"
+        "en": "Elimination of systematic equity market risk",
+        "zh": "消除股票市场的系统性风险"
       },
       {
         "key": "C",
-        "en": "Protection from recessions",
-        "zh": "免受经济衰退影响"
+        "en": "Full protection against economic recessions",
+        "zh": "完全免受经济衰退冲击"
       },
       {
         "key": "D",
-        "en": "Significantly lower expense ratios, lower portfolio turnover, and better tax efficiency",
-        "zh": "显著更低的费率（Expense Ratio）、更低的换手率以及更高的税务效率"
+        "en": "Lower expense ratios and better tax efficiency",
+        "zh": "更低的费率与更高的税务效率"
       }
     ],
     "answer": "D",
-    "expEn": "Passive index funds charge very low fees and rarely trade, minimizing tax drag—while still carrying full **systematic market risk**.",
+    "expEn": "Passive index funds charge very low fees and maintain lower portfolio turnover, minimizing tax drag—while still carrying full **systematic market risk**.",
     "expZh": "被动指数基金费率极低、换手率极低、税务效率高，但**依然承担全部大盘系统性风险**（并不会保本）。",
     "corePoint": "Passive Index = 低费率 + 低换手 + 高节税；不消除市场风险！",
     "tip": "如果选项说“index funds outperform active funds every year guaranteed”，判错！"
@@ -2134,23 +2134,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "MLPs issue Form W-2",
-        "zh": "MLP 发 W-2 表"
+        "en": "MLPs report investor income on Form W-2",
+        "zh": "MLP 通过 W-2 税表申报投资者收益"
       },
       {
         "key": "B",
-        "en": "MLPs trade publicly on national stock exchanges, offering much greater liquidity (still issuing Schedule K-1)",
-        "zh": "MLP 在全国性证券交易所公开挂牌交易，流动性高得多（但仍派发 K-1 税表）"
+        "en": "MLPs trade publicly on stock exchanges",
+        "zh": "MLP 在证券交易所公开挂牌交易"
       },
       {
         "key": "C",
-        "en": "MLPs pay corporate income tax",
-        "zh": "MLP 需缴企业所得税"
+        "en": "MLPs pay corporate-level federal tax",
+        "zh": "MLP 需缴纳公司层面联邦所得税"
       },
       {
         "key": "D",
-        "en": "MLPs are FDIC insured",
-        "zh": "MLP 受 FDIC 保险"
+        "en": "MLPs qualify for FDIC deposit insurance",
+        "zh": "MLP 符合 FDIC 存款保险条件"
       }
     ],
     "answer": "B",

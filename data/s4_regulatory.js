@@ -133,8 +133,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Annually (by December 31 each year)",
-        "zh": "每年一次（每年 12 月 31 日前）"
+        "en": "Annually",
+        "zh": "每年一次"
       }
     ],
     "answer": "D",
@@ -154,23 +154,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "They must retake the SIE exam immediately",
+        "en": "Must immediately retake the SIE exam",
         "zh": "必须立即重考 SIE 考试"
       },
       {
         "key": "B",
-        "en": "They are permanently barred from the industry",
+        "en": "Permanently barred from the industry",
         "zh": "将被永久禁止从业"
       },
       {
         "key": "C",
-        "en": "Nothing happens unless a customer complains",
-        "zh": "只要没有客户投诉就无影响"
+        "en": "Fined $10,000 while staying active",
+        "zh": "罚款 $10,000 但保持活跃状态"
       },
       {
         "key": "D",
-        "en": "They are placed on 'CE Inactive' status and may not engage in securities business or earn commissions until completed",
-        "zh": "将被置于“CE 不活跃”状态，在补完前不得从事证券业务或赚取佣金"
+        "en": "Placed on CE Inactive status",
+        "zh": "被置于“CE 不活跃”状态"
       }
     ],
     "answer": "D",
@@ -226,7 +226,7 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Nothing, since it does not involve securities",
+        "en": "Nothing, since real estate is non-securities",
         "zh": "无需任何手续，因为不涉及证券"
       },
       {
@@ -236,13 +236,13 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Provide prior written notice to their employing broker-dealer",
-        "zh": "向所属券商提交事先书面通知"
+        "en": "Give prior written notice to their firm",
+        "zh": "事先向所属券商提交书面通知"
       },
       {
         "key": "D",
-        "en": "File a Form U5 before starting the weekend job",
-        "zh": "先提交 Form U5"
+        "en": "File an updated Form U5 before starting",
+        "zh": "在开始兼职前先提交 Form U5"
       }
     ],
     "answer": "C",
@@ -272,7 +272,7 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Selling away (Private Securities Transaction)",
+        "en": "Selling away",
         "zh": "私下销售 (Selling Away)"
       },
       {
@@ -370,8 +370,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Articles of incorporation, partnership agreements, and stock certificate books",
-        "zh": "公司章程、合伙协议与股东名册"
+        "en": "Articles of incorporation",
+        "zh": "公司章程"
       },
       {
         "key": "B",
@@ -380,12 +380,12 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Order tickets and trade confirmations",
+        "en": "Order tickets and confirmations",
         "zh": "委托单与交易确认单"
       },
       {
         "key": "D",
-        "en": "Monthly customer account statements",
+        "en": "Monthly account statements",
         "zh": "月度客户对账单"
       }
     ],
@@ -442,23 +442,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Arbitration is binding and final (no appeal); mediation is voluntary and non-binding",
-        "zh": "仲裁是终局且具约束力的（一般不可上诉）；调解是自愿且无约束力的"
+        "en": "Arbitration is binding; mediation is non-binding",
+        "zh": "仲裁具约束力；调解不具约束力"
       },
       {
         "key": "B",
         "en": "Mediation is binding; arbitration is non-binding",
-        "zh": "调解具有强制约束力；仲裁无约束力"
+        "zh": "调解具约束力；仲裁不具约束力"
       },
       {
         "key": "C",
-        "en": "Disputes between two FINRA member firms cannot use arbitration",
-        "zh": "两家 FINRA 会员券商之间的纠纷不能使用仲裁"
+        "en": "Member-to-member disputes cannot use arbitration",
+        "zh": "会员券商间的纠纷不能采用仲裁"
       },
       {
         "key": "D",
-        "en": "Both arbitration and mediation are held in federal criminal court",
-        "zh": "仲裁和调解都在联邦刑事法院进行"
+        "en": "Both proceedings are tried in federal civil court",
+        "zh": "两类程序均须在联邦民事法院审理"
       }
     ],
     "answer": "A",
@@ -493,8 +493,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Directly to the U.S. Supreme Court",
-        "zh": "直接上诉至美国最高法院"
+        "en": "Securities and Exchange Commission",
+        "zh": "美国证券交易委员会 (SEC)"
       }
     ],
     "answer": "A",
@@ -514,23 +514,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Discuss the pros and cons of investing in a specific mutual fund",
-        "zh": "向客户讲解某只特定共同基金的优缺点"
+        "en": "Discuss the pros and cons of a mutual fund",
+        "zh": "向客户讲解某只共同基金的优缺点"
       },
       {
         "key": "B",
-        "en": "Update a client's mailing address, schedule appointments, and send pre-approved literature",
-        "zh": "更新客户邮寄地址、预约会议并寄送经批准的宣传资料"
+        "en": "Update addresses and schedule meetings",
+        "zh": "更新客户地址并预约会议"
       },
       {
         "key": "C",
-        "en": "Accept an unsolicited buy order over the phone from a client",
-        "zh": "通过电话接受客户的非主动推荐买单"
+        "en": "Accept an unsolicited phone buy order",
+        "zh": "通过电话接受非主动推荐买单"
       },
       {
         "key": "D",
-        "en": "Open a new brokerage account and determine suitability",
-        "zh": "为客户开立新账户并评估适当性"
+        "en": "Open an account and assess suitability",
+        "zh": "开立新账户并评估客户适当性"
       }
     ],
     "answer": "B",
@@ -586,23 +586,23 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The customer is an immediate family member (and firm procedures permit it)",
-        "zh": "客户是直系亲属（且符合公司制度规定）"
+        "en": "The customer is an immediate family member",
+        "zh": "客户是直系亲属"
       },
       {
         "key": "B",
-        "en": "Borrowing from any customer is allowed as long as interest is paid",
-        "zh": "只要支付利息，可向任何客户借钱"
+        "en": "Interest is paid at prevailing market rates",
+        "zh": "按现行市场利率向客户支付利息"
       },
       {
         "key": "C",
-        "en": "The customer is a wealthy accredited investor who agrees verbally",
-        "zh": "客户是富有的合格投资者并口头同意"
+        "en": "The customer is a wealthy accredited investor",
+        "zh": "客户是富有的合格投资者"
       },
       {
         "key": "D",
-        "en": "The loan is under $10,000 and paid back within 30 days",
-        "zh": "借款低于 $10,000 且在 30 天内归还"
+        "en": "The loan is under $10,000 repaid in 30 days",
+        "zh": "借款低于 $10,000 且 30 天内还清"
       }
     ],
     "answer": "A",
