@@ -2801,3 +2801,20 @@ body.modal-open {
   .proctor-line { align-items: flex-start; }
   .proctor-replies-grid { grid-template-columns: 1fr; }
 }
+
+/* Glossary Word Roots & Mnemonics */
+.glossary-mnemonic {
+  margin: 6px 0 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #7c2d12;
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 3px solid #f59e0b;
+}
+
+[data-theme="dark"] .glossary-mnemonic {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+}

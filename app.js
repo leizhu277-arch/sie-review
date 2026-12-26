@@ -709,18 +709,103 @@
     }
   }
 
-  function navigate(view) {
+  let returnOrigin = null; // { view, cheatTab, glossaryMode, label }
+  let isApplyingHash = false;
+
+  const VIEW_LABELS = {
+    dashboard: "总览",
+    practice: "刷题",
+    mock: "仿真模考",
+    review: "错题与收藏",
+    cheatsheet: "考前速记",
+    glossary: "高频词汇"
+  };
+
+  function buildRouteHash() {
+    if (currentView === "cheatsheet") return `#cheatsheet/${cheatTab}`;
+    if (currentView === "glossary") return `#glossary/${glossaryMode}`;
+    if (currentView === "practice") {
+      const q = filteredList[practiceIdx];
+      return q ? `#practice?q=${encodeURIComponent(q.id)}` : "#practice";
+    }
+    return `#${currentView}`;
+  }
+
+  function syncUrlHash(replace = false) {
+    if (isApplyingHash) return;
+    const h = buildRouteHash();
+    try { localStorage.setItem("sie_review_last_hash_v1", h); } catch {}
+    if (location.hash === h) return;
+    try {
+      if (replace) history.replaceState(null, "", h);
+      else history.pushState(null, "", h);
+    } catch {
+      location.hash = h;
+    }
+  }
+
+  function applyHashRoute(rawHash) {
+    const h = (rawHash || "").replace(/^#/, "").trim();
+    if (!h) return false;
+    const [pathPart, queryPart] = h.split("?");
+    const segs = pathPart.split("/").filter(Boolean);
+    const validViews = ["dashboard", "practice", "mock", "review", "cheatsheet", "glossary"];
+    const view = validViews.includes(segs[0]) ? segs[0] : "dashboard";
+    isApplyingHash = true;
+    currentView = view;
+    if (view === "cheatsheet" && segs[1]) {
+      cheatTab = segs[1];
+    } else if (view === "glossary" && segs[1] && ["list", "flashcard", "quiz"].includes(segs[1])) {
+      glossaryMode = segs[1];
+    } else if (view === "practice" && queryPart) {
+      const params = new URLSearchParams(queryPart);
+      const qid = params.get("q");
+      if (qid) {
+        computeFilteredList();
+        const idx = filteredList.findIndex((x) => x.id === qid);
+        if (idx >= 0) practiceIdx = idx;
+      }
+    }
+    $$(".nav-btn, .mtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === currentView));
+    isApplyingHash = false;
+    return true;
+  }
+
+  function navigate(view, opts = {}) {
     if (view !== "mock" && mockSession && !mockSession.finished) {
       if (!confirm("仿真模考正在进行中，离开将暂停计时。确定切换到其他页面吗？")) return;
       stopMockTimer();
     }
+    if (view !== "practice") returnOrigin = null;
     currentView = view;
     $$(".nav-btn, .mtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     window.scrollTo({ top: 0, behavior: "instant" });
+    syncUrlHash(!!opts.replace);
     render();
   }
 
+  function returnToOrigin() {
+    if (!returnOrigin) {
+      if (history.length > 1) { history.back(); return; }
+      navigate("dashboard");
+      return;
+    }
+    const orig = returnOrigin;
+    returnOrigin = null;
+    if (orig.view === "cheatsheet" && orig.cheatTab) cheatTab = orig.cheatTab;
+    if (orig.view === "glossary" && orig.glossaryMode) glossaryMode = orig.glossaryMode;
+    navigate(orig.view);
+  }
+
   function jumpToPractice(opts = {}, targetQId = null) {
+    if (currentView !== "practice") {
+      returnOrigin = {
+        view: currentView,
+        cheatTab,
+        glossaryMode,
+        label: opts.originLabel || VIEW_LABELS[currentView] || "上一页"
+      };
+    }
     practiceFilters = {
       section: opts.section !== undefined ? opts.section : "all",
       difficulty: opts.difficulty || "all",
@@ -951,10 +1036,13 @@
 
         <button class="btn btn-ghost btn-sm" id="togglePaletteBtn">${showPalette ? "隐藏题卡" : "显示题卡"}</button>
       </div>
-      ${practiceFilters.qIds && practiceFilters.qIds.length ? `
+      ${(practiceFilters.qIds && practiceFilters.qIds.length) || returnOrigin ? `
         <div class="practice-term-banner">
-          <span>🔗 当前正在练习词汇 <strong>${esc(practiceFilters.qIdsLabel || "关联真题")}</strong> 的 <strong>${filteredList.length}</strong> 道题</span>
-          <button class="btn btn-ghost btn-sm" id="clearTermFilterBtn">退出词汇筛选</button>
+          <span>${practiceFilters.qIds && practiceFilters.qIds.length ? `🔗 当前正在练习 <strong>${esc(practiceFilters.qIdsLabel || "关联真题")}</strong> 的 <strong>${filteredList.length}</strong> 道题` : `📍 从「<strong>${esc(returnOrigin?.label || "上一页")}</strong>」跳转进入刷题`}</span>
+          <div class="btn-group">
+            ${returnOrigin ? `<button class="btn btn-primary btn-sm" id="returnOriginBtn">← 返回${esc(returnOrigin.label)}</button>` : ""}
+            ${practiceFilters.qIds && practiceFilters.qIds.length ? `<button class="btn btn-ghost btn-sm" id="clearTermFilterBtn">退出筛选</button>` : ""}
+          </div>
         </div>
       ` : ""}
     `;
@@ -2886,6 +2974,127 @@
     });
   }
 
+  // Curated SIE word roots & mnemonics + automatic Latin/Greek root analyzer
+  const WORD_MNEMONICS = {
+    fiduciary: "词根 fid-（信任，同 confidence）→ 受托人必须以客户利益为绝对第一",
+    hypothecation: "词根 hypo-（在下方）+ thec（放）→ 把股票压在券商下面作抵押借款",
+    churning: "原意“搅动牛奶做黄油”→ 反复搅动客户账户只为刷佣金",
+    annuity: "词根 annu-（年，同 annual）→ 每年/定期发退休工资的保险合约",
+    debenture: "词根 deb-（欠债，同 debt）→ 纯靠信用打的欠条（无实物抵押公司债）",
+    subordinated: "sub-（在下面）+ ordin（顺序）→ 破产清偿排在普通债主后面的次级债",
+    arbitration: "arbitr-（裁判）→ 像法官拍板，终局有强制约束力不可上诉",
+    mediation: "medi-（中间，同 medium）→ 居中说和的和事佬，自愿无强制力",
+    prospectus: "pro-（向前）+ spect（看）→ 给投资者“往前看”的公司招股说明书",
+    underwriter: "under（下方）+ write（签字）→ 古代在船单下方签字兜底的人 → 投行承销商",
+    amortization: "a- + mort-（死亡）→ 让溢价或债务慢慢“消亡”到零（摊销）",
+    accrued: "ac-（向）+ cru-（生长）→ 每天悄悄长出来的应计利息",
+    preemptive: "pre-（预先）+ empt（买）→ 老股东“预先买断”新股防稀释的权利",
+    proxy: "prox-（近似/代替，同 approximate）→ 代替你出席投票的委托书",
+    escrow: "原指“卷起来的契约”→ 第三方托管账户，条件达成才放钱",
+    custodian: "custod-（看守）→ 看守未成年人或基金资产的托管人/银行",
+    discretionary: "discret-（自行分辨）→ 券商可自行决定 3A（买啥/买卖/多少）的全权委托",
+    "front-running": "front（前面）+ run（跑）→ 知道客户下大单，自己先抢跑插队",
+    freeriding: "free（免费）+ ride（搭车）→ 没交钱就买了又卖，空手套白狼（冻 90 天）",
+    "wash sale": "wash（水洗）→ 税务是 ±30 天亏卖重买；监管是左手倒右手洗成交量",
+    spoofing: "spoof（恶搞/欺骗）→ 挂大量假单骗盘口，成交前瞬间撤单",
+    liquidity: "liquid（液体）→ 资产像水一样快速变成现金且不打大折的能力",
+    volatility: "volat-（飞/挥发）→ 价格像酒精一样剧烈波动",
+    diversification: "di-（分开）+ vers（转）→ 鸡蛋不放一个篮子，消除非系统性风险",
+    maturity: "matur-（成熟）→ 债券“长熟了”到还本金的那一天",
+    callable: "call（叫回来）→ 降息时公司有权提前把高息债“叫回来”还钱",
+    convertible: "con- + vert（转）→ 能从债/优先股“转”成普通股",
+    cumulative: "cumul-（堆积，同 accumulate）→ 欠的股息会越堆越多，必须补齐",
+    syndicate: "syn-（一起）+ dic（说/做）→ 多家投行组团一起包销大单",
+    tombstone: "tombstone（墓碑）→ 黑框白字只列干巴巴事实的新股公告，像墓碑",
+    "red herring": "红鲱鱼 → 冷静期初版招股书，左侧印红字免责声明",
+    "blue sky": "蓝天法 → 防止骗子把“一片蓝天”吹成项目卖给本州老百姓",
+    accredited: "ac- + cred（信用）→ 资产/收入达标（>$1M 或 $200K）的合格大户",
+    beneficiary: "bene-（好/善）+ fic（做）→ 最终拿钱受益的人",
+    irrevocable: "ir-（不）+ re-（回）+ voc（叫）→ 泼出去“叫不回来”的不可撤销赠与",
+    probate: "prob-（证明）→ 法院核验遗嘱真伪的遗产认证程序（耗时耗钱）",
+    rollover: "roll（滚）+ over（过去）→ 把钱从旧退休账户“滚”进新账户（60 天/年 1 次）",
+    stagflation: "stagnation（停滞）+ inflation（通胀）→ 经济停滞 + 物价飞涨最难救",
+    disinflation: "dis-（减缓）+ inflation → 还在涨价，只是涨得慢了（别混成通缩 Deflation）",
+    recession: "re-（退）+ cess（走）→ 经济往后退（连续 2 季 GDP 负增长）",
+    fiscal: "fisc-（国库钱袋）→ 政府/国会管税收和财政支出",
+    monetary: "monet-（货币）→ 美联储 Fed 管利率和印钱放水",
+    indenture: "in- + dent（牙齿）→ 古代契约撕成锯齿状防伪 → 债券信托契约",
+    "sinking fund": "sink（下沉/削减）→ 公司定期存钱慢慢把债务“沉下去”还清",
+    jtwros: "WROS = With Right of Survivorship → 谁活着归谁（夫妻均分不走遗嘱）",
+    tic: "Tenants in Common → 按份共有，比例自由，死了各回各家进遗产",
+    etn: "Note = 欠条 → 银行打的无担保欠条，防银行倒闭风险",
+    etf: "Fund = 基金 → 隔离托管的一篮子真资产，不怕发行方倒",
+    rmd: "Required Minimum Distribution → 73 岁“必须最少取一点”交税（Roth 生前无）",
+    roa: "Rights of Accumulation → 靠“累积总市值(含涨幅)”拿折扣，无期限",
+    loi: "Letter of Intent → 签“意向书”13 个月内凑新入金（可追溯 90 天）",
+    oba: "Outside Business Activity → 非证券外部兼职，只需事先书面【通知】",
+    pst: "Private Securities Transaction → 私下卖证券，须事先书面【批准】",
+    sar: "Suspicious Activity Report → ≥$5,000 可疑交易 30 天报，严禁告客户",
+    ctr: "Currency Transaction Report → 单日纯现金 >$10,000，15 天报 FinCEN",
+    slobs: "Sell Limit / Buy Stop → 全部挂在现价上方（Above Market）",
+    bliss: "Buy Limit / Sell Stop → 全部挂在现价下方（Below Market，除息下调）",
+    derp: "Declaration → Ex-Date → Record → Payable（T+1 下 E 与 R 同天）",
+    prime: "Purchasing / Reinvestment / Interest / Market / Exchange → 5 大系统性风险"
+  };
+
+  const ROOT_HINTS = [
+    [/\bmortg/i, "mort-（死/抵押）→ 还完贷款抵押才“消亡”（房贷）"],
+    [/\bannu/i, "annu-（年）→ 按年/定期支付的现金流"],
+    [/\bfiduc/i, "fid-（信任）→ 最高标准的客户利益优先义务"],
+    [/\bsubordin/i, "sub-（下）+ ordin（顺序）→ 排位靠后、风险更高"],
+    [/\bpreempt/i, "pre-（先）+ empt（买）→ 优先认购防稀释"],
+    [/\bprospect/i, "pro-（前）+ spect（看）→ 供投资者前瞻审查的披露文件"],
+    [/\bstatut/i, "stat-（立/法）→ 法律明文规定的（法定）"],
+    [/\bdiscret/i, "discret-（自行裁量）→ 无需逐笔请示即可决定"],
+    [/\bdivers/i, "di-（分）+ vers（转）→ 分散配置降风险"],
+    [/\bliquid/i, "liqu-（流动）→ 变现快慢程度"],
+    [/\binsolv|\bsolv/i, "solv-（解开/偿还）→ 能否还清到期债务"],
+    [/\bexempt/i, "ex-（出）+ empt（拿）→ 被“免除/豁免”在外"],
+    [/\bprohibit/i, "pro- + hibit（拉住）→ 牢牢拦住、明令禁止"],
+    [/\bindemn/i, "in-（不）+ damn（损害）→ 补偿损失免受损害"],
+    [/\bnegoti/i, "neg-（不）+ oti（闲）→ 可在市场自由议价转让"],
+    [/\bdenomin/i, "de- + nomin（名字/面额）→ 票面面额单位"],
+    [/\bmargin/i, "margin（边缘/余量）→ 融资买股自付的那部分保证金"],
+    [/\byield/i, "yield（产出）→ 债券或投资实际产生的回报率"],
+    [/\bcallable|\bcall\b/i, "call（唤回/看涨）→ 债=提前赎回；期权=买权看涨"],
+    [/\bput\b/i, "put（塞给别人卖）→ 期权=卖权看跌"],
+    [/\bconvert/i, "con- + vert（转换）→ 可按比率换成普通股"],
+    [/\bcumulat/i, "cumul-（累积）→ 票数或股息可累加"],
+    [/\bdividend/i, "divid-（分割）→ 公司把利润切分给股东的股息"],
+    [/\btrust|\bcustod/i, "trust/custod（托付看守）→ 第三方代管资产"],
+    [/\bredeem|\bredempt/i, "re-（回）+ em（买）→ 发行方/基金把份额买回（赎回）"],
+    [/\btender/i, "tend-（伸出/提出）→ 公开提出溢价收购股票（要约）"],
+    [/\bissuer|\bissue/i, "ex- + ire（走出去）→ 把证券发出去融资的公司/政府"],
+    [/\bunderwrit/i, "under + write（签字兜底）→ 承销新股/新债的投行"],
+    [/\bmunicipal|\bmuni\b/i, "muni-（市政公共职责）→ 州/市政府发行的免联邦税债"],
+    [/\btreasur/i, "treasur-（国库）→ 美国财政部发行的联邦国债"],
+    [/\binflat/i, "in- + flat（吹气膨胀）→ 货币多了物价膨胀"],
+    [/\bdeflat/i, "de-（向下）+ flat（放气）→ 物价持续下跌通缩"],
+    [/\bregulat|\breg\b/i, "reg-（直尺/规则）→ 监管规则条例"],
+    [/\bsettle/i, "settle（落定）→ 钱货两清完成交收（现行 T+1）"],
+    [/\bconfirm/i, "con- + firm（稳固）→ 成交后发给客户的书面确认单"],
+    [/\bleverag/i, "lever（杠杆）→ 用借来的钱放大盈亏"],
+    [/\bshort\b/i, "short（缺货/做空）→ 先借来卖、盼着跌了低价买回还"],
+    [/\bspread/i, "spread（张开的距离）→ 买一与卖一的价差 / 承销差价"],
+    [/\bpar\b|\bnominal/i, "par（平等）/ nom（名义）→ 债券票面标准价 $1,000"],
+    [/\bdiscount/i, "dis-（减去）+ count（算）→ 低于面值打折卖"],
+    [/\bpremium/i, "prae-（超前/奖励）→ 债券高于面值；期权则是权利金"]
+  ];
+
+  function getWordMnemonic(term) {
+    const raw = String(term || "").trim();
+    const low = raw.toLowerCase();
+    for (const [k, v] of Object.entries(WORD_MNEMONICS)) {
+      if (low === k || low.startsWith(k + " ") || low.includes("(" + k + ")") || low.includes(" " + k + " ") || low.endsWith(" " + k)) {
+        return v;
+      }
+    }
+    for (const [rx, hint] of ROOT_HINTS) {
+      if (rx.test(raw)) return hint;
+    }
+    return "";
+  }
+
   function exportGlossaryAnki() {
     const list = getFilteredGlossary();
     if (!list.length) { showToast("当前筛选结果为空，无可导出词条"); return; }
@@ -3120,6 +3329,7 @@
                 ${flashDir !== "en2zh" ? `<div class="flash-term" style="font-size:24px">${renderPairedTermHtml(w.term)}</div><div class="flash-phonetic" style="margin-bottom:8px">${esc(w.phonetic || "")}</div>` : ""}
                 <div class="flash-zh">${esc(w.zh)}</div>
                 <div class="flash-exp">${esc(w.explain)}</div>
+                ${getWordMnemonic(w.term) ? `<div class="glossary-mnemonic">🧠 <strong>词根/助记：</strong>${esc(getWordMnemonic(w.term))}</div>` : ""}
                 <div class="flash-ex"><span><em>例句：</em>${esc(w.example)}</span><button class="glossary-ex-speak" data-speak-ex="${esc(w.example)}" title="朗读例句">🔊</button></div>
                 <div class="flash-answer-actions">
                   ${hits > 0 ? `<button class="glossary-hit-btn" data-open-term-q="${esc(w.term)}">🔗 查看 ${hits} 道关联真题</button>` : ""}
@@ -3178,6 +3388,7 @@
               ` : `
                 <div class="glossary-zh">${esc(w.zh)}</div>
                 <div class="glossary-exp">${esc(w.explain)}</div>
+                ${getWordMnemonic(w.term) ? `<div class="glossary-mnemonic">🧠 <strong>词根/助记：</strong>${esc(getWordMnemonic(w.term))}</div>` : ""}
                 <div class="glossary-ex"><span>${esc(w.example)}</span><button type="button" class="glossary-ex-speak" data-speak-ex="${esc(w.example)}" title="朗读例句">🔊</button></div>
               `}
             </div>
@@ -3216,6 +3427,7 @@
     $$("[data-lang]").forEach((b) => b.addEventListener("click", () => { state.langMode = b.dataset.lang; revealZhTemp = false; saveState(); render(); }));
     $("#togglePaletteBtn")?.addEventListener("click", () => { showPalette = !showPalette; render(); });
     $("#clearFiltersBtn")?.addEventListener("click", () => jumpToPractice({}));
+    $("#returnOriginBtn")?.addEventListener("click", returnToOrigin);
     $("#clearTermFilterBtn")?.addEventListener("click", () => {
       practiceFilters.qIds = null;
       practiceFilters.qIdsLabel = "";
@@ -3311,7 +3523,7 @@
     $("#reviewGoPractice")?.addEventListener("click", () => navigate("practice"));
 
     // Cheat Sheet
-    $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; render(); }));
+    $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; syncUrlHash(false); render(); }));
     $$("[data-fcat]").forEach((b) => b.addEventListener("click", () => { formulaCat = b.dataset.fcat; render(); }));
     $$("[data-open-formula-q]").forEach((b) => b.addEventListener("click", () => {
       const fid = b.dataset.openFormulaQ;
@@ -3361,6 +3573,7 @@
         const savedIdx = getFlashcardList().findIndex((x) => x.term === state.lastFlashTerm);
         if (savedIdx >= 0) flashIdx = savedIdx;
       }
+      syncUrlHash(false);
       render();
     }));
     $$("[data-gsort]").forEach((b) => b.addEventListener("click", () => { glossarySort = b.dataset.gsort; flashIdx = 0; flashFlipped = false; flashShuffle = false; render(); }));
@@ -3716,5 +3929,22 @@
   updateBadges();
   computeFilteredList();
   initGlobal();
+
+  // Restore exact route on refresh (URL hash > saved last hash) & support browser Back/Forward
+  const initialHash = location.hash || (() => { try { return localStorage.getItem("sie_review_last_hash_v1") || ""; } catch { return ""; } })();
+  if (initialHash) applyHashRoute(initialHash);
+  syncUrlHash(true);
+  window.addEventListener("hashchange", () => {
+    if (isApplyingHash) return;
+    applyHashRoute(location.hash);
+    render();
+  });
+  window.addEventListener("popstate", () => {
+    if (isApplyingHash) return;
+    if (location.hash) {
+      applyHashRoute(location.hash);
+      render();
+    }
+  });
   render();
 })();
