@@ -41,6 +41,7 @@
     mockSeenIds: [], // [qId] current rotation cycle ONLY for official80 deduplication
     seenQuestionIds: [], // [qId] lifetime record across practice (quiz/study), all mocks & aborted blind mocks
     wrongCounts: {}, // { [qId]: number } cumulative wrong count for personal cram prioritization
+    proctorChecks: [], // [checkId] pre-exam room/ID/LEP checklist
     knownWords: [], // [term]
     wordProgress: {}, // { [term]: { level: 0|1|2, due: ms, reviews: n } }
     lastFlashTerm: null,
@@ -66,6 +67,7 @@
         mockSeenIds: Array.isArray(parsed.mockSeenIds) ? parsed.mockSeenIds : [],
         seenQuestionIds: Array.isArray(parsed.seenQuestionIds) ? parsed.seenQuestionIds : [],
         wrongCounts: parsed.wrongCounts && typeof parsed.wrongCounts === "object" ? parsed.wrongCounts : {},
+        proctorChecks: Array.isArray(parsed.proctorChecks) ? parsed.proctorChecks : [],
         knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : [],
         wordProgress: parsed.wordProgress && typeof parsed.wordProgress === "object" ? parsed.wordProgress : {},
         lastFlashTerm: typeof parsed.lastFlashTerm === "string" ? parsed.lastFlashTerm : null,
@@ -2410,92 +2412,146 @@
   const PROCTOR_STAGES = [
     {
       title: "阶段 1：开场与音视频测试",
-      desc: "连上监考官后的第一波对话，确认双方能听到、看到",
+      desc: "先接入的可能是签到核验员（Readiness Agent），正式监考可能是另一人",
       lines: [
-        { en: "Hello, I am your proctor today. Can you hear me clearly?", zh: "你好，我是你今天的监考官。你能听清我说话吗？", tip: "点头 + 答：Yes, I can hear you clearly." },
-        { en: "Can you please make sure your camera and microphone are turned on?", zh: "请确认你的摄像头和麦克风已经打开。", tip: "答：Yes, they are on." },
-        { en: "Please close all other applications and browser windows on your computer.", zh: "请关闭电脑上所有其他应用程序和浏览器窗口。", tip: "考前提前彻底退出微信/远程软件/VPN/浏览器最稳妥。" }
+        { en: "Hello, I am your readiness agent today. Can you hear me clearly?", zh: "你好，我是你今天的考前核验员。你能听清我说话吗？", kw: "hear clearly", action: "点头并回答 Yes, I can hear you clearly.", tip: "先接入的可能是 Readiness Agent，之后再转交正式监考。" },
+        { en: "Can you please make sure your camera, microphone, and speakers are turned on?", zh: "请确认你的摄像头、麦克风和扬声器都已开启。", kw: "camera / speakers", action: "确认音视频正常，注意不能用手机充当摄像头。", tip: "答：Yes, they are on. 考前务必先跑完官方系统测试。" },
+        { en: "Please close all other applications and browser windows on your computer.", zh: "请关闭电脑上所有其他应用程序和浏览器窗口。", kw: "close applications", action: "彻底退出微信、聊天、翻译、远程协助与 VPN 工具。", tip: "ProProctor 与 VPN 不兼容，按启动界面指引操作。" }
       ]
     },
     {
-      title: "阶段 2：身份核验（姓名 · 证件类型 · ID 拍照）",
-      desc: "提前把护照 / 驾照拿在手边，监考通常会口头核对你的全名、证件类型和考试名称",
+      title: "阶段 2：身份核验与系统自拍（姓名 · 证件 · 邮箱地址）",
+      desc: "可能先由电脑引导你自行拍摄本人照和证件照，再连线核验员确认",
       lines: [
-        { en: "Can you please state your full legal name and spell your last name?", zh: "请说出你的法定全名，并拼写一下你的姓氏。", tip: "关键词：full legal name / spell。答：My name is [名 姓], spelled ..." },
-        { en: "What type of ID are you using today, and is it valid and unexpired?", zh: "你今天使用的是哪种证件？它在有效期内吗？", tip: "关键词：type of ID。常用答法：I am using my passport / driver's license. Yes, it is valid." },
-        { en: "Which exam are you scheduled to take today?", zh: "你今天预约参加的是哪一场考试？", tip: "答：The FINRA SIE exam." },
-        { en: "Please hold your government-issued photo ID up to the camera.", zh: "请把政府签发的带照片证件举到摄像头前。", tip: "把证件正面对准镜头中间，稍微停 2~3 秒。" },
-        { en: "Please hold your passport open to the photo and signature page.", zh: "请把护照翻到有照片和签名的那一页举到镜头前。", tip: "中国考生强烈建议用护照，提前翻好信息页。" },
-        { en: "Please bring it a little closer and hold it still for a moment.", zh: "请拿近一点，保持不动几秒钟。", tip: "别抖，屏幕太亮反光时稍微倾斜一点。" },
-        { en: "Now please turn the ID over so I can see the back.", zh: "现在请把证件翻过来，让我看一下背面。", tip: "护照一般跳过这步，驾照/身份证必看。" },
-        { en: "Please look directly at the camera so I can take your photo.", zh: "请直视摄像头，我帮你拍一张核验照。", tip: "摘掉反光/帽子，正脸看镜头。" }
+        { en: "Can you please state your full legal name and spell your last name?", zh: "请说出你的法定全名，并拼写一下你的姓氏。", kw: "last name / spell", action: "先拆清姓（Family/Last）和名（Given/First），再逐字母拼写。", tip: "例（WANG XIAOYU）：My family name is Wang, W-A-N-G. My given name is Xiaoyu, X-I-A-O-Y-U." },
+        { en: "What type of ID are you using today, and is it valid and unexpired?", zh: "你今天使用的是哪种证件？它在有效期内吗？", kw: "type of ID / unexpired", action: "出示政府签发、未过期、带本人照片和签名的原件。", tip: "大陆居民身份证法定项目无本人签名，单独使用有拒考风险，优先用有效护照！" },
+        { en: "Which exam are you scheduled to take today, and can you confirm your email address?", zh: "你今天预约的是哪一场考试？请确认你的报名邮箱。", kw: "exam / email / address", action: "报出 FINRA SIE 及报名邮箱/通讯地址。", tip: "听不清要哪一项可问：Do you mean my email address or my mailing address?" },
+        { en: "Please hold your government-issued photo ID within the frame.", zh: "请把政府签发的带照片证件放进取景框内。", kw: "within the frame", action: "对准画面框线，保证文字清晰可读。", tip: "部分场次由系统引导考生自行触发拍照。" },
+        { en: "Please hold your passport open to the photo and signature page.", zh: "请把护照翻到有照片和签名的那一页举到镜头前。", kw: "passport / signature", action: "若照片页与签名页分开，按提示分别展示。", tip: "提前确认护照已亲笔签名且未过期。" },
+        { en: "Please bring it a little closer and hold it still until it is clear.", zh: "请拿近一点并保持不动，直到画面清晰。", kw: "closer / hold still", action: "避免抖动，有反光时微调角度等待对方确认。", tip: "可反问：Is there any glare? Can you see my signature clearly?" },
+        { en: "If the back of your ID has information, please turn it over. Otherwise we can move on.", zh: "如果你的证件背面有信息，请翻面展示；若是护照可跳过。", kw: "turn over / back", action: "带背面信息的卡片按要求翻面。", tip: "此步常见于驾照等双面卡片，不代表大陆居民身份证可单独代替护照。" },
+        { en: "Please position your face within the frame and take your selfie photo. If it is blurry, please retake it.", zh: "请把脸放入取景框内拍摄本人照片；若模糊请重新拍摄。", kw: "frame / blurry / retake", action: "摘掉帽子、避开逆光，模糊或反光时点 Retake 重拍。", tip: "高频自拍词：Retake（重拍）、Glare（反光）、Blurry（模糊）、Within the frame（框内）。" }
       ]
     },
     {
       title: "阶段 3：360° 房间环境扫描",
-      desc: "最容易听懵的一段！动作放慢，听到什么关键词就照什么角落",
+      desc: "动作放慢，听到什么关键词就照什么角落；外接可移动摄像头也可直接转动",
       lines: [
-        { en: "Please slowly pick up your laptop and do a 360-degree scan of the room.", zh: "请慢慢拿起笔记本，环绕房间 360 度扫一圈。", tip: "关键词：360-degree scan。动作一定要慢！" },
-        { en: "Please show me your desk surface, including underneath your desk.", zh: "请给我看你的桌面，以及桌子底下。", tip: "关键词：desk surface / underneath。" },
-        { en: "Please lift up your keyboard and show me underneath it, as well as any desk drawers.", zh: "请把键盘抬起来给我看下面，如果有桌子抽屉也展示一下。", tip: "关键词：keyboard / drawers。用外接键盘时经常查。" },
-        { en: "Please show me the floor around your chair and the walls behind your monitor.", zh: "请给我看椅子周围的地面，以及显示器后面的墙。", tip: "关键词：floor / walls。" },
-        { en: "Please show me the closed door, the ceiling, and confirm you are alone in the room.", zh: "请给我看关好的房门和天花板，并确认房间里只有你一个人（无他人或宠物）。", tip: "关键词：closed door / ceiling / alone。回答：Yes, I am alone in the room." },
-        { en: "Please unplug any secondary monitor or TV and show me the unplugged power cord.", zh: "如果附近有外接显示器或电视，请拔掉电源线，并把拔下来的插头给我看一眼。", tip: "关键词：unplug / power cord。家里有副屏必查！" },
-        { en: "Please remove any food, drinks, or water bottles from your desk.", zh: "请把桌上的食物、饮料或水杯全部拿走。", tip: "提前清空桌面最省事（部分考官仅允透明无标水杯）。" },
-        { en: "Please show me both sides of your empty hands and roll up your sleeves.", zh: "请展示双手正反面（确认空手），并卷起袖子。", tip: "关键词：both hands / sleeves。" },
-        { en: "Are there any other monitors, phones, smartwatches, or notes in the room?", zh: "房间里还有其他显示器、手机、智能手表或笔记吗？", tip: "如有手机直接说：I will put my phone away right now." },
-        { en: "Please place your phone out of reach and show me where you put it.", zh: "请把手机放到伸手够不到的地方，并让我看到你放哪了。", tip: "放到身后的床/桌上，镜头拍过去给监考看一眼。" }
+        { en: "Please slowly pan your camera around the room for a 360-degree scan.", zh: "请慢慢转动摄像头，环绕房间 360 度扫描一圈。", kw: "360-degree scan", action: "端起笔记本或移动外接摄像头缓慢环拍一圈。", tip: "关键词：360-degree scan / pan your camera。" },
+        { en: "Please show me your desk surface, underneath your desk, and the back and bottom of your chair.", zh: "请展示桌面、桌下，以及椅背和椅底。", kw: "underneath / chair", action: "依次照桌面、桌下、椅面、椅背、椅底。", tip: "可确认：Would you like to see the back of my chair or underneath it?" },
+        { en: "If asked, please lift up your keyboard and show underneath it, as well as any desk drawers.", zh: "（可能的追加检查）请抬起键盘展示底部，以及桌子抽屉。", kw: "keyboard / drawers", action: "仅在核验员要求时抬起键盘或拉开抽屉。", tip: "属可能的追加动作，非所有人必查。" },
+        { en: "Please show me the floor around your chair, nearby shelves, and the walls behind your monitor.", zh: "请展示椅子周围地面、附近书架以及显示器后面的墙。", kw: "floor / walls", action: "照清地面、书架、墙面张贴物及周边。", tip: "提前撕掉或移走墙上有文字的便签/海报。" },
+        { en: "Please show me the closed door, the ceiling, and confirm you are alone in the room.", zh: "请展示关好的房门和天花板，并确认房间内只有你一人。", kw: "closed door / alone", action: "照门锁/天花板，确认无他人及宠物。", tip: "答：Yes, I am alone in the room.（天花板属可能追加项）" },
+        { en: "Please unplug any secondary monitor or TV and show me the unplugged power cord.", zh: "（若房间有副屏）请断开外接显示器或电视，并按要求展示拔下的电源线。", kw: "unplug / monitor", action: "保持单屏配置，按提示展示已拔插头。", tip: "避免双屏配置；展示电源线按实际要求配合。" },
+        { en: "Please remove all food and drinks; only a clear plastic container of water is permitted.", zh: "请移走所有食物及其他饮料；仅允许使用透明塑料容器装水。", kw: "clear plastic / water", action: "移除食物/咖啡/不透明杯，透明无标塑料水瓶按要求展示。", tip: "依据 Prometric 的 FINRA 中文专项说明：允许透明塑料容器装水！" },
+        { en: "Please show me both sides of your empty hands and roll up your sleeves above your wrists.", zh: "请展示双手正反面，并将袖口卷至手腕上方。", kw: "hands / sleeves", action: "摊开双手翻面，卷起衣袖。", tip: "关键词：both sides / roll up your sleeves。" },
+        { en: "Are there any phones, smartwatches, notes, or other devices inside the testing room?", zh: "考试房间内还有手机、智能手表、笔记或其他电子设备吗？", kw: "inside testing room", action: "如实回答！开考前已放房间外则答 No；若有遗漏先说明等指示。", tip: "切勿隐瞒！已开始安检才发现遗漏，先告知核验员并等待许可。" },
+        { en: "Please place your phone outside the testing room before we proceed.", zh: "在继续之前，请将手机放到考试房间外面。", kw: "outside the room", action: "把手机、手表、笔记全部放到房门外，不要放在床上或桌上。", tip: "FINRA 官方规则要求个人物品放【房间外】，如厕期间也不能看手机！" }
       ]
     },
     {
-      title: "阶段 4：眼镜、耳朵与口袋检查",
-      desc: "重点确认没有耳机、智能手表和小抄",
+      title: "阶段 4：眼镜、耳朵与衣物检查",
+      desc: "核实没有蓝牙耳机、智能手表、小抄或违规电子配件",
       lines: [
-        { en: "If you are wearing glasses, please remove them and hold them up to the camera so I can inspect both sides.", zh: "如果你戴眼镜，请摘下来举到镜头前，让我检查正反两面。", tip: "摘下来正反转动一圈，再戴回去。" },
-        { en: "Please pull your pockets inside out to show they are empty.", zh: "请把口袋翻出来，证明里面是空的。", tip: "把裤子/外套口袋翻出来拍一下。" },
-        { en: "Please stand up and pull up your pant legs to show your ankles.", zh: "请站起来把裤脚往上拉一下，让我检查你的脚踝。", tip: "Prometric 招牌动作！关键词：pant legs / ankles，听到别懵。" },
-        { en: "Please move your hair aside so I can check both ears for earbuds.", zh: "请把头发撩开，让我检查双耳有没有戴耳机。", tip: "左右转头，露出耳朵。" },
-        { en: "Please remove any watches, jewelry, hats, or hoodies.", zh: "请摘掉手表、首饰、帽子，或者把连帽衫帽子放下。", tip: "提前全部摘掉最省事！" }
+        { en: "If you are wearing glasses, please remove them and hold them up to show both sides.", zh: "如果你戴眼镜，请摘下并举到镜头前展示正反两面。", kw: "glasses / both sides", action: "摘镜正反缓慢转动展示。", tip: "带电子/拍摄功能的眼镜受禁；获批便利措施另论。" },
+        { en: "Please pull your pockets inside out to show they are empty.", zh: "请把口袋翻出来，证明里面是空的。", kw: "pockets inside out", action: "提前清空，将裤子/外套口袋翻出展示。", tip: "关键词：inside out（翻出来）。" },
+        { en: "Please stand up and pull up your pant legs to show your ankles.", zh: "请站起来把裤脚往上拉，展示你的脚踝。", kw: "pant legs / ankles", action: "听到指令再起身，露出双侧脚踝。", tip: "关键词：pant legs / ankles。" },
+        { en: "Please move your hair aside so I can check both ears and behind your ears.", zh: "请拨开头发，让我检查双耳及耳后。", kw: "behind your ears", action: "左右转头，拨开头发露耳。", tip: "提前摘掉所有蓝牙耳机与耳挂。" },
+        { en: "Please remove watches, hats, or bulky jewelry; remove your hoodie or lower your hood as requested.", zh: "请摘下手表、帽子或显眼首饰；按要求脱掉连帽衫（remove a hoodie）或放下帽子（lower your hood）。", kw: "remove hoodie / lower hood", action: "区分脱衣（remove）vs 放帽（lower）；穿无帽贴身上衣最省事。", tip: "宗教服装或获批便利用品按官方实际流程处理。" }
       ]
     },
     {
-      title: "阶段 5：考场规则与开考",
-      desc: "确认完基本就能点开始考试了，深呼吸！",
+      title: "阶段 5：考场规则与启动考试",
+      desc: "核验通过后按屏幕确认规则与教程即可开始",
       lines: [
-        { en: "Please stay within the camera frame at all times during the exam.", zh: "考试期间请始终保持在摄像头画面内。", tip: "别低头趴桌太低，别凑得太近。" },
-        { en: "Do not read the questions out loud, cover your mouth, or leave your seat without permission.", zh: "不要小声读题、不要捂嘴、未经允许不要离开座位。", tip: "这条最重要！默读千万别动嘴出声。" },
-        { en: "No scrap paper or physical calculator is allowed. Please use the on-screen scratch pad and calculator.", zh: "不允许使用草稿纸或实体计算器，请用屏幕上的草稿板和计算器。", tip: "SIE 计算很少，屏幕工具完全够用。" },
-        { en: "If you need assistance or a break, please use the chat box.", zh: "如果需要帮助或休息，请使用聊天框联系。", tip: "点头说：Got it, thank you." },
-        { en: "If you leave for a break, you must complete a security check again when you return.", zh: "如果中途离座休息（如上厕所），回来时必须重新做一遍安检。", tip: "注意：中途休息时考试倒计时通常不会暂停，开考前先去洗手间！" },
-        { en: "Everything looks good. I am launching your exam now. Good luck!", zh: "一切没问题了，我现在为你启动考试，祝你好运！", tip: "回复：Thank you!" }
+        { en: "Please stay within the camera frame at all times during the exam.", zh: "考试期间请始终保持在摄像头画面内。", kw: "stay within frame", action: "坐姿端正，不要低头离开镜头或遮挡摄像头。", tip: "未经许可不要擅自离座。" },
+        { en: "Please read silently, keep your face visible, and do not leave your seat without permission.", zh: "请安静默读、保持脸部可见，未经许可不要离开座位。", kw: "read silently / permission", action: "安静默读并避免用手捂嘴。", tip: "默读最稳妥，离座前必须先获许可。" },
+        { en: "No scrap paper or physical calculator is allowed. Please use the on-screen scratch pad and calculator.", zh: "禁止使用纸笔、白板或实体计算器，请使用屏幕草稿板和计算器。", kw: "on-screen calculator", action: "考前熟悉屏幕计算器与电子草稿。", tip: "线上考试全程无实体草稿。" },
+        { en: "If you need procedural or technical help, use the chat box. You may ask permission for a restroom break only.", zh: "如需流程或技术帮助请使用聊天框；临时离座仅限去洗手间且须先获许可。", kw: "chat box / restroom", action: "不能请监考翻译或解释试题；离座前先申请。", tip: "询问：I need to use the restroom. May I leave my seat now?" },
+        { en: "If you leave for a restroom break, you must complete a security check again when you return. Exam time continues.", zh: "如厕返回后必须重新进行安检，离开及重新安检都占用考试时间。", kw: "security check / time", action: "返回后说 I'm back. I'm ready for the security check.", tip: "开考前先去洗手间！离开期间倒计时不会暂停。" },
+        { en: "Everything looks good. Please review the on-screen agreements to launch your exam. Good luck!", zh: "核验完毕，请确认屏幕协议后开始考试，祝好运！", kw: "launch exam", action: "按屏幕完成协议与教程。", tip: "无需等固定祝语，按系统指引点开始。" }
       ]
     },
     {
-      title: "阶段 6：考中常见提醒（万一弹出来别慌）",
-      desc: "大多数时候只是常规提醒，照做即可继续答题",
+      title: "阶段 6：考中常见提醒",
+      desc: "看到提示别慌，按要求调整后继续答题",
       lines: [
-        { en: "Please stop reading the questions out loud and keep your eyes on the screen.", zh: "请停止出声读题，保持眼睛看屏幕。", tip: "立刻闭嘴点头，回到屏幕继续答题。" },
-        { en: "Please adjust your camera so your face is fully visible.", zh: "请调整一下摄像头，让你的整张脸都清楚可见。", tip: "把屏幕稍微往后扳一点。" }
+        { en: "Please stop reading the questions out loud and keep your eyes on the screen.", zh: "请停止出声读题，保持眼睛看屏幕。", kw: "stop reading aloud", action: "立刻停止出声，回到屏幕继续答题。", tip: "冷静照做即可继续。" },
+        { en: "Please adjust your camera so your face is fully visible.", zh: "请调整一下摄像头，让你的整张脸都清楚可见。", kw: "adjust camera", action: "微调屏幕角度，不要突然整个人离开镜头。", tip: "确认脸部居中明亮。" }
+      ]
+    },
+    {
+      title: "阶段 7：突发状况与拍照重试（高频实用补充）",
+      desc: "断网、反光、模糊、声音断续时的英文指令与应对",
+      lines: [
+        { en: "There is glare on your ID. Please tilt it slightly and retake the photo.", zh: "你的证件有反光，请稍微倾斜一点并重新拍摄。", kw: "glare / retake", action: "避开顶灯或调低屏幕亮度，再点 Retake 重拍。", tip: "反问：Is there any glare? Can you see my signature clearly?" },
+        { en: "The image is blurry. Please position your ID flat inside the frame.", zh: "画面有些模糊，请把证件放平在对准框内。", kw: "blurry / position ID", action: "放慢手部、保持对焦清晰。", tip: "记住：blurry（模糊）≠ clear（清晰）。" },
+        { en: "We lost your audio briefly. If you can hear me, please wave or respond in the chat box.", zh: "我们刚才短暂听不到你的声音。如果能听到，请在镜头前挥手或在聊天框回复。", kw: "lost audio / chat box", action: "直接挥手或在聊天框打字反馈。", tip: "回应：Your audio is cutting out. Could you type that, please?" },
+        { en: "If your connection drops, please relaunch ProProctor to reconnect right away.", zh: "如果网络断开，请立即重新打开 ProProctor 重连。", kw: "connection drops / reconnect", action: "保持冷静第一时间重登；必要时联系官方支持。", tip: "Prometric 中国官方客服电话：400 613 7050。" }
       ]
     }
   ];
 
   const PROCTOR_REPLIES = [
-    { en: "Yes, I can hear you clearly.", zh: "是的，我能听清你说话。" },
-    { en: "My first name is ..., and my last name is ....", zh: "我的名是……，我的姓是……（拆开报避免中英文倒序误解）。" },
-    { en: "I am using my passport. It is valid and unexpired.", zh: "我用的是护照，在有效期内。" },
-    { en: "I am taking the FINRA SIE exam today.", zh: "我今天考的是 FINRA SIE 考试。" },
-    { en: "Sorry, could you please type that in the chat box?", zh: "不好意思，能麻烦你在聊天框里打一下字吗？（听不懂口音神句！）" },
-    { en: "Sure, one moment please.", zh: "好的，请稍等一下。" },
-    { en: "Could you please repeat that slowly?", zh: "能请你慢一点再说一遍吗？" },
+    { en: "My family name is Wang, W-A-N-G. My given name is Xiaoyu, X-I-A-O-Y-U.", zh: "我的姓是王（W-A-N-G），名是小雨（X-I-A-O-Y-U）。（按自己护照实际拼写替换）" },
+    { en: "Do you mean my email address or my mailing address?", zh: "请问您要核对我的邮箱地址还是通讯地址？" },
+    { en: "I am using my passport. It is valid, unexpired, and signed.", zh: "我使用的是护照原件，未过期且有本人签名。" },
+    { en: "I am taking the FINRA SIE exam today.", zh: "我今天参加的是 FINRA SIE 考试。" },
+    { en: "Could you repeat that more slowly, one step at a time?", zh: "可以慢一点再说一遍，一次告诉我一个步骤吗？" },
+    { en: "Could you type the instructions in the chat, please?", zh: "可以把操作指令打在聊天框里吗？（不能要求翻译或解释题目）" },
+    { en: "Sorry, I didn't catch that. Do you mean underneath the desk?", zh: "抱歉没听清，您是指桌子下面吗？" },
+    { en: "Would you like to see the back of my chair or underneath it?", zh: "您想看椅背，还是椅子下面？" },
+    { en: "Is there any glare? Can you see my signature clearly?", zh: "有反光吗？能看清我的签名吗？" },
     { en: "Is this clear enough?", zh: "这样够清楚了吗？" },
-    { en: "I put my phone over there, out of reach.", zh: "我把手机放到那边伸手够不到的地方了。" },
-    { en: "Got it, thank you. I am ready to start.", zh: "明白了，谢谢！我准备好开始了。" }
+    { en: "My phone is outside the testing room.", zh: "我的手机已经放在考试房间外了。（仅在属实时这样说）" },
+    { en: "Your audio is cutting out. Could you type that, please?", zh: "您的声音断断续续的，能打字告诉我吗？" },
+    { en: "I need to use the restroom. May I leave my seat now?", zh: "我需要去洗手间，现在可以离座吗？（等明确许可再动）" },
+    { en: "I'm back. I'm ready for the security check.", zh: "我回来了，可以重新安检了。" }
+  ];
+
+  const PROCTOR_VOCAB = [
+    { en: "Retake", zh: "重新拍摄", note: "证件/本人照不清晰时点击" },
+    { en: "Glare", zh: "反光", note: "护照覆膜反光时微调倾斜角度" },
+    { en: "Blurry", zh: "模糊", note: "对焦未稳导致文字看不清" },
+    { en: "Position your ID", zh: "调整证件位置", note: "平放正对镜头" },
+    { en: "Within the frame", zh: "放在取景框内", note: "脸部或证件对齐画面框线" },
+    { en: "Readiness Agent", zh: "考前签到核验员", note: "正式监考前负责安检的工作人员" }
+  ];
+
+  const PROCTOR_CHECKLIST = [
+    { id: "id-passport", text: "确认有效护照原件（未过期、有本人照片与亲笔签名、姓名与预约一致；勿单独依赖大陆居民身份证）" },
+    { id: "lep-check", text: "若英语非母语且需加时：报名窗口开通后先申请 FINRA LEP（+30 分钟，预留约 5 个工作日审批后再约考）" },
+    { id: "sys-test", text: "使用考试当天的电脑和网络完成 Prometric 系统测试，彻底关闭 VPN / 远程协助 / 聊天与翻译工具" },
+    { id: "phone-out", text: "开考前将手机、手表、耳机、纸笔、笔记全部放到【考试房间外】（不要放身后的床上或桌上）" },
+    { id: "water-clear", text: "如需饮水，仅准备透明无标签的塑料水瓶；移除所有食物与其他饮料" },
+    { id: "single-screen", text: "单屏设置（拔掉副屏/电视）、关门独处、清理桌面与墙面文字、确认本地日期与时区" },
+    { id: "checkin-30", text: "提前 30 分钟打开 ProProctor 签到排队，考前先去洗手间（考中离座与复检占用考试时间）" }
   ];
 
   let proctorPlayAllToken = 0;
   let proctorPlayingIdx = -1;
   let proctorRate = 1.0;
+  let proctorMode = "guide"; // guide | china | listen | drill | prep
+  let proctorVoiceURI = "";
+  let proctorListenIdx = 0;
+  let proctorListenRevealed = false;
+  let proctorDrillOrder = [];
+  let proctorDrillStep = 0;
+  let proctorDrillRevealed = false;
+
+  function getAllProctorLines() {
+    const list = [];
+    PROCTOR_STAGES.forEach((st) => {
+      st.lines.forEach((l) => list.push({ ...l, stage: st.title }));
+    });
+    return list;
+  }
+
+  function getEnglishVoices() {
+    try {
+      return (window.speechSynthesis?.getVoices?.() || []).filter((v) => /^en[-_]/i.test(v.lang || ""));
+    } catch { return []; }
+  }
 
   function stopProctorPlayback() {
     proctorPlayAllToken++;
@@ -2514,7 +2570,9 @@
       u.lang = "en-US";
       u.rate = rate;
       u.pitch = 1.0;
-      const best = typeof pickBestEnglishVoice === "function" ? pickBestEnglishVoice() : null;
+      const allEn = getEnglishVoices();
+      const chosen = proctorVoiceURI ? allEn.find((v) => v.voiceURI === proctorVoiceURI) : null;
+      const best = chosen || (typeof pickBestEnglishVoice === "function" ? pickBestEnglishVoice() : null);
       if (best) { u.voice = best; u.lang = best.lang || "en-US"; }
       u.onend = () => onDone?.();
       u.onerror = () => onDone?.();
@@ -2575,74 +2633,244 @@
 
     let content = "";
     if (cheatTab === "proctor") {
-      const stagesHtml = PROCTOR_STAGES.map((st) => {
-        const lines = st.lines.filter((l) => match(st.title, l.en, l.zh, l.tip));
-        if (!lines.length) return "";
-        return `
-          <section class="proctor-stage">
-            <div class="proctor-stage-head">
-              <h3>${esc(st.title)}</h3>
-              <p>${esc(st.desc)}</p>
+      const allLines = getAllProctorLines();
+      const enVoices = getEnglishVoices();
+      const pModes = [
+        { id: "guide", label: `📋 全部模拟场景 (${allLines.length})` },
+        { id: "china", label: "🇨🇳 中国考生专属" },
+        { id: "listen", label: "🎲 随机盲听训练" },
+        { id: "drill", label: "🕵️ 盲听模拟安检" },
+        { id: "prep", label: "✅ 考前准备 & LEP" }
+      ];
+      const modeBar = `
+        <div class="proctor-mode-pills no-print">
+          ${pModes.map((pm) => `<button type="button" class="chip-tab ${proctorMode === pm.id ? "active" : ""}" data-pmode="${pm.id}">${pm.label}</button>`).join("")}
+        </div>
+      `;
+      const voiceControls = `
+        <div class="btn-group">
+          <select id="proctorRateSelect" class="input-ctrl" aria-label="语速">
+            <option value="0.75" ${proctorRate === 0.75 ? "selected" : ""}>慢速 0.75x</option>
+            <option value="0.85" ${proctorRate === 0.85 ? "selected" : ""}>偏慢 0.85x</option>
+            <option value="1" ${proctorRate === 1 ? "selected" : ""}>原速 1.0x</option>
+            <option value="1.15" ${proctorRate === 1.15 ? "selected" : ""}>偏快 1.15x</option>
+          </select>
+          <select id="proctorVoiceSelect" class="input-ctrl" aria-label="英语口音" style="max-width:190px">
+            <option value="">自动优选英语声线</option>
+            ${enVoices.slice(0, 18).map((v) => `<option value="${esc(v.voiceURI)}" ${proctorVoiceURI === v.voiceURI ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+          </select>
+          ${proctorMode === "guide" ? `<button type="button" class="btn btn-primary btn-sm" id="proctorPlayAllBtn">▶ 顺序连播全流程</button>` : ""}
+        </div>
+      `;
+
+      let pBody = "";
+      if (proctorMode === "china") {
+        const cnQA = [
+          { q: "What is your last name?", a: "Wang.", tip: "Last / Family name / Surname = 姓" },
+          { q: "Could you spell your last name?", a: "W-A-N-G.", tip: "逐字母慢速清晰拼出" },
+          { q: "What is your first name?", a: "Xiaoyu.", tip: "First / Given name = 名" },
+          { q: "Could you spell your first name?", a: "X-I-A-O-Y-U.", tip: "切勿把姓和名念反" },
+          { q: "What is your full legal name?", a: "My family name is Wang, and my given name is Xiaoyu.", tip: "按护照 WANG XIAOYU 拆开报最防歧义" },
+          { q: "Could you confirm your email and mailing address?", a: "Do you mean my email address or my mailing address?", tip: "人工签到常核对邮箱、地址和考试名称" }
+        ];
+        pBody = `
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="margin:0 0 8px">🇨🇳 中国考生证件与预约风险提示</h3>
+            <ul class="mock-spec-list" style="margin:0">
+              <li><strong>大陆居民身份证风险：</strong>FINRA 要求证件为政府签发、未过期、带本人照片<strong>且含本人签名</strong>的原件；居民身份证法定登记项目不含本人签名，单独使用有被拒绝风险，<strong>优先准备有效且已签名的护照原件</strong>。</li>
+              <li><strong>手机与个人物品：</strong>必须放在<strong>考试房间外面</strong>（不是床上或桌上），临时如厕也不能看手机。</li>
+              <li><strong>饮水规定：</strong>Prometric 中文专项说明明确允许<strong>透明塑料容器装水</strong>（建议无标签），移除食物和其他饮料。</li>
+              <li><strong>如人在中国大陆：</strong>公开资料无保证中文监考承诺，请按全英文沟通准备；ProProctor 与 VPN 不兼容；按真实地点核实远程可用性与时区。Prometric 中国官方客服：<strong>400 613 7050</strong>。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="margin:0 0 8px">姓名与拼音核验（以王小雨 WANG XIAOYU 为例）</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>核验员可能问</th><th>推荐回答</th><th>要点</th><th>试听</th></tr></thead>
+                <tbody>
+                  ${cnQA.map((r) => `
+                    <tr>
+                      <td><strong>${esc(r.q)}</strong></td>
+                      <td>${esc(r.a)}</td>
+                      <td>${esc(r.tip)}</td>
+                      <td><button type="button" class="btn btn-secondary btn-sm" data-proctor-speak="${esc(r.q)}">🔊</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
             </div>
-            <div class="proctor-lines">
-              ${lines.map((l) => `
-                <div class="proctor-line" data-pline="${esc(l.en)}">
-                  <div class="proctor-line-main">
-                    <div class="proctor-en">${esc(l.en)}</div>
-                    <div class="proctor-zh">${esc(l.zh)}</div>
-                    <div class="proctor-tip">💡 ${esc(l.tip)}</div>
-                  </div>
-                  <button type="button" class="btn btn-secondary btn-sm proctor-speak-btn" data-proctor-speak="${esc(l.en)}" title="朗读此句">🔊 听</button>
-                </div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">⏱️ 英语非母语加时：FINRA LEP (+30 分钟)</h3>
+            <p class="page-sub" style="margin:0 0 8px">符合条件（英语非主要语言且英语能力有限）的考生可申请额外 30 分钟；<strong>不自动赋予，也不等于中文监考或试题翻译</strong>。</p>
+            <div class="table-wrap" style="margin-bottom:8px">
+              <table class="data-table">
+                <thead><tr><th>项目</th><th>普通考试</th><th>LEP 获批后</th></tr></thead>
+                <tbody>
+                  <tr><td>总题数</td><td>80（75 计分 + 5 隐藏试验题）</td><td>80</td></tr>
+                  <tr><td>正式答题时间</td><td>105 分钟</td><td><strong>135 分钟</strong></td></tr>
+                  <tr><td>平均每题时间</td><td>约 79 秒</td><td><strong>约 101 秒</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:13px;margin:0">开通考试窗口后通过 <a href="https://www.finra.org/registration-exams-ce/qualification-exams/limited-english-proficiency" target="_blank" rel="noopener">FINRA LEP 官方入口</a> 申请，通常预留约 <strong>5 个工作日</strong>，收到批准后再约考。</p>
+          </div>
+        `;
+      } else if (proctorMode === "listen") {
+        const cur = allLines[proctorListenIdx % allLines.length];
+        pBody = `
+          <div class="card proctor-trainer-card">
+            <div class="tag tag-high-yield" style="align-self:flex-start">随机盲听 · 练关键词反射</div>
+            <h3 style="margin:4px 0 6px">先点「播放指令」，听到关键词就反应对应动作</h3>
+            <p class="page-sub" style="margin:0 0 12px">提示：真实考试不会按网站顺序说话，重点捕捉 <code>underneath</code>、<code>ankles</code>、<code>inside out</code>、<code>behind your ears</code>、<code>outside the room</code>、<code>glare</code> 等词。</p>
+            <div class="btn-group" style="margin-bottom:14px">
+              <button type="button" class="btn btn-primary" data-proctor-speak="${esc(cur.en)}">🔊 播放当前指令</button>
+              <button type="button" class="btn btn-secondary" id="proctorListenRevealBtn">${proctorListenRevealed ? "隐藏原文与译文" : "显示原文与对应动作"}</button>
+              <button type="button" class="btn btn-secondary" id="proctorListenNextBtn">🎲 随机下一句</button>
+            </div>
+            ${proctorListenRevealed ? `
+              <div class="proctor-reveal-box">
+                <div class="tag" style="margin-bottom:6px">${esc(cur.stage)} · 关键词：${esc(cur.kw || "")}</div>
+                <div class="proctor-en" style="font-size:17px">${esc(cur.en)}</div>
+                <div class="proctor-zh">${esc(cur.zh)}</div>
+                <div class="proctor-tip">✅ 对应动作：${esc(cur.action || cur.tip)}</div>
+              </div>
+            ` : `<div class="proctor-blind-placeholder">已隐藏中英文原文，点击「播放当前指令」开始盲听（支持上方切换语速与口音）。</div>`}
+          </div>
+        `;
+      } else if (proctorMode === "drill") {
+        if (!proctorDrillOrder.length) {
+          proctorDrillOrder = shuffle(allLines.map((_, idx) => idx)).slice(0, 8);
+          proctorDrillStep = 0;
+          proctorDrillRevealed = false;
+        }
+        const cur = allLines[proctorDrillOrder[proctorDrillStep]];
+        pBody = `
+          <div class="card proctor-trainer-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;width:100%">
+              <span class="tag tag-id">模拟安检第 ${proctorDrillStep + 1} / ${proctorDrillOrder.length} 步</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="proctorDrillRestartBtn">🔄 重新抽 8 步</button>
+            </div>
+            <h3 style="margin:6px 0">隐藏中文字幕 · 听英文指令做出动作</h3>
+            <div class="proctor-en" style="margin:8px 0 12px">${proctorDrillRevealed ? esc(cur.en) : "（盲听模式：点击播放后口头/比划完成动作，再点显示核对）"}</div>
+            <div class="btn-group" style="margin-bottom:12px">
+              <button type="button" class="btn btn-primary" data-proctor-speak="${esc(cur.en)}">🔊 听指令</button>
+              <button type="button" class="btn btn-secondary" id="proctorDrillRevealBtn">${proctorDrillRevealed ? "收起答案" : "核对指令与动作"}</button>
+              <button type="button" class="btn btn-secondary" id="proctorDrillNextBtn" ${proctorDrillStep >= proctorDrillOrder.length - 1 ? "disabled" : ""}>下一步 →</button>
+            </div>
+            ${proctorDrillRevealed ? `
+              <div class="proctor-reveal-box">
+                <div class="proctor-zh">${esc(cur.zh)}</div>
+                <div class="proctor-tip">✅ 动作：${esc(cur.action || cur.tip)}</div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else if (proctorMode === "prep") {
+        const checkedSet = new Set(state.proctorChecks || []);
+        const doneN = PROCTOR_CHECKLIST.filter((c) => checkedSet.has(c.id)).length;
+        pBody = `
+          <div class="card" style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h3 style="margin:0">✅ 考前房间、设备与证件核对清单</h3>
+              <span class="tag">${doneN} / ${PROCTOR_CHECKLIST.length}</span>
+            </div>
+            <div class="proctor-checklist">
+              ${PROCTOR_CHECKLIST.map((item) => `
+                <label class="proctor-check-row">
+                  <input type="checkbox" data-pcheck="${item.id}" ${checkedSet.has(item.id) ? "checked" : ""} />
+                  <span>${esc(item.text)}</span>
+                </label>
               `).join("")}
             </div>
-          </section>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="margin:0 0 8px">📸 系统引导自拍证件高频词汇</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>英文</th><th>含义</th><th>场景提示</th><th>发音</th></tr></thead>
+                <tbody>
+                  ${PROCTOR_VOCAB.map((v) => `
+                    <tr>
+                      <td><strong>${esc(v.en)}</strong></td>
+                      <td>${esc(v.zh)}</td>
+                      <td>${esc(v.note)}</td>
+                      <td><button type="button" class="btn btn-ghost btn-sm" data-proctor-speak="${esc(v.en)}">🔊</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="font-size:13.5px;line-height:1.65">
+            <strong>官方链接与客服：</strong>
+            <a href="https://www.finra.org/registration-exams-ce/qualification-exams/testonline" target="_blank" rel="noopener">FINRA 线上考试准备</a> ·
+            <a href="https://www.prometric.com/zh-hans/exams/1finra/" target="_blank" rel="noopener">Prometric FINRA 中文说明</a> ·
+            <a href="https://www.finra.org/registration-exams-ce/qualification-exams/limited-english-proficiency" target="_blank" rel="noopener">LEP 加时申请</a> ·
+            中国客服电话 <strong>400 613 7050</strong>
+          </div>
         `;
-      }).join("");
+      } else {
+        const stagesHtml = PROCTOR_STAGES.map((st) => {
+          const lines = st.lines.filter((l) => match(st.title, l.en, l.zh, l.tip, l.kw || ""));
+          if (!lines.length) return "";
+          return `
+            <section class="proctor-stage">
+              <div class="proctor-stage-head">
+                <h3>${esc(st.title)}</h3>
+                <p>${esc(st.desc)}</p>
+              </div>
+              <div class="proctor-lines">
+                ${lines.map((l) => `
+                  <div class="proctor-line" data-pline="${esc(l.en)}">
+                    <div class="proctor-line-main">
+                      <div class="proctor-en">${esc(l.en)}</div>
+                      <div class="proctor-zh">${esc(l.zh)}</div>
+                      <div class="proctor-tip">💡 ${esc(l.tip)}</div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm proctor-speak-btn" data-proctor-speak="${esc(l.en)}" title="朗读此句">🔊 听</button>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+        const replies = PROCTOR_REPLIES.filter((r) => match(r.en, r.zh));
+        pBody = `
+          ${stagesHtml || `<div class="card empty-state"><h3>未找到匹配对话</h3></div>`}
+          ${replies.length ? `
+            <section class="proctor-stage">
+              <div class="proctor-stage-head">
+                <h3>🗣️ 你会用到的 ${PROCTOR_REPLIES.length} 句万能应急回复</h3>
+                <p>仅用于流程与技术沟通，不能请求解释或翻译试题</p>
+              </div>
+              <div class="proctor-replies-grid">
+                ${replies.map((r) => `
+                  <div class="proctor-reply-card">
+                    <div>
+                      <div class="proctor-en">${esc(r.en)}</div>
+                      <div class="proctor-zh">${esc(r.zh)}</div>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" data-proctor-speak="${esc(r.en)}">🔊</button>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
+        `;
+      }
 
-      const replies = PROCTOR_REPLIES.filter((r) => match(r.en, r.zh));
       content = `
         <div class="proctor-toolbar no-print">
           <div>
-            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor · 34 句全覆盖）</strong>
-            <div class="page-sub" style="margin:2px 0 0;font-size:13px">每句可单独点击听发音，也可以一键顺序连播提前磨耳朵（听不懂直接说 repeat slowly）。</div>
+            <strong>🎧 线上 SIE 签到与安检英语（${allLines.length} 个模拟场景 · 浏览器合成语音）</strong>
+            <div class="page-sub" style="margin:2px 0 0;font-size:13px">非官方逐字话术，顺序与出现频率因场次而异；重点练听懂关键词与应急开口。</div>
           </div>
-          <div class="btn-group">
-            <select id="proctorRateSelect" class="input-ctrl" aria-label="语速">
-              <option value="0.85" ${proctorRate === 0.85 ? "selected" : ""}>偏慢 0.85x</option>
-              <option value="1" ${proctorRate === 1 ? "selected" : ""}>清晰原速 1.0x</option>
-            </select>
-            <button type="button" class="btn btn-primary btn-sm" id="proctorPlayAllBtn">▶ 顺序连播全流程</button>
-          </div>
+          ${voiceControls}
         </div>
-        <div class="visual-banner no-print" style="margin-bottom:16px">
-          <div style="font-size:13.5px;line-height:1.6">
-            <strong>⚠️ 线上考试情景模拟句提醒（非官方原话，具体以预约通知与监考指示为准）：</strong>
-            ① 提前 <strong>30 分钟</strong> 办理签到安检；
-            ② 考场提供<strong>屏幕计算器与电子草稿</strong>，<strong>临时离开须先告知监考且仅限去洗手间（离开及重检占用考试时间）</strong>；
-            ③ 证件必须<strong>未过期、有签名</strong>且姓名与报名一致；关闭 VPN / 远程工具 / 弹窗。
-          </div>
-        </div>
-        ${stagesHtml || `<div class="card empty-state"><h3>未找到匹配对话</h3></div>`}
-        ${replies.length ? `
-          <section class="proctor-stage">
-            <div class="proctor-stage-head">
-              <h3>🗣️ 你会用到的 6 句万能英文回复</h3>
-              <p>考前跟着读 3 遍，开考时完全不用慌</p>
-            </div>
-            <div class="proctor-replies-grid">
-              ${replies.map((r) => `
-                <div class="proctor-reply-card">
-                  <div>
-                    <div class="proctor-en">${esc(r.en)}</div>
-                    <div class="proctor-zh">${esc(r.zh)}</div>
-                  </div>
-                  <button type="button" class="btn btn-ghost btn-sm" data-proctor-speak="${esc(r.en)}">🔊</button>
-                </div>
-              `).join("")}
-            </div>
-          </section>
-        ` : ""}
+        ${modeBar}
+        ${pBody}
       `;
     } else if (cheatTab === "visuals") {
       const masteredCount = VISUAL_CARDS.filter((c) => state.masteredCards.includes(c.id)).length;
@@ -3961,8 +4189,48 @@
       line?.classList.add("is-playing");
       speakProctorText(b.dataset.proctorSpeak, proctorRate, () => line?.classList.remove("is-playing"));
     }));
+    $$("[data-pmode]").forEach((b) => b.addEventListener("click", () => {
+      stopProctorPlayback();
+      proctorMode = b.dataset.pmode;
+      render();
+    }));
     $("#proctorPlayAllBtn")?.addEventListener("click", playAllProctorLines);
-    $("#proctorRateSelect")?.addEventListener("change", (e) => { proctorRate = Number(e.target.value) || 0.88; });
+    $("#proctorRateSelect")?.addEventListener("change", (e) => { proctorRate = Number(e.target.value) || 1.0; });
+    $("#proctorVoiceSelect")?.addEventListener("change", (e) => { proctorVoiceURI = e.target.value || ""; });
+    $("#proctorListenRevealBtn")?.addEventListener("click", () => { proctorListenRevealed = !proctorListenRevealed; render(); });
+    $("#proctorListenNextBtn")?.addEventListener("click", () => {
+      const total = getAllProctorLines().length;
+      if (total > 1) {
+        let next = proctorListenIdx;
+        while (next === proctorListenIdx) next = Math.floor(Math.random() * total);
+        proctorListenIdx = next;
+      }
+      proctorListenRevealed = false;
+      render();
+    });
+    $("#proctorDrillRevealBtn")?.addEventListener("click", () => { proctorDrillRevealed = !proctorDrillRevealed; render(); });
+    $("#proctorDrillNextBtn")?.addEventListener("click", () => {
+      if (proctorDrillStep < proctorDrillOrder.length - 1) {
+        proctorDrillStep++;
+        proctorDrillRevealed = false;
+        render();
+      }
+    });
+    $("#proctorDrillRestartBtn")?.addEventListener("click", () => {
+      proctorDrillOrder = [];
+      proctorDrillStep = 0;
+      proctorDrillRevealed = false;
+      render();
+    });
+    $$("[data-pcheck]").forEach((cb) => cb.addEventListener("change", () => {
+      const id = cb.dataset.pcheck;
+      const set = new Set(state.proctorChecks || []);
+      if (cb.checked) set.add(id);
+      else set.delete(id);
+      state.proctorChecks = Array.from(set);
+      saveState();
+      render();
+    }));
     $$("[data-speak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speak, false); }));
     $$("[data-speak-ex]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speakEx, true); }));
     $$("[data-known]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleKnownWord(b.dataset.known); }));

@@ -988,6 +988,68 @@ kbd {
   .errata-list { grid-template-columns: 1fr; }
 }
 
+.proctor-mode-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.proctor-trainer-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.proctor-reveal-box {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.proctor-blind-placeholder {
+  width: 100%;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.proctor-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proctor-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.proctor-check-row input {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
 .pal-dot {
   height: 30px;
   border: 1px solid var(--border);
