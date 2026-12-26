@@ -44,7 +44,7 @@
   <text x="98" y="378" font-size="19" font-weight="700" fill="#1E293B">• 触发门槛：<tspan fill="#2563EB" font-weight="900">单日累计纯现金 &gt; $10,000</tspan></text>
   <text x="98" y="414" font-size="18" font-weight="600" fill="#1E293B">• 上报对象与时限：<tspan fill="#1E3A5F" font-weight="800">15 天内报 FinCEN</tspan></text>
   <text x="98" y="450" font-size="18" font-weight="600" fill="#1E293B">• 坑点提醒：<tspan fill="#DC2626" font-weight="800">不含支票/电汇！只算现金/硬币</tspan></text>
-  <text x="98" y="486" font-size="17" fill="#475569">• 故意拆成 $9,500 躲避 CTR = Structuring（立刻报 SAR！）</text>
+  <text x="98" y="486" font-size="16" font-weight="700" fill="#DC2626">• 例：连 3 天每天存 $9,500 现金躲 1 万 = Structuring（立刻报 SAR！）</text>
 
   <g filter="url(#cardShadow)">
     <rect x="660" y="272" width="556" height="264" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
