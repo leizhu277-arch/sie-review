@@ -97,8 +97,9 @@
   let showPalette = true;
 
   let reviewTab = "wrong"; // wrong | bookmark
-  let cheatTab = "mustknow"; // mustknow | numbers | bonds | options | agencies | acts | prohibited | munis
+  let cheatTab = "mustknow"; // mustknow | visuals | formulas | grammar | numbers | bonds | options | agencies | acts | prohibited | munis
   let cheatSearch = "";
+  let formulaCat = "all"; // all | bonds | equity | funds | options | margin | tax
 
   // Glossary state
   const GLOSSARY = Array.isArray(window.SIE_GLOSSARY) ? window.SIE_GLOSSARY : [];
@@ -351,6 +352,247 @@
     });
   }
   rebuildGrammarIndex();
+
+  // High-yield SIE calculation formulas, each paired with a concrete worked case
+  const FORMULA_CATS = [
+    { id: "all", label: "全部 (23)" },
+    { id: "bonds", label: "债券与固收" },
+    { id: "equity", label: "股票与财报" },
+    { id: "funds", label: "共同基金" },
+    { id: "options", label: "期权" },
+    { id: "margin", label: "保证金与卖空" },
+    { id: "tax", label: "税务与成本" }
+  ];
+
+  const SIE_FORMULAS = [
+    // ===== 债券与固收 (7) =====
+    {
+      id: "bond-cy",
+      cat: "bonds",
+      title: "当期收益率（Current Yield）",
+      expr: "CY = 年利息 ÷ 当前市价",
+      caseText: "面值 $1,000、票面 5%（年息 $50）的债券，折价按 $900 买入 → CY = $50 ÷ $900 = 5.56%（高于票面 5%）。",
+      trap: "分母是「当前市价」，不是面值 $1,000！",
+      rx: /current yield/i
+    },
+    {
+      id: "bond-ytm-ytc",
+      cat: "bonds",
+      title: "YTM / YTC 近似公式",
+      expr: "≈ [年息 + (面值或赎回价 − 市价) ÷ 年数] ÷ [(面值或赎回价 + 市价) ÷ 2]",
+      caseText: "$1,000 面值、5% 票面、5 年到期、$900 买入 → ($50 + $100 ÷ 5) ÷ ($1,900 ÷ 2) = $70 ÷ $950 ≈ 7.37%。",
+      trap: "考试不让手解精确 IRR，但必考阶梯排序：折价 NY < CY < YTM < YTC；溢价 NY > CY > YTM > YTC。",
+      rx: /\b(ytm|ytc|yield to maturity|yield to call|yield to worst)\b/i
+    },
+    {
+      id: "bond-bp",
+      cat: "bonds",
+      title: "基点（Basis Point, bp）换算",
+      expr: "1 bp = 0.01%（100 bps = 1%）· $1,000 面值上 1 bp = $0.10/年",
+      caseText: "某债券收益率上调 50 bps，即上升 0.50%。若票面利率多 50 bps，每年利息多 $1,000 × 0.005 = $5.00。",
+      trap: "别把 50 bps 错看成 5%（差了 10 倍）。",
+      rx: /\b(basis point|bps?)\b/i
+    },
+    {
+      id: "bond-quote-corp",
+      cat: "bonds",
+      title: "公司债 / 市政债报价（1/8 点）",
+      expr: "价格 = (整数 + 分数) × $10（最小 1/8 点 = $1.25）",
+      caseText: "某公司债报价 102¾（102.75）→ 102 × $10 + 0.75 × $10 = $1,020 + $7.50 = $1,027.50。",
+      trap: "公司债与市政债按 1/8 点报价，别跟国债的 1/32 点搞混。",
+      rx: /\b1\/8\b|102\s*3\/4|⅛|¾|⅜/i
+    },
+    {
+      id: "bond-quote-tsy",
+      cat: "bonds",
+      title: "美国国债报价（1/32 点）",
+      expr: "价格 = (整数 + 分子 ÷ 32) × $10（最小 1/32 点 = $0.3125）",
+      caseText: "T-Note 报价 99:16 → 99 + 16/32 = 99.5 点 → 99.5 × $10 = $995.00。",
+      trap: "「:16」不是 0.16 点，而是 16/32 = 0.5 点（$5.00）！",
+      rx: /\b1\/32\b|\b(?:8\d|9\d|10\d|11\d):[0-3]\d\b/i
+    },
+    {
+      id: "bond-tey",
+      cat: "bonds",
+      title: "市政债税前等效收益率（TEY）",
+      expr: "TEY = 免税收益率 ÷ (1 − 联邦边际税率)",
+      caseText: "客户联邦税率 35%，市政债免税收益率 3.9% → TEY = 3.9% ÷ (1 − 0.35) = 3.9% ÷ 0.65 = 6.0%。只有收益率 > 6% 的应税债才更划算。",
+      trap: "是除以 (1 − 税率)，绝不是乘以 (1 + 税率)。",
+      rx: /tax[- ]equivalent|equivalent taxable/i
+    },
+    {
+      id: "bond-conv",
+      cat: "bonds",
+      title: "可转债转股比率 & 平价（Parity）",
+      expr: "转股比率 = $1,000 ÷ 转股价 · 股票端平价 = 股价 × 转股比率 · 债端平价 = 债价 ÷ 转股比率",
+      caseText: "可转债转股价 $50 → 转股比率 = $1,000 ÷ $50 = 20 股。若正股现价 $60，债券平价 = 20 × $60 = $1,200；若债价 $1,240，股票平价 = $1,240 ÷ 20 = $62。",
+      trap: "算转股比率永远用发行面值 $1,000，不按债券市场价！",
+      rx: /conversion (ratio|price)|parity/i
+    },
+    // ===== 股票与财报 (6) =====
+    {
+      id: "eq-outstanding",
+      cat: "equity",
+      title: "流通股数（Outstanding Shares）",
+      expr: "Outstanding = 已发行（Issued） − 库藏股（Treasury）",
+      caseText: "公司授权 1,000 万股，已发行 600 万股，回购 100 万股作为库藏股 → 流通股 = 600 − 100 = 500 万股。",
+      trap: "Authorized（授权上限）不参与计算；库藏股无投票权、无股息。",
+      rx: /treasury stock|outstanding shares|authorized shares/i
+    },
+    {
+      id: "eq-split",
+      cat: "equity",
+      title: "拆股 / 合股 / 股票股利调整",
+      expr: "新股数 = 旧股数 × 比例 · 新股价 = 旧股价 ÷ 比例",
+      caseText: "① 2-for-1 拆股：100 股 × $80 → 200 股 × $40，总值仍 $8,000。② 10% 股票股利：100 股 × $80 → 110 股 × $72.73，总值仍 $8,000。",
+      trap: "拆股/合股/股票股利前后总市值不变，且当期不征税。",
+      rx: /\b(reverse )?split\b|stock dividend/i
+    },
+    {
+      id: "eq-div-yield",
+      cat: "equity",
+      title: "股息率（Dividend Yield）",
+      expr: "Dividend Yield = 年化每股股息 ÷ 当前股价",
+      caseText: "某股现价 $40，每季度分红 $0.50（年化 = $0.50 × 4 = $2.00）→ 股息率 = $2.00 ÷ $40 = 5.0%。",
+      trap: "题干若给季度股息（quarterly），务必先 × 4 年化！",
+      rx: /dividend yield/i
+    },
+    {
+      id: "eq-eps-pe",
+      cat: "equity",
+      title: "每股收益（EPS）& 市盈率（P/E）",
+      expr: "EPS = (净利润 − 优先股股息) ÷ 流通普通股数 · P/E = 股价 ÷ EPS",
+      caseText: "净利润 $1,100 万，优先股股息 $100 万，流通普通股 500 万股 → EPS = ($1,100 − $100) ÷ 500 = $2.00。若股价 $36 → P/E = $36 ÷ $2 = 18 倍。",
+      trap: "算 EPS 必须先扣除优先股股息（普通股排在优先股之后）。",
+      rx: /\beps\b|earnings per share|p\/e|price-to-earnings/i
+    },
+    {
+      id: "eq-liquidity",
+      cat: "equity",
+      title: "营运资金 / 流动比率 / 速动比率",
+      expr: "营运资金 = CA − CL · 流动比率 = CA ÷ CL · 速动比率 = (CA − 存货) ÷ CL",
+      caseText: "流动资产 CA = $500K（含存货 $100K），流动负债 CL = $250K → 营运资金 $250K、流动比率 2.0x、速动比率 ($500K − $100K) ÷ $250K = 1.6x。",
+      trap: "速动比率（Quick Ratio）必须剔除变现最慢的存货（Inventory）。",
+      rx: /working capital|current ratio|quick ratio|acid[- ]test/i
+    },
+    {
+      id: "eq-mcap",
+      cat: "equity",
+      title: "总市值（Market Capitalization）",
+      expr: "Market Cap = 流通普通股数 × 当前股价",
+      caseText: "流通股 2 亿股、当前股价 $60 → 总市值 = $120 亿（$12B），属于大盘股（Large-Cap > $10B）。",
+      trap: "顺记分档：小盘 < $2B · 中盘 $2B–$10B · 大盘 > $10B。",
+      rx: /market cap|capitalization/i
+    },
+    // ===== 共同基金 (2) =====
+    {
+      id: "mf-nav",
+      cat: "funds",
+      title: "共同基金单位净值（NAV）",
+      expr: "NAV = (总资产 − 总负债) ÷ 总发行份额",
+      caseText: "基金总资产 $1.05 亿，负债 $500 万，总份额 500 万份 → NAV = ($10,500万 − $500万) ÷ 500万 = $20.00/份。",
+      trap: "开放式基金每天 4:00 PM ET 计算一次，适用 Forward Pricing（前瞻定价）。",
+      rx: /\bnav\b|net asset value/i
+    },
+    {
+      id: "mf-sc",
+      cat: "funds",
+      title: "前端销售费率（Sales Charge %）& POP",
+      expr: "SC% = (POP − NAV) ÷ POP · POP = NAV ÷ (1 − SC%)",
+      caseText: "基金 NAV = $19.00，POP = $20.00 → SC% = ($20 − $19) ÷ $20 = 5.0%（不是 $1 ÷ $19 = 5.26%！）。反推：NAV $19、费率 5% → POP = $19 ÷ 0.95 = $20.00。",
+      trap: "分母永远是 POP（买价），且 FINRA 法定上限 8.5%。",
+      rx: /sales charge|\bpop\b|public offering price/i
+    },
+    // ===== 期权 (3) =====
+    {
+      id: "opt-iv",
+      cat: "options",
+      title: "权利金总价 & 内在价值拆解",
+      expr: "总价 = 报价 × 100 · Premium = IV + TV（Call IV = max(0, S − K)；Put IV = max(0, K − S)）",
+      caseText: "股价 S = $104，1 张 100 Call 报价 6.00 → 实付 $600。其中内在价值 IV = $104 − $100 = $4，时间价值 TV = $6 − $4 = $2。",
+      trap: "平值（ATM）与虚值（OTM）期权 IV = 0，权利金全是时间价值。",
+      rx: /intrinsic value|time value|option premium|call option|put option/i
+    },
+    {
+      id: "opt-bep",
+      cat: "options",
+      title: "Call / Put 盈亏平衡点（BEP）",
+      expr: "Call BEP = Strike + Premium · Put BEP = Strike − Premium",
+      caseText: "100 Call 权利金 $5 → 无论买方还是卖方，BEP 都是 $105。100 Put 权利金 $5 → 无论买方还是卖方，BEP 都是 $95。",
+      trap: "BEP 不分买/卖（Long/Short 相同）！口诀：Call Up（加），Put Down（减）。",
+      rx: /break[- ]even|\bbep\b|straddle/i
+    },
+    {
+      id: "opt-maxgl",
+      cat: "options",
+      title: "期权最大收益与最大亏损",
+      expr: "买方最大亏 = P × 100 · 裸卖 Call 最大亏 = 无限 · Put 最大赚/亏 = (K − P) × 100",
+      caseText: "权利金 $5（$500）买 1 张 100 Put：大涨最多亏 $500；跌到 $0 最多赚 ($100 − $5) × 100 = $9,500。卖方（Short Put）正好相反：最多赚 $500、最多亏 $9,500。",
+      trap: "全书唯一「理论亏损无限」的基础头寸是 Short Call（裸卖看涨）。",
+      rx: /covered call|protective put|unlimited loss|maximum loss|maximum gain/i
+    },
+    // ===== 保证金与卖空 (3) =====
+    {
+      id: "mgn-long",
+      cat: "margin",
+      title: "多头保证金 & 追保线（Margin Call）",
+      expr: "LMV − DR = Equity · 追保线 LMV = DR ÷ 0.75（最低维持 25%）",
+      caseText: "买 $10,000 股票，Reg T 首付 50%（出 $5,000，借 DR = $5,000）。市值跌到 $5,000 ÷ 0.75 = $6,666.67 时权益仅剩 $1,666.67（恰好 25%），再跌即追保。",
+      trap: "借款 DR 不会随股价下跌而变少！",
+      rx: /debit balance|maintenance margin|margin call|reg t|regulation t/i
+    },
+    {
+      id: "mgn-short",
+      cat: "margin",
+      title: "空头保证金 & 追保线（30%）",
+      expr: "CR − SMV = Equity · 追保线 SMV = CR ÷ 1.30（最低维持 30%）",
+      caseText: "卖空 $10,000 股票并补存 $5,000 保证金 → 贷方余额 CR = $15,000。若股价涨到空头市值 $15,000 ÷ 1.30 = $11,538.46，权益剩 $3,461.54（30%），再涨触发追保。",
+      trap: "空头最低维持 30%（比多头 25% 更严），所以分母是 1.30。",
+      rx: /short sale|short selling|short margin|credit balance/i
+    },
+    {
+      id: "mgn-sma",
+      cat: "margin",
+      title: "SMA（特别备忘账户 · 只增不减）",
+      expr: "SMA 新增 = 超出 Reg T 50% 要求的新增净权益（购买力 = SMA × 2）",
+      caseText: "初始市值 $10,000、借款 $5,000（SMA = $0）。涨到 $12,000 后净权益 $7,000，高于所需 $6,000 → 产生 SMA = $1,000（可再买 $2,000 股票）；之后跌回 $10,000，SMA 仍是 $1,000。",
+      trap: "SMA 像高水位线，市值回落不会减少，只有提现或新开仓才扣。",
+      rx: /\bsma\b|special memorandum/i
+    },
+    // ===== 税务与成本 (2) =====
+    {
+      id: "tax-capgain",
+      cat: "tax",
+      title: "资本利得亏损互抵 & $3,000 上限",
+      expr: "净利得/亏 = 卖出净额 − 调整后成本 · 净亏损每年最多抵 $3,000 普通收入",
+      caseText: "今年卖股 A 亏 $8,000，卖股 B 赚 $2,000 → 净亏 $6,000。今年先抵普通收入 $3,000，剩下 $3,000 无限期结转到明年继续抵。",
+      trap: "持有「超过 1 年（> 365 天）」才是长期资本利得；正好 1 年仍按短期算。",
+      rx: /capital gain|capital loss|\$3,000/i
+    },
+    {
+      id: "tax-wash",
+      cat: "tax",
+      title: "Wash Sale（±30 天买回）成本调整",
+      expr: "新股成本基础 = 新买价 + 被禁止抵扣的亏损",
+      caseText: "每股 $100 买入，$80 卖出（亏 $20），10 天后又以 $85 买回同一股票 → $20 亏损当期不能抵税，新股成本基础调高为 $85 + $20 = $105。",
+      trap: "窗口为卖出日前后各 30 天（共 61 天），仅限「亏钱卖出」触发。",
+      rx: /wash sale/i
+    }
+  ];
+
+  const FORMULA_MATCHES = new Map();
+  function rebuildFormulaIndex() {
+    FORMULA_MATCHES.clear();
+    SIE_FORMULAS.forEach((f) => {
+      const ids = [];
+      for (const q of ALL_QUESTIONS) {
+        const text = [q.qEn, q.expEn, ...(q.options || []).map((o) => o.en)].join(" ");
+        if (f.rx.test(text)) ids.push(q.id);
+      }
+      FORMULA_MATCHES.set(f.id, ids);
+    });
+  }
+  rebuildFormulaIndex();
 
   // Mock Exam state
   let mockSession = null;
@@ -1796,6 +2038,7 @@
     const tabs = [
       { id: "mustknow", label: "🎯 考前15分钟必背" },
       { id: "visuals", label: `🖼️ 大白话秒记图卡 (${VISUAL_CARDS.length})` },
+      { id: "formulas", label: `🧮 计算公式大全 (${SIE_FORMULAS.length})` },
       { id: "grammar", label: "📐 英文语法与句式" },
       { id: "numbers", label: "核心数字与时限" },
       { id: "bonds", label: "债券与报价图解" },
@@ -1869,6 +2112,32 @@
         </div>
         ${bodyHtml}
         <p class="page-sub" style="margin:6px 0 0">提示：点击任意图卡可全屏放大，支持 ← / → 方向键或手机左右滑动切换，也可一键下载原图或复制摘要。</p>
+      `;
+    } else if (cheatTab === "formulas") {
+      const filtered = SIE_FORMULAS.filter((f) => {
+        if (formulaCat !== "all" && f.cat !== formulaCat) return false;
+        return match(f.title, f.expr, f.caseText, f.trap, f.cat);
+      });
+      content = `
+        <div class="visual-sec-pills no-print" style="margin-bottom:14px">
+          ${FORMULA_CATS.map((c) => `<button type="button" class="chip-tab ${formulaCat === c.id ? "active" : ""}" data-fcat="${c.id}">${esc(c.label)}</button>`).join("")}
+        </div>
+        <div class="formula-grid">
+          ${filtered.map((f) => {
+            const ids = FORMULA_MATCHES.get(f.id) || [];
+            return `
+              <div class="card formula-card">
+                <div class="formula-head">
+                  <h3 class="formula-title">${esc(f.title)}</h3>
+                  ${ids.length ? `<button type="button" class="glossary-hit-btn" data-open-formula-q="${esc(f.id)}" title="点击练习该公式对应的真题">练 ${ids.length} 题 →</button>` : ""}
+                </div>
+                <div class="formula-expr">${esc(f.expr)}</div>
+                <div class="formula-case"><strong class="case-badge">Case：</strong>${esc(f.caseText)}</div>
+                <div class="formula-trap">⚠️ ${esc(f.trap)}</div>
+              </div>
+            `;
+          }).join("") || `<div class="card empty-state" style="grid-column:1/-1"><h3>未找到匹配公式</h3></div>`}
+        </div>
       `;
     } else if (cheatTab === "grammar") {
       const filteredPatterns = GRAMMAR_PATTERNS.filter((p) => match(p.title, p.cues.join(" "), p.items.join(" "), p.hack));
@@ -2731,6 +3000,13 @@
 
     // Cheat Sheet
     $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; render(); }));
+    $$("[data-fcat]").forEach((b) => b.addEventListener("click", () => { formulaCat = b.dataset.fcat; render(); }));
+    $$("[data-open-formula-q]").forEach((b) => b.addEventListener("click", () => {
+      const fid = b.dataset.openFormulaQ;
+      const f = SIE_FORMULAS.find((x) => x.id === fid);
+      const ids = FORMULA_MATCHES.get(fid) || [];
+      if (ids.length) jumpToPractice({ qIds: ids, qIdsLabel: f ? `公式：${f.title}` : "公式练习" });
+    }));
     $$("[data-open-pattern-q]").forEach((b) => b.addEventListener("click", () => {
       const pid = b.dataset.openPatternQ;
       const p = GRAMMAR_PATTERNS.find((x) => x.id === pid);
@@ -2960,6 +3236,7 @@
           ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
           rebuildGlossaryIndex();
           rebuildGrammarIndex();
+          rebuildFormulaIndex();
           computeFilteredList();
           status.hidden = false;
           status.textContent = `✓ 成功导入 ${valid.length} 道题，当前题库共 ${ALL_QUESTIONS.length} 道题！`;
