@@ -2056,6 +2056,9 @@
         { en: "Please slowly pick up your laptop and do a 360-degree scan of the room.", zh: "请慢慢拿起笔记本，环绕房间 360 度扫一圈。", tip: "关键词：360-degree scan。动作一定要慢！" },
         { en: "Please show me your desk surface, including underneath your desk.", zh: "请给我看你的桌面，以及桌子底下。", tip: "关键词：desk surface / underneath。" },
         { en: "Please show me the floor around your chair and the walls behind your monitor.", zh: "请给我看椅子周围的地面，以及显示器后面的墙。", tip: "关键词：floor / walls。" },
+        { en: "Please show me the closed door, the ceiling, and confirm you are alone in the room.", zh: "请给我看关好的房门和天花板，并确认房间里只有你一个人（无他人或宠物）。", tip: "关键词：closed door / ceiling / alone。回答：Yes, I am alone in the room." },
+        { en: "Please unplug any secondary monitor or TV and show me the unplugged power cord.", zh: "如果附近有外接显示器或电视，请拔掉电源线，并把拔下来的插头给我看一眼。", tip: "关键词：unplug / power cord。家里有副屏必查！" },
+        { en: "Please remove any food, drinks, or water bottles from your desk.", zh: "请把桌上的食物、饮料或水杯全部拿走。", tip: "提前清空桌面最省事（部分考官仅允透明无标水杯）。" },
         { en: "Please show me both sides of your empty hands and roll up your sleeves.", zh: "请展示双手正反面（确认空手），并卷起袖子。", tip: "关键词：both hands / sleeves。" },
         { en: "Are there any other monitors, phones, smartwatches, or notes in the room?", zh: "房间里还有其他显示器、手机、智能手表或笔记吗？", tip: "如有手机直接说：I will put my phone away right now." },
         { en: "Please place your phone out of reach and show me where you put it.", zh: "请把手机放到伸手够不到的地方，并让我看到你放哪了。", tip: "放到身后的床/桌上，镜头拍过去给监考看一眼。" }
@@ -2067,6 +2070,7 @@
       lines: [
         { en: "If you are wearing glasses, please remove them and hold them up to the camera so I can inspect both sides.", zh: "如果你戴眼镜，请摘下来举到镜头前，让我检查正反两面。", tip: "摘下来正反转动一圈，再戴回去。" },
         { en: "Please pull your pockets inside out to show they are empty.", zh: "请把口袋翻出来，证明里面是空的。", tip: "把裤子/外套口袋翻出来拍一下。" },
+        { en: "Please stand up and pull up your pant legs to show your ankles.", zh: "请站起来把裤脚往上拉一下，让我检查你的脚踝。", tip: "Prometric 招牌动作！关键词：pant legs / ankles，听到别懵。" },
         { en: "Please move your hair aside so I can check both ears for earbuds.", zh: "请把头发撩开，让我检查双耳有没有戴耳机。", tip: "左右转头，露出耳朵。" },
         { en: "Please remove any watches, jewelry, hats, or hoodies.", zh: "请摘掉手表、首饰、帽子，或者把连帽衫帽子放下。", tip: "提前全部摘掉最省事！" }
       ]
@@ -2079,6 +2083,7 @@
         { en: "Do not read the questions out loud, cover your mouth, or leave your seat without permission.", zh: "不要小声读题、不要捂嘴、未经允许不要离开座位。", tip: "这条最重要！默读千万别动嘴出声。" },
         { en: "No scrap paper or physical calculator is allowed. Please use the on-screen scratch pad and calculator.", zh: "不允许使用草稿纸或实体计算器，请用屏幕上的草稿板和计算器。", tip: "SIE 计算很少，屏幕工具完全够用。" },
         { en: "If you need assistance or a break, please use the chat box.", zh: "如果需要帮助或休息，请使用聊天框联系。", tip: "点头说：Got it, thank you." },
+        { en: "If you leave for a break, you must complete a security check again when you return.", zh: "如果中途离座休息（如上厕所），回来时必须重新做一遍安检。", tip: "注意：中途休息时考试倒计时通常不会暂停，开考前先去洗手间！" },
         { en: "Everything looks good. I am launching your exam now. Good luck!", zh: "一切没问题了，我现在为你启动考试，祝你好运！", tip: "回复：Thank you!" }
       ]
     },
@@ -2212,7 +2217,7 @@
       content = `
         <div class="proctor-toolbar no-print">
           <div>
-            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor）</strong>
+            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor · 28 句全覆盖）</strong>
             <div class="page-sub" style="margin:2px 0 0;font-size:13px">每句可单独点击听发音，也可以一键顺序连播提前磨耳朵（听不懂直接说 repeat slowly）。</div>
           </div>
           <div class="btn-group">
@@ -2222,6 +2227,14 @@
               <option value="1" ${proctorRate === 1 ? "selected" : ""}>常速 1.0x</option>
             </select>
             <button type="button" class="btn btn-primary btn-sm" id="proctorPlayAllBtn">▶ 顺序连播全流程</button>
+          </div>
+        </div>
+        <div class="visual-banner no-print" style="margin-bottom:16px">
+          <div style="font-size:13.5px;line-height:1.6">
+            <strong>⚠️ 考前 3 条保命提醒：</strong>
+            ① 提前 <strong>30 分钟</strong> 登录 ProProctor 客户端排队安检；
+            ② <strong>别用公司电脑、提前关掉 VPN / 梯子 / 杀毒弹窗</strong>；
+            ③ 证件必须<strong>未过期、有签名</strong>且姓名与报名完全一致。
           </div>
         </div>
         ${stagesHtml || `<div class="card empty-state"><h3>未找到匹配对话</h3></div>`}
