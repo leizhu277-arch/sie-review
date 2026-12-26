@@ -340,7 +340,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "The same day as the Record Date",
-        "zh": "与股权登记日（Record Date）为同一天"
+        "zh": "与股权登记日为同一天"
       },
       {
         "key": "C",
@@ -400,7 +400,7 @@ window.SIE_QUESTIONS.push(
     "section": 2,
     "topic": "Stock Splits",
     "topicZh": "拆股与合股",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "An investor owns 100 shares of XYZ stock trading at $60 per share. After a 3-for-2 stock split takes effect, what does the investor hold?",
     "qZh": "投资者持有 100 股、股价为 $60 的 XYZ 股票。执行“3 送 2（3-for-2）”拆股后，该投资者持有多少股、股价约为多少？",
     "options": [
@@ -509,8 +509,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Bond Pricing & Yields",
     "topicZh": "债券收益率排序",
     "difficulty": "high-yield",
-    "qEn": "A corporate bond with a 6% coupon is currently trading at 105 ($1,050). Which of the following correctly ranks its yields from HIGHEST to LOWEST?",
-    "qZh": "一只票息 6% 的公司债当前市价为 105（即 $1,050 溢价交易）。以下哪项从**高到低**正确排列了它的各收益率？",
+    "qEn": "A corporate bond with a 6% coupon, callable at par prior to maturity, is currently trading at 105 ($1,050). Which of the following correctly ranks its yields from HIGHEST to LOWEST?",
+    "qZh": "一只票息 6%、**可提前按面值赎回**的公司债当前市价为 105（即 $1,050 溢价交易）。以下哪项从**高到低**正确排列了它的各收益率？",
     "options": [
       {
         "key": "A",
@@ -534,10 +534,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "For a PREMIUM bond (price > $1,000), the investor loses the premium if held to maturity/call, so yields step DOWN: Nominal Yield (Coupon) > Current Yield > YTM > YTC. For a DISCOUNT bond, the order reverses.",
-    "expZh": "对于**溢价债（市价 > $1,000）**，到期或被提前赎回时会亏掉溢价部分，因此收益率依次递减：**NY（票面利率）> CY（当期收益率）> YTM（到期收益率）> YTC（赎回收益率）**。折价债则完全相反！",
-    "corePoint": "债券跷跷板：溢价债 NY > CY > YTM > YTC；折价债 NY < CY < YTM < YTC。",
-    "tip": "记住左低右高画图法：溢价买贵了，右边斜坡往下溜（NY 最高，YTC 最低）！"
+    "expEn": "For a **premium bond** (price > $1,000) that is **callable at par** prior to maturity, the investor loses the premium sooner if called early, so yields step **down**: Nominal Yield (Coupon) > Current Yield > YTM > YTC. Without an early call-at-par assumption, YTC is **not** always lowest (for example, a 6% annual bond at 105 callable in 1 year at 110 has YTC ≈ (6 + 110 − 105) ÷ 105 = 10.48%, above CY of 5.71%).",
+    "expZh": "对于**溢价债（市价 > $1,000）**，在**可提前按面值赎回**的前提下，越早被赎回溢价亏损摊得越快，因此收益率依次递减：**NY（票面利率）> CY（当期收益率）> YTM（到期收益率）> YTC（赎回收益率）**。注意：若赎回价高于面值（如市价 105、票息 6%、1 年后按 110 赎回），YTC 反而可能高于 CY（≈10.48% vs 5.71%），不能无条件背成“YTC 永远最低”。",
+    "corePoint": "可按面值提前赎回的溢价债：NY > CY > YTM > YTC；折价债相反。",
+    "tip": "记住前提：**可提前按面值赎回**！若赎回价是高溢价，YTC 未必最低。"
   },
   {
     "id": "S2-016",
@@ -1065,7 +1065,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "U.S. Treasury Notes",
-        "zh": "美国中期国债 (T-Notes)"
+        "zh": "美国中期国债"
       },
       {
         "key": "D",
@@ -1322,7 +1322,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Yankee bond",
-        "zh": "扬基债券 (Yankee Bond)"
+        "zh": "扬基债券"
       }
     ],
     "answer": "D",
@@ -1415,7 +1415,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Industrial Development Revenue bond",
-        "zh": "工业发展收益债 (IDR)"
+        "zh": "工业发展收益债"
       },
       {
         "key": "B",

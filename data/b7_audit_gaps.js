@@ -41,7 +41,7 @@ window.SIE_QUESTIONS.push(
     "section": 1,
     "topic": "Market Participants",
     "topicZh": "市政顾问职责 vs 承销商",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "What is the primary distinction between a municipal advisor and a municipal securities underwriter?",
     "qZh": "市政顾问（Municipal Advisor）与市政债承销商（Underwriter）的核心区别是什么？",
     "options": [
@@ -77,7 +77,7 @@ window.SIE_QUESTIONS.push(
     "section": 1,
     "topic": "Market Participants",
     "topicZh": "主经纪商 Prime Broker",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "All of the following services are typically provided by a prime broker to hedge fund clients EXCEPT:",
     "qZh": "以下哪项**不属于**主经纪商（Prime Broker）通常向对冲基金客户提供的服务？",
     "options": [
@@ -98,15 +98,15 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "FDIC deposit insurance on hedge fund equity holdings",
-        "zh": "为对冲基金股票持仓提供 FDIC 存款保险"
+        "en": "Acting as issuer transfer agent for corporate dividend payouts",
+        "zh": "担任发行公司股票过户及股息派发代理"
       }
     ],
     "answer": "D",
-    "expEn": "Prime brokers bundle financing, securities lending (for shorting), custody, and clearing/settlement for institutional hedge funds. **FDIC insurance** applies only to bank deposits (up to $250,000), never to hedge fund equity positions.",
-    "expZh": "主经纪商（Prime Broker）专门为对冲基金提供**融资、融券借股、集中托管与清算报告**打包服务；**FDIC** 只保银行存款，不保任何股票或对冲基金持仓。",
-    "corePoint": "Prime Broker = 对冲基金的“大管家”（融资 + 融券 + 托管 + 清算）。",
-    "tip": "看到 EXCEPT 题先找绝对不属于该领域的选项——FDIC 永远不保证券！"
+    "expEn": "Prime brokers bundle margin financing, securities lending (for shorting), centralized custody, and consolidated clearing/reporting for institutional hedge fund clients. Serving as a **transfer agent** (maintaining shareholder records and disbursing dividends) is an **issuer-side** function performed for corporations, not a prime brokerage service.",
+    "expZh": "主经纪商（Prime Broker）专门为对冲基金提供**保证金融资、融券借股、集中托管与清算报告**打包服务；而**过户代理（Transfer Agent）**负责维护股东名册与派发股息，属于服务**发行公司**的职能，并非主经纪商向对冲基金提供的服务。",
+    "corePoint": "Prime Broker = 服务对冲基金（融资 + 融券 + 托管 + 清算）；Transfer Agent = 服务发行公司。",
+    "tip": "遇到 EXCEPT 题要分清服务对象：对冲基金找 Prime Broker，发行公司找 Transfer Agent / Registrar！"
   },
   {
     "id": "S1-105",
@@ -387,7 +387,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Periodic rate resets with a put feature at par",
-        "zh": "定期重置利率，并附带按面值回售（Put）的权利"
+        "zh": "定期重置利率，并附带按面值回售的权利"
       }
     ],
     "answer": "D",
@@ -437,7 +437,7 @@ window.SIE_QUESTIONS.push(
     "section": 2,
     "topic": "Alternative Investments",
     "topicZh": "对冲基金 vs 私募股权",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "How does a typical private equity fund differ from a typical hedge fund?",
     "qZh": "典型的私募股权基金（Private Equity）与对冲基金（Hedge Fund）有何区别？",
     "options": [
@@ -654,8 +654,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Mutual Funds",
     "topicZh": "ROA 与 LOI 家庭凑单实操",
     "difficulty": "core",
-    "qEn": "A client bought $30,000 of Fund A three years ago; it is now worth $48,000. The client wants to invest $2,000 more today to reach the $50,000 breakpoint. Which provision qualifies them immediately?",
-    "qZh": "客户 3 年前买入 $30,000 的 A 基金，如今涨到 $48,000。今天想再买 $2,000 以凑满 $50,000 断点折扣，哪项条款可让她今天直接打折？",
+    "qEn": "A client bought $30,000 of Fund A three years ago; it is now worth $48,000. Assuming the fund's prospectus calculates ROA using current market value, the client wants to invest $2,000 more today to reach the $50,000 breakpoint. Which provision qualifies immediately?",
+    "qZh": "客户 3 年前买入 $30,000 的 A 基金，如今涨到 $48,000（假设基金招募书规定 ROA 按当前市值计算）。今天想再买 $2,000 以凑满 $50,000 断点折扣，哪项条款可让她今天直接打折？",
     "options": [
       {
         "key": "A",
@@ -679,10 +679,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "**ROA (Rights of Accumulation)** lets investors count the **current market value** (including appreciation!) of existing holdings in the same fund family with **no time limit**. By contrast, an **LOI** counts only **new dollars invested** within 13 months (backdatable 90 days).",
-    "expZh": "**ROA（老顾客积分制）**按**当前总市值（含盈利！）**算凑额，且无时间限制 → `$48,000 + $2,000 = $50,000` 立刻打折！**LOI** 则只认 13 个月内新掏的本金，不算涨幅。",
-    "corePoint": "ROA = 算当下总市值（含涨价）无期限；LOI = 13 月只认新钱。",
-    "tip": "看到“之前买的涨了多少”→ 秒选 ROA！"
+    "expEn": "**ROA (Rights of Accumulation)** lets investors count eligible existing holdings in the same fund family (here, **current market value** including appreciation, with no time limit), so `$48,000 + $2,000 = $50,000` qualifies immediately. Always note the **fund's prospectus** governs eligible holdings, valuation method, account aggregation rules, and any **LOI** backdating (typically 13-month commitment for new purchases).",
+    "expZh": "**ROA（累积权益）**计入符合条件的已有持仓（本题按招募书规定的**当前总市值**，含涨幅且无时间限制），因此 `$48,000 + $2,000 = $50,000` 立刻达标打折！注意：可合并账户范围、估值方法、是否包含家族基金及 **LOI（意向书）** 回溯规定，均以**基金招募书（Prospectus）**为准。",
+    "corePoint": "ROA = 按招募书计入符合条件的已有持仓（无期限）；LOI = 13 个月承诺购买计划。",
+    "tip": "先看招募书怎么算！常见考题给“旧仓涨值了多少”→ 秒选 ROA。"
   },
   {
     "id": "S3-191",
@@ -859,9 +859,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "The $51 print traded at/below the **$55 stop**, so the order **triggered**. Because it is a **stop-limit**, it converts into a **limit order to sell at $53 or higher**. Since the best bid is only $51 (< $53), it cannot fill yet and stays open.",
-    "expZh": "成交价 `$51 ≤ $55` 止损价 → **已触发**！变成「**最低 $53 卖出**的限价单」。但当前买一只有 `$51`，达不到 `$53`，所以**无法成交，继续挂单等待**！",
-    "corePoint": "Stop-Limit 怕跳空：触发了 → 变成限价单 → 买价不够就干瞪眼挂着！",
+    "expEn": "The $51 print traded at/below the **$55 stop**, so the order **triggered**. Because it is a **stop-limit**, it converts into an **open limit order to sell at $53 or better** (higher)—it **does NOT guarantee execution**. Since the best bid is only $51 (< $53), it cannot fill yet and remains open.",
+    "expZh": "成交价 `$51 ≤ $55` 止损价 → **已触发**！变成「以 **$53 或更优（更高）** 卖出」的限价单——注意**止损限价单不保证成交**。当前买一只有 `$51`，低于 `$53`，因此**无法成交，继续挂单等待**！",
+    "corePoint": "Stop 触发后变市价单（保证成交不保价）；Stop-Limit 触发后变限价单（保价不保证成交）！",
     "tip": "拆两步：① 是否跌破/突破触发价（Stop）？② 现价能否满足限价（Limit）？"
   },
   {
@@ -869,14 +869,14 @@ window.SIE_QUESTIONS.push(
     "section": 3,
     "topic": "Corporate Actions",
     "topicZh": "要约收购 / 换股 / 回购",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "A corporation offers to buy back up to 10 million of its own shares at $45 cash when the stock trades at $40. If shareholders tender 15 million shares, how is the offer typically handled?",
     "qZh": "公司市价 $40，宣布以每股 $45 现金要约回购最多 1,000 万股，结果股东提交了 1,500 万股申请应约。通常会如何处理？",
     "options": [
       {
         "key": "A",
         "en": "Purchased pro-rata across tendering holders",
-        "zh": "按提交比例（Pro-rata）分摊收购"
+        "zh": "按提交比例分摊收购"
       },
       {
         "key": "B",
@@ -922,7 +922,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Employer matching contributions are strictly prohibited in 401(k) plans",
-        "zh": "401(k) 计划严禁雇主提供配捐（Match）"
+        "zh": "401(k) 计划严禁雇主提供配捐"
       },
       {
         "key": "D",
@@ -932,7 +932,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "B",
     "expEn": "Both use **after-tax** dollars and offer tax-free qualified withdrawals (no lifetime RMDs under SECURE 2.0!). Key differences: a **Roth 401(k)** has **no income ceiling** for contributing, much **higher annual limits**, and may include **employer matching** (unlike a Roth IRA, which phases out for high earners).",
-    "expZh": "两者都是**税后供款、合格取出全免税**（且新规下原主人**生前均无 RMD**！）。区别在于：**Roth 401(k) 没有高收入限制**、**年度缴费额度高得多**，还能拿**雇主配捐**！",
+    "expZh": "两者都是**税后供款、合格取出全免税**（且新规下原主人**生前均无 RMD**！）。区别在于：**Roth 401(k) 没有高收入限制**、**年度缴费额度高得多**，还能拿**雇主配捐（Match）**！",
     "corePoint": "Roth 401(k) = 无收入上限 + 高额度 + 可配捐（高薪人群福音）。",
     "tip": "记住：收入太高存不了 Roth IRA → 走公司 Roth 401(k)！"
   },
@@ -1122,8 +1122,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Customer Complaints",
     "topicZh": "普通投诉 vs 4530 重大上报事件",
     "difficulty": "core",
-    "qEn": "All of the following events trigger a prompt individual Rule 4530 filing within 30 calendar days EXCEPT:",
-    "qZh": "以下哪项事件**不需要**在 30 个日历日内单独按 Rule 4530 向 FINRA 提交重大事件报告？",
+    "qEn": "Assuming no Form U5 duplicate-filing exemption under Rule 4530(e)(2) applies, all of the following events trigger a prompt individual Rule 4530 filing within 30 calendar days EXCEPT:",
+    "qZh": "假设不适用 Rule 4530(e)(2) 的 Form U5 免重复申报条款，以下哪项事件**不需要**在 30 个日历日内单独按 Rule 4530 向 FINRA 提交重大事件报告？",
     "options": [
       {
         "key": "A",
@@ -1138,18 +1138,18 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "A felony conviction involving an associated person",
-        "zh": "从业人员被判重罪（Felony）"
+        "zh": "从业人员被判重罪"
       },
       {
         "key": "D",
-        "en": "A securities arbitration award exceeding $25,000",
-        "zh": "金额超过 $25,000 的证券仲裁裁决"
+        "en": "A securities arbitration award exceeding $25,000 against the firm",
+        "zh": "对会员公司作出的金额超过 $25,000 的证券仲裁裁决"
       }
     ],
     "answer": "A",
-    "expEn": "Major events (felony convictions, theft/forgery, firm/rep fines/awards above thresholds) trigger an individual **30-calendar-day** Rule 4530 filing. Routine written **customer complaints** are reported **quarterly** (within 15 days after quarter-end) and retained for 4 years.",
-    "expZh": "重罪、盗窃舞弊、大额仲裁赔付等重大事件须在 **30 个日历日内**单独上报 Rule 4530；而**普通书面客户投诉**（如沟通或服务延迟抱怨）是按**季度汇总上报**（季末后 15 天内，保存 4 年），无须 30 天内单报。",
-    "corePoint": "重大事件 → 30 天单报；书面客户投诉 → 季末后 15 天季报（存 4 年）。",
-    "tip": "牢记两个数字：单报 30 天、季报 15 天！"
+    "expEn": "When no **Rule 4530(e)(2)** Form U5 duplicate-filing exemption applies, major events (felony convictions, theft/forgery, and **Rule 4530(a)(1)(G)** arbitration awards/settlements exceeding **$15,000 for an associated person** or **$25,000 for a member firm**) must be reported promptly (generally within **30 calendar days**). Routine written **customer complaints** are submitted **quarterly** (within 15 calendar days after quarter-end) and retained for 4 years.",
+    "expZh": "在未适用 **Rule 4530(e)(2)**（Form U5 免重复申报）的前提下，重罪（Felony）、盗窃舞弊及符合 **4530(a)(1)(G)** 的仲裁裁决/和解（**关联人 >$15,000，会员公司 >$25,000**）须及时单报（通常 **30 个日历日内**）；而**普通书面客户投诉**按**季度汇总上报**（季末后 15 日内，保存 4 年）。",
+    "corePoint": "4530(a)(1)(G) 门槛：关联人 >$15,000 / 会员公司 >$25,000（30 天，核对 U5 豁免）；书面投诉季末后 15 天季报。",
+    "tip": "仲裁门槛因人而异：个人 **$15K**、公司 **$25K**！普通书面投诉只走季报。"
   }
 );

@@ -561,7 +561,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Statement of cash flows",
-        "zh": "现金流量表 (Statement of Cash Flows)"
+        "zh": "现金流量表"
       },
       {
         "key": "D",
@@ -571,7 +571,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "C",
     "expEn": "The Statement of Cash Flows reconciles actual cash movement across three sections: Operating (core business), Investing (buying/selling equipment/assets), and Financing (issuing/repaying debt or stock, paying dividends).",
-    "expZh": "现金流量表包含三大活动：**经营活动（Operating）**、**投资活动（Investing）**、**筹资活动（Financing，发债/回购/派息）**。",
+    "expZh": "现金流量表（Statement of Cash Flows）包含三大活动：**经营活动（Operating）**、**投资活动（Investing）**、**筹资活动（Financing，发债/回购/派息）**。",
     "corePoint": "三大报表分工：资产负债表（时点家底）、利润表（期间盈亏）、现金流量表（真金白银流向）。",
     "tip": "记住：派发股息属于现金流量表里的 **Financing（筹资）** 流出！"
   },
@@ -616,7 +616,7 @@ window.SIE_QUESTIONS.push(
     "section": 2,
     "topic": "Common Stock",
     "topicZh": "反向拆股 Reverse Split",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "A struggling company trading at $1.50 per share executes a 1-for-5 reverse stock split. An investor who owned 500 shares before the split now holds:",
     "qZh": "一家股价仅 $1.50 的公司执行“5 合 1（1-for-5）”反向拆股。原本持有 500 股的投资者现在持有：",
     "options": [
@@ -761,8 +761,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Bond Yields",
     "topicZh": "最差收益率 Yield-to-Worst",
     "difficulty": "tricky",
-    "qEn": "A callable corporate bond is trading at a PREMIUM (108). When quoting its yield to a retail customer, which yield is the MOST conservative (lowest) measure?",
-    "qZh": "一只可赎回公司债正以溢价（108）交易。向零售客户报价时，最保守（最低）的收益率指标是哪一个？",
+    "qEn": "A corporate bond callable at par prior to maturity is trading at a PREMIUM (108). Which yield measure is the lowest (Yield-to-Worst) under this call-at-par assumption?",
+    "qZh": "一只**可按面值提前赎回**的公司债正以溢价（108）交易。在此前提下，最低的收益率指标（最差收益率）是哪一个？",
     "options": [
       {
         "key": "A",
@@ -786,10 +786,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "For a premium bond, NY > CY > YTM > YTC. Thus YTC is the lowest—known as Yield-to-Worst (YTW). FINRA/MSRB rules require disclosing the lower of YTM or YTC on customer confirmations for callable bonds.",
-    "expZh": "溢价债排序为 NY > CY > YTM > **YTC**，因此 **YTC** 最低，即“最差收益率（Yield-to-Worst）”。确认单规定可赎回债必须展示 YTM 与 YTC 中**较低**的那个。",
-    "corePoint": "溢价可赎回债：YTC < YTM（确认单须报较低者 = Yield-to-Worst）。",
-    "tip": "只要看到“Yield-to-Worst”或“confirmation of callable bond”，永远选 **Lower of YTM or YTC**！"
+    "expEn": "For a **premium bond callable at par**, NY > CY > YTM > **YTC**, making **YTC** the lowest (Yield-to-Worst, YTW). Note on **SEC Rule 10b-10** confirmations: do not assume blindly \"always YTC for premium / YTM for discount\"—confirmation disclosure requires the **lower** of YTM or yield-to-call date/price (depending on actual call dates and call prices, with specific regulatory exceptions).",
+    "expZh": "在**可按面值提前赎回**的溢价债情形下，排序为 NY > CY > YTM > **YTC**，因此 **YTC** 最低，即“最差收益率（Yield-to-Worst）”。关于 **Rule 10b-10** 确认单披露：切勿机械背成“溢价一律报 YTC、折价一律报 YTM”，而应结合实际赎回日与赎回价，按规则比较并披露较低者（另有特定豁免/例外情况）。",
+    "corePoint": "溢价可按面值提前赎回债：YTC < YTM（确认单按 Rule 10b-10 结合赎回条款比较较低者）。",
+    "tip": "先核对是否“按面值提前赎回”及实际赎回价/日期，再判断 Yield-to-Worst！"
   },
   {
     "id": "S2-095",
@@ -844,7 +844,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Official Statement (OS)",
-        "zh": "官方声明 (Official Statement)"
+        "zh": "官方声明"
       },
       {
         "key": "C",
@@ -890,7 +890,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Rate covenant",
-        "zh": "费率契约 (Rate Covenant)"
+        "zh": "费率契约"
       }
     ],
     "answer": "D",
@@ -1060,7 +1060,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Class B shares",
-        "zh": "B 类份额 (Class B)"
+        "zh": "B 类份额"
       },
       {
         "key": "C",
@@ -1209,7 +1209,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Front-end sales charge (load)",
-        "zh": "前端申购费（Load）"
+        "zh": "前端申购费"
       },
       {
         "key": "D",
@@ -1271,7 +1271,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Arbitrage by Authorized Participants creating and redeeming creation units",
-        "zh": "授权参与者通过申购和赎回创设单位（Creation Units）进行套利"
+        "zh": "授权参与者通过申购和赎回创设单位进行套利"
       },
       {
         "key": "B",
@@ -1291,7 +1291,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "A",
     "expEn": "Authorized Participants (APs—large institutional market makers) create or redeem large baskets of ETF shares (creation units) in-kind when market price drifts from NAV, keeping spreads tight and boosting tax efficiency.",
-    "expZh": "授权参与者（AP，大型机构做市商）在 ETF 市价偏离净值时通过**实物申赎（In-Kind Creation/Redemption）**套利，使市价紧贴 NAV，同时极大提升税务效率。",
+    "expZh": "授权参与者（AP，大型机构做市商）在 ETF 市价偏离净值时通过**实物申赎创设单位（Creation Units，In-Kind）**套利，使市价紧贴 NAV，同时极大提升税务效率。",
     "corePoint": "ETF 价差紧贴 NAV + 高税务效率的核心 = **AP 实物申赎套利**。",
     "tip": "对比 Closed-End 封闭式基金：没有 AP 机制，因此可能长期大幅溢价或折价交易！"
   },
@@ -1696,7 +1696,7 @@ window.SIE_QUESTIONS.push(
     "section": 2,
     "topic": "Alternative Investments",
     "topicZh": "Hedge Fund vs Mutual Fund",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "Which of the following is permitted for an unregistered hedge fund but strictly restricted for a retail open-end mutual fund?",
     "qZh": "以下哪一项操作在未注册的对冲基金中常见被允许，但在面向散户的开放式共同基金中受到严格限制？",
     "options": [
@@ -1888,7 +1888,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "U.S. Treasury Bond",
-        "zh": "美国国债 (T-Bond)"
+        "zh": "美国国债"
       },
       {
         "key": "C",
@@ -1903,7 +1903,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "B",
     "expEn": "Direct U.S. Treasury securities are backed by the full faith, credit, and taxing power of the federal government, making them the benchmark for virtually zero default risk (risk-free rate)—though they still have **interest rate** and **inflation** risk!",
-    "expZh": "美国国债被视为几乎**零违约风险**的基准资产（但仍然存在**利率风险**和**购买力/通胀风险**！）。",
+    "expZh": "美国国债（含 T-Bond）被视为几乎**零违约风险**的基准资产（但仍然存在**利率风险**和**购买力/通胀风险**！）。",
     "corePoint": "国债 = 无违约风险，但仍有**利率风险 + 通胀风险**。",
     "tip": "陷阱：不要以为国债“无任何风险”，30 年 T-Bond 在加息周期同样会大跌！"
   },
@@ -1991,7 +1991,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Legislative risk",
-        "zh": "立法风险 (Legislative Risk)"
+        "zh": "立法风险"
       },
       {
         "key": "B",
@@ -2032,7 +2032,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Blue-chip stock",
-        "zh": "蓝筹股 (Blue-Chip Stock)"
+        "zh": "蓝筹股"
       },
       {
         "key": "C",
@@ -2047,7 +2047,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "B",
     "expEn": "Blue-chip stocks are nationally recognized, large-cap industry leaders with durable earnings and consistent dividend histories (e.g., Johnson & Johnson, Procter & Gamble).",
-    "expZh": "**蓝筹股（Blue-Chip）**是规模大、行业地位稳固、盈利和分红历史悠久的优质公司股票。",
+    "expZh": "**蓝筹股（Blue-Chip Stock）**是规模大、行业地位稳固、盈利和分红历史悠久的优质公司股票。",
     "corePoint": "Blue-Chip = 大盘稳健 + 稳定分红；Cyclical = 随经济波动剧烈（汽车/钢铁/航空）。",
     "tip": "记住：蓝筹股仍然属于普通股，熊市里也会下跌，只是抗跌能力通常强于小盘投机股。"
   },
@@ -2118,10 +2118,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "Step 1: Conversion Ratio = $1,000 ÷ $50 = 20 shares. Step 2: Stock Parity Price = Bond Market Price ÷ Conversion Ratio = $1,200 ÷ 20 = **$60/share**.",
-    "expZh": "第一步：转股比率 = $1,000 ÷ $50 = **20 股**。第二步：股票平价 = 债市价 ÷ 转股比率 = $1,200 ÷ 20 = **$60/股**。",
-    "corePoint": "先算 Ratio = $1,000 ÷ 转股价；再算 Parity Stock = 债市价 ÷ Ratio。",
-    "tip": "反推验算：20 股 × $60 = $1,200，正好等于债券市价！"
+    "expEn": "Step 1: Conversion Ratio = Par ÷ Conversion Price = $1,000 ÷ $50 = **20 shares**. Step 2: **Stock Parity** (per share) = Bond Market Price ÷ Conversion Ratio = $1,200 ÷ 20 = **$60/share**. (Contrast with **Bond Parity / Conversion Value** per bond = Stock Price × Conversion Ratio.)",
+    "expZh": "第一步：转股比率 = 面值 ÷ 转股价 = $1,000 ÷ $50 = **20 股**。第二步：**股票平价（每股）** = 债券市价 ÷ 转股比率 = $1,200 ÷ 20 = **$60/股**。（对比：**债券平价/转换价值（每张）** = 正股市价 × 转股比率。）",
+    "corePoint": "股票平价 = 债券市价 ÷ 转股比率（求每股用除法）；债券平价 = 正股市价 × 转股比率（求每张用乘法）。",
+    "tip": "反推验算：20 股 × $60/股 = $1,200/张！看清题目问“每股”还是“每张”。"
   },
   {
     "id": "S2-132",

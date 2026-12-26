@@ -21,7 +21,7 @@
   </g>
   <text x="94" y="178" font-size="22" font-weight="800" fill="#115E59">权利金构成 &amp; 实值/平值/虚值</text>
   <text x="94" y="214" font-size="18" font-weight="800" fill="#0F766E">权利金 Premium = 内在价值 (IV) + 时间价值 (TV)</text>
-  <text x="94" y="248" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#059669">ITM 实值</tspan>（IV &gt; 0）：Call 时 股价 &gt; 行权价；Put 时 股价 &lt; 行权价</text>
+  <text x="94" y="248" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669">ITM 实值</tspan>（IV &gt; 0）：Call 时 股价 &gt; 行权价；Put 时 股价 &lt; 行权价</text>
   <text x="94" y="280" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">ATM 平值</tspan>（IV = 0）：股价 ≈ 行权价（时间价值最大）</text>
   <text x="94" y="312" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626">OTM 虚值</tspan>（IV = 0）：全是时间价值，到期归零！</text>
   <text x="94" y="342" font-size="14" fill="#64748B">到期日：标准月期权在到期月【第 3 个周五】；行权正股交割 T+1</text>
@@ -32,11 +32,11 @@
     <path d="M678 122 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
   </g>
   <text x="690" y="178" font-size="22" font-weight="800" fill="#1E3A8A">OCC 清算机制 &amp; 开户合规 ODD</text>
-  <text x="690" y="216" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OCC</tspan>：上市期权唯一发行/清算/担保人，随机指派行权</text>
-  <text x="690" y="250" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">自动行权</tspan>：到期时实值 ≥ <tspan fill="#DC2626">$0.01</tspan>（美式可随时行权，欧式仅到期）</text>
-  <text x="690" y="284" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">ODD</tspan>：期权风险披露文件，必须在【主管批准开户前/同时】交付</text>
-  <text x="690" y="318" font-size="16" fill="#475569">• 开户签协议：须在获批后 <tspan fill="#DC2626" font-weight="700">15 天内</tspan> 签回 Option Agreement</text>
-  <text x="690" y="344" font-size="14" fill="#64748B">• 合约乘数：1 张标准股票期权 = 100 股标的股票</text>
+  <text x="690" y="214" font-size="16.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OCC</tspan>：上市期权唯一发行/清算/担保人，随机指派行权</text>
+  <text x="690" y="246" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">例外行权</tspan>：到期实值 ≥<tspan fill="#DC2626">$0.01</tspan> 触发 OCC 自动行权</text>
+  <text x="690" y="270" font-size="13.5" fill="#475569">  可于时限内发【相反行权指示】Contrary Advice（留意券商截止时间）</text>
+  <text x="690" y="300" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">ODD</tspan>：风险披露文件，须在【主管批准开户前/同时】交付</text>
+  <text x="690" y="328" font-size="14.5" fill="#475569">• 获批后 <tspan fill="#DC2626" font-weight="700">15 天内</tspan> 签回 Option Agreement ｜ 标准合约 = 100 股</text>
 
   <!-- Bottom: 4 Core Strategies -->
   <g filter="url(#cardShadow)">

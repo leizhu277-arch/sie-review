@@ -57,7 +57,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Prime rate",
-        "zh": "最优惠利率 (Prime Rate)"
+        "zh": "最优惠利率"
       },
       {
         "key": "D",

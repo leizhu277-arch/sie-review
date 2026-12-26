@@ -299,7 +299,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Prohibited trading ahead of a research report",
-        "zh": "违规抢跑研究报告（Trading Ahead of Research）"
+        "zh": "违规抢跑研究报告"
       },
       {
         "key": "B",
@@ -319,7 +319,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "A",
     "expEn": "Trading ahead of an upcoming material research report (or leaking it to favored clients first) violates FINRA Rule 5280 and ethical standards. Information barriers must separate research from trading/investment banking.",
-    "expZh": "在重大研报公开发布前抢先自营或透露给特定大客户，违反 FINRA Rule 5280。券商必须用**信息隔离墙（Information Barrier / Chinese Wall）**隔离研究部与自营/投行部！",
+    "expZh": "在重大研报公开发布前抢先自营或透露给特定大客户（Trading Ahead of Research），违反 FINRA Rule 5280。券商必须用**信息隔离墙（Information Barrier / Chinese Wall）**隔离研究部与自营/投行部！",
     "corePoint": "抢在客户大单前 = Front-Running；抢在研报发布前 = Trading Ahead of Research（同样禁止）。",
     "tip": "两者核心是一样的：利用**即将引发市场波动的未公开信息**抢跑谋利！"
   },
@@ -818,7 +818,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "National Best Bid and Offer (NBBO)",
-        "zh": "全国最优买卖报价（NBBO）"
+        "zh": "全国最优买卖报价"
       }
     ],
     "answer": "D",
@@ -880,7 +880,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Notice, Access, and Evidence of delivery",
-        "zh": "通知（Notice）、可获取（Access）与交付证据（Evidence）"
+        "zh": "通知、可获取与交付证据"
       },
       {
         "key": "C",
@@ -1096,7 +1096,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Limit order",
-        "zh": "限价单 (Limit Order)"
+        "zh": "限价单"
       },
       {
         "key": "C",
@@ -1137,7 +1137,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "A misdemeanor DUI conviction (driving under the influence)",
-        "zh": "酒驾轻罪定罪 (DUI)"
+        "zh": "酒驾轻罪定罪"
       },
       {
         "key": "D",
@@ -1214,7 +1214,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "To store issuers' quarterly and annual SEC filings such as Form 10-K",
-        "zh": "用于存储发行人季报和年报（如 Form 10-K）等 SEC 文件"
+        "zh": "用于存储发行人季报和年报（如 10-K 表）等 SEC 文件"
       }
     ],
     "answer": "B",

@@ -93,7 +93,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "General Obligation (GO) bonds",
-        "zh": "一般责任债 (GO Bond)"
+        "zh": "一般责任债"
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Gross Domestic Product (GDP)",
-        "zh": "国内生产总值 (GDP)"
+        "zh": "国内生产总值"
       },
       {
         "key": "B",
@@ -448,7 +448,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Designated primary dealers",
-        "zh": "指定一级交易商 (Primary Dealers)"
+        "zh": "指定一级交易商"
       },
       {
         "key": "C",
@@ -890,7 +890,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Floating-rate note (FRN)",
-        "zh": "浮动利率票据 (FRN)"
+        "zh": "浮动利率票据"
       }
     ],
     "answer": "D",
@@ -1408,7 +1408,7 @@ window.SIE_QUESTIONS.push(
     "section": 2,
     "topic": "Alternative Investments",
     "topicZh": "对冲基金 Gate 限制",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "In a hedge fund, what is a 'gate' provision?",
     "qZh": "在对冲基金中，“门限条款（Gate Provision）”指的是什么？",
     "options": [
@@ -1528,7 +1528,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Contingent Deferred Sales Charge (surrender charge)",
-        "zh": "退保费（CDSC）"
+        "zh": "或有递延销售费 / 退保费"
       },
       {
         "key": "C",
@@ -1543,7 +1543,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "C",
     "expEn": "Variable annuities carry high layered fees: M&E fee, administrative fee, subaccount investment management fees, optional rider fees, and declining surrender charges.",
-    "expZh": "变额年金典型多层收费：M&E 费、行政费、子账户管理费、附加险费与退保费。不存在“12b-1 断点退费”。",
+    "expZh": "变额年金典型多层收费：M&E 费、行政费、子账户管理费、附加险费与退保费（CDSC）。不存在“12b-1 断点退费”。",
     "corePoint": "变额年金费用高且结构复杂，适合**已缴满 401k/IRA 且长期投资**的高税率人群。",
     "tip": "记住合适购买顺序：先交满 **401(k)/IRA**，再考虑非合格变额年金！"
   },
@@ -1775,7 +1775,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "A five-year contingent deferred sales charge",
-        "zh": "5 年期后端递减销售费 (CDSC)"
+        "zh": "5 年期后端递减销售费"
       },
       {
         "key": "B",
@@ -1841,35 +1841,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Options Basics",
     "topicZh": "备兑 vs 裸卖风险",
     "difficulty": "core",
-    "qEn": "Assume an investor writes a typical option on a $50 stock (ignore identical-payoff cash-secured parity). Which ordering places these strategies from LOWEST theoretical maximum loss (most limited/backed) to HIGHEST (unlimited)?",
-    "qZh": "假设标的为 $50 普通股（暂不考虑同履约价现金担保等价形态），按**理论最大亏损**从较低/有正股托底到无限风险排序：",
+    "qEn": "With ABC stock trading at $50, compare three option strategies: (1) a Covered Call (long 100 shares at $50, short 1 $55 call for $2), (2) a Short Put (short 1 $45 put for $1), and (3) an Uncovered (Naked) Short Call (short 1 $55 call for $2). Which ranks them from LOWEST to HIGHEST theoretical maximum loss?",
+    "qZh": "假设 ABC 股价为 **$50**，比较三种期权策略：① 备兑看涨（$50 买 100 股并卖出 $55 看涨，收 $2）；② 卖出看跌（卖出 $45 看跌，收 $1）；③ 裸卖看涨（卖出 $55 看涨，收 $2）。按**理论最大亏损**从低到高排序为：",
     "options": [
       {
         "key": "A",
-        "en": "Covered Call → Short Put → Uncovered (Naked) Short Call",
-        "zh": "备兑看涨 (Covered Call) → 卖看跌 (Short Put) → 裸卖看涨 (Naked Call)"
+        "en": "Covered Call → Short Put → Uncovered Short Call",
+        "zh": "备兑看涨 → 卖出看跌 → 裸卖看涨"
       },
       {
         "key": "B",
-        "en": "All three strategies carry identical theoretical loss",
-        "zh": "三种策略的理论最大亏损完全相同"
+        "en": "Short Put → Covered Call → Uncovered Short Call",
+        "zh": "卖出看跌 → 备兑看涨 → 裸卖看涨"
       },
       {
         "key": "C",
-        "en": "Short Put → Uncovered (Naked) Short Call → Covered Call",
-        "zh": "卖看跌 → 裸卖看涨 → 备兑看涨"
+        "en": "Short Put → Uncovered Short Call → Covered Call",
+        "zh": "卖出看跌 → 裸卖看涨 → 备兑看涨"
       },
       {
         "key": "D",
-        "en": "Uncovered (Naked) Short Call → Short Put → Covered Call",
-        "zh": "裸卖看涨 → 卖看跌 → 备兑看涨"
+        "en": "Covered Call → Uncovered Short Call → Short Put",
+        "zh": "备兑看涨 → 裸卖看涨 → 卖出看跌"
       }
     ],
-    "answer": "A",
-    "expEn": "An uncovered (naked) short call is ALWAYS the highest risk because upside stock loss is UNLIMITED. A short put has large but capped loss (strike − premium, stock stops at $0). Note: under identical strike/cost conditions, a cash-secured short put and a covered call can actually share the same payoff/risk profile at expiration—so always check strike, cost, and collateral!",
-    "expZh": "裸卖看涨（Naked Short Call）的理论亏损无上限，永远排在风险最顶端！补充严谨前提：若履约价与成本条件完全相同，现金担保卖出看跌（Cash-Secured Short Put）与备兑看涨（Covered Call）到期可具有相同的风险收益形态。",
-    "corePoint": "裸卖 Call = 理论最大亏损无限（永远排最顶端）；同条件现金担保 Short Put 与 Covered Call 形态等价。",
-    "tip": "记住：只要期权账户批准权限里考到最高级（Level 4/5），一定就是 **Uncovered/Naked Calls**！"
+    "answer": "B",
+    "expEn": "Calculate exact max loss per share (stock floor is $0, ceiling is unlimited): **Short $45 Put @ $1** = $45 − $1 = **$44/share** ($4,400/contract); **Covered Call** ($50 stock − $2 call) = **$48/share** ($4,800/contract); **Uncovered Short Call** = **Unlimited** (stock can rise indefinitely). Notice this concrete case disproves any blind rule that a covered call always loses less than a short put—always compute using the given strikes and premiums!",
+    "expZh": "按每股精确计算理论最大亏损（股价最低跌至 $0，最高无上限）：**卖 $45 看跌（收 $1）** = $45 − $1 = **$44/股**（每份 $4,400）；**备兑看涨（$50 股价 − $2 权利金）** = **$48/股**（每份 $4,800）；**裸卖看涨** = **无限亏损**（股价上涨无上限）。可见切勿盲背“备兑看涨亏损一定小于卖看跌”，必须结合具体执行价与权利金计算！",
+    "corePoint": "卖 $45 Put（收 $1）亏 $44/股 < 备兑 Call（$50 股收 $2）亏 $48/股 < 裸卖 Call 无限亏损。",
+    "tip": "期权风险比较必须代入执行价和权利金算数字；四大基础单腿头寸中，唯有**裸卖 Call** 理论亏损无限！"
   },
   {
     "id": "S2-213",
@@ -1929,7 +1929,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "U.S. Treasury Note",
-        "zh": "美国中期国债 (T-Note)"
+        "zh": "美国中期国债"
       },
       {
         "key": "D",

@@ -195,8 +195,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Qualified Institutional Buyers (QIBs) managing at least $100 million",
-        "zh": "管理至少 $1 亿美元证券资产的合格机构买家 (QIBs)"
+        "en": "QIBs owning and investing $100M+ in eligible non-affiliated securities",
+        "zh": "拥有并全权投资至少 $1 亿非关联发行人合格证券的合格机构买家"
       },
       {
         "key": "C",
@@ -210,10 +210,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "Rule 144A provides liquidity for private placements by permitting immediate resale exclusively among **QIBs** (Qualified Institutional Buyers owning/investing at least **$100 million** on a discretionary basis).",
-    "expZh": "Rule 144A 允许机构之间免锁定期转售私募证券，但买方必须是持有/管理至少 **$1 亿美元（$100M）** 证券的 **QIB（合格机构买家）**。",
-    "corePoint": "Rule 144A = **QIB 专属**（≥ $100M 证券资产），不可卖给散户！",
-    "tip": "区分：Rule 144（受限股公开转售，6 个月锁定期） vs Rule **144A**（QIB 机构间私下转售，无散户）。"
+    "expEn": "Rule 144A permits immediate resale of privately placed securities exclusively among **Qualified Institutional Buyers (QIBs)**. For general institutions, a QIB must **own and invest on a discretionary basis at least $100 million** in **qualifying securities of non-affiliated issuers**—generic assets under management (AUM) do not substitute. (Registered broker-dealers have distinct, lower thresholds.)",
+    "expZh": "Rule 144A 允许私募证券仅在 **QIB（合格机构买家，Qualified Institutional Buyers）** 之间即时转售。一般机构须**拥有并全权投资**至少 **$1 亿美元（$100M）** 的**非关联发行人合格证券**，普通资产管理规模（AUM）不能直接替代（注册券商等机构另有独立门槛）。",
+    "corePoint": "Rule 144A = **QIB 专属**（拥有并全权投资 ≥$100M 非关联发行人合格证券），不可卖给散户！",
+    "tip": "区分：Rule 144（受限股公开转售） vs Rule **144A**（QIB 机构间私下转售，看合格证券而非泛 AUM）。"
   },
   {
     "id": "S1-055",
@@ -453,7 +453,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Index-tracking exchange-traded funds",
-        "zh": "追踪指数的交易所交易基金 (ETF)"
+        "zh": "追踪指数的交易所交易基金"
       },
       {
         "key": "D",
@@ -623,7 +623,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Proxy",
-        "zh": "委托投票书 (Proxy)"
+        "zh": "委托投票书"
       },
       {
         "key": "B",
@@ -674,12 +674,12 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Participating preferred stock",
-        "zh": "参与型优先股 (Participating Preferred)"
+        "zh": "参与型优先股"
       }
     ],
     "answer": "D",
     "expEn": "**Participating preferred** lets holders share ('participate') in excess profits alongside common shareholders beyond their fixed dividend.",
-    "expZh": "**参与型优先股（Participating）**除固定股息外，还能分享公司超额利润的额外分红。",
+    "expZh": "**参与型优先股（Participating Preferred）**除固定股息外，还能分享公司超额利润的额外分红。",
     "corePoint": "Participating = 额外分红（利好投资者，固定股息率可稍低）。",
     "tip": "字面理解：参与（Participate）普通股的超额利润分配！"
   },
@@ -700,7 +700,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Corporations receive a 50% dividends-received deduction (DRD)",
-        "zh": "企业持股可享 50% 的股息免税扣除优惠 (DRD)"
+        "zh": "企业持股可享 50% 的股息免税扣除优惠"
       },
       {
         "key": "C",
@@ -777,7 +777,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Equipment trust certificate (ETC)",
-        "zh": "设备信托凭证 (ETC)"
+        "zh": "设备信托凭证"
       },
       {
         "key": "D",
@@ -813,7 +813,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Collateral trust bond",
-        "zh": "担保信托债券 (Collateral Trust Bond)"
+        "zh": "担保信托债券"
       },
       {
         "key": "D",
@@ -823,7 +823,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "C",
     "expEn": "A **collateral trust bond** is secured by financial assets (stocks/bonds) deposited in a trust account.",
-    "expZh": "**担保信托债券**以托管的有价证券（其他股票或债券）作为抵押品。",
+    "expZh": "**担保信托债券（Collateral Trust Bond）**以托管的有价证券（其他股票或债券）作为抵押品。",
     "corePoint": "Collateral Trust = 证券抵押（Securities）；Mortgage = 不动产抵押。",
     "tip": "三种有担保公司债全齐了：房产=Mortgage，车船飞机=ETC，证券=Collateral Trust！"
   },
@@ -833,8 +833,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Bond Yields",
     "topicZh": "折价债收益率排序",
     "difficulty": "high-yield",
-    "qEn": "A 4% coupon bond is currently trading at 92 ($920). Which sequence ranks its yields from LOWEST to HIGHEST?",
-    "qZh": "一只票息 4% 的债券目前以 92（$920 折价）交易。以下哪项按**从低到高**正确排列了它的收益率？",
+    "qEn": "A 4% coupon bond, callable at par prior to maturity, is currently trading at 92 ($920). Which sequence ranks its yields from LOWEST to HIGHEST?",
+    "qZh": "一只票息 4%、**假设可按面值提前赎回**的债券目前以 92（$920 折价）交易。以下哪项按**从低到高**正确排列了它的收益率？",
     "options": [
       {
         "key": "A",
@@ -858,10 +858,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "For a **discount** bond (< $1,000), the investor gains the discount back at maturity/call—so yields step **UP**: **NY < CY < YTM < YTC**.",
-    "expZh": "对于**折价债（< $1,000）**，到期或提前赎回还能多赚折价差价，因此收益率一路递增：**NY < CY < YTM < YTC**。",
-    "corePoint": "折价债 = NY < CY < YTM < YTC（与溢价债刚好相反）。",
-    "tip": "做题先看清题干问的是“**LOWEST to HIGHEST**”还是“HIGHEST to LOWEST”！"
+    "expEn": "For a **discount bond** (< $1,000) assumed **callable at par**, earning back the discount sooner at an early call raises the annualized return, so yields step **up**: **NY < CY < YTM < YTC**. (Always confirm whether the bond is callable and at what call price; without early par callability, YTC does not apply or can differ.)",
+    "expZh": "对于**折价债（< $1,000）**，在**假设可按面值提前赎回**的前提下，越早按面值偿还越早赚到折价差价，因此收益率一路递增：**NY < CY < YTM < YTC**。（务必先看清是否存在提前赎回条款及赎回价格！）",
+    "corePoint": "可按面值提前赎回的折价债 = NY < CY < YTM < YTC（与溢价债刚好相反）。",
+    "tip": "做题先看两件事：① 题干问**从低到高**还是从高到低？② 是否**可按面值提前赎回**？"
   },
   {
     "id": "S2-141",
@@ -983,7 +983,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Debt Service Coverage Ratio (DSCR)",
-        "zh": "偿债覆盖率 (DSCR)"
+        "zh": "偿债覆盖率"
       },
       {
         "key": "B",
@@ -1245,7 +1245,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Breaking the buck",
-        "zh": "跌破面值 / 破一 (Breaking the Buck)"
+        "zh": "跌破面值 / 破一"
       },
       {
         "key": "D",
@@ -1312,7 +1312,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Periodic repurchase offers of 5%–25% of shares at NAV on a fixed schedule",
-        "zh": "按固定周期以净值 (NAV) 发起 5%–25% 份额回购要约"
+        "zh": "按固定周期以净值 发起 5%–25% 份额回购要约"
       },
       {
         "key": "C",
@@ -1327,7 +1327,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "B",
     "expEn": "Interval funds invest in less liquid assets (credit, real estate) and only offer periodic repurchase windows (quarterly/semi-annually/annually) capped at 5%–25% of shares—creating **significant liquidity risk**.",
-    "expZh": "Interval Fund 多投向低流动性资产，仅按季度/半年等固定周期有限比例（5%-25%）按净值回购，因此具有较高的**流动性风险**。",
+    "expZh": "Interval Fund 多投向低流动性资产，仅按季度/半年等固定周期有限比例（5%-25%）按净值（NAV）回购，因此具有较高的**流动性风险**。",
     "corePoint": "Interval Fund = 封闭式变体 + 无每日交易所交易 + 定期限量回购。",
     "tip": "需要随时取现的客户绝不适合 Interval Fund！"
   },
@@ -1934,7 +1934,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Duration",
-        "zh": "久期 (Duration)"
+        "zh": "久期"
       }
     ],
     "answer": "D",
@@ -1985,8 +1985,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Equity Concepts",
     "topicZh": "市值分类",
     "difficulty": "core",
-    "qEn": "A company has 50 million shares outstanding trading at $40 per share. Its market capitalization is $2 billion, which is generally classified as:",
-    "qZh": "某公司流通股本为 5,000 万股，股价 $40，总市值 $20 亿美元（$2B）。它通常属于：",
+    "qEn": "A company has 50 million shares outstanding trading at $30 per share. Its market capitalization is $1.5 billion, which is generally classified as:",
+    "qZh": "某公司流通股本为 5,000 万股，股价 $30，总市值 $15 亿美元（$1.5B）。它通常属于：",
     "options": [
       {
         "key": "A",
@@ -2010,9 +2010,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "Standard market-cap tiers: **Small-cap** = $300M to $2B (putting $2B at the small-cap/lower mid-cap boundary); **Mid-cap** = $2B to $10B; **Large-cap** = >$10B. Market Cap = Shares Outstanding × Market Price.",
-    "expZh": "常见市值分级（Market Cap = 流通股数 × 股价）：小盘 < $2B，中盘 $2B–$10B，大盘 > $10B。",
-    "corePoint": "Market Cap = Shares Outstanding × Price（< $2B 小盘 | $2–10B 中盘 | > $10B 大盘）。",
+    "expEn": "Market Cap = Shares Outstanding × Market Price = 50M × $30 = **$1.5 billion**, placing it squarely in **Small-cap** (commonly **$300M to $2B**; Mid-cap ~$2B–$10B; Large-cap >$10B). Note: exact market-cap boundary conventions vary slightly across index providers and broker-dealers.",
+    "expZh": "总市值（Market Cap）= 流通股数 × 股价 = 5,000 万 × $30 = **$15 亿美元（$1.5B）**，明确属于**小盘股（Small-cap）**。常见分级惯例：小盘约 $300M–$2B，中盘约 $2B–$10B，大盘 >$10B（注意：不同指数机构对边界划分略有差异）。",
+    "corePoint": "Market Cap = Shares Outstanding × Price（常见惯例：小盘 $300M–$2B | 中盘 $2–10B | 大盘 >$10B）。",
     "tip": "千万别用“Authorized Shares（授权股本）”算市值，一定要用 **Outstanding（流通股）**！"
   },
   {
@@ -2032,7 +2032,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "TIPS (Treasury Inflation-Protected Securities)",
-        "zh": "通胀保值国债 (TIPS)"
+        "zh": "通胀保值国债"
       },
       {
         "key": "C",
@@ -2145,7 +2145,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Unit Investment Trust (UIT)",
-        "zh": "单位投资信托 (UIT)"
+        "zh": "单位投资信托"
       },
       {
         "key": "D",

@@ -5,35 +5,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Margin Accounts",
     "topicZh": "日内交易 PDT（旧制/过渡期）",
     "difficulty": "high-yield",
-    "qEn": "Under FINRA's LEGACY Pattern Day Trader (PDT) rule (still in transition at firms that have not yet switched under Notice 26-10), what triggers PDT status and what is the MINIMUM equity requirement?",
-    "qZh": "在 FINRA **旧制**模式日内交易者（PDT）规则下（FINRA 26-10 新制 2026-06-04 生效，过渡期至 2027-10-20），触发 PDT 的条件与最低权益要求是什么？",
+    "qEn": "Under FINRA's LEGACY Pattern Day Trader (PDT) rule (applicable at firms still transitioning under Regulatory Notice 26-10), what triggers PDT status and what is the MINIMUM equity requirement?",
+    "qZh": "在 FINRA **旧制**模式日内交易者（PDT）规则下（适用于 FINRA 26-10 过渡期内尚未切换的券商），触发 PDT 认定及最低权益要求是什么？",
     "options": [
       {
         "key": "A",
-        "en": "10+ day trades in 5 business days; $2,000 min",
-        "zh": "5 个营业日内 ≥10 次日内交易；最低 $2,000"
+        "en": "10+ day trades in 5 business days (>10% of trades); $2,000 minimum equity",
+        "zh": "5 个营业日内 ≥10 次日内交易（占比 >10%）；最低权益 $2,000"
       },
       {
         "key": "B",
-        "en": "4 or more day trades in 5 business days; $25,000 minimum equity",
-        "zh": "5 个营业日内 ≥4 次日内交易；最低权益 $25,000"
+        "en": "4+ day trades in 5 business days (>6% of trades); $25,000 minimum equity",
+        "zh": "5 个营业日内 ≥4 次日内交易（占比 >6%）；最低权益 $25,000"
       },
       {
         "key": "C",
-        "en": "6+ day trades in 10 business days; $10,000 min",
-        "zh": "10 个营业日内 ≥6 次日内交易；最低 $10,000"
+        "en": "6+ day trades in 10 business days (>8% of trades); $10,000 minimum equity",
+        "zh": "10 个营业日内 ≥6 次日内交易（占比 >8%）；最低权益 $10,000"
       },
       {
         "key": "D",
-        "en": "2+ day trades in 5 business days; $50,000 min",
-        "zh": "5 个营业日内 ≥2 次日内交易；最低 $50,000"
+        "en": "2+ day trades in 5 business days (>5% of trades); $50,000 minimum equity",
+        "zh": "5 个营业日内 ≥2 次日内交易（占比 >5%）；最低权益 $50,000"
       }
     ],
     "answer": "B",
-    "expEn": "Under the LEGACY PDT rule: 4+ day trades in 5 business days (>6% of total trades) in a margin account required $25,000 minimum equity. **2026 Update (FINRA Regulatory Notice 26-10):** Effective June 4, 2026 (firm transition window through Oct 20, 2027), firms that adopt the new framework eliminate the PDT count designation and $25,000 minimum, replacing them with real-time intraday margin requirements.",
-    "expZh": "【2026 新旧过渡重要说明】旧制：5 个营业日内 ≥4 次日内交易（且超 6%）须维持 $25,000 最低权益。FINRA 26-10 新制已于 2026-06-04 生效（券商过渡期至 2027-10-20），已切换的券商取消 PDT 次数认定及统一 $25,000 门槛，改为实时盘中保证金监管。",
-    "corePoint": "旧制 PDT = 4 次/5 天 + $25,000；新制 (26-10，2026-06-04 起/过渡至 2027-10-20) 取消该门槛。",
-    "tip": "记住：普通 Margin 最低 $2,000，PDT 最低 **$25,000**（数字差很远，极易考）！"
+    "expEn": "Under the **LEGACY PDT rule**: **4+ day trades in 5 business days** representing **>6% of total trades** in a margin account triggered PDT status and a **$25,000 minimum equity** requirement. **2026 Update (FINRA Regulatory Notice 26-10):** Effective **June 4, 2026** (firm transition window through **Oct 20, 2027**), firms adopting the new framework eliminate the uniform PDT count threshold and $25,000 minimum, replacing them with intraday margin requirements allowing **real-time OR discrete/single-point intraday margin monitoring**.",
+    "expZh": "【2026 新旧过渡说明】**旧制** PDT：5 个营业日内 **≥4 次**日内交易且**占总交易次数 >6%**，须维持 **$25,000** 最低权益。**FINRA Notice 26-10 新制**已于 **2026-06-04** 生效（过渡期至 **2027-10-20**），取消统一 PDT 次数门槛与 $25,000 要求，改用盘中保证金监管（**允许实时监控，也允许离散/单点计算**）。",
+    "corePoint": "旧制 PDT = 4 次/5 天（>6%）+ $25,000；新制 26-10 取消门槛，允实时或单点盘中监控（过渡至 2027-10-20）。",
+    "tip": "看清题干采用哪套规则！旧制 PDT 最低权益 **$25,000**（普通 Margin 开户为 $2,000）；新制允许实时或单点计算。"
   },
   {
     "id": "S3-157",
@@ -119,7 +119,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Spinning",
-        "zh": "新股旋转配售 (Spinning)"
+        "zh": "新股旋转配售"
       },
       {
         "key": "B",
@@ -155,7 +155,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Interpositioning",
-        "zh": "不当插入第三方中介 (Interpositioning)"
+        "zh": "不当插入第三方中介"
       },
       {
         "key": "B",
@@ -232,7 +232,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Parking",
-        "zh": "代持藏匿 (Parking)"
+        "zh": "代持藏匿"
       },
       {
         "key": "C",
@@ -257,8 +257,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Corporate Actions",
     "topicZh": "大额拆股除权日",
     "difficulty": "tricky",
-    "qEn": "A corporation announces a 2-for-1 stock split (a ≥25% distribution). Under FINRA rules, when is the EX-DATE for a large stock split or stock dividend of 25% or more?",
-    "qZh": "公司宣布 2 送 1 拆股（变动比例 ≥ 25%）。根据 FINRA 规则，这类大额拆股/股票股利的**除权日（Ex-Date）**是在哪一天？",
+    "qEn": "A corporation announces a 2-for-1 stock split (a ≥25% distribution). Under FINRA Rule 11140, when is the EX-DATE for a distribution of 25% or more (including large cash dividends or stock splits)?",
+    "qZh": "公司宣布 2 送 1 拆股（变动比例 ≥ 25%）。根据 FINRA Rule 11140，达到或超过 25% 的大额分派（含大额现金股息、拆股或股票股利）一般在哪一天除权/除息（Ex-Date）？",
     "options": [
       {
         "key": "A",
@@ -282,10 +282,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "Regular cash dividends (T+1): **Ex-Date = Record Date**. Large stock splits / stock dividends (**≥ 25%**): **Ex-Date = 1 business day AFTER Payable Date** (due-bill trading applies in between!).",
-    "expZh": "常规现金分红（T+1 下）：**Ex-Date = Record Date**；但 **≥ 25% 的大额拆股/股票股利**：**Ex-Date = Payable Date 之后的下一个营业日**！",
-    "corePoint": "Cash Dividend (T+1) = **同 Record Date**；Split ≥25% = **Payable Date 后 1 天**。",
-    "tip": "极其经典的考题对比点！"
+    "expEn": "Under **FINRA Rule 11140** (T+1 settlement): for ordinary distributions **<25%** (with timely notice and when Record Date is a business day), **Ex-Date = Record Date**. For distributions **≥25%**—including **large cash dividends**, stock splits, and large stock dividends—the **Ex-Date** is generally the **first business day AFTER Payable Date** (with due-bill trading in between).",
+    "expZh": "依据 **FINRA Rule 11140**（T+1 交收）：信息及时且登记日为营业日时，普通 **<25%** 的分派通常在**登记日（Record Date）**除息；而 **≥25%** 的分派（**包括大额现金分派**、拆股与大比例股票股利），一般规则是在**支付日（Payable Date）之后的第一个营业日**除息/除权（期间附带 Due Bill）。",
+    "corePoint": "<25% 普通分派（及时通知）= **同 Record Date**；≥25% 大额分派（含大额现金分派）= **Payable Date 后 1 个营业日**。",
+    "tip": "别忘了 **≥25% 的大额现金分派**同样适用“支付日后下一个营业日”除息！"
   },
   {
     "id": "S3-164",
@@ -304,7 +304,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Good faith violation",
-        "zh": "诚信违规 (GFV)"
+        "zh": "诚信违规"
       },
       {
         "key": "C",
@@ -365,8 +365,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Orders & Execution",
     "topicZh": "Sell Limit 挂错位置",
     "difficulty": "tricky",
-    "qEn": "ABC stock is currently trading at $60. A customer mistakenly enters a 'Sell Limit at $55'. What happens immediately?",
-    "qZh": "ABC 股票现价 $60，客户不小心误下了一笔 `Sell Limit @ $55`（低于市价）。订单会立刻发生什么？",
+    "qEn": "ABC stock is trading with a best bid of $60 for 1,000 shares. A customer mistakenly enters a 'Sell Limit at $55' for 100 shares. What happens immediately?",
+    "qZh": "ABC 股票当前买一报价为 $60（数量 1,000 股）。客户不小心误下了一笔 100 股 `Sell Limit @ $55`（低于买价）。订单会立刻发生什么？",
     "options": [
       {
         "key": "A",
@@ -385,15 +385,15 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Executes immediately near the $60 market price",
-        "zh": "立即在约 $60 的当前市价附近成交"
+        "en": "Executes immediately at $60 (best available bid)",
+        "zh": "立即按最优可用买价 $60 成交"
       }
     ],
     "answer": "D",
-    "expEn": "A Sell Limit of $55 means 'sell at $55 **or higher**'. Since $60 IS higher than $55, it fills immediately at the best available price (~$60, which is better than the $55 limit)!",
-    "expZh": "Sell Limit @ $55 的意思是“只要 **≥ $55** 就卖”。现价高达 $60，满足条件，**立刻按 ~$60 成交**！",
-    "corePoint": "低于市价挂 Sell Limit = 立即成交；高于市价挂 Buy Limit = 立即成交！",
-    "tip": "记住 SLoBS / BLiSS 就是为了防止下反单！"
+    "expEn": "A **Sell Limit at $55** means \"sell at $55 **or higher**\". Because the best bid is **$60** with sufficient size (**1,000 shares ≥ 100 shares**), this marketable limit order fills immediately at **$60** (never worse than the $55 floor). Note: marketable limit orders depend on available counterparty quotes and depth.",
+    "expZh": "Sell Limit @ $55 表示“只要 **≥ $55** 即可卖出”。当前买一价为 **$60** 且数量充足（**1,000 股 ≥ 100 股**），因此该可成交限价单会**立即按最优买价 $60 成交**（实际成交价优于 $55 限价）。注：能否立即成交取决于市场对手报价与深度。",
+    "corePoint": "可成交限价单（低于买价挂 Sell Limit / 高于卖价挂 Buy Limit）取决于可用报价与数量，按更优价成交！",
+    "tip": "记住 SLoBS / BLiSS，区分正常挂单与误下“可成交限价单（Marketable Limit Order）”！"
   },
   {
     "id": "S3-167",
@@ -797,8 +797,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Trading & Settlement",
     "topicZh": "交割失败 Buy-In",
     "difficulty": "core",
-    "qEn": "If a short seller fails to deliver borrowed securities by settlement and does not cure the fail-to-deliver within Regulation SHO close-out timelines, what must the broker-dealer do?",
-    "qZh": "如果卖空方在交收时未能交付证券且在 Reg SHO 强平期限内仍未补足交割失败（Fail-to-Deliver），券商必须怎么做？",
+    "qEn": "If a short sale creates a fail-to-deliver past settlement under Regulation SHO Rule 204, how must the clearing participant timely close out the fail position?",
+    "qZh": "如果某笔卖空交易在交收后产生交割失败（Fail-to-Deliver），依据 Regulation SHO Rule 204，清算参与者须如何按期完成平仓（Close-Out）？",
     "options": [
       {
         "key": "A",
@@ -807,8 +807,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Close out the short position with a market buy-in",
-        "zh": "在公开市场执行强行买回平仓 (Buy-In)"
+        "en": "Borrow or buy in securities of like kind and quantity",
+        "zh": "借入或买入同种同量证券完成平仓"
       },
       {
         "key": "C",
@@ -822,10 +822,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "Regulation SHO Rule 204 requires prompt close-out of **fail-to-deliver** positions via market **buy-in** at the customer's expense (typically by T+3 for short sales if not cured) to prevent persistent naked shorting.",
-    "expZh": "Reg SHO 强制要求对交割失败头寸执行市场**强行买回（Buy-In）**，杜绝无限期裸卖空。",
-    "corePoint": "Fail-to-Deliver → Reg SHO **Buy-In**（买回平仓）。",
-    "tip": "对比：客户买了没付钱 → **Sell-Out**；卖空没交股 → **Buy-In**！"
+    "expEn": "Under **Regulation SHO Rule 204**, a clearing participant with a fail-to-deliver must timely close it out by **borrowing OR purchasing (buying in)** securities of **like kind and quantity**—for short sales, by the start of regular trading on the settlement day following settlement (under T+1, **T+2**; longer windows apply to certain long/market-making fails). Failing to close out **on time** triggers overdue **pre-borrow restrictions** (penalty box).",
+    "expZh": "依据 **Regulation SHO Rule 204**，清算参与者须通过**借入或买入同种同量证券**按期平仓（T+1 下普通卖空通常须在交收日后的下一个结算日开盘前即 **T+2** 完成；部分多头/做市豁免期限更长）。若**逾期未平仓**，将触发**强制预借（Pre-Borrow）惩罚限制**。",
+    "corePoint": "Reg SHO Rule 204 按期平仓 = **借入或买入同种同量证券**；逾期后果 = **预借限制**。",
+    "tip": "区分两件事：① **期限内怎么平**：借入或买入（Buy-In）；② **逾期没平怎么办**：后续卖空须先预借！"
   },
   {
     "id": "S3-179",

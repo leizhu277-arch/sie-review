@@ -12,7 +12,7 @@
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
   <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：交收周期、公司行动与 ADR</text>
-  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">T+1 交收家族 · 当日/卖方交收 · 要约收购 20 营业日 · 存托凭证 ADR 核心风险</text>
+  <text x="640" y="96" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">T+1 交收家族 · 当日/卖方交收 · 要约收购 20 营业日（变动自通知起再开 10 营业日） · ADR 风险</text>
 
   <!-- Top: Settlement Table -->
   <g filter="url(#cardShadow)">
@@ -45,12 +45,14 @@
     <rect x="64" y="356" width="556" height="256" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
     <path d="M82 356 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="94" y="414" font-size="22" font-weight="800" fill="#92400E">高频公司行动（Corporate Actions）</text>
-  <text x="94" y="452" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">要约收购 Tender Offer</tspan>：至少开放 <tspan fill="#DC2626">20 营业日</tspan>（改条款加 10 天）</text>
-  <text x="94" y="486" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">并购重组 Merger / Spin-off</tspan>：通常需股东投票批准</text>
-  <text x="94" y="520" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">股票股利 Stock Dividend</tspan>：不交税，持股↑、每股成本↓</text>
-  <text x="94" y="554" font-size="16" fill="#475569">• 禁止 <tspan fill="#DC2626" font-weight="700">Short Tendering</tspan>（借股参与要约收购套利）</text>
-  <text x="94" y="586" font-size="15" fill="#64748B">• 客户转户 ACATS：1 个营业日验证 + 3 个营业日划转完成</text>
+  <text x="94" y="410" font-size="22" font-weight="800" fill="#92400E">高频公司行动（Corporate Actions）</text>
+  <text x="94" y="444" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">要约收购 (Rule 14e-1)</tspan>：一般至少开放 <tspan fill="#DC2626" font-weight="800">20 营业日</tspan></text>
+  <text x="94" y="468" font-size="13.5" fill="#475569">  价/比例/招揽费变动：自首次通知起至少再开 <tspan fill="#DC2626" font-weight="700">10 营业日</tspan>（≠原截止日+10天）</text>
+  <text x="94" y="490" font-size="12.5" fill="#64748B">  （2026 SEC 豁免令：符合严格条件的部分股权要约另有缩短期限安排）</text>
+  <text x="94" y="518" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">并购重组 Merger / Spin-off</tspan>：通常需股东投票批准</text>
+  <text x="94" y="546" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">股票股利 Stock Dividend</tspan>：不交税，持股↑、每股成本↓</text>
+  <text x="94" y="573" font-size="15" fill="#475569">• 禁止 <tspan fill="#DC2626" font-weight="700">Short Tendering</tspan>（借股参与要约收购套利）</text>
+  <text x="94" y="597" font-size="14" fill="#64748B">• 客户转户 ACATS：1 个营业日验证 + 3 个营业日划转完成</text>
 
   <!-- Bottom Right: ADR -->
   <g filter="url(#cardShadow)">
@@ -66,5 +68,5 @@
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：常规 T+1、Reg T 付款 T+3；要约开放 20 天；ADR 怕汇率通常无投票权！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：常规 T+1、Reg T 付款 T+3；要约 20 营业日(变动通知后再开 10 日)；ADR 怕汇率！</text>
 </svg>

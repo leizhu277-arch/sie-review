@@ -1,17 +1,17 @@
-const CACHE_NAME = "sie-review-pwa-v31";
+const CACHE_NAME = "sie-review-pwa-v32";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=32",
+  "./app.js?v=32",
   "./manifest.json",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./images/jtwros-vs-tic.jpg",
   "./images/etf-vs-etn.jpg",
-  "./images/traditional-vs-roth-ira.jpg",
+  "./images/traditional-vs-roth-ira.svg",
   "./images/limited-vs-full-poa.svg",
   "./images/fixed-vs-variable-annuity.svg",
   "./images/go-vs-revenue-muni.svg",
@@ -118,14 +118,14 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
+        .catch(() => caches.match(event.request, { ignoreSearch: true }).then((c) => c || caches.match("./index.html")))
     );
     return;
   }
 
   // Cache-first with background refresh for static images/icons
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       if (cached) {
         fetch(event.request)
           .then((res) => {

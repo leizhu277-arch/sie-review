@@ -93,7 +93,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Freeriding; 90-calendar-day cash account freeze",
-        "zh": "空手套白狼（Freeriding）；现金账户冻结 90 个自然日"
+        "zh": "空手套白狼；现金账户冻结 90 个自然日"
       },
       {
         "key": "D",
@@ -170,7 +170,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Sell stop at $45",
-        "zh": "卖出止损单 $45 (Sell Stop)"
+        "zh": "卖出止损单 $45"
       }
     ],
     "answer": "D",
@@ -201,7 +201,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Buy stop at $70",
-        "zh": "买入止损单 $70 (Buy Stop)"
+        "zh": "买入止损单 $70"
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "It is reduced by $1.00, unless marked DNR",
-        "zh": "自动下调 $1.00（除非注明 DNR）"
+        "zh": "自动下调 $1.00，除非注明 DNR"
       },
       {
         "key": "B",
@@ -354,10 +354,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "FINRA minimum maintenance margin is 25% of market value for long equity positions and 30% for short equity positions trading at ≥$5/share (Rule 4210(c) also imposes per-share minimums: for short stocks ≥$5, the greater of $5/share or 30%; for short stocks <$5, the greater of $2.50/share or 100%). House requirements may be higher.",
-    "expZh": "FINRA 最低维持保证金：多头 25%，空头 30%（Rule 4210(c) 同时设每股底线：股价 ≥$5 时取每股 $5 与 30% 较大值；<$5 时取每股 $2.50 与 100% 较大值）。券商内部标准可更高。",
-    "corePoint": "初始保证金 Reg T = 50%；维持保证金 FINRA = 多 25% / 空 30%。",
-    "tip": "记住空头风险更高 → 要求更高（30% > 25%）！"
+    "expEn": "FINRA minimum maintenance margin is **25%** of market value for long equity positions and **30%** for short equity positions trading at ≥$5/share. Rule 4210(c) also sets per-share floors: for short stocks **≥$5**, the greater of **$5/share or 30%** (at **$40/share**, 30% = **$12/share > $5**, so **30% governs**); for short stocks **<$5**, the greater of **$2.50/share or 100%**. House requirements may be higher.",
+    "expZh": "FINRA 最低维持保证金：多头 **25%**，空头 **30%**。Rule 4210(c) 另设每股底线：空头股价 **≥$5** 时取每股 $5 与 30% 较高者（本题 **$40/股**，30% = **$12/股 > $5**，故由 **30%** 主导）；股价 **<$5** 时取每股 $2.50 与 100% 较高者。券商内部标准可更高。",
+    "corePoint": "初始保证金 Reg T = 50%；维持保证金 FINRA = 多 25% / 空 30%（注意空头每股下限）。",
+    "tip": "记住空头风险更高 → 30% > 25%；遇到低价空头（如 $10 或 $3）一定要再比每股下限！"
   },
   {
     "id": "S3-011",
@@ -422,7 +422,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Listed exchange-traded funds (ETFs)",
-        "zh": "上市交易型开放式指数基金 (ETF)"
+        "zh": "上市交易型开放式指数基金"
       }
     ],
     "answer": "A",
@@ -437,35 +437,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Short Selling",
     "topicZh": "融券卖空规则",
     "difficulty": "high-yield",
-    "qEn": "Before executing a short sale of an equity security, what must a broker-dealer satisfy under Regulation SHO?",
-    "qZh": "在执行股票融券卖空之前，券商根据 Regulation SHO 必须满足什么条件？",
+    "qEn": "Before executing a short sale of an equity security, what must a broker-dealer satisfy and document under Regulation SHO Rule 203(b)(1)?",
+    "qZh": "在执行股票融券卖空之前，券商根据 Regulation SHO Rule 203(b)(1) 必须满足并留存记录的条件是什么？",
     "options": [
       {
         "key": "A",
-        "en": "Locate shares available to be borrowed",
-        "zh": "确认落实可借用的券源（Locate）"
+        "en": "Borrow, arrange to borrow, or reasonably believe shares can be borrowed",
+        "zh": "已借到、真诚安排借入，或有合理依据相信能及时借到券源"
       },
       {
         "key": "B",
-        "en": "Obtain prior written consent from the issuer",
-        "zh": "事先获得证券发行人的书面同意"
+        "en": "Obtain prior written consent from the issuer's board of directors",
+        "zh": "事先获得证券发行人董事会的书面同意"
       },
       {
         "key": "C",
-        "en": "Obtain SEC pre-approval for the short order",
-        "zh": "就该笔卖空订单取得 SEC 事先批准"
+        "en": "Obtain SEC pre-approval before routing any short sale order",
+        "zh": "在发送任何卖空订单前取得 SEC 事先批准"
       },
       {
         "key": "D",
-        "en": "Hold the trade until the closing auction",
-        "zh": "将订单暂留至收盘集合竞价时执行"
+        "en": "Hold the short order until the exchange closing auction begins",
+        "zh": "将卖空订单暂留至交易所收盘集合竞价时执行"
       }
     ],
     "answer": "A",
-    "expEn": "Regulation SHO's 'locate' rule requires broker-dealers to locate borrowable shares (having reasonable grounds to believe the stock can be borrowed and delivered) before entering a short sale—preventing 'naked short selling' and fails-to-deliver.",
-    "expZh": "Regulation SHO 的“券源定位（Locate）”要求券商在卖空前确认有可借证券，以杜绝裸卖空（Naked Short Selling）和交割失败。",
-    "corePoint": "Reg SHO = 卖空前必须 Locate（防裸卖空）；所有卖空订单须标记“Short”。",
-    "tip": "卖空风险提示：空头最大亏损理论**无限**；且卖空期间公司派发的**现金股息**须由卖空者自己掏腰包赔付给借出股票的原股东！"
+    "expEn": "Under **Regulation SHO Rule 203(b)(1)** (the locate rule), before accepting a short sale order a broker-dealer must **document** that it has: (1) **borrowed** the security, (2) entered into a **bona fide arrangement to borrow** it, OR (3) **reasonable grounds to believe** it can be borrowed so it can be delivered when due (preventing naked shorting and fails-to-deliver).",
+    "expZh": "依据 **Regulation SHO Rule 203(b)(1)** 的券源定位（Locate）要求，券商在卖空前必须**留存记录**，确认满足其一：① **已借到**该证券；② 已达成**真诚借入安排**（Bona Fide Arrangement）；或 ③ **有合理依据相信**能及时借到以完成交割，从而防止裸卖空与交割失败。",
+    "corePoint": "Reg SHO Rule 203(b)(1) = 卖空前满足 Locate 三路径之一并留痕记录。",
+    "tip": "卖空风险提示：空头最大亏损理论**无限**；且卖空期间公司派发的**现金股息**须由卖空者赔付给借出股票的原股东！"
   },
   {
     "id": "S3-014",
@@ -525,7 +525,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Joint Tenants with Right of Survivorship (JTWROS)",
-        "zh": "生存者继承联名账户 (JTWROS)"
+        "zh": "生存者继承联名账户"
       },
       {
         "key": "D",
@@ -592,7 +592,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "It passes to the deceased partner's estate",
-        "zh": "归入已故合伙人的遗产（Estate）"
+        "zh": "归入已故合伙人的遗产"
       },
       {
         "key": "C",
@@ -714,8 +714,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "Traditional IRAs offer tax-deferred growth, possible tax-deductible contributions, taxable withdrawals, and RMDs starting at age 73 for individuals born 1951–1959 (age 75 for those born in 1960 or later under SECURE 2.0 / IRS Notice 2024-33). Roth IRAs use after-tax contributions, grow tax-free, offer tax-free qualified withdrawals (5-year rule + age 59½), and have no RMDs for the original owner.",
-    "expZh": "传统 IRA：税前/可抵扣供款、延税增长、取出按普通所得税计税、1951–1959 年出生者 73 岁起强制 RMD（1960 年及以后出生者为 75 岁）。Roth IRA：税后供款、免税增长、合格取出全免税、原持有人生前无 RMD。",
+    "expEn": "Traditional IRAs offer tax-deferred growth, possible tax-deductible contributions, taxable withdrawals of pre-tax contributions and earnings, and RMDs starting at age 73 for individuals born 1951–1959 (age 75 for those born in 1960 or later under SECURE 2.0 / IRS Notice 2024-33). **Note:** non-deductible after-tax Traditional IRA contributions represent tax basis and are **not taxed again** when withdrawn (pro-rata rule applies). Roth IRAs use after-tax contributions, grow tax-free, offer tax-free qualified withdrawals, and have no RMDs for the original owner.",
+    "expZh": "传统 IRA：税前/可抵扣供款、延税增长、取出税前本金与收益按普通所得税计税、1951–1959 年出生者 73 岁起强制 RMD（1960 年及以后出生者为 75 岁）。**补充：**传统 IRA 中**不可抵扣的税后供款部分**属于计税基础，取出时**不应重复计税**（混合账户按比例分摊计算）。Roth IRA：税后供款、免税增长、合格取出全免税、原持有人生前无 RMD。",
     "corePoint": "供款前提 = 劳动收入（Earned Income）；59½ 前早取罚 10%；RMD = 73 岁（1951–1959）/ 75 岁（1960+）。",
     "tip": "记住陷阱：一个只靠投资收股息的退休老人，能不能往 IRA 供款？**不能！** 因为没有 Earned Income！"
   },
@@ -941,35 +941,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Suitability & Reg BI",
     "topicZh": "定量适当性与过度交易",
     "difficulty": "core",
-    "qEn": "A representative has discretionary control over a conservative retiree's account and executes 40 stock trades per month generating $18,000 in commissions while the account balance drops. This violates:",
-    "qZh": "一名拥有全权委托权的代表每月在保守型退休客户的账户中频繁交易 40 次，赚取 $18,000 佣金，而账户余额却不断缩水。这违反了：",
+    "qEn": "A representative has discretionary control over a conservative retiree's account and executes 40 stock trades per month primarily to generate commissions ($18,000), while the account balance drops. Which prohibited practice is MOST likely occurring?",
+    "qZh": "一名拥有全权委托权的代表每月在保守型退休客户的账户中执行 40 笔股票交易，主要目的是赚取佣金（$18,000），导致账户余额不断缩水。这最可能构成哪种违规行为？",
     "options": [
       {
         "key": "A",
-        "en": "Reasonable-basis suitability",
-        "zh": "合理基础适当性"
+        "en": "Front-running ahead of a client order",
+        "zh": "抢在客户大单前抢跑交易"
       },
       {
         "key": "B",
-        "en": "Customer-specific suitability",
-        "zh": "特定客户适当性"
+        "en": "Selling away without firm notice",
+        "zh": "未经公司同意私下销售证券"
       },
       {
         "key": "C",
-        "en": "Regulation S-P privacy rule",
-        "zh": "Regulation S-P 隐私规则"
+        "en": "Freeriding in a cash account",
+        "zh": "现金账户买后未付即卖违规"
       },
       {
         "key": "D",
-        "en": "Quantitative suitability",
-        "zh": "定量适当性"
+        "en": "Churning through excessive trading",
+        "zh": "以刷佣金为目的过度交易"
       }
     ],
     "answer": "D",
-    "expEn": "Churning is excessive trading in a customer's account primarily to generate commissions. For non-Reg BI / institutional contexts it violates Quantitative Suitability (FINRA Rule 2111); for retail customer recommendations covered by Reg BI, Rule 2111.08 excludes dual application and Reg BI's Care Obligation governs instead.",
-    "expZh": "以赚取佣金为主要目的在客户账户中过度交易称为 Churning。注：依据 Rule 2111.08，对适用 Reg BI 的零售客户同一建议，不再同时适用 2111，而由 Reg BI（Care Obligation）管辖；非 Reg BI 场景则适用定量适当性（Rule 2111）。",
-    "corePoint": "Churning 认定两大要素：控制权（Control）+ 过度交易（Excessive Trading，衡量换手率/成本权益比）。",
-    "tip": "记住：即使没有正式签 Discretionary，只要客户盲信代表“听你的”，也算具备事实控制权（De Facto Control）！"
+    "expEn": "**Churning** is excessive trading in a customer's account where the rep exercises control (formal discretionary or de facto) primarily to generate commissions. Separate the **conduct** from the **applicable rule**: for **retail** customer recommendations covered by **Reg BI**, **FINRA Rule 2111.08** excludes dual Rule 2111 application so Reg BI's **Care Obligation** governs; for non-Reg BI / institutional contexts, **Rule 2111 quantitative suitability** applies.",
+    "expZh": "在拥有控制权（正式全权或事实控制）的前提下，以赚取佣金为主要目的过度交易称为 **Churning（过度交易/刷佣）**。区分**行为**与**适用规则**：对适用 **Reg BI** 的零售客户同一建议，依据 **FINRA Rule 2111.08** 不再双重适用 Rule 2111，而由 **Reg BI 审慎义务（Care Obligation）** 管辖；非 Reg BI / 机构场景则适用 **Rule 2111 定量适当性**。",
+    "corePoint": "Churning = 控制权 + 为刷佣金过度交易；零售推荐看 Reg BI Care Obligation（2111.08 排除双重适用）。",
+    "tip": "记住：即使没签正式 Discretionary 协议，只要客户盲信代表“听你的”，也具备事实控制权（De Facto Control）！"
   },
   {
     "id": "S3-028",
@@ -1271,7 +1271,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "A breakpoint sale",
-        "zh": "违规卡断点销售 (Breakpoint Sale)"
+        "zh": "违规卡断点销售"
       },
       {
         "key": "B",
@@ -1420,7 +1420,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Placement → Layering → Integration",
-        "zh": "放置 (Placement) → 离析/分层 (Layering) → 融合 (Integration)"
+        "zh": "放置 → 离析/分层 → 融合"
       },
       {
         "key": "C",
@@ -1840,7 +1840,7 @@ window.SIE_QUESTIONS.push(
     "section": 3,
     "topic": "Corporate Actions",
     "topicZh": "要约收购 Tender Offer",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "A bidder announces a tender offer to purchase shares of a target company at $50 per share. Under the Williams Act, what is the MINIMUM number of business days a tender offer must remain open?",
     "qZh": "收购方宣布以每股 $50 发起要约收购（Tender Offer）。根据《威廉姆斯法案》（Williams Act），要约收购期限至少须开放多少个营业日？",
     "options": [
@@ -1949,8 +1949,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Corporate Actions",
     "topicZh": "公司清算/并购与内幕短线",
     "difficulty": "core",
-    "qEn": "Under Section 16(b) of the Securities Exchange Act of 1934, if a corporate officer buys and sells company stock for a profit within a 6-month period, what must happen to that profit?",
-    "qZh": "根据《1934 年证券交易法》Section 16(b)，如果公司高管在 **6 个月内**买卖本公司股票获得短线利润（Short-Swing Profit），这笔利润该如何处理？",
+    "qEn": "Under Section 16(b) of the Securities Exchange Act of 1934, if a corporate officer buys and sells company stock for a profit within less than 6 months, what must happen to that profit?",
+    "qZh": "根据《1934 年证券交易法》Section 16(b)，如果公司高管在**不足 6 个月**内买卖本公司股票获得短线利润（Short-Swing Profit），这笔利润该如何处理？",
     "options": [
       {
         "key": "A",
@@ -1974,10 +1974,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "Officers, directors, and 10%+ beneficial owners ('Section 16 insiders') are prohibited from keeping short-swing profits (any matching buy-and-sell or sell-and-buy within 6 months); profits must be disgorged back to the company regardless of whether MNPI was used.",
-    "expZh": "董监高及持股 ≥10% 的大股东（Section 16 内部人）在 **6 个月内**低买高卖或高卖低买产生的短线利润（Short-Swing Profit），**无论是否涉及内幕消息**，一律须退还给公司！",
-    "corePoint": "Section 16 内部人 = 董监高 + ≥10% 股东；6 个月内短线利润必退还公司。",
-    "tip": "记住两个数字陷阱：**5%** = 威廉姆斯法案举牌线（13D）；**10%** = 内部人短线利润线（Section 16）！"
+    "expEn": "Officers, directors, and beneficial owners of **more than 10%** (**>10%**, NOT ≥10%—exactly 10% does not cross the threshold) of a registered equity class ('Section 16 insiders') must disgorge any non-exempt **short-swing profits** (matching buy-and-sell or sell-and-buy within **less than 6 months**) back to the **issuing corporation**, regardless of whether MNPI was used.",
+    "expZh": "董监高及受益持股**超过 10%（>10%，注意：恰好 10% 不触发！）**某一注册股权证券类别的大股东（Section 16 内部人），在**不足 6 个月**内进行非豁免的反向配对交易（低买高卖或高卖低买）所得短线利润，**无论是否涉及内幕消息**，一律须退还给发行公司！",
+    "corePoint": "Section 16 内部人 = 董监高 + **>10%**（不含恰好 10%）股东；**不足 6 个月**短线利润必退还公司。",
+    "tip": "记住两个数字边界：**>5%** = 13D 举牌线；**>10%** = Section 16 内部人（恰好 10% 不算！）"
   },
   {
     "id": "S3-056",
@@ -2032,7 +2032,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Short sales must execute above the NBB",
-        "zh": "卖空成交价必须高于全国最优买价 (NBB)"
+        "zh": "卖空成交价必须高于全国最优买价"
       },
       {
         "key": "C",

@@ -12,7 +12,7 @@
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
   <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：分红四日 DERP（T+1 现行）</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">哪个日子买还能拿分红？哪个日子起买了没分红？看这一条时间轴就懂！</text>
+  <text x="640" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">哪个日子买还能拿分红？看这一条时间轴 + FINRA Rule 11140 普通与大额分派规则！</text>
 
   <!-- Timeline spine -->
   <line x1="120" y1="224" x2="1160" y2="224" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
@@ -53,8 +53,8 @@
   <text x="788" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#D97706">股权登记日</text>
   <text x="679" y="400" font-size="17" font-weight="600" fill="#334155">• 截至当天收盘名册上</text>
   <text x="691" y="428" font-size="16" fill="#475569">有名字的股东才能分钱。</text>
-  <text x="679" y="464" font-size="16" font-weight="700" fill="#B45309">• T+1 下与除息日通常</text>
-  <text x="691" y="492" font-size="16" font-weight="800" fill="#B45309">是【同一天】！</text>
+  <text x="679" y="464" font-size="15.5" font-weight="700" fill="#B45309">• 普通(&lt;25%)及时通知且为</text>
+  <text x="691" y="492" font-size="15.5" font-weight="800" fill="#B45309">营业日：E = R 同天！</text>
 
   <!-- P: Payable -->
   <circle cx="1085" cy="224" r="36" fill="#059669" filter="url(#cardShadow)"/>
@@ -70,10 +70,11 @@
   <text x="976" y="494" font-size="15" font-weight="700" fill="#047857">谁定：公司董事会 (BoD)</text>
 
   <!-- Note bar -->
-  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="18" font-weight="700" fill="#1E40AF">日历例子：周一宣告(D) → 周四除息&amp;登记(E=R) → 下周五派息(P) ｜ 周三买有分红✅，周四买无分红❌！</text>
+  <rect x="64" y="550" width="1152" height="68" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="640" y="578" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1E40AF">普通(&lt;25%)：及时通知且登记日为营业日 → E=R 同天（例：周一 D → 周四 E=R → 下周五 P；周三买有✅，周四买无❌）</text>
+  <text x="640" y="606" text-anchor="middle" font-size="16.5" font-weight="800" fill="#B91C1C">大额(≥25% 含大额现金分派 · FINRA Rule 11140)：一般规则在【派息日 (P) 后第 1 个营业日】除息！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：顺序记 DERP（D→E→R→P），E 日买股无分红，T+1 下 E 与 R 同天！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">口诀：DERP（D→E→R→P）；普通 &lt;25% 看登记日 E=R，≥25% 大额看派息日后第 1 营业日！</text>
 </svg>

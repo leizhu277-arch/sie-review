@@ -854,7 +854,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "They are converted into a fixed number of annuity units",
-        "zh": "转换为固定数量的年金单位（Annuity Units）"
+        "zh": "转换为固定数量的年金单位"
       }
     ],
     "answer": "D",
@@ -904,7 +904,7 @@ window.SIE_QUESTIONS.push(
     "section": 2,
     "topic": "Hedge Funds",
     "topicZh": "对冲基金",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "Which statement accurately describes hedge funds?",
     "qZh": "以下哪项准确描述了对冲基金（Hedge Funds）的特征？",
     "options": [
@@ -1055,7 +1055,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "TIPS (Treasury Inflation-Protected Securities)",
-        "zh": "通胀保值国债 (TIPS)"
+        "zh": "通胀保值国债"
       },
       {
         "key": "B",
@@ -1415,7 +1415,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Mutual fund switching",
-        "zh": "共同基金违规频繁转换 (Switching)"
+        "zh": "共同基金违规频繁转换"
       },
       {
         "key": "B",

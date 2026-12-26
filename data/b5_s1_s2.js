@@ -134,7 +134,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Real estate investment trust (REIT)",
-        "zh": "房地产投资信托 (REIT)"
+        "zh": "房地产投资信托"
       }
     ],
     "answer": "A",
@@ -664,7 +664,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Limited tax GO bond",
-        "zh": "有限税一般责任债 (Limited Tax GO)"
+        "zh": "有限税一般责任债"
       },
       {
         "key": "C",
@@ -679,7 +679,7 @@ window.SIE_QUESTIONS.push(
     ],
     "answer": "B",
     "expEn": "**Unlimited Tax GO** bonds allow raising taxes as high as needed to pay debt service (safer). **Limited Tax GO** bonds are capped by a statutory maximum tax rate.",
-    "expZh": "**有限税 GO 债**受法定最高税率封顶约束，风险略高于可按需提税的**无限税 GO 债**。",
+    "expZh": "**有限税 GO 债（Limited Tax GO）**受法定最高税率封顶约束，风险略高于可按需提税的**无限税 GO 债**。",
     "corePoint": "Unlimited Tax GO（最稳） > Limited Tax GO（税率封顶）。",
     "tip": "字面理解即可区分！"
   },
@@ -854,7 +854,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "PAC tranche",
-        "zh": "计划摊还层 (PAC)"
+        "zh": "计划摊还层"
       }
     ],
     "answer": "D",
@@ -1070,7 +1070,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Tracking error",
-        "zh": "跟踪误差 (Tracking Error)"
+        "zh": "跟踪误差"
       }
     ],
     "answer": "D",
@@ -1199,7 +1199,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Blind pool offering",
-        "zh": "盲池发行 (Blind Pool)"
+        "zh": "盲池发行"
       },
       {
         "key": "B",
@@ -1434,10 +1434,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "Parity Value (Conversion Value) = Conversion Ratio × Stock Price = 25 × $48 = **$1,200**.",
-    "expZh": "转换价值 = 转股比率 × 当前股价 = 25 × $48 = **$1,200**（因此这张可转债在市场上至少值 $1,200）。",
-    "corePoint": "Conversion Value = Ratio × Stock Price。",
-    "tip": "速算：25 × 48 = 100 × 12 = **$1,200**！"
+    "expEn": "**Bond Parity** (Conversion Value, per bond) = Conversion Ratio × Stock Price = 25 × $48 = **$1,200**. (Contrast with **Stock Parity**, per share = Bond Market Price ÷ Conversion Ratio.)",
+    "expZh": "**债券平价/转换价值（每张）** = 转股比率 × 当前股价 = 25 × $48 = **$1,200**。（对比：**股票平价（每股）** = 债券市价 ÷ 转股比率。）",
+    "corePoint": "债券平价 = 正股市价 × 转股比率（求每张用乘法）；股票平价 = 债券市价 ÷ 转股比率（求每股用除法）。",
+    "tip": "速算：25 × 48 = 100 × 12 = **$1,200/张**！"
   },
   {
     "id": "S2-245",

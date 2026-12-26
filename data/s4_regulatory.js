@@ -83,7 +83,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Any felony conviction within the past 10 years",
-        "zh": "过去 10 年内任何重罪（Felony）定罪"
+        "zh": "过去 10 年内任何重罪定罪"
       },
       {
         "key": "B",
@@ -566,7 +566,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "An unregistered CPA who referred the client",
-        "zh": "介绍该客户的未注册注册会计师 (CPA)"
+        "zh": "介绍该客户的未注册注册会计师"
       }
     ],
     "answer": "B",

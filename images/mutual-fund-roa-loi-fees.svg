@@ -39,9 +39,9 @@
   <text x="114" y="353" font-size="14" font-weight="700" fill="#047857">✅ 今天这 $2,000 直接享 3% VIP 折扣费率！</text>
 
   <!-- Key Points Left -->
-  <text x="100" y="402" font-size="17" font-weight="700" fill="#1E293B">• 涨了的钱算吗：<tspan fill="#059669" font-weight="900">✅ 算！（按当下总市值）</tspan></text>
-  <text x="100" y="434" font-size="17" font-weight="700" fill="#1E293B">• 有时间期限吗：<tspan fill="#059669" font-weight="900">无期限（永久有效）</tspan></text>
-  <text x="100" y="466" font-size="17" font-weight="700" fill="#1E293B">• 合并范围：<tspan fill="#1E3A5F">同一基金家族 + 直系家庭成员</tspan></text>
+  <text x="100" y="402" font-size="16" font-weight="700" fill="#1E293B">• 涨了的钱算吗：<tspan fill="#059669" font-weight="900">✅ 算（若招募书按现持市值计）</tspan></text>
+  <text x="100" y="434" font-size="16" font-weight="700" fill="#1E293B">• 有时间期限吗：<tspan fill="#059669" font-weight="900">无期限（依招募书规则适用）</tspan></text>
+  <text x="100" y="466" font-size="16" font-weight="700" fill="#1E293B">• 合并与估值：<tspan fill="#1E3A5F">家族/家庭账户合并依【基金招募书】</tspan></text>
 
   <!-- VS -->
   <circle cx="640" cy="304" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
@@ -64,19 +64,19 @@
   <text x="714" y="353" font-size="14" font-weight="700" fill="#92400E">⚠️ 没凑满不罚款，仅扣回 2% 差价费（预冻结作押）</text>
 
   <!-- Key Points Right -->
-  <text x="700" y="402" font-size="17" font-weight="700" fill="#1E293B">• 涨了的钱算吗：<tspan fill="#DC2626" font-weight="900">❌ 不算！（只认新入金）</tspan></text>
-  <text x="700" y="434" font-size="17" font-weight="700" fill="#1E293B">• 时间期限：<tspan fill="#D97706" font-weight="900">13 个月（可向前追溯 90 天）</tspan></text>
-  <text x="700" y="466" font-size="17" font-weight="700" fill="#1E293B">• 法律约束：<tspan fill="#059669">无强制约束力 (Non-binding)</tspan></text>
+  <text x="700" y="402" font-size="16" font-weight="700" fill="#1E293B">• 涨了的钱算吗：<tspan fill="#DC2626" font-weight="900">❌ 不算（仅计承诺期内新购）</tspan></text>
+  <text x="700" y="434" font-size="16" font-weight="700" fill="#1E293B">• 时间期限：<tspan fill="#D97706" font-weight="900">通常 13 月（回溯 90 天依招募书）</tspan></text>
+  <text x="700" y="466" font-size="16" font-weight="700" fill="#1E293B">• 法律约束/合并：<tspan fill="#059669">非强制；账户合并依【基金招募书】</tspan></text>
 
   <!-- Bottom Box: Mutual Fund Key Formulas & Rules -->
   <g filter="url(#cardShadow)">
     <rect x="64" y="504" width="1152" height="110" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   </g>
-  <text x="94" y="538" font-size="19" font-weight="800" fill="#1E3A5F">顺手记牢 4 条共同基金必考费率公式：</text>
-  <text x="94" y="570" font-size="17" font-weight="700" fill="#1E293B">• 销售费公式：<tspan fill="#2563EB" font-weight="900">SC% = (POP − NAV) ÷ POP</tspan>（分母永远是 POP！法定上限 <tspan fill="#DC2626" font-weight="900">8.5%</tspan>）</text>
+  <text x="94" y="538" font-size="18.5" font-weight="800" fill="#1E3A5F">顺手记牢 4 条共同基金必考费率公式 <tspan font-size="15" font-weight="700" fill="#64748B">（ROA / LOI 的家庭合并、估值与回溯规则均以基金招募书为准）</tspan></text>
+  <text x="94" y="570" font-size="17" font-weight="700" fill="#1E293B">• 销售费公式：<tspan fill="#2563EB" font-weight="900">SC% = (POP − NAV) ÷ POP</tspan>（分母固定为 POP！法定上限 <tspan fill="#DC2626" font-weight="900">8.5%</tspan>）</text>
   <text x="94" y="598" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#059669">No-Load</tspan>：12b-1 ≤ <tspan fill="#059669">0.25%</tspan>（普通 ≤1%） ｜ 法定赎回打款：<tspan fill="#D97706">7 自然日</tspan> ｜ 分散化：<tspan fill="#7C3AED">75-5-10</tspan></text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：ROA 算涨价永久有效；LOI 先打折，13 月追 90 天只认新钱！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">口诀：ROA 常见按现持市值无期限；LOI 通常 13 月可回溯 90 天——细则看招募书！</text>
 </svg>

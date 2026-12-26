@@ -154,30 +154,30 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Any individual holding a brokerage account for 90 days with no prior trading",
-        "zh": "持有证券账户满 90 天但无交易记录的任何个人"
+        "en": "Account open 2 years ago that received its very first deposit yesterday",
+        "zh": "开户满 2 年但昨天才首次入金的账户"
       },
       {
         "key": "B",
-        "en": "A client who bought the same penny stock issuer on three consecutive days",
-        "zh": "连续三天购买同一家低价股发行人的客户"
+        "en": "Client who bought the same penny stock issuer on three consecutive days",
+        "zh": "连续 3 天买入同一家低价股发行人的客户"
       },
       {
         "key": "C",
-        "en": "A customer who deposited $50,000 in cash into a new margin account yesterday",
-        "zh": "昨天向新保证金账户存入 $50,000 现金的客户"
+        "en": "Client who deposited $50,000 into a new margin account earlier today",
+        "zh": "今天刚向新保证金账户存入 $50,000 的客户"
       },
       {
         "key": "D",
-        "en": "Account >1 yr (deposits/trades), or 3 different penny stock issuers on 3 days",
-        "zh": "账户满 1 年以上（有入金/交易），或 3 个不同日买过 3 家不同低价股发行人"
+        "en": "Transaction/deposit >1 year ago, or 3 different issuers on 3 different days",
+        "zh": "超 1 年前有交易或入金，或 3 个不同日买 3 家不同发行人"
       }
     ],
     "answer": "D",
-    "expEn": "Under SEC Rule 15g-9(c), established customer exemption requires: (1) holding the account for MORE than 1 year with securities transactions or deposits of funds/securities, OR (2) making 3 purchases of penny stocks of 3 DIFFERENT issuers on 3 different days. (Monthly statements remain mandatory.)",
-    "expZh": "按 Rule 15g-9(c)，老客户豁免二选一：① 账户有入金/证券交易超过 1 年；② 在 3 个不同日期购买过 3 家不同发行人的低价股。每月对账单仍强制不可豁免。",
-    "corePoint": "Penny Stock 老客户豁免 = 超过 1 年（有入金/交易）OR 3 个不同日买 3 家不同发行人。",
-    "tip": "口诀：“**1 年 3 笔，月账单照寄**”！"
+    "expEn": "Under **SEC Rule 15g-9(c)**, established customer status requires EITHER: (1) a **securities transaction OR deposit of funds/securities** into the account **more than 1 year ago** (note: merely holding an **empty 2-year-old account** funded yesterday does **NOT** qualify!), OR (2) **3 purchases** of penny stocks of **3 different issuers** on **3 different days**. (Monthly statements remain mandatory.)",
+    "expZh": "按 **SEC Rule 15g-9(c)**，老客户豁免二选一：① 账户在**超过 1 年前**已发生**证券交易**或**存入款项/证券**（注意：空户开满 2 年但昨天才首次入金**不符合**！）；② 在 **3 个不同日期**购买过 **3 家不同发行人**的低价股。每月对账单仍强制寄送，不可豁免。",
+    "corePoint": "Rule 15g-9(c) 老客户 = >1 年前有交易/入金（非空户年龄）OR 3 个不同日买 3 家不同发行人。",
+    "tip": "陷阱：**空户放 2 年昨天才存钱 ≠ 老客户**！看的是首次交易或入金日期。"
   },
   {
     "id": "S3-130",
@@ -329,35 +329,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Retirement Plans",
     "topicZh": "Roth IRA 5 年规则",
     "difficulty": "core",
-    "qEn": "For a withdrawal of EARNINGS from a Roth IRA to be completely tax-free and penalty-free (qualified distribution), the account must have been open for at least:",
-    "qZh": "从罗斯 IRA（Roth IRA）提取**投资盈利部分**要同时做到完全免税且免罚金（合格提取），账户须至少开立满多少年？",
+    "qEn": "For a withdrawal of EARNINGS from a Roth IRA to be completely tax-free and penalty-free (qualified distribution), the Roth IRA must have satisfied a holding period of at least how many tax years (along with a qualifying event)?",
+    "qZh": "从罗斯 IRA（Roth IRA）提取**投资收益部分**要做到完全免税且免罚金（合格分配），须在满足符合条件的情形之外，至少经过多少个**纳税年度（Tax Years）**？",
     "options": [
       {
         "key": "A",
-        "en": "10 years",
-        "zh": "10 年"
+        "en": "10 tax years",
+        "zh": "10 个纳税年度"
       },
       {
         "key": "B",
-        "en": "1 year",
-        "zh": "1 年"
+        "en": "1 tax year",
+        "zh": "1 个纳税年度"
       },
       {
         "key": "C",
-        "en": "5 years",
-        "zh": "5 年"
+        "en": "5 tax years",
+        "zh": "5 个纳税年度"
       },
       {
         "key": "D",
-        "en": "3 years",
-        "zh": "3 年"
+        "en": "3 tax years",
+        "zh": "3 个纳税年度"
       }
     ],
     "answer": "C",
-    "expEn": "Qualified Roth IRA earnings withdrawals require **both** (1) **5-year holding period** AND (2) a qualifying event (age **59½**, death, disability, or up to $10,000 first home). Note: original **contributions** may be withdrawn tax/penalty-free anytime!",
-    "expZh": "Roth IRA **盈利**全免税须同时满足：**满 5 年** + **59½ 岁**（或身故/残障/首套房 $10K）。注意：**本金（Contributions）**随时取出都免税免罚！",
-    "corePoint": "Roth 盈利全免 = **5 年 + 59½ 岁**；Roth 本金 = **随时免税免罚**。",
-    "tip": "记牢 Roth IRA 是“本金随便取，盈利看 5 年+59½”！"
+    "expEn": "A **qualified Roth IRA distribution** of earnings requires **both**: (1) **5 tax years** since the first contribution to any Roth IRA, AND (2) a qualifying event—age **59½**, qualifying **disability**, **death**, or up to **$10,000 lifetime** first-time home purchase. Regular **original contributions** may be withdrawn tax- and penalty-free anytime; **Roth conversions** carry separate 5-year rules (for the 10% early-distribution penalty clock).",
+    "expZh": "Roth IRA **收益**合格免税分配须同时满足：① **五个纳税年度（5 Tax Years）**；② 满足**年龄 59½ 岁**、符合要求的**残障**、**身故**后分配或**终身最高 $10,000** 首次购房之一。普通**原始供款**随时取出免税免罚；注意**转换金额（Conversions）**有另行独立的 5 年规则！",
+    "corePoint": "Roth 合格分配 = **5 个纳税年度** +（59½ / 残障 / 身故 / 首套房 ≤$10K）；转换另有 5 年规则。",
+    "tip": "记牢“供款与收益分开看”：普通供款随时可取，收益要看 **5 个纳税年度 + 合格事件**！"
   },
   {
     "id": "S3-135",
@@ -1049,35 +1049,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Prohibited Activities",
     "topicZh": "禁止“无故推荐买高费份额”",
     "difficulty": "core",
-    "qEn": "A representative has a retail client investing $100,000 for 15 years in a mutual fund family. Recommending Class C shares instead of Class A shares (which offer breakpoints and much lower ongoing fees) would likely violate:",
-    "qZh": "客户计划将 $100,000 长期投资 15 年于同一基金家族。代表却故意推荐高持续费率的 **C 类份额** 而非享受大额断点折扣的 **A 类份额**，这违反了：",
+    "qEn": "A broker-dealer representative (not acting as an investment adviser) has a retail client investing $100,000 for 15 years in a mutual fund family. Recommending Class C shares instead of Class A shares (which offer breakpoints and much lower ongoing fees) would likely violate:",
+    "qZh": "一名券商注册代表（非以投资顾问身份行事）面对计划将 $100,000 长期投资 15 年于同一基金家族的零售客户，却故意推荐高持续费率的 C 类份额而非享断点折扣的 A 类份额。这最可能违反：",
     "options": [
       {
         "key": "A",
-        "en": "TCPA telephone and Do-Not-Call rules",
-        "zh": "TCPA 电话招揽与拒接名单规则"
+        "en": "FINRA Rule 2111 suitability standard",
+        "zh": "FINRA Rule 2111 适当性标准"
       },
       {
         "key": "B",
-        "en": "SEC Rule 144A institutional resales",
-        "zh": "SEC Rule 144A 机构转售规则"
+        "en": "FINRA Rule 2341 non-cash compensation",
+        "zh": "FINRA Rule 2341 非现金报酬限制"
       },
       {
         "key": "C",
-        "en": "Regulation S-P privacy notice rules",
-        "zh": "Regulation S-P 隐私通知规则"
+        "en": "Investment Advisers Act fiduciary duty",
+        "zh": "《投资顾问法》信义义务"
       },
       {
         "key": "D",
-        "en": "SEC Regulation Best Interest (Reg BI)",
-        "zh": "SEC 最佳利益规则 (Reg BI)"
+        "en": "SEC Regulation Best Interest",
+        "zh": "SEC 最佳利益规则"
       }
     ],
     "answer": "D",
-    "expEn": "For a retail client investing $100,000 over 15 years, Class A shares with breakpoint discounts and lower ongoing 12b-1 fees are dramatically cheaper than Class C shares. Note: Under FINRA Rule 2111.08, recommendations to retail customers that are subject to Reg BI are EXCLUDED from Rule 2111 (Reg BI governs instead).",
-    "expZh": "大额 + 长期零售客户（$100K / 15 年）应重点考虑 Class A 断点折扣。注意 FINRA Rule 2111.08：对适用 Reg BI 的同一零售客户建议，Rule 2111 明确排除适用（由 Reg BI 管辖；机构/非 Reg BI 场景仍看 2111）。",
-    "corePoint": "零售客户大额长期买 Class C → 违反 Reg BI（Rule 2111.08 排除双重适用）。",
-    "tip": "看到“$100,000 / 15 years” → 份额类别必选 **Class A**！"
+    "expEn": "For a **retail customer** recommendation by a broker-dealer (not acting as an IA), **SEC Regulation Best Interest (Reg BI)** governs—and recommending high-fee Class C shares over discounted Class A shares for a $100,000 / 15-year horizon violates Reg BI's Care Obligation. Under **FINRA Rule 2111.08**, recommendations subject to Reg BI are **excluded** from dual Rule 2111 application (Rule 2111 remains for institutional/non-Reg BI contexts); Rule 2341 covers non-cash compensation (gifts/trips/contests).",
+    "expZh": "券商代表向**零售客户**（非投资顾问身份）作建议时，由 **SEC 最佳利益规则（Reg BI）** 管辖；$100K/15 年应选低持续费率的 A 类份额断点折扣。依据 **FINRA Rule 2111.08**，适用 Reg BI 的同一零售客户建议**排除**双重适用 Rule 2111（2111 仅留用于机构/非 Reg BI 场景）；Rule 2341 规制的是非现金报酬（礼品/旅游/竞赛）。",
+    "corePoint": "券商向零售客户推荐 → **Reg BI**（Rule 2111.08 排除双重适用）；投顾才适用投顾法信义义务。",
+    "tip": "看清身份和对象：**券商 + 零售客户推荐 = Reg BI**；别误选 Rule 2111 或投顾法！"
   },
   {
     "id": "S3-155",

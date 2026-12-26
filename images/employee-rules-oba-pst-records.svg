@@ -20,10 +20,11 @@
     <rect x="64" y="128" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
     <path d="M82 128 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
   </g>
-  <text x="94" y="188" font-size="23" font-weight="800" fill="#1E3A8A">OBA (3270) vs PST (3280)</text>
-  <text x="94" y="226" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OBA 外部有偿兼职（非证券）</tspan>：须【事先书面通知】</text>
-  <text x="94" y="262" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">PST 私下证券交易（涉报酬）</tspan>：须【事先书面批准】</text>
-  <text x="94" y="298" font-size="14.5" fill="#475569">（无报酬 PST 仍须事先书面通知 + 公司书面确认并可附条件；未批 = Selling Away）</text>
+  <text x="94" y="182" font-size="22" font-weight="800" fill="#1E3A8A">OBA (3270) vs PST (3280)</text>
+  <text x="94" y="216" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OBA (3270)</tspan>：非证券外部业务 → <tspan fill="#2563EB" font-weight="800">事先书面通知</tspan></text>
+  <text x="94" y="244" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">PST 有报酬 (3280)</tspan>：事先<tspan fill="#DC2626" font-weight="800">书面批准</tspan>+入账监督（未批=Selling Away）</text>
+  <text x="94" y="272" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">PST 无报酬 (3280)</tspan>：事先<tspan fill="#059669" font-weight="800">书面通知</tspan>+公司及时书面确认（可附条件）</text>
+  <text x="94" y="300" font-size="13.5" fill="#64748B">（注：FINRA Rule 3290 合并过渡条款将于 2027-10-25 生效）</text>
 
   <!-- Card 2: Rule 5130 vs 5131 -->
   <g filter="url(#cardShadow)">
@@ -31,8 +32,8 @@
     <path d="M678 128 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#DC2626"/>
   </g>
   <text x="690" y="188" font-size="23" font-weight="800" fill="#991B1B">新股配售禁令：Rule 5130 vs 5131</text>
-  <text x="690" y="226" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Rule 5130</tspan>：禁止把 Equity IPO 卖给受限人员（券商员工及直系亲属）</text>
-  <text x="690" y="262" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#B91C1C" font-weight="800">Rule 5131</tspan>：禁止 Spinning（给投行客户高管私配热门新股换业务）</text>
+  <text x="690" y="226" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Rule 5130</tspan>：禁止把 Equity IPO 卖给受限人员（券商员工及直系亲属）</text>
+  <text x="690" y="262" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#B91C1C" font-weight="800">Rule 5131</tspan>：禁止 Spinning（给投行客户高管私配热门新股换业务）</text>
   <text x="690" y="298" font-size="15" fill="#475569">（注意：5130 仅限普通股 IPO，债券/优先股/增发豁免；祖父母不算直系）</text>
 
   <!-- Card 3: G-37 & Unregistered -->
@@ -40,10 +41,11 @@
     <rect x="64" y="344" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
     <path d="M82 344 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="94" y="404" font-size="23" font-weight="800" fill="#92400E">政治献金 G-37 与未注册人员红线</text>
-  <text x="94" y="442" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">MSRB G-37</tspan>：有投票权候选人上限 <tspan fill="#DC2626" font-weight="800">$250</tspan>（无投票权 $1 也违）</text>
-  <text x="94" y="476" font-size="16" fill="#475569">  违规后果：券商 <tspan fill="#DC2626" font-weight="700">2 年</tspan> 内禁接该市政的协商承销业务</text>
-  <text x="94" y="512" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">未注册人员</tspan>：绝不能接任何单（哪怕客户主动 Unsolicited）！</text>
+  <text x="94" y="398" font-size="22" font-weight="800" fill="#92400E">政治献金 G-37 与未注册人员红线</text>
+  <text x="94" y="432" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">MSRB G-37</tspan>：有投票权每候选人每次选举 ≤ <tspan fill="#DC2626" font-weight="800">$250</tspan> 例外</text>
+  <text x="94" y="460" font-size="14" fill="#475569">  无投票权小额捐款亦可能触发 <tspan fill="#DC2626" font-weight="700">2 年</tspan> 禁接协商业务（≠捐款本身违法）</text>
+  <text x="94" y="486" font-size="13.5" fill="#64748B">  （G-37 仅限市政政治捐款，须与 FINRA 3220 业务礼品规则分开记）</text>
+  <text x="94" y="514" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">未注册人员</tspan>：绝不能接任何单（哪怕客户主动 Unsolicited）！</text>
 
   <!-- Card 4: Books & Records 3-4-6-Lifetime -->
   <g filter="url(#cardShadow)">
@@ -53,13 +55,13 @@
   <text x="690" y="404" font-size="23" font-weight="800" fill="#065F46">档案保存年限（3 - 4 - 6 - 终身）</text>
   <text x="690" y="442" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">3 年</tspan>：邮件、广告、订单票、成交确认单、U4/U5</text>
   <text x="690" y="476" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">4 年</tspan>：FINRA 书面客户投诉（MSRB 市政投诉存 6 年）</text>
-  <text x="690" y="510" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">6 年</tspan>：对账单/总账（前 2 年易取）｜ <tspan fill="#7C3AED" font-weight="800">终身</tspan>：公司章程/Form BD</text>
+  <text x="690" y="510" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">6 年</tspan>：对账单/总账（前 2 年易取）｜ <tspan fill="#7C3AED" font-weight="800">终身</tspan>：公司章程/Form BD</text>
 
   <!-- Gift Rule 2026 note -->
   <rect x="64" y="558" width="1152" height="54" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="18" font-weight="700" fill="#991B1B">2026 新规速记：FINRA Rule 3220 礼品上限已提高至 $300/人/年（原 $100）；员工在外券商开户须获所属券商书面同意！</text>
+  <text x="640" y="592" text-anchor="middle" font-size="17" font-weight="700" fill="#991B1B">FINRA Rule 3220（业务礼品，独立于 G-37）：上限 $300/人/年（自 2026-03-30 生效）｜ 员工在外券商开户须获书面同意！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：OBA 通知、PST 批准；5130 禁自己人、5131 禁贿高管；档案背 3-4-6-终身！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：有报酬 PST 批准入账，无报酬通知确认；G-37 看投票权与 2 年禁令，3220 礼品 $300！</text>
 </svg>

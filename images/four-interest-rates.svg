@@ -24,7 +24,7 @@
   <text x="498" y="188" text-anchor="middle" font-size="14" font-weight="800" fill="#2563EB">FRB 直接拍板设定</text>
   <text x="94" y="232" font-size="19" font-weight="700" fill="#1E293B">谁借给谁：<tspan fill="#2563EB" font-weight="900">美联储 (FRB) → 商业银行</tspan></text>
   <text x="94" y="268" font-size="16" fill="#475569">• 大白话：找“亲爸”兜底借钱，利率比外头略高</text>
-  <text x="94" y="302" font-size="16" font-weight="700" fill="#1D4ED8">• 必考唯一性：唯一由美联储直接设定的利率！</text>
+  <text x="94" y="302" font-size="15" font-weight="700" fill="#1D4ED8">• 在本表 4 个传统利率中由 Fed 直接设定（理事会另定 IORB）</text>
 
   <!-- Card 2: Fed Funds Rate -->
   <g filter="url(#cardShadow)">
@@ -64,9 +64,9 @@
 
   <!-- Order Strip -->
   <rect x="64" y="570" width="1152" height="44" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="640" y="599" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">一般高低排序：Fed Funds Rate（最低） &lt; Discount Rate ≈ Broker Call Rate &lt; Prime Rate（最高）</text>
+  <text x="640" y="599" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1E293B">传统高低参考：Fed Funds &lt; Discount ≈ Broker Call &lt; Prime ｜ 补充：美联储理事会另决定准备金余额利率 IORB</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：贴现找央行（FRB 直定），联邦找同行（隔夜最爱蹦），Call 管融资，Prime 给 VIP！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">口诀：贴现找央行（4 传统利率中 Fed 直定，另定 IORB），联邦找同行，Call 管融资，Prime 给 VIP！</text>
 </svg>

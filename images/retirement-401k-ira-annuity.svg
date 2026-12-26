@@ -31,8 +31,8 @@
     <path d="M680 132 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
   </g>
   <text x="690" y="196" font-size="25" font-weight="800" fill="#065F46">DB（确定受益） vs DC（确定缴费）</text>
-  <text x="690" y="234" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">DB（传统养老金 Pension）</tspan>：公司承诺退休发固定数，公司扛风险</text>
-  <text x="690" y="270" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">DC（如 401k）</tspan>：固定往里存钱，将来有多少看投资，员工扛风险</text>
+  <text x="690" y="234" font-size="15.5" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">DB（传统养老金 Pension）</tspan>：公司承诺退休发固定数，公司扛风险</text>
+  <text x="690" y="270" font-size="15.5" font-weight="600" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">DC（如 401k）</tspan>：固定往里存钱，将来有多少看投资，员工扛风险</text>
   <text x="690" y="306" font-size="17" fill="#475569">• 重点记住：ERISA 法案保护的是私营企业员工退休金！</text>
 
   <!-- Card 3: SEP & SIMPLE -->
@@ -42,16 +42,17 @@
   </g>
   <text x="94" y="428" font-size="24" font-weight="800" fill="#92400E">小微企业 / 自由职业者计划</text>
   <text x="94" y="468" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SEP IRA</tspan>：适合自雇人士/小老板，只由雇主出钱</text>
-  <text x="94" y="504" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SIMPLE IRA</tspan>：员工 ≤ 100 人的小公司（2年内早取罚 25%）</text>
+  <text x="94" y="504" font-size="16" font-weight="600" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SIMPLE IRA</tspan>：员工 ≤ 100 人的小公司（2年内早取罚 25%）</text>
 
   <!-- Card 4: Key Ages Timeline -->
   <g filter="url(#cardShadow)">
     <rect x="660" y="366" width="556" height="176" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
     <path d="M680 366 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#7C3AED"/>
   </g>
-  <text x="690" y="428" font-size="24" font-weight="800" fill="#5B21B6">必考 3 个关键规则数字</text>
-  <text x="690" y="468" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">59.5 岁前</tspan>：提前取税前账户通常交税 + <tspan fill="#DC2626" font-weight="800">10% 罚金</tspan></text>
-  <text x="690" y="504" font-size="16" font-weight="600" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">RMD</tspan>：1951–59生 <tspan fill="#7C3AED" font-weight="800">73岁</tspan> / 1960+生 <tspan fill="#7C3AED" font-weight="800">75岁</tspan>（Roth 无生前 RMD）</text>
+  <text x="690" y="420" font-size="23" font-weight="800" fill="#5B21B6">必考 3 个关键规则数字</text>
+  <text x="690" y="454" font-size="15" font-weight="600" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">59½ 岁前</tspan>：早取应税部分常交税+<tspan fill="#DC2626" font-weight="800">10% 罚金</tspan>（税后不可抵扣本金不重税）</text>
+  <text x="690" y="484" font-size="15.5" font-weight="600" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">RMD</tspan>：1951–59 生 <tspan fill="#7C3AED" font-weight="800">73 岁</tspan> / 1960+ 生 <tspan fill="#7C3AED" font-weight="800">75 岁</tspan>（Roth 原持有人无）</text>
+  <text x="690" y="514" font-size="14" font-weight="700" fill="#065F46">• Roth 合格提取：满 <tspan fill="#059669">5 纳税年</tspan> + 59½ / 残障 / 身故 / 首次购房($10K 终身)</text>
 
   <!-- Rollover strip -->
   <rect x="64" y="558" width="1152" height="54" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
@@ -59,5 +60,5 @@
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛、DC 员工扛；59.5 免罚金，73/75 岁强制取（Roth 除外）！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛、DC 员工扛；59½ 前常罚 10%，RMD 73/75 岁（Roth 无生前 RMD）！</text>
 </svg>

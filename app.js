@@ -38,7 +38,9 @@
     wrongBank: [], // [qId]
     lastQuestionId: null,
     mockHistory: [], // [{ date, mode, score, total, passed, bySection }]
-    mockSeenIds: [], // [qId] used in previous official80 blind mocks to prioritize fresh sets
+    mockSeenIds: [], // [qId] current rotation cycle ONLY for official80 deduplication
+    seenQuestionIds: [], // [qId] lifetime record across practice (quiz/study), all mocks & aborted blind mocks
+    wrongCounts: {}, // { [qId]: number } cumulative wrong count for personal cram prioritization
     knownWords: [], // [term]
     wordProgress: {}, // { [term]: { level: 0|1|2, due: ms, reviews: n } }
     lastFlashTerm: null,
@@ -62,6 +64,8 @@
         wrongBank: Array.isArray(parsed.wrongBank) ? parsed.wrongBank : [],
         mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
         mockSeenIds: Array.isArray(parsed.mockSeenIds) ? parsed.mockSeenIds : [],
+        seenQuestionIds: Array.isArray(parsed.seenQuestionIds) ? parsed.seenQuestionIds : [],
+        wrongCounts: parsed.wrongCounts && typeof parsed.wrongCounts === "object" ? parsed.wrongCounts : {},
         knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : [],
         wordProgress: parsed.wordProgress && typeof parsed.wordProgress === "object" ? parsed.wordProgress : {},
         lastFlashTerm: typeof parsed.lastFlashTerm === "string" ? parsed.lastFlashTerm : null,
@@ -318,7 +322,7 @@
       rx: /\b(prior to|before|unless|until|even if|regardless of|despite|instead of|rather than|excluding|as opposed to|versus|vs\.)\b/i,
       cues: ["prior to / before", "unless / until", "even if / regardless of", "excluding", "versus / rather than"],
       items: [
-        "prior to / before = 在……之前（问前置条件，如 OBA 须事先通知、PST 须事先批准）",
+        "prior to / before = 在……之前（如 OBA 须事先通知；Rule 3280 有报酬 PST 须事先书面批准、无报酬 PST 仍须事先书面通知并由公司书面确认）",
         "even if / regardless of / despite = 即使 / 无论（常用于陷阱：“就算消息是真的也照样违规”）",
         "excluding = 剔除（如净资产 excluding primary residence 不含自住房）；rather than / vs. = 对比"
       ],
@@ -357,7 +361,7 @@
 
   // High-yield SIE calculation formulas, each paired with a concrete worked case
   const FORMULA_CATS = [
-    { id: "all", label: "全部 (23)" },
+    { id: "all", label: "全部 (26)" },
     { id: "bonds", label: "债券与固收" },
     { id: "equity", label: "股票与财报" },
     { id: "funds", label: "共同基金" },
@@ -375,7 +379,7 @@
       expr: "CY = 年利息 ÷ 当前市价",
       caseText: "面值 $1,000、票面 5%（年息 $50）的债券，折价按 $900 买入 → CY = $50 ÷ $900 = 5.56%（高于票面 5%）。",
       trap: "分母是「当前市价」，不是面值 $1,000！",
-      rx: /current yield/i
+      qIds: ["S2-016", "S2-142"]
     },
     {
       id: "bond-ytm-ytc",
@@ -383,8 +387,8 @@
       title: "YTM / YTC 近似公式",
       expr: "≈ [年息 + (面值或赎回价 − 市价) ÷ 年数] ÷ [(面值或赎回价 + 市价) ÷ 2]",
       caseText: "$1,000 面值、5% 票面、5 年到期、$900 买入 → ($50 + $100 ÷ 5) ÷ ($1,900 ÷ 2) = $70 ÷ $950 ≈ 7.37%。",
-      trap: "考试不让手解精确 IRR，但必考阶梯排序：折价 NY < CY < YTM < YTC；溢价 NY > CY > YTM > YTC。",
-      rx: /\b(ytm|ytc|yield to maturity|yield to call|yield to worst)\b/i
+      trap: "仅在「固定票息、到期/提前均按面值赎回」假设下才适用常见排序（折价 NY < CY < YTM < YTC；溢价 NY > CY > YTM > YTC）。若提前溢价赎回（如按 110），YTC 未必最低！",
+      qIds: ["S2-015", "S2-094", "S2-142", "S2-209"]
     },
     {
       id: "bond-bp",
@@ -393,7 +397,7 @@
       expr: "1 bp = 0.01%（100 bps = 1%）· $1,000 面值上 1 bp = $0.10/年",
       caseText: "某债券收益率上调 50 bps，即上升 0.50%。若票面利率多 50 bps，每年利息多 $1,000 × 0.005 = $5.00。",
       trap: "别把 50 bps 错看成 5%（差了 10 倍）。",
-      rx: /\b(basis point|bps?)\b/i
+      qIds: ["S2-039"]
     },
     {
       id: "bond-quote-corp",
@@ -402,7 +406,7 @@
       expr: "价格 = (整数 + 分数) × $10（最小 1/8 点 = $1.25）",
       caseText: "某公司债报价 102¾（102.75）→ 102 × $10 + 0.75 × $10 = $1,020 + $7.50 = $1,027.50。",
       trap: "公司债与市政债按 1/8 点报价，别跟国债的 1/32 点搞混。",
-      rx: /\b1\/8\b|102\s*3\/4|⅛|¾|⅜/i
+      qIds: ["S2-017", "S2-180"]
     },
     {
       id: "bond-quote-tsy",
@@ -411,7 +415,7 @@
       expr: "价格 = (整数 + 分子 ÷ 32) × $10（最小 1/32 点 = $0.3125）",
       caseText: "T-Note 报价 99:16 → 99 + 16/32 = 99.5 点 → 99.5 × $10 = $995.00。",
       trap: "「:16」不是 0.16 点，而是 16/32 = 0.5 点（$5.00）！",
-      rx: /\b1\/32\b|\b(?:8\d|9\d|10\d|11\d):[0-3]\d\b/i
+      qIds: ["S2-122", "S2-249"]
     },
     {
       id: "bond-tey",
@@ -420,16 +424,16 @@
       expr: "TEY = 免税收益率 ÷ (1 − 联邦边际税率)",
       caseText: "客户联邦税率 35%，市政债免税收益率 3.9% → TEY = 3.9% ÷ (1 − 0.35) = 3.9% ÷ 0.65 = 6.0%。只有收益率 > 6% 的应税债才更划算。",
       trap: "是除以 (1 − 税率)，绝不是乘以 (1 + 税率)。",
-      rx: /tax[- ]equivalent|equivalent taxable/i
+      qIds: ["S2-026"]
     },
     {
       id: "bond-conv",
       cat: "bonds",
       title: "可转债转股比率 & 平价（Parity）",
-      expr: "转股比率 = $1,000 ÷ 转股价 · 股票端平价 = 股价 × 转股比率 · 债端平价 = 债价 ÷ 转股比率",
-      caseText: "可转债转股价 $50 → 转股比率 = $1,000 ÷ $50 = 20 股。若正股现价 $60，债券平价 = 20 × $60 = $1,200；若债价 $1,240，股票平价 = $1,240 ÷ 20 = $62。",
-      trap: "算转股比率永远用发行面值 $1,000，不按债券市场价！",
-      rx: /conversion (ratio|price)|parity/i
+      expr: "转股比率 = 面值 ÷ 转股价 · Bond Parity（债券转换价值） = 股价 × 转股比率 · Stock Parity（股票平价） = 债价 ÷ 转股比率",
+      caseText: "面值 $1,000、转股价 $50 → 转股比率 = $1,000 ÷ $50 = 20 股。若正股现价 $60，债券转换价值（Bond Parity）= 20 × $60 = $1,200；若债价 $1,240，股票平价（Stock Parity）= $1,240 ÷ 20 = $62。",
+      trap: "先看单位！求整张债值用乘法（股价 × 比率），求每股平价用除法（债价 ÷ 比率）；转股比率永远用发行面值 $1,000。",
+      qIds: ["S2-020", "S2-131", "S2-244"]
     },
     // ===== 股票与财报 (6) =====
     {
@@ -439,7 +443,7 @@
       expr: "Outstanding = 已发行（Issued） − 库藏股（Treasury）",
       caseText: "公司授权 1,000 万股，已发行 600 万股，回购 100 万股作为库藏股 → 流通股 = 600 − 100 = 500 万股。",
       trap: "Authorized（授权上限）不参与计算；库藏股无投票权、无股息。",
-      rx: /treasury stock|outstanding shares|authorized shares/i
+      qIds: ["S1-088", "S2-002", "S2-004"]
     },
     {
       id: "eq-split",
@@ -448,7 +452,7 @@
       expr: "新股数 = 旧股数 × 比例 · 新股价 = 旧股价 ÷ 比例",
       caseText: "① 2-for-1 拆股：100 股 × $80 → 200 股 × $40，总值仍 $8,000。② 10% 股票股利：100 股 × $80 → 110 股 × $72.73，总值仍 $8,000。",
       trap: "拆股/合股/股票股利前后总市值不变，且当期不征税。",
-      rx: /\b(reverse )?split\b|stock dividend/i
+      qIds: ["S2-012", "S2-089", "S2-090", "S3-163"]
     },
     {
       id: "eq-div-yield",
@@ -457,7 +461,7 @@
       expr: "Dividend Yield = 年化每股股息 ÷ 当前股价",
       caseText: "某股现价 $40，每季度分红 $0.50（年化 = $0.50 × 4 = $2.00）→ 股息率 = $2.00 ÷ $40 = 5.0%。",
       trap: "题干若给季度股息（quarterly），务必先 × 4 年化！",
-      rx: /dividend yield/i
+      qIds: ["S1-060"]
     },
     {
       id: "eq-eps-pe",
@@ -466,7 +470,7 @@
       expr: "EPS = (净利润 − 优先股股息) ÷ 流通普通股数 · P/E = 股价 ÷ EPS",
       caseText: "净利润 $1,100 万，优先股股息 $100 万，流通普通股 500 万股 → EPS = ($1,100 − $100) ÷ 500 = $2.00。若股价 $36 → P/E = $36 ÷ $2 = 18 倍。",
       trap: "算 EPS 必须先扣除优先股股息（普通股排在优先股之后）。",
-      rx: /\beps\b|earnings per share|p\/e|price-to-earnings/i
+      qIds: ["S1-042", "S2-034"]
     },
     {
       id: "eq-liquidity",
@@ -475,16 +479,16 @@
       expr: "营运资金 = CA − CL · 流动比率 = CA ÷ CL · 速动比率 = (CA − 存货) ÷ CL",
       caseText: "流动资产 CA = $500K（含存货 $100K），流动负债 CL = $250K → 营运资金 $250K、流动比率 2.0x、速动比率 ($500K − $100K) ÷ $250K = 1.6x。",
       trap: "速动比率（Quick Ratio）必须剔除变现最慢的存货（Inventory）。",
-      rx: /working capital|current ratio|quick ratio|acid[- ]test/i
+      qIds: ["S1-041", "S1-089"]
     },
     {
       id: "eq-mcap",
       cat: "equity",
       title: "总市值（Market Capitalization）",
       expr: "Market Cap = 流通普通股数 × 当前股价",
-      caseText: "流通股 2 亿股、当前股价 $60 → 总市值 = $120 亿（$12B），属于大盘股（Large-Cap > $10B）。",
-      trap: "顺记分档：小盘 < $2B · 中盘 $2B–$10B · 大盘 > $10B。",
-      rx: /market cap|capitalization/i
+      caseText: "流通股 5,000 万股、当前股价 $30 → 总市值 = $1.5B（小盘股）；2 亿股 × $60 = $12B（大盘股）。",
+      trap: "常见参考分档：小盘 < $2B · 中盘 $2B–$10B · 大盘 > $10B（各机构边界惯例略有差异）。",
+      qIds: ["S2-172"]
     },
     // ===== 共同基金 (2) =====
     {
@@ -494,7 +498,7 @@
       expr: "NAV = (总资产 − 总负债) ÷ 总发行份额",
       caseText: "基金总资产 $1.05 亿，负债 $500 万，总份额 500 万份 → NAV = ($10,500万 − $500万) ÷ 500万 = $20.00/份。",
       trap: "开放式基金每天 4:00 PM ET 计算一次，适用 Forward Pricing（前瞻定价）。",
-      rx: /\bnav\b|net asset value/i
+      qIds: ["S2-121", "S2-189", "S2-218", "S2-231"]
     },
     {
       id: "mf-sc",
@@ -503,63 +507,64 @@
       expr: "SC% = (POP − NAV) ÷ POP · POP = NAV ÷ (1 − SC%)",
       caseText: "基金 NAV = $19.00，POP = $20.00 → SC% = ($20 − $19) ÷ $20 = 5.0%（不是 $1 ÷ $19 = 5.26%！）。反推：NAV $19、费率 5% → POP = $19 ÷ 0.95 = $20.00。",
       trap: "分母永远是 POP（买价），且 FINRA 法定上限 8.5%。",
-      rx: /sales charge|\bpop\b|public offering price/i
+      qIds: ["S2-049", "S2-084", "S2-193", "S2-231"]
     },
     // ===== 期权 (3) =====
     {
       id: "opt-iv",
       cat: "options",
       title: "权利金总价 & 内在价值拆解",
-      expr: "总价 = 报价 × 100 · Premium = IV + TV（Call IV = max(0, S − K)；Put IV = max(0, K − S)）",
-      caseText: "股价 S = $104，1 张 100 Call 报价 6.00 → 实付 $600。其中内在价值 IV = $104 − $100 = $4，时间价值 TV = $6 − $4 = $2。",
+      expr: "总价 = 每股报价 P × 100 · P = IV + TV（Call IV = max(0, S − K)；Put IV = max(0, K − S)）",
+      caseText: "股价 S = $104，1 张 100 Call 报价 6.00 → 实付 $600。其中内在价值 IV = $104 − $100 = $4/股，时间价值 TV = $6 − $4 = $2/股。",
       trap: "平值（ATM）与虚值（OTM）期权 IV = 0，权利金全是时间价值。",
-      rx: /intrinsic value|time value|option premium|call option|put option/i
+      qIds: ["S2-064", "S2-109", "S2-157", "S2-211"]
     },
     {
       id: "opt-bep",
       cat: "options",
       title: "Call / Put 盈亏平衡点（BEP）",
-      expr: "Call BEP = Strike + Premium · Put BEP = Strike − Premium",
+      expr: "Call BEP = K + P · Put BEP = K − P（K、P 均为每股价格）",
       caseText: "100 Call 权利金 $5 → 无论买方还是卖方，BEP 都是 $105。100 Put 权利金 $5 → 无论买方还是卖方，BEP 都是 $95。",
       trap: "BEP 不分买/卖（Long/Short 相同）！口诀：Call Up（加），Put Down（减）。",
-      rx: /break[- ]even|\bbep\b|straddle/i
+      qIds: ["S2-055", "S2-057", "S2-085", "S2-195"]
     },
     {
       id: "opt-maxgl",
       cat: "options",
-      title: "期权最大收益与最大亏损",
-      expr: "买方最大亏 = P × 100 · 裸卖 Call 最大亏 = 无限 · Put 最大赚/亏 = (K − P) × 100",
-      caseText: "权利金 $5（$500）买 1 张 100 Put：大涨最多亏 $500；跌到 $0 最多赚 ($100 − $5) × 100 = $9,500。卖方（Short Put）正好相反：最多赚 $500、最多亏 $9,500。",
-      trap: "全书唯一「理论亏损无限」的基础头寸是 Short Call（裸卖看涨）。",
-      rx: /covered call|protective put|unlimited loss|maximum loss|maximum gain/i
+      title: "期权最大收益与最大亏损（统一每股单位）",
+      expr: "买方最大亏 = P（×100/张） · 裸卖 Call 最大亏 = 无限 · 买/卖 Put 最大赚/亏 = K − P（×100/张）",
+      caseText: "K=$100、P=$5（$500/张）买 1 张 Put：最多亏 $5/股（$500/张）；跌至 $0 最多赚 $95/股（$9,500/张）。Short Put 相反。",
+      trap: "在「四种基本单腿股票期权头寸」中，唯一理论亏损无限的是 Short Call（裸卖看涨）。",
+      qIds: ["S2-055", "S2-056", "S2-057", "S2-085", "S2-195", "S2-212"]
     },
     // ===== 保证金与卖空 (3) =====
     {
       id: "mgn-long",
       cat: "margin",
       title: "多头保证金 & 追保线（Margin Call）",
-      expr: "LMV − DR = Equity · 追保线 LMV = DR ÷ 0.75（最低维持 25%）",
+      expr: "LMV − DR = Equity · 单笔 25% 追保线 LMV = DR ÷ 0.75",
       caseText: "买 $10,000 股票，Reg T 首付 50%（出 $5,000，借 DR = $5,000）。市值跌到 $5,000 ÷ 0.75 = $6,666.67 时权益仅剩 $1,666.67（恰好 25%），再跌即追保。",
-      trap: "借款 DR 不会随股价下跌而变少！",
-      rx: /debit balance|maintenance margin|margin call|reg t|regulation t/i
+      trap: "借款 DR 不会随股价下跌而变少！新开户买额 $2K–$4K 时最低初始权益须 $2,000。",
+      qIds: ["S3-009", "S3-074", "S3-099", "S3-194"]
     },
     {
       id: "mgn-short",
       cat: "margin",
-      title: "空头保证金 & 追保线（30%）",
-      expr: "CR − SMV = Equity · 追保线 SMV = CR ÷ 1.30（最低维持 30%）",
-      caseText: "卖空 $10,000 股票并补存 $5,000 保证金 → 贷方余额 CR = $15,000。若股价涨到空头市值 $15,000 ÷ 1.30 = $11,538.46，权益剩 $3,461.54（30%），再涨触发追保。",
-      trap: "空头最低维持 30%（比多头 25% 更严），所以分母是 1.30。",
-      rx: /short sale|short selling|short margin|credit balance/i
+      title: "空头保证金 & 追保线（FINRA 4210）",
+      expr: "CR − SMV = Equity · 仅在 30% 约束生效时 SMV = CR ÷ 1.30",
+      caseText: "卖空 $10,000 股票（如高价股）存 $5,000 保证金 → CR = $15,000。若股价涨至 SMV = $15,000 ÷ 1.30 = $11,538.46，权益剩 30%，再涨追保。若股价仅 $10，每股最低 $5（50%），高于 30% 的 $3！",
+      trap: "空头最低维持须核对每股下限：≥$5 取 max($5/股, 30%)；<$5 取 max($2.50/股, 100%)。",
+      qIds: ["S3-010", "S3-101"]
     },
     {
       id: "mgn-sma",
       cat: "margin",
-      title: "SMA（特别备忘账户 · 只增不减）",
+      title: "SMA（特别备忘账户 · 补充材料）",
       expr: "SMA 新增 = 超出 Reg T 50% 要求的新增净权益（购买力 = SMA × 2）",
-      caseText: "初始市值 $10,000、借款 $5,000（SMA = $0）。涨到 $12,000 后净权益 $7,000，高于所需 $6,000 → 产生 SMA = $1,000（可再买 $2,000 股票）；之后跌回 $10,000，SMA 仍是 $1,000。",
-      trap: "SMA 像高水位线，市值回落不会减少，只有提现或新开仓才扣。",
-      rx: /\bsma\b|special memorandum/i
+      caseText: "初始市值 $10,000、借款 $5,000（SMA = $0）。涨到 $12,000 后净权益 $7,000，高于所需 $6,000 → 产生 SMA = $1,000（可再买 $2,000）；之后股价跌回 $10,000 不会自动冲减既有 SMA，仍为 $1,000。",
+      trap: "市价下跌不会自动冲减既有 SMA；但动用额度买入或提现仍会让 SMA 下降！",
+      supplementary: true,
+      qIds: []
     },
     // ===== 税务与成本 (2) =====
     {
@@ -568,8 +573,8 @@
       title: "资本利得亏损互抵 & $3,000 上限",
       expr: "净利得/亏 = 卖出净额 − 调整后成本 · 净亏损每年最多抵 $3,000 普通收入",
       caseText: "今年卖股 A 亏 $8,000，卖股 B 赚 $2,000 → 净亏 $6,000。今年先抵普通收入 $3,000，剩下 $3,000 无限期结转到明年继续抵。",
-      trap: "持有「超过 1 年（> 365 天）」才是长期资本利得；正好 1 年仍按短期算。",
-      rx: /capital gain|capital loss|\$3,000/i
+      trap: "持有「超过 1 年（> 365 天）」才是长期资本利得；未卖出属未实现收益，暂不交税。",
+      qIds: ["S3-061", "S3-121", "S3-198"]
     },
     {
       id: "tax-wash",
@@ -578,25 +583,25 @@
       expr: "新股成本基础 = 新买价 + 被禁止抵扣的亏损",
       caseText: "每股 $100 买入，$80 卖出（亏 $20），10 天后又以 $85 买回同一股票 → $20 亏损当期不能抵税，新股成本基础调高为 $85 + $20 = $105。",
       trap: "窗口为卖出日前后各 30 天（共 61 天），仅限「亏钱卖出」触发。",
-      rx: /wash sale/i
+      qIds: ["S3-060"]
     },
     {
       id: "bond-semiannual-coupon",
       cat: "bonds",
       title: "债券单次半年付息额（Coupon Payment）",
-      expr: "单次付息 = ($1,000 × 票面利率) ÷ 2",
-      caseText: "面值 $1,000、票面利率 6% 的公司债，全年利息 $60 → 因为默认半年付息一次（semi-annually），每半年实际发 $30。",
-      trap: "考场最爱把“年息”混进选项里诱你选错，看到 semi-annual 一定要 ÷ 2！",
-      rx: /semi-?annual|coupon payment|interest payment/i
+      expr: "单次付息 = ($1,000 × 票面利率) ÷ 2（TIPS 先乘每日 CPI 指数比率）",
+      caseText: "面值 $1,000、票面利率 6% 的公司债，全年利息 $60 → 半年付息（semi-annually）每次发 $30。",
+      trap: "考场最爱把「年息」混进选项里诱你选错，看到 semi-annual 一定要 ÷ 2！",
+      qIds: ["S2-095", "S2-278"]
     },
     {
       id: "equity-cumulative-voting",
       cat: "equity",
       title: "累积投票总票数（Cumulative Voting）",
-      expr: "总票数 = 持股数 × 待选董事席位数",
-      caseText: "你持有 100 股，本次要选 3 位董事 → 累积投票制下共拥有 100 × 3 = 300 票，可全部集中投给 1 位心仪候选人。",
-      trap: "累积投票保护小股东；法定投票（Statutory）则是每席最多投 100 票，不能合并，利好大股东。",
-      rx: /cumulative voting|statutory voting/i
+      expr: "总票数 = 持股数 × 每股表决权 × 待选董事席位数",
+      caseText: "示例（假设每股 1 票）：持有 100 股、本次选 3 位董事 → 累积投票制共 100 × 3 = 300 票，可全投 1 人。",
+      trap: "累积投票保护小股东；法定投票（Statutory）下该示例为每席最多投 100 票，不能合并。",
+      qIds: ["S2-003", "S2-178"]
     },
     {
       id: "equity-total-real-return",
@@ -604,20 +609,17 @@
       title: "总回报率 & 真实回报率（Total / Real Return）",
       expr: "Total Return = (股息/利息 + 价差) ÷ 买入成本 ； Real Return ≈ 名义回报率 − 通胀率 (CPI)",
       caseText: "股票 $50 买入，一年收股息 $2、涨到 $53 卖出 → 总回报率 = ($2 + $3) ÷ $50 = 10%；若当年通胀 3%，真实回报率 ≈ 7%。",
-      trap: "问“扣除通胀后的实际购买力收益”就是 Real Return，直接减 CPI。",
-      rx: /total return|real return|inflation-adjusted/i
+      trap: "问「扣除通胀后的实际购买力收益」就是 Real Return，近似减 CPI。",
+      qIds: ["S2-081"]
     }
   ];
 
   const FORMULA_MATCHES = new Map();
   function rebuildFormulaIndex() {
     FORMULA_MATCHES.clear();
+    const validIds = new Set(ALL_QUESTIONS.map((q) => q.id));
     SIE_FORMULAS.forEach((f) => {
-      const ids = [];
-      for (const q of ALL_QUESTIONS) {
-        const text = [q.qEn, q.expEn, ...(q.options || []).map((o) => o.en)].join(" ");
-        if (f.rx.test(text)) ids.push(q.id);
-      }
+      const ids = Array.isArray(f.qIds) ? f.qIds.filter((id) => validIds.has(id)) : [];
       FORMULA_MATCHES.set(f.id, ids);
     });
   }
@@ -806,16 +808,97 @@
     return true;
   }
 
+  const ACTIVE_MOCK_KEY = "SIE_ACTIVE_MOCK_V1";
+
+  function markSeenIds(ids) {
+    if (!ids || !ids.length) return;
+    if (!Array.isArray(state.seenQuestionIds)) state.seenQuestionIds = [];
+    const set = new Set(state.seenQuestionIds);
+    let changed = false;
+    ids.forEach((id) => {
+      if (id && !set.has(id)) { set.add(id); changed = true; }
+    });
+    if (changed) {
+      state.seenQuestionIds = Array.from(set);
+      saveState();
+    }
+  }
+
+  function saveActiveMockSnapshot() {
+    try {
+      if (!mockSession || mockSession.finished) { sessionStorage.removeItem(ACTIVE_MOCK_KEY); return; }
+      sessionStorage.setItem(ACTIVE_MOCK_KEY, JSON.stringify({
+        type: mockSession.type,
+        blind: !!mockSession.blind,
+        title: mockSession.title,
+        questionIds: mockSession.questions.map((q) => q.id),
+        pretestIds: Array.from(mockSession.pretestIds || []),
+        freshCount: mockSession.freshCount || 0,
+        seenUnansweredCount: mockSession.seenUnansweredCount || 0,
+        practicedCount: mockSession.practicedCount || 0,
+        idx: mockSession.idx,
+        answers: mockSession.answers,
+        flagged: Array.from(mockSession.flagged || []),
+        endsAt: mockSession.endsAt,
+        totalSeconds: mockSession.totalSeconds,
+        lang: mockSession.lang
+      }));
+    } catch {}
+  }
+
+  function restoreActiveMockSnapshot() {
+    try {
+      const raw = sessionStorage.getItem(ACTIVE_MOCK_KEY);
+      if (!raw) return;
+      const snap = JSON.parse(raw);
+      const qMap = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
+      const questions = (snap.questionIds || []).map((id) => qMap.get(id)).filter(Boolean);
+      if (!questions.length || !snap.endsAt) { sessionStorage.removeItem(ACTIVE_MOCK_KEY); return; }
+      mockSession = {
+        type: snap.type,
+        blind: !!snap.blind,
+        title: snap.title || "模拟考试",
+        questions,
+        pretestIds: new Set(snap.pretestIds || []),
+        freshCount: snap.freshCount || 0,
+        seenUnansweredCount: snap.seenUnansweredCount || 0,
+        practicedCount: snap.practicedCount || 0,
+        idx: Math.max(0, Math.min(snap.idx || 0, questions.length - 1)),
+        answers: snap.answers || {},
+        flagged: new Set(snap.flagged || []),
+        endsAt: snap.endsAt,
+        secondsLeft: Math.max(0, Math.ceil((snap.endsAt - Date.now()) / 1000)),
+        totalSeconds: snap.totalSeconds || 105 * 60,
+        lang: snap.blind ? "en" : (snap.lang || "en"),
+        finished: false
+      };
+      if (mockSession.secondsLeft <= 0) {
+        finishMock(true);
+      }
+    } catch {
+      try { sessionStorage.removeItem(ACTIVE_MOCK_KEY); } catch {}
+    }
+  }
+
   function navigate(view, opts = {}) {
     if (view !== "mock" && mockSession && !mockSession.finished) {
-      if (!confirm("仿真模考正在进行中，离开将暂停计时。确定切换到其他页面吗？")) return;
-      stopMockTimer();
+      const warn = mockSession.blind
+        ? "盲测倒计时按截止时间持续走表（切走不会暂停），确定暂时离开吗？"
+        : "仿真模考正在进行中（按截止时间持续计表），确定暂时离开吗？";
+      if (!confirm(warn)) return;
+      saveActiveMockSnapshot();
     }
     if (view !== "practice") returnOrigin = null;
     currentView = view;
     $$(".nav-btn, .mtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     window.scrollTo({ top: 0, behavior: "instant" });
     syncUrlHash(!!opts.replace);
+    if (view === "mock" && mockSession && !mockSession.finished) {
+      syncMockClock();
+      if (mockSession && !mockSession.finished) startMockTimer();
+    } else if (view !== "mock") {
+      stopMockTimer();
+    }
     render();
   }
 
@@ -881,10 +964,15 @@
     const isCorrect = choice === q.answer;
     state.answers[q.id] = { choice, correct: isCorrect, ts: Date.now() };
     state.lastQuestionId = q.id;
+    markSeenIds([q.id]);
+    if (!state.wrongCounts || typeof state.wrongCounts !== "object") state.wrongCounts = {};
     const wi = state.wrongBank.indexOf(q.id);
-    if (!isCorrect && wi === -1) state.wrongBank.push(q.id);
+    if (!isCorrect) {
+      state.wrongCounts[q.id] = (state.wrongCounts[q.id] || 0) + 1;
+      if (wi === -1) state.wrongBank.push(q.id);
+    }
     if (isCorrect && wi >= 0) {
-      // Keep option to auto-clear when corrected in practice
+      // Auto-clear from active wrong bank once corrected in practice
       state.wrongBank.splice(wi, 1);
     }
     saveState();
@@ -1032,6 +1120,9 @@
   function renderPractice() {
     if (!filteredList.length && ALL_QUESTIONS.length) computeFilteredList();
     const q = filteredList[practiceIdx];
+    if (q && !(state.seenQuestionIds || []).includes(q.id)) {
+      markSeenIds([q.id]);
+    }
     const answered = q ? state.answers[q.id] : null;
     const isBookmarked = q ? state.bookmarks.includes(q.id) : false;
 
@@ -1229,12 +1320,15 @@
 
   function pickPrioritized(pool, want, preferUnseen) {
     if (!preferUnseen) return shuffle(pool).slice(0, Math.min(want, pool.length));
-    const seen = new Set(state.mockSeenIds || []);
-    const tier1 = shuffle(pool.filter((q) => !state.answers[q.id] && !seen.has(q.id))); // never practiced & never blind-mocked
-    const tier2 = shuffle(pool.filter((q) => !state.answers[q.id] && seen.has(q.id)));  // never practiced
-    const tier3 = shuffle(pool.filter((q) => state.answers[q.id] && !seen.has(q.id)));  // practiced, not yet blind-mocked
-    const tier4 = shuffle(pool.filter((q) => state.answers[q.id] && seen.has(q.id)));   // fallback
-    return [...tier1, ...tier2, ...tier3, ...tier4].slice(0, Math.min(want, pool.length));
+    const lifetimeSeen = new Set(state.seenQuestionIds || []);
+    const cycleSeen = new Set(state.mockSeenIds || []);
+    // Strictly prefer lifetime-unseen questions first, then seen-unanswered not in current cycle, etc.
+    const tier1 = shuffle(pool.filter((q) => !lifetimeSeen.has(q.id) && !state.answers[q.id]));
+    const tier2 = shuffle(pool.filter((q) => lifetimeSeen.has(q.id) && !state.answers[q.id] && !cycleSeen.has(q.id)));
+    const tier3 = shuffle(pool.filter((q) => lifetimeSeen.has(q.id) && !state.answers[q.id] && cycleSeen.has(q.id)));
+    const tier4 = shuffle(pool.filter((q) => !!state.answers[q.id] && !cycleSeen.has(q.id)));
+    const tier5 = shuffle(pool.filter((q) => !!state.answers[q.id] && cycleSeen.has(q.id)));
+    return [...tier1, ...tier2, ...tier3, ...tier4, ...tier5].slice(0, Math.min(want, pool.length));
   }
 
   function startMock(type) {
@@ -1255,10 +1349,19 @@
     }
     const pretestIds = new Set(pretestPicked.map((q) => q.id));
     const allPicked = shuffle([...scoredPicked, ...pretestPicked]);
-    const freshCount = allPicked.filter((q) => !state.answers[q.id] && !(state.mockSeenIds || []).includes(q.id)).length;
+    // Measure TRUE lifetime freshness BEFORE marking these drawn items as seen
+    const lifetimeSeen = new Set(state.seenQuestionIds || []);
+    const freshCount = allPicked.filter((q) => !lifetimeSeen.has(q.id) && !state.answers[q.id]).length;
+    const seenUnansweredCount = allPicked.filter((q) => lifetimeSeen.has(q.id) && !state.answers[q.id]).length;
+    const practicedCount = allPicked.filter((q) => !!state.answers[q.id]).length;
+    // Record ALL drawn questions (including full/mini/aborted blind mocks) into lifetime seen set
+    markSeenIds(allPicked.map((q) => q.id));
+
+    const totalSeconds = cfg.minutes * 60;
+    const endsAt = Date.now() + totalSeconds * 1000;
     const titles = {
       official80: "全真盲测模拟考 (80 题 · 75 计分 + 5 隐藏试验题)",
-      full: "全真模拟考 (75 题)",
+      full: "标准模拟考 (75 题)",
       mini: "迷你速测卷 (25 题)"
     };
     mockSession = {
@@ -1268,33 +1371,53 @@
       questions: allPicked,
       pretestIds,
       freshCount,
+      seenUnansweredCount,
+      practicedCount,
       idx: 0,
       answers: {}, // { [qId]: 'A'..'D' }
       flagged: new Set(),
-      secondsLeft: cfg.minutes * 60,
-      totalSeconds: cfg.minutes * 60,
+      endsAt,
+      secondsLeft: totalSeconds,
+      totalSeconds,
       lang: "en", // default exam English
       finished: false
     };
+    saveActiveMockSnapshot();
     startMockTimer();
     render();
   }
 
+  function syncMockClock() {
+    if (!mockSession || mockSession.finished) return;
+    const left = Math.max(0, Math.ceil((mockSession.endsAt - Date.now()) / 1000));
+    mockSession.secondsLeft = left;
+    const tEl = $("#mockTimerDisplay");
+    if (tEl) {
+      tEl.textContent = formatClock(left);
+      tEl.classList.toggle("urgent", left <= 300);
+    }
+    if (left <= 0) {
+      finishMock(true);
+    }
+  }
+
   function startMockTimer() {
     stopMockTimer();
-    mockTimerId = setInterval(() => {
-      if (!mockSession || mockSession.finished) { stopMockTimer(); return; }
-      mockSession.secondsLeft--;
-      const tEl = $("#mockTimerDisplay");
-      if (tEl) {
-        tEl.textContent = formatClock(mockSession.secondsLeft);
-        tEl.classList.toggle("urgent", mockSession.secondsLeft <= 300);
-      }
-      if (mockSession.secondsLeft <= 0) {
-        finishMock(true);
-      }
-    }, 1000);
+    if (!mockSession || mockSession.finished) return;
+    syncMockClock();
+    if (!mockSession || mockSession.finished) return;
+    mockTimerId = setInterval(syncMockClock, 1000);
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && mockSession && !mockSession.finished) {
+      syncMockClock();
+      if (currentView === "mock" && !mockSession.finished) startMockTimer();
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (mockSession && !mockSession.finished) syncMockClock();
+  });
 
   function formatClock(sec) {
     const s = Math.max(0, sec);
@@ -1306,14 +1429,17 @@
   }
 
   function finishMock(autoSubmitted = false) {
-    if (!mockSession) return;
+    if (!mockSession || mockSession.finished) return;
     stopMockTimer();
+    mockSession.secondsLeft = Math.max(0, Math.ceil((mockSession.endsAt - Date.now()) / 1000));
     mockSession.finished = true;
+    try { sessionStorage.removeItem(ACTIVE_MOCK_KEY); } catch {}
     let correct = 0;
     let scoredTotal = 0;
     const bySec = {};
     META.sections.forEach((s) => { bySec[s.id] = { total: 0, correct: 0 }; });
     const pretestIds = mockSession.pretestIds || new Set();
+    if (!state.wrongCounts || typeof state.wrongCounts !== "object") state.wrongCounts = {};
     mockSession.questions.forEach((q) => {
       const isPretest = pretestIds.has(q.id);
       const ch = mockSession.answers[q.id];
@@ -1322,8 +1448,10 @@
       scoredTotal++;
       bySec[q.section].total++;
       if (ok) { correct++; bySec[q.section].correct++; }
-      // sync wrong answers to wrong bank (do not overwrite existing correct mastery)
-      if (!ok && !state.wrongBank.includes(q.id)) state.wrongBank.push(q.id);
+      if (!ok) {
+        state.wrongCounts[q.id] = (state.wrongCounts[q.id] || 0) + 1;
+        if (!state.wrongBank.includes(q.id)) state.wrongBank.push(q.id);
+      }
     });
     const total = scoredTotal;
     const pretestCount = pretestIds.size;
@@ -1338,12 +1466,13 @@
       total,
       passed
     });
+    // Cycle-only dedup set (NEVER touches lifetime state.seenQuestionIds!)
     if (mockSession.blind) {
-      const nextSeen = new Set(state.mockSeenIds || []);
-      mockSession.questions.forEach((q) => nextSeen.add(q.id));
-      state.mockSeenIds = nextSeen.size >= ALL_QUESTIONS.length
+      const nextCycle = new Set(state.mockSeenIds || []);
+      mockSession.questions.forEach((q) => nextCycle.add(q.id));
+      state.mockSeenIds = nextCycle.size >= ALL_QUESTIONS.length
         ? mockSession.questions.map((q) => q.id)
-        : Array.from(nextSeen);
+        : Array.from(nextCycle);
     }
     if (state.mockHistory.length > 10) state.mockHistory = state.mockHistory.slice(0, 10);
     saveState();
@@ -1352,14 +1481,17 @@
 
   function renderMock() {
     if (!mockSession) {
-      const unseenCount = ALL_QUESTIONS.filter((q) => !state.answers[q.id] && !(state.mockSeenIds || []).includes(q.id)).length;
-      const modeLabel = (m) => m === "official80" ? "盲测 80 题 (75 计分)" : m === "full" ? "全真 75 题" : "迷你 25 题";
+      const lifetimeSeen = new Set(state.seenQuestionIds || []);
+      const neverSeenCount = ALL_QUESTIONS.filter((q) => !lifetimeSeen.has(q.id) && !state.answers[q.id]).length;
+      const seenUnansCount = ALL_QUESTIONS.filter((q) => lifetimeSeen.has(q.id) && !state.answers[q.id]).length;
+      const practicedAllCount = ALL_QUESTIONS.filter((q) => !!state.answers[q.id]).length;
+      const modeLabel = (m) => m === "official80" ? "盲测 80 题 (75 计分)" : m === "full" ? "标准 75 题" : "迷你 25 题";
       const historyRows = state.mockHistory.length
         ? `<div class="card" style="margin-top:16px">
             <h3 style="margin:0 0 12px;font-size:16px">历史模考记录</h3>
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>日期</th><th>试卷类型</th><th>答对/计分</th><th>原始得分</th><th>结果</th></tr></thead>
+                <thead><tr><th>日期</th><th>试卷类型</th><th>答对/计分</th><th>原始得分</th><th>本站练习目标</th></tr></thead>
                 <tbody>
                   ${state.mockHistory.map((h) => `
                     <tr>
@@ -1367,7 +1499,7 @@
                       <td>${modeLabel(h.mode)}</td>
                       <td>${h.correct} / ${h.total}</td>
                       <td><strong>${h.score}%</strong></td>
-                      <td style="color:${h.passed ? "var(--correct)" : "var(--wrong)"};font-weight:700">${h.passed ? "通过 ✓" : "未及格"}</td>
+                      <td style="color:${h.passed ? "var(--correct)" : "var(--wrong)"};font-weight:700">${h.passed ? "达标 (≥70%)" : "未达 70%"}</td>
                     </tr>
                   `).join("")}
                 </tbody>
@@ -1380,20 +1512,20 @@
         <div class="section-header">
           <div>
             <h1 class="page-title">仿真模拟考试</h1>
-            <p class="page-sub">严格按 FINRA SIE 考纲权重组卷（S1 16% / S2 44% / S3 31% / S4 9%）。正式考前强烈建议使用「80 题全真盲测」检验真实水平</p>
+            <p class="page-sub">严格按 FINRA SIE 考纲权重组卷（S1 16% / S2 44% / S3 31% / S4 9%）。计时按绝对截止时间运行，切页/锁屏/刷新不中断</p>
           </div>
         </div>
         <div class="mock-setup-grid">
           <div class="card mock-option-card featured">
             <div class="tag tag-high-yield" style="align-self:flex-start">★ 对标正式考制 · 强烈推荐</div>
             <h3>🎯 80 题全真盲测模考</h3>
-            <p class="page-sub">最贴近 FINRA 考场规则：隐藏 5 道不计分试验题，全程锁死全英文与模块提示</p>
+            <p class="page-sub">隐藏 5 道不计分试验题，全程锁死全英文与模块提示</p>
             <ul class="mock-spec-list">
               <li>共 <strong>80 题</strong> = <strong>75 道计分题</strong>（12/33/23/7）+ <strong>5 道随机混入的隐藏试验题</strong></li>
-              <li>倒计时 <strong>105 分钟</strong>（平均 <strong>78.75 秒/题</strong>）</li>
+              <li>倒计时 <strong>105 分钟</strong>（按绝对截止时间计表，切走不暂停）</li>
               <li><strong>全程强制英文</strong>：关闭中文辅助、隐藏章节/考点/难度标签与试验题标识</li>
-              <li><strong>优先从题库抽取未刷过的生题</strong>（当前未做且未盲测：<strong>${unseenCount}</strong> / ${ALL_QUESTIONS.length} 道；刷完后轮换）</li>
-              <li>交卷后才统一评分（按 75 题原始正确率 <strong>≥ 70% / 53 题</strong>）并揭晓 5 道试验题</li>
+              <li><strong>终身见题统计</strong>：从未见过 <strong>${neverSeenCount}</strong> · 已见未答 <strong>${seenUnansCount}</strong> · 已答过 <strong>${practicedAllCount}</strong>（刷完后轮换但绝不清零终身记录）</li>
+              <li>交卷后才统一评分（按 75 题原始正确率 <strong>≥70% / 53 题</strong> 为本站练习目标）并揭晓 5 道试验题</li>
             </ul>
             <button class="btn btn-primary btn-lg" id="startOfficial80Btn">开始 80 题全真盲测</button>
           </div>
@@ -1403,7 +1535,7 @@
             <ul class="mock-spec-list">
               <li>共 <strong>75 道计分题</strong>（S1: 12 · S2: 33 · S3: 23 · S4: 7）</li>
               <li>倒计时 <strong>105 分钟</strong>（1 小时 45 分钟）</li>
-              <li>及格标准：<strong>70%（≥ 53 题）</strong></li>
+              <li>练习目标：<strong>70%（≥ 53 题原始分）</strong></li>
               <li>考中可标记 Flag、可随时切换中英双语提示</li>
             </ul>
             <button class="btn btn-secondary btn-lg" id="startFullMockBtn">开始 75 题标准模考</button>
@@ -1414,14 +1546,14 @@
             <ul class="mock-spec-list">
               <li>共 <strong>25 题</strong>（S1: 4 · S2: 11 · S3: 8 · S4: 2）</li>
               <li>倒计时 <strong>35 分钟</strong></li>
-              <li>及格标准：<strong>70%（≥ 18 题）</strong></li>
+              <li>练习目标：<strong>70%（≥ 18 题原始分）</strong></li>
               <li>交卷后即刻查看四大模块得分诊断</li>
             </ul>
             <button class="btn btn-secondary btn-lg" id="startMiniMockBtn">开始 25 题速测</button>
           </div>
         </div>
         <div class="card" style="padding:14px 18px;font-size:13px;color:var(--text-secondary)">
-          <strong>校准提示：</strong>本站点 70% 为<strong>原始正确率参考线</strong>，而 FINRA 正式考试成绩经过等值调整（equated scaled score）。临考前请务必独立完成一次
+          <strong>校准提示：</strong>本站点 70%（53/75）仅为<strong>本站原始分练习目标</strong>，不能等同于正式考试必过；FINRA 正式考试采用等值调整后的 scaled score。临考前请务必独立完成一次
           <a href="https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test" target="_blank" rel="noopener">FINRA 官方 75 题模拟测试</a>
           交叉校准真实水平。
         </div>
@@ -1455,12 +1587,15 @@
         <div class="card result-hero">
           <div class="page-sub" style="margin-bottom:8px">${esc(mockSession.title)}${r.autoSubmitted ? " · 时间到自动交卷" : ""} · 用时 ${formatClock(usedSec)}</div>
           <div class="result-score ${r.passed ? "result-pass" : "result-fail"}">${r.score}%</div>
-          <h2 style="margin:10px 0 6px">${r.passed ? "🎉 恭喜达到 70% 原始分参考线！" : "未达 70% 及格参考线，再巩固一下错题！"}</h2>
+          <h2 style="margin:10px 0 6px">${r.passed ? "✓ 达到本站练习目标（≥70% 原始分）" : "未达本站 70% 练习目标，再巩固一下错题！"}</h2>
           <p class="page-sub">
             计分题答对 <strong>${r.correct} / ${r.total}</strong> 题${r.pretestCount ? `（另 ${r.pretestCount} 道隐藏试验题已剔除不计分）` : ""}
             · 计分错题 ${wrongItems.length} 道已同步至「错题本」
           </p>
-          ${mockSession.blind ? `<p class="page-sub" style="font-size:12.5px;margin-top:6px">注：70% 为原始正确率参考，FINRA 正式考试采用等值处理后的 scaled score。本次抽卷含 ${mockSession.freshCount} 道未刷过生题。</p>` : ""}
+          <p class="page-sub" style="font-size:12.5px;margin-top:6px">
+            本卷新鲜度构成：从未见过 <strong>${mockSession.freshCount || 0}</strong> 题 · 已见未答 <strong>${mockSession.seenUnansweredCount || 0}</strong> 题 · 已答过 <strong>${mockSession.practicedCount || 0}</strong> 题。
+            注：正式 SIE 采用等值处理后的 scaled score，固定答对 53 题不等同正式必过。
+          </p>
           <div class="btn-group" style="justify-content:center;margin-top:18px">
             <button class="btn btn-primary" id="exitMockBtn">返回模考大厅</button>
             <button class="btn btn-secondary" id="goWrongAfterMockBtn">去刷错题本</button>
@@ -1729,7 +1864,7 @@
       title: "豁免发行全家桶 & Rule 144",
       tag: "发行豁免 · S1",
       img: "images/exempt-offerings-rule144.svg",
-      summary: "Reg D 私募 (506b/c)、Reg A+ ($20M/$75M)、Rule 147 州内、Reg S 境外；Rule 144 受限股锁 6 月、每 90 天限卖 1%。"
+      summary: "Reg D(506b 禁公开招揽限35老练非合格 / 506c 须全员核验)；Rule 144 三只时钟(受限6月或1年/关联人控制/3月1%)；144A QIB ≥$100M 证券。"
     },
     {
       id: "financial-statements-ratios",
@@ -1794,7 +1929,7 @@
       title: "债券价格与收益率跷跷板",
       tag: "债券核心 · S2",
       img: "images/bond-seesaw-yields.svg",
-      summary: "利率与价格永远反向变动；溢价 NY>CY>YTM>YTC，平价相等，折价 NY<CY<YTM<YTC。"
+      summary: "利率与价格反向；固定票息且提前按面值赎回时溢价 NY>CY>YTM>YTC，否则 YTC 未必最低（确认单依 10b-10 判定）。"
     },
     {
       id: "treasuries-comparison",
@@ -1810,7 +1945,7 @@
       title: "GO Bond vs Revenue Bond（市政债对比）",
       tag: "债券 · S2",
       img: "images/go-vs-revenue-muni.svg",
-      summary: "GO 靠征税还钱且须选民投票；Revenue 靠项目收费还钱、无需选民投票。两者利息均免联邦所得税。"
+      summary: "按还款来源分：GO 靠信用税源(常见需投票)；Revenue 靠项目收费契约(常见不需投票)；另有应税市政债及 AMT 品种。"
     },
     {
       id: "muni-advanced-tey-os",
@@ -1874,7 +2009,7 @@
       title: "分红四日 DERP（T+1 现行）",
       tag: "股票分红 · S2",
       img: "images/derp-dividend-dates.svg",
-      summary: "D→E→R→P：除息日 E 由 FINRA/交易所定，当天及之后买股无分红；T+1 下 E 与 R 通常同一天。"
+      summary: "D→E→R→P：信息及时且登记日为营业日时，普通 <25% 分派在 R 日除息；≥25% 分派通常在 P 日后首个营业日除息（Rule 11140）。"
     },
     {
       id: "stock-splits-rights-warrants",
@@ -1922,7 +2057,7 @@
       title: "共同基金 ROA vs LOI & 费率红线",
       tag: "基金进阶 · S2",
       img: "images/mutual-fund-roa-loi-fees.svg",
-      summary: "ROA 算当前市值含涨幅且无期限；LOI 13 个月(可追 90 天)只算新入金；销售费除以 POP 上限 8.5%，7 天赎回。"
+      summary: "ROA 与 LOI（常见 13 月/可溯 90 天）的合并账户、估值口径与回溯条件均依基金招募书条款。"
     },
     {
       id: "mutual-fund-operations-etf-ap",
@@ -1978,8 +2113,8 @@
       section: "S3",
       title: "Traditional IRA vs Roth IRA（退休账户税务）",
       tag: "退休账户 · S3",
-      img: "images/traditional-vs-roth-ira.jpg",
-      summary: "传统 IRA 先省税后交税（RMD 1951–59生 73 岁 / 1960+生 75 岁）；Roth IRA 先交税后全免（原主生前无 RMD）。"
+      img: "images/traditional-vs-roth-ira.svg",
+      summary: "传统 IRA RMD 1951–59生 73 岁 / 1960+生 75 岁（税后本金不重税）；Roth 原主生前无 RMD，盈利免税须 5 纳税年+符合条件。"
     },
     {
       id: "retirement-401k-ira-annuity",
@@ -2011,7 +2146,7 @@
       title: "保证金计算与卖空规则",
       tag: "保证金卖空 · S3",
       img: "images/margin-calculations-short-selling.svg",
-      summary: "LMV−DR=Equity；追保线 DR÷0.75；SMA 只增不减；空头 150%/30%、Reg SHO；PDT 旧制 $25K（26-10 过渡至 2027-10）。"
+      summary: "LMV−DR=Equity；市价跌不自动冲减 SMA(动用/提款会减)；Reg SHO 定位与 4210 空头下限分开算；PDT 26-10 允许实时或单次监控。"
     },
     {
       id: "orders-types-slobs-bliss",
@@ -2035,7 +2170,7 @@
       title: "交收周期、公司行动与 ADR",
       tag: "交收与行动 · S3",
       img: "images/settlement-corporate-actions-adr.svg",
-      summary: "常规 T+1、Reg T 付款 T+3、Cash/Seller's Option；要约开放 20 营业日；ADR 怕汇率通常无投票权。"
+      summary: "常规 T+1、Reg T 付款 T+3；一般要约 ≥20 营业日（重大变更自通知起剩 ≥10 营业日，2026 SEC 有严格豁免令）；ADR 怕汇率通常无投票权。"
     },
     {
       id: "prohibited-activities",
@@ -2059,7 +2194,7 @@
       title: "客户沟通分类（Rule 2210）& 招股书交付",
       tag: "客户沟通 · S3",
       img: "images/communications-rule-2210.svg",
-      summary: "30 天内 ≤25 散户为 Correspondence，>25 为 Retail（须事前审批）；招股书交付 IPO 上 25 下 90、增发上 0 下 40。"
+      summary: "30 天内 ≤25 散户 Correspondence，>25 Retail（原则事前批准，有例外）；新会员首年适用公共媒体沟通提前 ≥10 营业日备案 FINRA。"
     },
     {
       id: "investment-tax-pairs",
@@ -2075,7 +2210,7 @@
       title: "全权 3A vs Time/Price & 客户保护",
       tag: "合规保护 · S3",
       img: "images/discretionary-regbi-seniors.svg",
-      summary: "动 3A(Asset/Action/Amount) 须书面授权；只定时间/价格当日有效免全权；Reg BI D-C-C-C 与老人保护 2165 冻结 15 营业日。"
+      summary: "动 3A 须书面授权；只定时间/价格当日有效免全权；Reg BI D-C-C-C；Rule 2165 初次暂缓最长 15 营业日（可依法延长）。"
     },
     // S4 监管框架 (2)
     {
@@ -2092,7 +2227,7 @@
       title: "员工行为红线与档案保存（S4）",
       tag: "员工合规 · S4",
       img: "images/employee-rules-oba-pst-records.svg",
-      summary: "OBA 事先通知 vs PST 事先批准；Rule 5130/5131 新股禁令；MSRB G-37 $250/2年；未注册禁接单；档案 3-4-6-终身。"
+      summary: "Rule 3280 有报酬 PST 书面批准+入账，无报酬仍须通知+确认；G-37($250 例外) 与 3220($300 礼品) 分开记；档案 3-4-6-终身。"
     },
     {
       id: "s4-enforcement-supervision",
@@ -2482,10 +2617,10 @@
         </div>
         <div class="visual-banner no-print" style="margin-bottom:16px">
           <div style="font-size:13.5px;line-height:1.6">
-            <strong>⚠️ 考前 3 条保命提醒：</strong>
-            ① 提前 <strong>30 分钟</strong> 登录 ProProctor 客户端排队安检；
-            ② <strong>别用公司电脑、提前关掉 VPN / 梯子 / 杀毒弹窗</strong>；
-            ③ 证件必须<strong>未过期、有签名</strong>且姓名与报名完全一致。
+            <strong>⚠️ 线上考试情景模拟句提醒（非官方原话，具体以预约通知与监考指示为准）：</strong>
+            ① 提前 <strong>30 分钟</strong> 办理签到安检；
+            ② 考场提供<strong>屏幕计算器与电子草稿</strong>，<strong>临时离开须先告知监考且仅限去洗手间（离开及重检占用考试时间）</strong>；
+            ③ 证件必须<strong>未过期、有签名</strong>且姓名与报名一致；关闭 VPN / 远程工具 / 弹窗。
           </div>
         </div>
         ${stagesHtml || `<div class="card empty-state"><h3>未找到匹配对话</h3></div>`}
@@ -2588,7 +2723,11 @@
               <div class="card formula-card">
                 <div class="formula-head">
                   <h3 class="formula-title">${esc(f.title)}</h3>
-                  ${ids.length ? `<button type="button" class="glossary-hit-btn" data-open-formula-q="${esc(f.id)}" title="点击练习该公式对应的真题">练 ${ids.length} 题 →</button>` : ""}
+                  ${ids.length
+                    ? `<button type="button" class="glossary-hit-btn" data-open-formula-q="${esc(f.id)}" title="点击练习该公式对应的本站题目">练 ${ids.length} 题 →</button>`
+                    : f.supplementary
+                      ? `<span class="tag" style="font-size:11px">补充材料 · 无专项题</span>`
+                      : ""}
                 </div>
                 <div class="formula-expr">${esc(f.expr)}</div>
                 <div class="formula-case"><strong class="case-badge">Case：</strong>${esc(f.caseText)}</div>
@@ -2607,7 +2746,7 @@
           <div class="grammar-step"><strong>第 3 步 · 圈出边界与频率词</strong>盯紧 <code>at least (≥)</code> / <code>up to (≤)</code> / <code>within</code> / <code>prior to</code> / <code>semi-annually</code>。</div>
         </div>
         <div class="grammar-callout">
-          <strong>⚠️ 真考场额外提醒：</strong>当前 ${ALL_QUESTIONS.length} 题库未收录 <code>All of the following ... EXCEPT</code> 与 <code>I, II, III, IV</code> 罗马数字组合题，但 <strong>真实 FINRA SIE 考卷</strong> 中这两种题型非常高频，上考场务必留意大写 <strong>EXCEPT</strong> 与组合选项！
+          <strong>⚠️ 读题方向词提醒：</strong>当前 ${ALL_QUESTIONS.length} 题库已收录 <strong>${ALL_QUESTIONS.filter((q) => /\bEXCEPT\b/.test(q.qEn || "")).length}</strong> 道 <code>EXCEPT</code> 反向题（含 <code>NOT/FALSE/LEAST</code> 共 <strong>${ALL_QUESTIONS.filter((q) => /\b(EXCEPT|NOT|FALSE|LEAST)\b/.test(q.qEn || "")).length}</strong> 题）。作答前务必先读完 <code>Under / If / Unless / EXCEPT</code> 等限定条件再选答案；以下练习数量均来自<strong>本站题库</strong>。
         </div>
         <div class="grammar-grid">
           ${filteredPatterns.map((p) => {
@@ -2617,7 +2756,7 @@
               <div class="card grammar-card">
                 <div class="grammar-card-head">
                   <h3 class="grammar-card-title">${esc(p.title)}</h3>
-                  ${ids.length ? `<button type="button" class="glossary-hit-btn" data-open-pattern-q="${esc(p.id)}" title="点击直达练习该句式命中的真题">练 ${ids.length} 题 →</button>` : ""}
+                  ${ids.length ? `<button type="button" class="glossary-hit-btn" data-open-pattern-q="${esc(p.id)}" title="点击直达练习该句式命中的本站练习题">练 ${ids.length} 题 →</button>` : ""}
                 </div>
                 <div class="grammar-cues">${p.cues.map((c) => `<span class="grammar-cue">${esc(c)}</span>`).join("")}</div>
                 <ul class="grammar-items">${p.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul>
@@ -2637,10 +2776,58 @@
       const mns = cs.topMustKnow.mnemonics.filter((m) => match(m.code, m.title, m.body));
       const pairs = cs.topMustKnow.confusingPairs.filter((p) => match(p.a, p.b, p.diff));
       const traps = cs.topMustKnow.quickTraps.filter((t) => match(t));
+      const criticalErrata = [
+        { q: "可转债平价：求整张债值 vs 每股平价，分别用乘法还是除法？", a: "转股比率 = 面值 ÷ 转股价；Bond Parity（整张债值）= 股价 × 比率；Stock Parity（每股平价）= 债价 ÷ 比率。" },
+        { q: "仅凭持股判断 §16 内部人，恰好 10% 算不算？", a: "不算！须严格 > 10%；短线反向配对交易窗口是 < 6 个月（董监高另按职务）。" },
+        { q: "Reg T 逾期未付款，是不是直接冻结 90 天？", a: "分开记：到期未付一般及时取消或清算；未付清又卖出/转出等情形才另行触发 90 日历日先付款限制（有例外，仍可合规交易）。" },
+        { q: "≥25% 大额分派（含大额现金分派）在哪天除息？", a: "通常在 Payable Date 的下一个营业日除息（FINRA 11140）；普通 <25% 才在 Record Date 除息。" },
+        { q: "Reg SHO 卖空前必须已经借到股票吗？", a: "不必！满足 Locate 即可：已借入、真诚安排借入，或有合理依据相信能及时借到交付（须留痕）。低价空头另查 Rule 4210 每股下限（$10 股价最低 $5/股）。" },
+        { q: "FINRA 26-10 PDT 新制是不是必须实时监控？", a: "不是！允许实时监控，也允许单次计算。过渡期至 2027-10-20；旧制须记住 5 日 ≥4 次且占总交易 >6% / $25,000。" },
+        { q: "溢价债的 YTC 是不是永远最低？", a: "未必！取决于是否可赎回、赎回日与赎回价。仅假设提前按面值赎回时才常见 NY > CY > YTM > YTC。" },
+        { q: "1960 年及以后出生者，传统 IRA 的 RMD 从几岁开始？", a: "75 岁！（1951–1959 出生为 73 岁；税后不可抵扣供款不重税；Roth 原主生前无 RMD）。" }
+      ];
+      const personalWeak = state.wrongBank
+        .map((id) => ALL_QUESTIONS.find((q) => q.id === id))
+        .filter(Boolean)
+        .sort((a, b) => ((state.wrongCounts && state.wrongCounts[b.id]) || 0) - ((state.wrongCounts && state.wrongCounts[a.id]) || 0))
+        .slice(0, 12);
       content = `
+        <div class="card cram-errata-card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0;font-size:16px">🩺 考前急救：8 条最易背错条件（主动回忆自测）</h3>
+              <p class="page-sub" style="margin:2px 0 0;font-size:12.5px">先在心里回答，再点开核对——比被动看口诀记得牢得多</p>
+            </div>
+            <span class="tag tag-high-yield">v32 勘误同步</span>
+          </div>
+          <div class="errata-list">
+            ${criticalErrata.map((it, i) => `
+              <details class="errata-item">
+                <summary><strong>0${i + 1}</strong> ${esc(it.q)}</summary>
+                <div class="errata-ans">${esc(it.a)}</div>
+              </details>
+            `).join("")}
+          </div>
+        </div>
+
+        ${personalWeak.length ? `
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="margin:0 0 8px;font-size:16px">🎯 你的个人错题重点（按累计错次排序 · 前 ${personalWeak.length} 题）</h3>
+            <div class="personal-weak-grid">
+              ${personalWeak.map((q) => `
+                <button type="button" class="weak-chip" data-open-q="${esc(q.id)}">
+                  <span class="tag tag-id">${esc(q.id)}</span>
+                  <span class="weak-chip-topic">${esc(q.topicZh)}</span>
+                  <span class="weak-chip-cnt">错 ${((state.wrongCounts && state.wrongCounts[q.id]) || 1)} 次</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
         <div class="visual-banner no-print">
           <div>
-            <strong>🖼️ 已新增 ${VISUAL_CARDS.length} 张「大白话秒记图卡」</strong>
+            <strong>🖼️ 已收录 ${VISUAL_CARDS.length} 张「大白话秒记图卡」</strong>
             <div class="page-sub" style="margin:2px 0 0;font-size:13px">形象化对比高频易混产品与账户，点击可全屏放大</div>
           </div>
           <button class="btn btn-primary btn-sm" data-ctab="visuals">立即看图卡 →</button>
@@ -2699,8 +2886,8 @@
             <circle cx="570" cy="126" r="24" fill="#B91C1C"/>
             <text x="570" y="130" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Rate ↓</text>
             <text x="150" y="32" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">溢价区 Premium (&gt; $1,000)</text>
-            <text x="360" y="190" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">平价 Par ($1,000) · NY = CY = YTM = YTC</text>
-            <text x="570" y="88" text-anchor="middle" fill="currentColor" font-size="12">折价区 Discount (&lt; $1,000): NY &lt; CY &lt; YTM &lt; YTC</text>
+            <text x="360" y="190" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">平价 Par ($1,000) · 提前按面值赎回时 NY = CY = YTM = YTC</text>
+            <text x="570" y="88" text-anchor="middle" fill="currentColor" font-size="12">折价 Discount (&lt; $1,000): NY &lt; CY &lt; YTM（按面值赎回才 &lt; YTC）</text>
           </svg>
         </div>
         <div class="seesaw-grid" style="margin-bottom:18px">
@@ -2789,7 +2976,7 @@
       <div class="section-header">
         <div>
           <h1 class="page-title">考前速记卡 (High-Yield Cheat Sheet)</h1>
-          <p class="page-sub">涵盖 600 题库最高频考点、2026 现行规则与考场秒杀口诀，考前 15 分钟快速扫一遍</p>
+          <p class="page-sub">涵盖 ${ALL_QUESTIONS.length} 题库高频考点、2026 现行规则与 8 条考前勘误自测，考前 15 分钟快速巩固</p>
         </div>
         <div class="btn-group">
           <input type="search" class="input-ctrl" id="cheatSearchInput" placeholder="搜索速记（如 T+1 / 300 / G-37）..." value="${esc(cheatSearch)}" style="min-width:220px" />
@@ -3648,25 +3835,28 @@
       const q = mockSession.questions[mockSession.idx];
       if (mockSession.flagged.has(q.id)) mockSession.flagged.delete(q.id);
       else mockSession.flagged.add(q.id);
+      saveActiveMockSnapshot();
       render();
     });
     $$("[data-mock-opt]").forEach((b) => b.addEventListener("click", () => {
       const q = mockSession.questions[mockSession.idx];
       mockSession.answers[q.id] = b.dataset.mockOpt;
+      saveActiveMockSnapshot();
       render();
     }));
-    $("#mockPrevBtn")?.addEventListener("click", () => { if (mockSession.idx > 0) { mockSession.idx--; render(); } });
-    $("#mockNextBtn")?.addEventListener("click", () => { if (mockSession.idx < mockSession.questions.length - 1) { mockSession.idx++; render(); } });
-    $$("[data-mock-jump]").forEach((b) => b.addEventListener("click", () => { mockSession.idx = Number(b.dataset.mockJump); render(); }));
+    $("#mockPrevBtn")?.addEventListener("click", () => { if (mockSession.idx > 0) { mockSession.idx--; saveActiveMockSnapshot(); render(); } });
+    $("#mockNextBtn")?.addEventListener("click", () => { if (mockSession.idx < mockSession.questions.length - 1) { mockSession.idx++; saveActiveMockSnapshot(); render(); } });
+    $$("[data-mock-jump]").forEach((b) => b.addEventListener("click", () => { mockSession.idx = Number(b.dataset.mockJump); saveActiveMockSnapshot(); render(); }));
     $("#submitMockBtn")?.addEventListener("click", () => {
       const unanswered = mockSession.questions.length - Object.keys(mockSession.answers).length;
       const msg = unanswered > 0 ? `还有 ${unanswered} 题未作答，确定现在交卷评分吗？` : "确定交卷并查看成绩吗？";
       if (confirm(msg)) finishMock(false);
     });
     $("#mockAbortBtn")?.addEventListener("click", () => {
-      if (confirm("确定放弃本次模考？当前进度不会保存。")) {
+      if (confirm("确定放弃本次模考？答卷进度不计入成绩（已抽到的题目仍计入终身见题记录）。")) {
         stopMockTimer();
         mockSession = null;
+        try { sessionStorage.removeItem(ACTIVE_MOCK_KEY); } catch {}
         render();
       }
     });
@@ -3692,6 +3882,7 @@
 
     // Cheat Sheet
     $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; syncUrlHash(false); render(); }));
+    $$(".personal-weak-grid [data-open-q]").forEach((b) => b.addEventListener("click", () => jumpToPractice({}, b.dataset.openQ)));
     $$("[data-fcat]").forEach((b) => b.addEventListener("click", () => { formulaCat = b.dataset.fcat; render(); }));
     $$("[data-open-formula-q]").forEach((b) => b.addEventListener("click", () => {
       const fid = b.dataset.openFormulaQ;
@@ -4011,6 +4202,9 @@
       state.lastQuestionId = null;
       state.mockHistory = [];
       state.mockSeenIds = [];
+      state.seenQuestionIds = [];
+      state.wrongCounts = {};
+      try { sessionStorage.removeItem(ACTIVE_MOCK_KEY); } catch {}
       saveState();
       render();
       showToast("学习进度已清空");
@@ -4098,20 +4292,26 @@
   updateBadges();
   computeFilteredList();
   initGlobal();
+  restoreActiveMockSnapshot();
 
   // Restore exact route on refresh (URL hash > saved last hash) & support browser Back/Forward
   const initialHash = location.hash || (() => { try { return localStorage.getItem("sie_review_last_hash_v1") || ""; } catch { return ""; } })();
   if (initialHash) applyHashRoute(initialHash);
   syncUrlHash(true);
+  if (currentView === "mock" && mockSession && !mockSession.finished) startMockTimer();
   window.addEventListener("hashchange", () => {
     if (isApplyingHash) return;
     applyHashRoute(location.hash);
+    if (currentView === "mock" && mockSession && !mockSession.finished) startMockTimer();
+    else stopMockTimer();
     render();
   });
   window.addEventListener("popstate", () => {
     if (isApplyingHash) return;
     if (location.hash) {
       applyHashRoute(location.hash);
+      if (currentView === "mock" && mockSession && !mockSession.finished) startMockTimer();
+      else stopMockTimer();
       render();
     }
   });

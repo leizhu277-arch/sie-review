@@ -12,7 +12,7 @@
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
   <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：债券跷跷板（Bond Seesaw）</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">送分必考第一铁律：市场利率 ↑ 债券价格 ↓ ；价格与收益率永远反向动！</text>
+  <text x="640" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">核心规律：市场利率 ↑ 债券价格 ↓ ；价格与收益率反向变动（含 YTC 赎回前提）</text>
 
   <!-- Seesaw Visual Card -->
   <g filter="url(#cardShadow)">
@@ -21,7 +21,7 @@
   <!-- Ground line & Fulcrum -->
   <line x1="160" y1="322" x2="1120" y2="322" stroke="#CBD5E1" stroke-width="4"/>
   <polygon points="640,262 604,322 676,322" fill="#1E3A5F"/>
-  <text x="640" y="354" text-anchor="middle" font-size="16" font-weight="800" fill="#1E3A5F">Par 平价 $1,000（NY = CY = YTM = YTC）</text>
+  <text x="640" y="354" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1E3A5F">Par 平价 $1,000（若可提前按面值赎回：NY = CY = YTM = YTC）</text>
 
   <!-- Beam (tilted: left high price, right low yield) -->
   <line x1="220" y1="210" x2="1060" y2="300" stroke="#0F766E" stroke-width="10" stroke-linecap="round"/>
@@ -42,29 +42,33 @@
   <g filter="url(#cardShadow)">
     <rect x="64" y="400" width="366" height="142" rx="18" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2.5"/>
   </g>
-  <text x="247" y="438" text-anchor="middle" font-size="22" font-weight="800" fill="#065F46">溢价债 Premium (&gt;$1,000)</text>
-  <text x="247" y="482" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">NY &gt; CY &gt; YTM &gt; YTC</text>
-  <text x="247" y="518" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">买贵了，到期还按$1,000 → 真实收益更低</text>
+  <text x="247" y="434" text-anchor="middle" font-size="21" font-weight="800" fill="#065F46">溢价债 Premium (&gt;$1,000)</text>
+  <text x="247" y="470" text-anchor="middle" font-size="23" font-weight="900" fill="#047857">NY &gt; CY &gt; YTM &gt; YTC*</text>
+  <text x="247" y="502" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">*前提：固定票息、若可提前按面值赎回</text>
+  <text x="247" y="526" text-anchor="middle" font-size="12.5" fill="#475569">（若赎回价高于面值，YTC 未必最低）</text>
 
   <g filter="url(#cardShadow)">
     <rect x="457" y="400" width="366" height="142" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2.5"/>
   </g>
-  <text x="640" y="438" text-anchor="middle" font-size="22" font-weight="800" fill="#1E3A8A">平价债 Par (=$1,000)</text>
-  <text x="640" y="482" text-anchor="middle" font-size="24" font-weight="900" fill="#2563EB">NY = CY = YTM = YTC</text>
-  <text x="640" y="518" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">票面利率 = 当前 = 到期 = 赎回收益率</text>
+  <text x="640" y="434" text-anchor="middle" font-size="21" font-weight="800" fill="#1E3A8A">平价债 Par (=$1,000)</text>
+  <text x="640" y="470" text-anchor="middle" font-size="23" font-weight="900" fill="#2563EB">NY = CY = YTM = YTC*</text>
+  <text x="640" y="502" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">*前提：固定票息、按面值赎回/偿还</text>
+  <text x="640" y="526" text-anchor="middle" font-size="12.5" fill="#475569">票面 = 当期 = 到期 = 赎回收益率</text>
 
   <g filter="url(#cardShadow)">
     <rect x="850" y="400" width="366" height="142" rx="18" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2.5"/>
   </g>
-  <text x="1033" y="438" text-anchor="middle" font-size="22" font-weight="800" fill="#9A3412">折价债 Discount (&lt;$1,000)</text>
-  <text x="1033" y="482" text-anchor="middle" font-size="24" font-weight="900" fill="#EA580C">NY &lt; CY &lt; YTM &lt; YTC</text>
-  <text x="1033" y="518" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">买便宜了，到期拿满$1,000 → 真实收益更高</text>
+  <text x="1033" y="434" text-anchor="middle" font-size="21" font-weight="800" fill="#9A3412">折价债 Discount (&lt;$1,000)</text>
+  <text x="1033" y="470" text-anchor="middle" font-size="23" font-weight="900" fill="#EA580C">NY &lt; CY &lt; YTM &lt; YTC*</text>
+  <text x="1033" y="502" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9A3412">*前提：固定票息、若可提前按面值赎回</text>
+  <text x="1033" y="526" text-anchor="middle" font-size="12.5" fill="#475569">买便宜了，到期按面值还 → 收益更高</text>
 
   <!-- Note bar -->
-  <rect x="64" y="560" width="1152" height="54" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
-  <text x="640" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">两大对立风险：利率↑ → 债券价跌（利率风险，长期低息债最怕） ｜ 利率↓ → 到期再投息变少（再投资风险，被提前赎回 Callable 最怕）</text>
+  <rect x="64" y="554" width="1152" height="64" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="640" y="580" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1E293B">两大对立风险：利率↑ → 债价跌（利率风险，长期低息债最怕） ｜ 利率↓ → 再投资收益降（再投资风险，Callable 债最怕）</text>
+  <text x="640" y="606" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">Rule 10b-10 确认单收益率披露：依可赎回性、赎回价与到期条款等确定（不能仅按溢价 / 折价二选一）</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：溢价从大到小排，折价从小到大排；永远按 NY → CY → YTM → YTC！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="21.5" font-weight="800" fill="#FFFFFF">口诀：若可提前按面值赎回，溢价大→小、折价小→大（NY / CY / YTM / YTC）！</text>
 </svg>

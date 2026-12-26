@@ -124,7 +124,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Buy stop at $45",
-        "zh": "买入止损单 $45 (Buy Stop)"
+        "zh": "买入止损单 $45"
       },
       {
         "key": "C",
@@ -633,7 +633,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Public appearance (subject to Rule 2210 notice)",
-        "zh": "公开露面（受 Rule 2210 通知要求约束）"
+        "zh": "公开露面（受 2210 条通知要求约束）"
       },
       {
         "key": "D",
@@ -803,7 +803,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Marking the close",
-        "zh": "做收盘价 (Marking the Close)"
+        "zh": "做收盘价"
       },
       {
         "key": "B",
@@ -839,7 +839,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Short and distort",
-        "zh": "做空并歪曲造谣 (Short and Distort)"
+        "zh": "做空并歪曲造谣"
       },
       {
         "key": "B",
@@ -1373,8 +1373,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Employee Conduct",
     "topicZh": "禁止承诺与静默",
     "difficulty": "core",
-    "qEn": "A FINRA member firm discovers that one of its employees stole $50,000 from a customer's account and terminates the representative immediately. Under Rule 4530 and Form U5 requirements, the firm must:",
-    "qZh": "一家 FINRA 会员券商发现某员工盗取了客户账户中的 $50,000，并立即将其解雇。根据 Rule 4530 与 Form U5 要求，该券商必须：",
+    "qEn": "A FINRA member firm discovers that an associated person stole $50,000 from a customer account and terminates the representative immediately. Under Form U5 and Rule 4530 (including Rule 4530(e)(2)), what is the firm's reporting duty?",
+    "qZh": "一家 FINRA 会员券商发现某关联人盗取客户账户中的 $50,000，并立即将其解雇。根据 Form U5 及 Rule 4530（含第 4530(e)(2) 条免重复条款），该券商应如何申报？",
     "options": [
       {
         "key": "A",
@@ -1383,8 +1383,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Report to FINRA and file Form U5 within 30 calendar days",
-        "zh": "在 30 个日历日内向 FINRA 上报并提交 Form U5"
+        "en": "File an accurate Form U5 in 30 days and check any non-exempt 4530 duties",
+        "zh": "30 天内如实报送 Form U5，并核查是否另有非豁免 4530 义务"
       },
       {
         "key": "C",
@@ -1393,15 +1393,15 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Terminate the rep immediately and report on the next annual audit",
-        "zh": "立即解雇该代表并在下一次年度审计时上报"
+        "en": "Terminate the rep immediately and report only on the next annual audit",
+        "zh": "立即解雇该代表，仅在下一次年度审计时补报"
       }
     ],
     "answer": "B",
-    "expEn": "Two separate obligations apply: (1) under FINRA Rule 4530, report the internal discovery/theft event to FINRA promptly (no later than 30 calendar days); and (2) because the rep was terminated, file Form U5 within 30 calendar days stating the reason (and concurrently provide a copy to the departing rep).",
-    "expZh": "需分开履行两项义务：① 按 Rule 4530 在发现后 30 个日历日内向 FINRA 报告重大盗窃事件；② 因已解除注册/解雇，须在 30 个日历日内提交 Form U5 说明原因（并同步交付本人副本）。",
-    "corePoint": "重大违规/挪用 = 30 天内 Rule 4530 + 30 天内 Form U5（如实写明）。",
-    "tip": "记住：绝不可为了“给员工留面子”而在 U5 上谎报为“自愿离职”！"
+    "expEn": "The firm must file an **accurate Form U5 within 30 calendar days** stating the true reason for termination (with a concurrent copy to the departing rep). Under **FINRA Rule 4530(e)(2)**, if the **same matter is fully disclosed on Form U5**, the firm is **exempt from duplicate reporting** under Rule 4530(a) or (b)—no blanket rule forces both filings for the identical disclosure—but the firm must still verify whether any separate, **non-exempt** 4530 reporting duty remains.",
+    "expZh": "券商须在 **30 个日历日内**如实提交 **Form U5** 说明解雇原因（并同步交付本人副本）。依据 **FINRA Rule 4530(e)(2)**，若同一事项已在 Form U5 上充分披露，券商可**免于**就该事项按 4530(a)/(b) **重复申报**；但仍须核查是否另存在未豁免的独立 4530 报告义务（绝不可在 U5 上谎报为自愿离职！）。",
+    "corePoint": "Form U5 如实填报（30 天）；Rule 4530(e)(2) 允许已充分披露于 U5 的同一事项免重复提交 4530(a)/(b)。",
+    "tip": "区分申报义务与重复提交：如实填 U5 + 核查非豁免的 4530 事项，切勿谎报“自愿离职”！"
   },
   {
     "id": "S4-036",

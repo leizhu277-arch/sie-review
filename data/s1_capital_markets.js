@@ -453,7 +453,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "An independent bank escrow account",
-        "zh": "独立的银行托管账户 (Escrow Account)"
+        "zh": "独立的银行托管账户"
       },
       {
         "key": "D",
@@ -473,13 +473,13 @@ window.SIE_QUESTIONS.push(
     "topic": "Underwriting & Offerings",
     "topicZh": "承销与发行",
     "difficulty": "tricky",
-    "qEn": "A corporation raises capital through a private placement exempt from SEC registration under Regulation D. Which statement is TRUE?",
-    "qZh": "一家公司通过符合 Regulation D 豁免条件的私募发行（Private Placement）筹集资金。以下哪项陈述是正确的？",
+    "qEn": "A corporation raises capital through a private placement exempt from SEC registration under Regulation D Rule 506(b). Which statement is TRUE?",
+    "qZh": "一家公司依据 Regulation D Rule 506(b) 豁免进行私募发行筹资。以下哪项陈述是正确的？",
     "options": [
       {
         "key": "A",
-        "en": "The shares become freely tradable without a holding period",
-        "zh": "所发股份无需锁定期即可自由交易"
+        "en": "The shares become freely tradable without any holding period",
+        "zh": "所发股份无需任何锁定期即可自由交易"
       },
       {
         "key": "B",
@@ -493,15 +493,15 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "It allows unlimited accredited and up to 35 non-accredited buyers",
-        "zh": "可向无限数量的合格投资者及最多 35 名非合格投资者发售"
+        "en": "No general solicitation; unlimited accredited and ≤35 non-accredited in 90 days",
+        "zh": "禁止公开招揽；无限合格投资者及任意 90 天内最多 35 名非合格投资者"
       }
     ],
     "answer": "D",
-    "expEn": "Regulation D Rule 506(b) allows private placements without general solicitation to unlimited accredited investors plus up to 35 non-accredited (sophisticated) investors. Buyers receive a Private Placement Memorandum (PPM) and restricted securities.",
-    "expZh": "Regulation D Rule 506(b) 允许在不进行公开招揽的情况下，向无限数量的合格投资者（Accredited Investors）以及最多 35 名非合格投资者发售。投资者收到的是私募备忘录（PPM），所获证券为受限证券。",
-    "corePoint": "Reg D (506b)：无限合格投资者 + ≤35 名非合格投资者；给 PPM 而非 Prospectus；限售。",
-    "tip": "顺便记住“合格个人投资者”门槛：年收入个人 >$200K / 夫妻 >$300K（连续两年），或净资产 >$1M（不含自住房）。"
+    "expEn": "Under **Rule 506(b)**, general solicitation/advertising is **prohibited**; issuers may sell to unlimited accredited investors plus up to **35 counting non-accredited** (sophisticated) purchasers in any 90-calendar-day period. By contrast, **Rule 506(c)** allows general solicitation, but **all** purchasers must be accredited and the issuer must take reasonable steps to verify accredited status. Buyers receive restricted securities (typically with a PPM if non-accredited investors participate).",
+    "expZh": "**Rule 506(b)** 禁止一般性/公开招揽，可向无限合格投资者（Accredited Investors）及任意 **90 个日历日内最多 35 名**计数的非合格（须具评估能力，Sophisticated）买方发售；而 **Rule 506(c)** 允许公开招揽，但要求**全部**购买者均为合格投资者，且发行人须采取合理验证措施。所获证券均为受限证券（含非合格买方时通常交付私募备忘录 PPM）。",
+    "corePoint": "Rule 506(b)：禁止公开招揽 + 无限合格 + 90 天内 ≤35 非合格；Rule 506(c)：可公开招揽 + 全员验证合格。",
+    "tip": "看清后缀字母：**b** = **b**anned advertising（禁广），**c** = **c**heck everyone（全员验资）！"
   },
   {
     "id": "S1-015",
@@ -616,7 +616,7 @@ window.SIE_QUESTIONS.push(
     "section": 1,
     "topic": "Market Participants",
     "topicZh": "市场参与者",
-    "difficulty": "core",
+    "difficulty": "high-yield",
     "qEn": "Which entity is responsible for maintaining a corporation's list of registered shareholders and issuing/canceling stock certificates?",
     "qZh": "哪一机构负责维护公司登记股东名册，并签发或注销股票证书？",
     "options": [
@@ -782,7 +782,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Gross Domestic Product (GDP)",
-        "zh": "国内生产总值 (GDP)"
+        "zh": "国内生产总值"
       }
     ],
     "answer": "C",
@@ -885,7 +885,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "The Federal Open Market Committee",
-        "zh": "联邦公开市场委员会 (FOMC)"
+        "zh": "联邦公开市场委员会"
       },
       {
         "key": "D",
@@ -1142,12 +1142,12 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Open Market Operations (OMOs)",
-        "zh": "公开市场操作 (OMOs)"
+        "zh": "公开市场操作"
       }
     ],
     "answer": "D",
     "expEn": "Open Market Operations (buying and selling U.S. government securities through the FOMC) are the Fed's most flexible and most frequently used monetary policy tool. Changing reserve requirements is the least used because it has an overly dramatic impact.",
-    "expZh": "公开市场操作（由 FOMC 主导买卖美国国债）是美联储最灵活、使用最频繁的工具。调整法定准备金率由于冲击过于剧烈，最少被使用。",
+    "expZh": "公开市场操作（OMOs；由 FOMC 主导买卖美国国债）是美联储最灵活、使用最频繁的工具。调整法定准备金率由于冲击过于剧烈，最少被使用。",
     "corePoint": "最常用 = OMO（FOMC 公开市场操作）；最猛烈最少用 = 存款准备金率（Reserve Requirement）。",
     "tip": "排除法：“企业税率”属于财政政策（国会），不是美联储工具！"
   }

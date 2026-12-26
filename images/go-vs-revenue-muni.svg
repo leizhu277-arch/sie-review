@@ -44,13 +44,13 @@
 
   <!-- Vote card -->
   <rect x="355" y="302" width="160" height="72" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
-  <text x="435" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#1E3A8A">🗳️ 必须投票</text>
-  <text x="435" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">Voter Approval</text>
+  <text x="435" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#1E3A8A">🗳️ 常需投票</text>
+  <text x="435" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">Voter Approval (典型)</text>
 
   <!-- Left Bullets -->
-  <text x="108" y="432" font-size="20" font-weight="600" fill="#1E293B">• 靠啥还钱：<tspan fill="#2563EB" font-weight="800">税收（房产税 / 所得税）</tspan></text>
-  <text x="108" y="470" font-size="20" font-weight="600" fill="#1E293B">• 要选民投票：<tspan fill="#059669" font-weight="800">✅ 需要（动了纳税人的钱）</tspan></text>
-  <text x="108" y="508" font-size="20" font-weight="600" fill="#1E293B">• 典型项目：公立学校、公园、市政大楼</text>
+  <text x="104" y="432" font-size="18" font-weight="700" fill="#1E293B">• 主分类(还款来源)：<tspan fill="#2563EB" font-weight="800">税收 / 发行人信用兜底</tspan></text>
+  <text x="104" y="466" font-size="17.5" font-weight="600" fill="#1E293B">• 常见特征：<tspan fill="#059669" font-weight="800">常需选民投票 · 多竞争性承销</tspan></text>
+  <text x="104" y="500" font-size="16" fill="#475569">• 风险常相对较低（非绝对）；典型：学校/市政楼</text>
 
   <!-- VS -->
   <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
@@ -78,18 +78,19 @@
   <!-- Feasibility Card -->
   <rect x="952" y="302" width="180" height="72" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"/>
   <text x="1042" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#9A3412">📋 看可行性报告</text>
-  <text x="1042" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">不需选民投票</text>
+  <text x="1042" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">常无需选民投票</text>
 
   <!-- Right Bullets -->
-  <text x="708" y="432" font-size="20" font-weight="600" fill="#1E293B">• 靠啥还钱：<tspan fill="#EA580C" font-weight="800">特定项目收费（过路费/门票）</tspan></text>
-  <text x="708" y="470" font-size="20" font-weight="600" fill="#1E293B">• 要选民投票：<tspan fill="#DC2626" font-weight="800">❌ 不需要</tspan>（看债务限额豁免）</text>
-  <text x="708" y="508" font-size="20" font-weight="600" fill="#1E293B">• 典型项目：收费公路、机场、水厂、医院</text>
+  <text x="704" y="432" font-size="18" font-weight="700" fill="#1E293B">• 主分类(还款来源)：<tspan fill="#EA580C" font-weight="800">质押项目收入及契约条款</tspan></text>
+  <text x="704" y="466" font-size="17.5" font-weight="600" fill="#1E293B">• 常见特征：<tspan fill="#DC2626" font-weight="800">常无需投票 · 多协商承销</tspan></text>
+  <text x="704" y="500" font-size="16" fill="#475569">• 风险常略高（视覆盖率）；典型：桥路/机场/医院</text>
 
   <!-- Common Rule Strip -->
-  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#065F46">共同优点：利息免联邦所得税！（若买自己所在州发行的市政债，通常州/地方税也免）· MSRB 制定规则但不执法</text>
+  <rect x="64" y="550" width="1152" height="68" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="640" y="578" text-anchor="middle" font-size="16.5" font-weight="700" fill="#065F46">税务通则：利息通常免联邦所得税（本州债常免州/地方税）；<tspan fill="#B45309" font-weight="800">例外：存在应税市政债，部分私营活动债可能触发 AMT！</tspan></text>
+  <text x="640" y="605" text-anchor="middle" font-size="15.5" font-weight="700" fill="#047857">监管提示：MSRB 制定市政证券规则，但不负责执法（由 SEC / FINRA / 银行监管机构执行）</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：GO 靠收税要投票（更稳），Revenue 靠收费看盈利（风险略高）！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：市政债主看还款来源（GO 靠税/信用，Revenue 靠质押收入）；投票与风险只是常见特征！</text>
 </svg>
