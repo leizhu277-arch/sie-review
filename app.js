@@ -2128,9 +2128,12 @@
       ]
     },
     {
-      title: "阶段 2：身份核验（ID 检查）",
-      desc: "提前把护照 / 驾照拿在手边，确保名字和报名一致",
+      title: "阶段 2：身份核验（姓名 · 证件类型 · ID 拍照）",
+      desc: "提前把护照 / 驾照拿在手边，监考通常会口头核对你的全名、证件类型和考试名称",
       lines: [
+        { en: "Can you please state your full legal name and spell your last name?", zh: "请说出你的法定全名，并拼写一下你的姓氏。", tip: "关键词：full legal name / spell。答：My name is [名 姓], spelled ..." },
+        { en: "What type of ID are you using today, and is it valid and unexpired?", zh: "你今天使用的是哪种证件？它在有效期内吗？", tip: "关键词：type of ID。常用答法：I am using my passport / driver's license. Yes, it is valid." },
+        { en: "Which exam are you scheduled to take today?", zh: "你今天预约参加的是哪一场考试？", tip: "答：The FINRA SIE exam." },
         { en: "Please hold your government-issued photo ID up to the camera.", zh: "请把政府签发的带照片证件举到摄像头前。", tip: "把证件正面对准镜头中间，稍微停 2~3 秒。" },
         { en: "Please bring it a little closer and hold it still for a moment.", zh: "请拿近一点，保持不动几秒钟。", tip: "别抖，屏幕太亮反光时稍微倾斜一点。" },
         { en: "Now please turn the ID over so I can see the back.", zh: "现在请把证件翻过来，让我看一下背面。", tip: "护照一般跳过这步，驾照/身份证必看。" },
@@ -2187,6 +2190,8 @@
 
   const PROCTOR_REPLIES = [
     { en: "Yes, I can hear you clearly.", zh: "是的，我能听清你说话。" },
+    { en: "I am using my passport. It is valid and unexpired.", zh: "我用的是护照，在有效期内。" },
+    { en: "I am taking the FINRA SIE exam today.", zh: "我今天考的是 FINRA SIE 考试。" },
     { en: "Sure, one moment please.", zh: "好的，请稍等一下。" },
     { en: "Could you please repeat that slowly?", zh: "能请你慢一点再说一遍吗？" },
     { en: "Is this clear enough?", zh: "这样够清楚了吗？" },
@@ -2196,7 +2201,7 @@
 
   let proctorPlayAllToken = 0;
   let proctorPlayingIdx = -1;
-  let proctorRate = 0.88;
+  let proctorRate = 1.0;
 
   function stopProctorPlayback() {
     proctorPlayAllToken++;
@@ -2305,14 +2310,13 @@
       content = `
         <div class="proctor-toolbar no-print">
           <div>
-            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor · 28 句全覆盖）</strong>
+            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor · 31 句全覆盖）</strong>
             <div class="page-sub" style="margin:2px 0 0;font-size:13px">每句可单独点击听发音，也可以一键顺序连播提前磨耳朵（听不懂直接说 repeat slowly）。</div>
           </div>
           <div class="btn-group">
             <select id="proctorRateSelect" class="input-ctrl" aria-label="语速">
-              <option value="0.78" ${proctorRate === 0.78 ? "selected" : ""}>慢速 0.78x</option>
-              <option value="0.88" ${proctorRate === 0.88 ? "selected" : ""}>舒适 0.88x</option>
-              <option value="1" ${proctorRate === 1 ? "selected" : ""}>常速 1.0x</option>
+              <option value="0.85" ${proctorRate === 0.85 ? "selected" : ""}>偏慢 0.85x</option>
+              <option value="1" ${proctorRate === 1 ? "selected" : ""}>清晰原速 1.0x</option>
             </select>
             <button type="button" class="btn btn-primary btn-sm" id="proctorPlayAllBtn">▶ 顺序连播全流程</button>
           </div>
@@ -2796,9 +2800,13 @@
       const name = (v.name || "").toLowerCase();
       if (!lang.startsWith("en")) return -1;
       let sc = lang === "en-us" || lang === "en_us" ? 50 : 25;
-      if (/natural|neural|enhanced|premium/.test(name)) sc += 30;
-      if (/google us english|samantha|ava|allison|aria|jenny|zira/.test(name)) sc += 20;
-      if (/albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|compact|espeak/.test(name)) sc -= 60;
+      // Strongly prefer cloud neural / enhanced voices (zero metallic buzz on macOS!)
+      if (/google us english/.test(name)) sc += 70;
+      if (/natural|neural|enhanced|premium|online/.test(name)) sc += 60;
+      if (!v.localService) sc += 25;
+      if (/ava|allison|aria|jenny|zoe|evan|nicky/.test(name)) sc += 25;
+      if (/samantha|alex|daniel|zira/.test(name)) sc += 15;
+      if (/albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|compact|espeak/.test(name)) sc -= 80;
       return sc;
     };
     let best = null, bestSc = -1;
