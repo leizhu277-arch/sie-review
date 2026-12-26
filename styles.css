@@ -1813,6 +1813,140 @@ table.data-table {
   line-height: 1.55;
 }
 
+/* Grammar & Sentence Patterns Tab */
+.grammar-steps-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.grammar-step {
+  background: var(--primary-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.grammar-step strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 3px;
+  font-size: 13.5px;
+}
+
+.grammar-callout {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.grammar-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.grammar-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.grammar-card-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0;
+}
+
+.grammar-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.grammar-cue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.grammar-items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.grammar-items li {
+  margin-bottom: 3px;
+}
+
+.grammar-hack {
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--correct-bg);
+  border: 1px solid var(--correct-border);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.grammar-ex-box {
+  font-size: 12.5px;
+  background: var(--surface-subtle);
+  border-radius: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  line-height: 1.48;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.grammar-ex-box:hover {
+  border-color: var(--primary);
+}
+
+.grammar-ex-en {
+  color: var(--text);
+  font-style: italic;
+}
+
+.grammar-ex-zh {
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+@media (max-width: 960px) {
+  .grammar-grid,
+  .grammar-steps-box {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .flash-srs-bar { gap: 6px; }
   .srs-btn { padding: 8px 6px; font-size: 12px; }

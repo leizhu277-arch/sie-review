@@ -222,6 +222,136 @@
   }
   rebuildGlossaryIndex();
 
+  // High-frequency English grammar & sentence patterns mined from the SIE question bank
+  const GRAMMAR_PATTERNS = [
+    {
+      id: "under-context",
+      title: "1. 前置背景状语（长难句最爱开头）",
+      scope: "stem",
+      rx: /^(under|if|when|while|during|assume|assuming|suppose)\b/i,
+      cues: ["Under + 规则/发行", "If / When ...", "During / While ...", "Assume / Suppose ..."],
+      items: [
+        "Under a Best Efforts offering, ... → 在……条件下（先看逗号后！）",
+        "During the 20-day cooling-off period, ... → 在……期间（常考禁令/允许项）",
+        "If the Fed wants to ..., which ...? → 假设某宏观动作，问结果/工具"
+      ],
+      hack: "破句秘诀：先用眼睛遮住逗号前面的背景状语，直接抓逗号后的主问句。",
+      sampleId: "S1-013"
+    },
+    {
+      id: "modal-passive",
+      title: "2. 情态动词 & 被动语态（必须 / 允许 / 严禁）",
+      scope: "all",
+      rx: /\b(must|is required to|are required to|may not|prohibited from|permitted to|backed by|subject to|exempt from|entitled to|liable for)\b/i,
+      cues: ["must / required to", "may / permitted", "PROHIBITED / may not", "backed by", "subject to", "exempt from"],
+      items: [
+        "must / is required to = 强制必须；may = 允许或可能；may not / PROHIBITED = 严禁",
+        "is backed by = 由……担保；is subject to = 受限于 / 须缴纳（如税）",
+        "is exempt from = 豁免于；is entitled to = 有权享有；is liable for = 对……负责"
+      ],
+      hack: "破句秘诀：监管题里情态动词决定对错方向，先圈出 must / may / NOT / PROHIBITED。",
+      sampleId: "S2-013"
+    },
+    {
+      id: "neg-extreme",
+      title: "3. 否定词与极值词（考场第一大丢分点）",
+      scope: "stem",
+      rx: /\b(NOT|LEAST|FALSE|INCORRECT|TRUE|ACCURATE)\b|\b(MOST likely|BEST describes|MOST appropriate|MOST exposed|MOST sensitive|PRIMARY|primarily)\b/i,
+      cues: ["NOT", "LEAST", "FALSE / INCORRECT", "TRUE", "MOST likely", "BEST describes", "primarily"],
+      items: [
+        "NOT / FALSE / INCORRECT = 找错的那一项；LEAST = 找风险最小/最不符合的一项",
+        "MOST likely / BEST describes / primarily = 多个说法可能都擦边，选最核心、最准确的那个",
+        "TRUE = 其余 3 项都错，逐项排除陷阱词"
+      ],
+      hack: "破句秘诀：读题先扫大写词，把反向题标出“找错”，别顺手选了个对的说法。",
+      sampleId: "S1-001"
+    },
+    {
+      id: "only-bounds",
+      title: "4. ONLY 绝对词与数量边界词（排雷神器）",
+      scope: "all",
+      rx: /\bonly\b|\b(at least|at most|no more than|up to|no later than|exceeds?|more than|less than|greater than|within\s+\d+)\b/i,
+      cues: ["only", "at least (≥)", "up to (≤)", "no more than (≤)", "exceeds (>)", "less than (<)", "within X days"],
+      items: [
+        "ONLY 多藏在选项里！法规/产品选项出现 only / always / never / guaranteed 立刻警惕",
+        "at least = ≥（至少）；up to / no more than / at most = ≤（最高不超过）",
+        "exceeds / more than = >（不含等于）；within X days = X 天内（注意 business vs calendar days）"
+      ],
+      hack: "破句秘诀：up to 和 at least 最容易看反，心里直接翻译成数学符号 ≤ / ≥。",
+      sampleId: "S1-015"
+    },
+    {
+      id: "freq-unit",
+      title: "5. 频率与计算单位词（算错数全靠它）",
+      scope: "all",
+      rx: /\b(semi-annually|annually|quarterly|monthly|per contract|per share|per year|each)\b/i,
+      cues: ["semi-annually (半年)", "annually (年)", "quarterly (季)", "per contract (×100)", "per share"],
+      items: [
+        "债券默认半年付息一次（semi-annually），每次拿的现金 = 年息 ÷ 2",
+        "期权默认 per contract = 100 股，权利金报价 × 100 才是真实金额",
+        "看清题目问的是 per share（每股）还是 total（总计）"
+      ],
+      hack: "破句秘诀：遇到数字计算题先停 1 秒，专门核对“年/半年”和“每股/每张合约”。",
+      sampleId: "S2-006"
+    },
+    {
+      id: "post-modifier",
+      title: "6. 后置定语压缩长句（who / -ing / -ed）",
+      scope: "stem",
+      rx: /\b(customer|investor|client|representative|bondholder|stockholder|issuer|trader)\s+who\b|\b(bond|stock|shares|securities|accounts|funds|orders|trades|dividends|interest)\s+(paying|maturing|trading|holding|buying|selling|issued|sold|bought|held|paid|backed|secured|listed|exempt|registered)\b/i,
+      cues: ["who + 动词", "名词 + -ing（主动）", "名词 + -ed（被动）"],
+      items: [
+        "preferred stock paying $6 per year → 「每年付 $6 的优先股」（-ing 表主动）",
+        "a municipal bond issued by their own home state → 「由本州发行的市政债」（-ed 表被动）",
+        "An investor who owns 500 shares wants to ... → 主干是 An investor wants to ..."
+      ],
+      hack: "破句秘诀：把名词后的 who / -ing / -ed 当成中文里的“括号定语”，先连主谓宾。",
+      sampleId: "S2-061"
+    },
+    {
+      id: "time-contrast",
+      title: "7. 时间先后、让步与对比词",
+      scope: "all",
+      rx: /\b(prior to|before|unless|until|even if|regardless of|despite|instead of|rather than|excluding|as opposed to|versus|vs\.)\b/i,
+      cues: ["prior to / before", "unless / until", "even if / regardless of", "excluding", "versus / rather than"],
+      items: [
+        "prior to / before = 在……之前（问前置条件，如 OBA 须事先通知、PST 须事先批准）",
+        "even if / regardless of / despite = 即使 / 无论（常用于陷阱：“就算消息是真的也照样违规”）",
+        "excluding = 剔除（如净资产 excluding primary residence 不含自住房）；rather than / vs. = 对比"
+      ],
+      hack: "破句秘诀：看到 even if / regardless of 时，后面的“理由”通常不能免责。",
+      sampleId: "S3-185"
+    },
+    {
+      id: "stem-template",
+      title: "8. 高频问句骨架 & 定义句型",
+      scope: "stem",
+      rx: /which of the following|\b(what is the|how much|calculate|refers to|is defined as|is considered)\b/i,
+      cues: ["Which of the following ...", "What is / How much ...", "Calculate ...", "refers to", "is defined as"],
+      items: [
+        "Which of the following ...? = 概念辨析或排除题（看清后面有没有 NOT / LEAST）",
+        "What is the ... / How much ... / Calculate ... = 精确概念或数值计算题",
+        "... refers to / is defined as / is considered = 术语直译题，抓核心动词/特征即可"
+      ],
+      hack: "破句秘诀：先识别问句骨架确定“我要选概念、算数字、还是排错误”，再回读细节。",
+      sampleId: "S1-008"
+    }
+  ];
+
+  const GRAMMAR_MATCHES = new Map();
+  function rebuildGrammarIndex() {
+    GRAMMAR_MATCHES.clear();
+    GRAMMAR_PATTERNS.forEach((p) => {
+      const ids = [];
+      for (const q of ALL_QUESTIONS) {
+        const text = p.scope === "stem" ? (q.qEn || "") : [q.qEn, ...(q.options || []).map((o) => o.en)].join(" ");
+        if (p.rx.test(text)) ids.push(q.id);
+      }
+      GRAMMAR_MATCHES.set(p.id, ids);
+    });
+  }
+  rebuildGrammarIndex();
+
   // Mock Exam state
   let mockSession = null;
   let mockTimerId = null;
@@ -1666,6 +1796,7 @@
     const tabs = [
       { id: "mustknow", label: "🎯 考前15分钟必背" },
       { id: "visuals", label: `🖼️ 大白话秒记图卡 (${VISUAL_CARDS.length})` },
+      { id: "grammar", label: "📐 英文语法与句式" },
       { id: "numbers", label: "核心数字与时限" },
       { id: "bonds", label: "债券与报价图解" },
       { id: "options", label: "期权与挂单矩阵" },
@@ -1738,6 +1869,41 @@
         </div>
         ${bodyHtml}
         <p class="page-sub" style="margin:6px 0 0">提示：点击任意图卡可全屏放大，支持 ← / → 方向键或手机左右滑动切换，也可一键下载原图或复制摘要。</p>
+      `;
+    } else if (cheatTab === "grammar") {
+      const filteredPatterns = GRAMMAR_PATTERNS.filter((p) => match(p.title, p.cues.join(" "), p.items.join(" "), p.hack));
+      content = `
+        <div class="grammar-steps-box">
+          <div class="grammar-step"><strong>第 1 步 · 抓问句和大写词</strong>先扫句尾问句 + 大写 <code>NOT / LEAST / ONLY / TRUE / MOST / EXCEPT</code>，确认题型和方向。</div>
+          <div class="grammar-step"><strong>第 2 步 · 拆掉前置与后置修饰</strong>先跳过逗号前 <code>Under / If / During</code> 和名词后 <code>who / -ing / -ed</code>，先读主谓宾骨架。</div>
+          <div class="grammar-step"><strong>第 3 步 · 圈出边界与频率词</strong>盯紧 <code>at least (≥)</code> / <code>up to (≤)</code> / <code>within</code> / <code>prior to</code> / <code>semi-annually</code>。</div>
+        </div>
+        <div class="grammar-callout">
+          <strong>⚠️ 真考场额外提醒：</strong>当前 ${ALL_QUESTIONS.length} 题库未收录 <code>All of the following ... EXCEPT</code> 与 <code>I, II, III, IV</code> 罗马数字组合题，但 <strong>真实 FINRA SIE 考卷</strong> 中这两种题型非常高频，上考场务必留意大写 <strong>EXCEPT</strong> 与组合选项！
+        </div>
+        <div class="grammar-grid">
+          ${filteredPatterns.map((p) => {
+            const ids = GRAMMAR_MATCHES.get(p.id) || [];
+            const sampleQ = ALL_QUESTIONS.find((q) => q.id === p.sampleId) || ALL_QUESTIONS.find((q) => ids.includes(q.id));
+            return `
+              <div class="card grammar-card">
+                <div class="grammar-card-head">
+                  <h3 class="grammar-card-title">${esc(p.title)}</h3>
+                  ${ids.length ? `<button type="button" class="glossary-hit-btn" data-open-pattern-q="${esc(p.id)}" title="点击直达练习该句式命中的真题">练 ${ids.length} 题 →</button>` : ""}
+                </div>
+                <div class="grammar-cues">${p.cues.map((c) => `<span class="grammar-cue">${esc(c)}</span>`).join("")}</div>
+                <ul class="grammar-items">${p.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul>
+                <div class="grammar-hack">💡 ${esc(p.hack)}</div>
+                ${sampleQ ? `
+                  <div class="grammar-ex-box" data-open-pattern-sample="${esc(p.id)}" data-sample-qid="${esc(sampleQ.id)}" title="点击去刷这道例题">
+                    <div class="grammar-ex-en"><span class="tag tag-id" style="font-style:normal;margin-right:5px;padding:0 5px;font-size:10.5px">${esc(sampleQ.id)}</span>${esc(sampleQ.qEn)}</div>
+                    <div class="grammar-ex-zh">${esc(sampleQ.qZh)}</div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("") || `<div class="card empty-state" style="grid-column:1/-1"><h3>未找到匹配的语法或句式</h3></div>`}
+        </div>
       `;
     } else if (cheatTab === "mustknow") {
       const mns = cs.topMustKnow.mnemonics.filter((m) => match(m.code, m.title, m.body));
@@ -2565,6 +2731,19 @@
 
     // Cheat Sheet
     $$("[data-ctab]").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.ctab; render(); }));
+    $$("[data-open-pattern-q]").forEach((b) => b.addEventListener("click", () => {
+      const pid = b.dataset.openPatternQ;
+      const p = GRAMMAR_PATTERNS.find((x) => x.id === pid);
+      const ids = GRAMMAR_MATCHES.get(pid) || [];
+      if (ids.length) jumpToPractice({ qIds: ids, qIdsLabel: p ? `句式：${p.title.replace(/^\d+\.\s*/, "")}` : "句式练习" });
+    }));
+    $$("[data-open-pattern-sample]").forEach((el) => el.addEventListener("click", () => {
+      const pid = el.dataset.openPatternSample;
+      const qid = el.dataset.sampleQid;
+      const p = GRAMMAR_PATTERNS.find((x) => x.id === pid);
+      const ids = GRAMMAR_MATCHES.get(pid) || [qid];
+      jumpToPractice({ qIds: ids, qIdsLabel: p ? `句式：${p.title.replace(/^\d+\.\s*/, "")}` : "句式练习" }, qid);
+    }));
     $$("[data-vsec]").forEach((b) => b.addEventListener("click", () => { visualSection = b.dataset.vsec; render(); }));
     $("#visualHideMastered")?.addEventListener("change", (e) => { visualHideMastered = e.target.checked; render(); });
     $$("[data-master-card]").forEach((b) => b.addEventListener("click", (ev) => {
@@ -2780,6 +2959,7 @@
           localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(customQuestions));
           ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
           rebuildGlossaryIndex();
+          rebuildGrammarIndex();
           computeFilteredList();
           status.hidden = false;
           status.textContent = `✓ 成功导入 ${valid.length} 道题，当前题库共 ${ALL_QUESTIONS.length} 道题！`;
