@@ -2124,7 +2124,8 @@
       desc: "连上监考官后的第一波对话，确认双方能听到、看到",
       lines: [
         { en: "Hello, I am your proctor today. Can you hear me clearly?", zh: "你好，我是你今天的监考官。你能听清我说话吗？", tip: "点头 + 答：Yes, I can hear you clearly." },
-        { en: "Can you please make sure your camera and microphone are turned on?", zh: "请确认你的摄像头和麦克风已经打开。", tip: "答：Yes, they are on." }
+        { en: "Can you please make sure your camera and microphone are turned on?", zh: "请确认你的摄像头和麦克风已经打开。", tip: "答：Yes, they are on." },
+        { en: "Please close all other applications and browser windows on your computer.", zh: "请关闭电脑上所有其他应用程序和浏览器窗口。", tip: "考前提前彻底退出微信/远程软件/VPN/浏览器最稳妥。" }
       ]
     },
     {
@@ -2135,6 +2136,7 @@
         { en: "What type of ID are you using today, and is it valid and unexpired?", zh: "你今天使用的是哪种证件？它在有效期内吗？", tip: "关键词：type of ID。常用答法：I am using my passport / driver's license. Yes, it is valid." },
         { en: "Which exam are you scheduled to take today?", zh: "你今天预约参加的是哪一场考试？", tip: "答：The FINRA SIE exam." },
         { en: "Please hold your government-issued photo ID up to the camera.", zh: "请把政府签发的带照片证件举到摄像头前。", tip: "把证件正面对准镜头中间，稍微停 2~3 秒。" },
+        { en: "Please hold your passport open to the photo and signature page.", zh: "请把护照翻到有照片和签名的那一页举到镜头前。", tip: "中国考生强烈建议用护照，提前翻好信息页。" },
         { en: "Please bring it a little closer and hold it still for a moment.", zh: "请拿近一点，保持不动几秒钟。", tip: "别抖，屏幕太亮反光时稍微倾斜一点。" },
         { en: "Now please turn the ID over so I can see the back.", zh: "现在请把证件翻过来，让我看一下背面。", tip: "护照一般跳过这步，驾照/身份证必看。" },
         { en: "Please look directly at the camera so I can take your photo.", zh: "请直视摄像头，我帮你拍一张核验照。", tip: "摘掉反光/帽子，正脸看镜头。" }
@@ -2146,6 +2148,7 @@
       lines: [
         { en: "Please slowly pick up your laptop and do a 360-degree scan of the room.", zh: "请慢慢拿起笔记本，环绕房间 360 度扫一圈。", tip: "关键词：360-degree scan。动作一定要慢！" },
         { en: "Please show me your desk surface, including underneath your desk.", zh: "请给我看你的桌面，以及桌子底下。", tip: "关键词：desk surface / underneath。" },
+        { en: "Please lift up your keyboard and show me underneath it, as well as any desk drawers.", zh: "请把键盘抬起来给我看下面，如果有桌子抽屉也展示一下。", tip: "关键词：keyboard / drawers。用外接键盘时经常查。" },
         { en: "Please show me the floor around your chair and the walls behind your monitor.", zh: "请给我看椅子周围的地面，以及显示器后面的墙。", tip: "关键词：floor / walls。" },
         { en: "Please show me the closed door, the ceiling, and confirm you are alone in the room.", zh: "请给我看关好的房门和天花板，并确认房间里只有你一个人（无他人或宠物）。", tip: "关键词：closed door / ceiling / alone。回答：Yes, I am alone in the room." },
         { en: "Please unplug any secondary monitor or TV and show me the unplugged power cord.", zh: "如果附近有外接显示器或电视，请拔掉电源线，并把拔下来的插头给我看一眼。", tip: "关键词：unplug / power cord。家里有副屏必查！" },
@@ -2190,8 +2193,10 @@
 
   const PROCTOR_REPLIES = [
     { en: "Yes, I can hear you clearly.", zh: "是的，我能听清你说话。" },
+    { en: "My first name is ..., and my last name is ....", zh: "我的名是……，我的姓是……（拆开报避免中英文倒序误解）。" },
     { en: "I am using my passport. It is valid and unexpired.", zh: "我用的是护照，在有效期内。" },
     { en: "I am taking the FINRA SIE exam today.", zh: "我今天考的是 FINRA SIE 考试。" },
+    { en: "Sorry, could you please type that in the chat box?", zh: "不好意思，能麻烦你在聊天框里打一下字吗？（听不懂口音神句！）" },
     { en: "Sure, one moment please.", zh: "好的，请稍等一下。" },
     { en: "Could you please repeat that slowly?", zh: "能请你慢一点再说一遍吗？" },
     { en: "Is this clear enough?", zh: "这样够清楚了吗？" },
@@ -2310,7 +2315,7 @@
       content = `
         <div class="proctor-toolbar no-print">
           <div>
-            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor · 31 句全覆盖）</strong>
+            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor · 34 句全覆盖）</strong>
             <div class="page-sub" style="margin:2px 0 0;font-size:13px">每句可单独点击听发音，也可以一键顺序连播提前磨耳朵（听不懂直接说 repeat slowly）。</div>
           </div>
           <div class="btn-group">
