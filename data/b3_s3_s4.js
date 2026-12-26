@@ -93,7 +93,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "No—choosing ONLY time and/or price on the same day is NOT discretionary authority",
-        "zh": "否——仅在当日自行决定**时间与/或价格**不构成全权委托"
+        "zh": "否——仅在当日自行决定时间与/或价格不构成全权委托"
       },
       {
         "key": "D",
@@ -206,7 +206,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "The broker-dealer may liquidate securities in the account WITHOUT the customer's prior consent",
-        "zh": "券商有权在**无需事先征得客户同意**的情况下强制平仓卖出证券"
+        "zh": "券商有权在无需事先征得客户同意的情况下强制平仓卖出证券"
       }
     ],
     "answer": "D",
@@ -237,7 +237,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "140% of the customer's debit balance",
-        "zh": "客户**借方余额（Debit Balance）的 140%**"
+        "zh": "客户借方余额（Debit Balance）的 140%"
       },
       {
         "key": "D",
@@ -314,7 +314,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Written authorization signed by the customer AND written acceptance/approval by a principal",
-        "zh": "客户签署的**书面授权**以及注册主管（Principal）的**书面批准**"
+        "zh": "客户签署的书面授权以及注册主管（Principal）的书面批准"
       }
     ],
     "answer": "D",
@@ -345,7 +345,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Assets bypass probate and pass directly to the named beneficiary upon death",
-        "zh": "资产在持有人去世后可**绕过遗嘱认证（Probate）**，直接转移给指定受益人"
+        "zh": "资产在持有人去世后可绕过遗嘱认证（Probate），直接转移给指定受益人"
       },
       {
         "key": "D",
@@ -530,7 +530,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "An IRS excise tax penalty (25% under SECURE 2.0, reducible to 10% if corrected timely)",
-        "zh": "面临 IRS 高额罚金（现行 SECURE 2.0 下为未提额的 **25%**，及时补救可降至 **10%**）"
+        "zh": "面临 IRS 高额罚金（现行 SECURE 2.0 下为未提额的 25%，及时补救可降至 10%）"
       }
     ],
     "answer": "D",
@@ -602,7 +602,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Institutional communication (does NOT require principal pre-approval before use)",
-        "zh": "机构沟通（**无需**使用前主管事前审批）"
+        "zh": "机构沟通（无需使用前主管事前审批）"
       }
     ],
     "answer": "D",
@@ -674,7 +674,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Promptly add the person to the firm's internal Do-Not-Call (DNC) list and never call them again to solicit",
-        "zh": "立即将其加入公司**内部拒接名单（Firm-Specific DNC）**，此后不再拨打推销电话"
+        "zh": "立即将其加入公司内部拒接名单（Firm-Specific DNC），此后不再拨打推销电话"
       }
     ],
     "answer": "D",
@@ -767,7 +767,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "BOTH the sister (tipper) and the brother (tippee), facing up to 3x civil penalties ($300,000) plus criminal prosecution",
-        "zh": "姐姐（泄密者）与弟弟（受密者）**均须担责**，最高可处 **3 倍民事罚款（$300,000）**及刑事追责"
+        "zh": "姐姐（泄密者）与弟弟（受密者）均须担责，最高可处 3 倍民事罚款（$300,000）及刑事追责"
       },
       {
         "key": "B",
@@ -920,8 +920,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Yes—Rule 5130 restricts ONLY new **equity IPOs**, NOT debt, preferred stock, REITs, or closed-end funds",
-        "zh": "**允许**——Rule 5130 **仅限制新股普通股 IPO**，不限制债券、优先股、REIT 或封闭式基金"
+        "en": "Yes—Rule 5130 restricts ONLY new equity IPOs, NOT debt, preferred stock, REITs, or closed-end funds",
+        "zh": "允许——Rule 5130 仅限制新股普通股 IPO，不限制债券、优先股、REIT 或封闭式基金"
       },
       {
         "key": "D",
@@ -983,7 +983,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Deduct $3,000 against ordinary income; carry forward $7,000 indefinitely",
-        "zh": "今年最多抵扣 **$3,000** 普通收入；剩余 **$7,000 无限期向后结转**"
+        "zh": "今年最多抵扣 $3,000 普通收入；剩余 $7,000 无限期向后结转"
       },
       {
         "key": "B",
@@ -1070,7 +1070,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "$100 per share (step-up in basis to date-of-death fair market value)",
-        "zh": "每股 **$100**（按身故日公允市价做“成本上调 Step-Up”）"
+        "zh": "每股 $100（按身故日公允市价做“成本上调 Step-Up”）"
       }
     ],
     "answer": "D",
@@ -1083,7 +1083,7 @@ window.SIE_QUESTIONS.push(
     "id": "S3-124",
     "section": 3,
     "topic": "Prohibited Activities",
-    "topicZh": "借客户钱/私募宣传",
+    "topicZh": "向无权配偶泄露持仓",
     "difficulty": "core",
     "qEn": "Which of the following constitutes an improper disclosure of customer account information?",
     "qZh": "以下哪一项构成对客户账户信息的不当泄露？",
@@ -1091,7 +1091,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Confirming a client's holdings with the client's spouse who is NOT a joint owner and has NO written POA",
-        "zh": "向**既非联名持有人也无书面 POA 授权**的客户配偶披露客户持仓"
+        "zh": "向既非联名持有人也无书面 POA 授权的客户配偶披露客户持仓"
       },
       {
         "key": "B",
@@ -1163,7 +1163,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "2 years from the Form U5 termination date",
-        "zh": "自 Form U5 终止注册日起 **2 年**"
+        "zh": "自 Form U5 终止注册日起 2 年"
       },
       {
         "key": "B",
@@ -1245,7 +1245,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Any written (including email/text) grievance from a customer alleging a violation, theft, or misconduct involving the firm or rep",
-        "zh": "客户通过**书面（含电子邮件/短信）**提出的涉及违规、盗窃或不当行为的任何不满申诉"
+        "zh": "客户通过书面（含电子邮件/短信）提出的涉及违规、盗窃或不当行为的任何不满申诉"
       },
       {
         "key": "D",
@@ -1281,7 +1281,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Provide prior written notice to their employing broker-dealer",
-        "zh": "向所属券商提交**事先书面通知（Prior Written Notice）**"
+        "zh": "向所属券商提交事先书面通知（Prior Written Notice）"
       },
       {
         "key": "D",
@@ -1373,8 +1373,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Employee Conduct",
     "topicZh": "禁止承诺与静默",
     "difficulty": "core",
-    "qEn": "A FINRA member firm discovers that one of its employees stole $50,000 from a customer's account. Under Rule 4530, the firm must:",
-    "qZh": "一家 FINRA 会员券商发现某员工盗取了客户账户中的 $50,000。根据 Rule 4530，该券商必须：",
+    "qEn": "A FINRA member firm discovers that one of its employees stole $50,000 from a customer's account and terminates the representative immediately. Under Rule 4530 and Form U5 requirements, the firm must:",
+    "qZh": "一家 FINRA 会员券商发现某员工盗取了客户账户中的 $50,000，并立即将其解雇。根据 Rule 4530 与 Form U5 要求，该券商必须：",
     "options": [
       {
         "key": "A",
@@ -1384,7 +1384,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Promptly report the event to FINRA within 30 calendar days (and file Form U5 within 30 days detailing the cause)",
-        "zh": "在 **30 个自然日内**迅速向 FINRA 上报，并在 30 天内如实提交 Form U5 说明原因"
+        "zh": "在 30 个自然日内迅速向 FINRA 上报，并在 30 天内如实提交 Form U5 说明原因"
       },
       {
         "key": "C",
@@ -1398,8 +1398,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "Embezzlement/theft triggers **prompt Rule 4530 reporting (within 30 calendar days)** and truthful Form U5 filing (within 30 days). Hiding misconduct is itself a major FINRA violation.",
-    "expZh": "挪用/盗窃客户资金必须在知晓后 **30 个自然日内**依 Rule 4530 上报 FINRA，并在 30 天内如实提交 Form U5。隐瞒不报会加重处罚！",
+    "expEn": "Two separate obligations apply: (1) under FINRA Rule 4530, report the internal discovery/theft event to FINRA promptly (no later than 30 calendar days); and (2) because the rep was terminated, file Form U5 within 30 calendar days stating the reason (and concurrently provide a copy to the departing rep).",
+    "expZh": "需分开履行两项义务：① 按 Rule 4530 在发现后 30 个日历日内向 FINRA 报告重大盗窃事件；② 因已解除注册/解雇，须在 30 个日历日内提交 Form U5 说明原因（并同步交付本人副本）。",
     "corePoint": "重大违规/挪用 = 30 天内 Rule 4530 + 30 天内 Form U5（如实写明）。",
     "tip": "记住：绝不可为了“给员工留面子”而在 U5 上谎报为“自愿离职”！"
   },
@@ -1420,7 +1420,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Submit a FINRA eligibility proceeding application (Form MC-400) seeking approval under heightened supervision",
-        "zh": "向 FINRA 提交 **MC-400** 资格豁免申请，接受特别强化监管审批"
+        "zh": "向 FINRA 提交 MC-400 资格豁免申请，接受特别强化监管审批"
       },
       {
         "key": "C",

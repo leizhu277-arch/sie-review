@@ -56,12 +56,12 @@ window.SIE_META = {
         { code: "D-E-R-P", title: "股息四大日期", body: "Declaration → Ex-Date / Record Date（T+1 下同日！）→ Payable。D/R/P 董事会定，E 交易所定。" },
         { code: "P-L-I", title: "反洗钱三阶段", body: "Placement（放置）→ Layering（分层离析）→ Integration（融合洗白）。" },
         { code: "3 - 4 - 6 - 终身", title: "档案保存年限", body: "3 年（邮件/订单/确认单/广告）；4 年（FINRA 投诉，MSRB 6 年）；6 年（对账单/总账，前 2 年易取）；终身（章程/纪要/Form BD）。" },
-        { code: "50 · 59½ · 73", title: "退休账户年龄轴", body: "50 岁可追加 Catch-Up；59½ 岁免 10% 提前取款罚金；73 岁传统 IRA 开始强制 RMD（逾期罚 25%，补救 10%；Roth 生前无 RMD）。" },
+        { code: "50 · 59½ · 73/75", title: "退休账户年龄轴", body: "50 岁可追加 Catch-Up；59½ 岁免 10% 提前取款罚金；传统 IRA 1951–1959 出生 73 岁、1960+ 出生 75 岁开始强制 RMD（逾期罚 25%，补救 10%；Roth 生前无 RMD）。" },
         { code: "ABC / DPM", title: "券商身份与收费", body: "Agency = Broker = Commission（不担库存风险）；Dealer = Principal = Markup/Markdown（动用自有库存）。" }
       ],
       confusingPairs: [
         { a: "1933 证券法", b: "1934 证券交易法", diff: "1933 = 一级市场新发 / 招股书 Prospectus；1934 = 二级交易 / 创立 SEC / Reg T / 10b-5" },
-        { a: "OBA (Rule 3270)", b: "PST (Rule 3280)", diff: "非证券有偿兼职只需【事先书面通知】；私下证券交易（涉报酬）必须【事先书面批准】（新 3290 到 2027-10-25 才生效）" },
+        { a: "OBA (Rule 3270)", b: "PST (Rule 3280)", diff: "非证券有偿兼职须【事先书面通知】；私下证券交易（涉报酬）须【事先书面批准】；无报酬 PST 仍须事先书面通知+公司书面确认（新 3290 到 2027-10-25 才生效）" },
         { a: "SIPC", b: "FDIC", diff: "SIPC 保券商倒闭 $500K/$250K 现金（非政府）；FDIC 保银行存款 $250K（政府）；两者都不保投资亏损！" },
         { a: "TRACE / EMMA / EDGAR", b: "BrokerCheck", diff: "TRACE=公司债成交(15min)；EMMA=市政债(MSRB)；EDGAR=公司财报(SEC)；BrokerCheck=查从业者背景(FINRA)" },
         { a: "ROA (累积权益)", b: "LOI (意向书)", diff: "ROA 算【当前市值含上涨】且无期限；LOI 为【13 个月 + 追溯 90 天】，只靠新入金凑额、无强制约束力" },
@@ -94,8 +94,8 @@ window.SIE_META = {
       { label: "券商送礼上限 (Rule 3220)", value: "$300 / 人 / 年", note: "2026-03-30 起由 $100 提高至 $300；陪同在场的正常招待/小额 Logo 另算" },
       { label: "MSRB 政治献金 (Rule G-37)", value: "$250 / 2 年禁令", note: "仅限有投票权候选人；无投票权 $1 也违规；触发 2 年禁接市政协商承销" },
       { label: "Reg T 初始 / 最低开户保证金", value: "50% / $2,000", note: "买股低于 $2,000 付 100%；新股 IPO 与开放式基金须持有 30 天才可作抵押" },
-      { label: "维持保证金（FINRA 最低）", value: "25% / 30%", note: "多头 25%（触线速算 Debit ÷ 0.75）；空头 30%；再质押上限 140% Debit" },
-      { label: "模式日内交易者 PDT", value: "$25,000", note: "5 个营业日内 ≥ 4 次日内交易（且超 6%）须维持最低权益 $25,000" },
+      { label: "维持保证金（FINRA 最低）", value: "25% / 30%", note: "多头 25%（触线速算 Debit ÷ 0.75）；空头 30%（股价 ≥$5 取 $5/股与 30% 较大值；<$5 取 $2.50/股与 100% 较大值）；再质押上限 140% Debit" },
+      { label: "日内交易 PDT（2026 新旧过渡）", value: "$25K → 取消", note: "旧制：5 日 ≥4 次须 $25,000；FINRA 26-10 已于 2026-06-04 生效（券商过渡至 2027-10-20），已切换券商改为实时盘中保证金" },
       { label: "现金交易报告 CTR", value: "> $10,000", note: "单一营业日累计纯现金超过 $10,000（不含支票/电汇），15 天内报 FinCEN" },
       { label: "可疑活动报告 SAR", value: "≥ $5,000", note: "30 天内报 FinCEN，严禁通知客户 (No Tipping Off)，保存 5 年" },
       { label: "AML CDD 受益所有人", value: "≥ 25%", note: "识别 ≥25% 自然人股东 + 1 名控制人；独立测试每年一次 (Annually)" },
@@ -112,7 +112,7 @@ window.SIE_META = {
       { label: "TCPA 陌拜时段", value: "8 AM – 9 PM", note: "按被叫方当地时间；国家 DNC 豁免：交易后 18 个月 / 询价后 3 个月" },
       { label: "老年人保护 (Rule 2165)", value: "65+ / 15 营业日", note: "首次冻结出金/交易最长 15 个营业日；2 个营业日内通知相关方" },
       { label: "账户核对与转户 ACATS", value: "36 个月 / 1+3 天", note: "开户后 30 天及每 36 个月核对客户记录；ACATS 1 营业日验证 + 3 营业日划转" },
-      { label: "Form U4 / U5 / SIE 有效期", value: "30/10 天 · 2/4 年", note: "U4 常规 30 天（失格 10 天）；U5 30 天；离职保留管辖 2 年；SIE 成绩有效 4 年" },
+      { label: "Form U4 / U5 / SIE 有效期", value: "30/10 天 · 2/4 年", note: "U4 常规 30 天（失格 10 天）；U5 30 天内提交 FINRA 并同步交付本人副本；离职保留管辖 2 年；SIE 有效 4 年" },
       { label: "客户投诉与重大事件 (4530)", value: "15 天 / 30 天", note: "书面投诉季报 = 季末后 15 天；重大受罚/舞弊事件 = 30 天；仲裁赔付 = 30 天" },
       { label: "预扣税与资本亏损抵扣", value: "24% / 20% / $3K", note: "W-9 缺号备用预扣 24%；401(k) 间接转存预扣 20%；净资本亏损每年抵普通收入 $3,000" }
     ],
@@ -187,12 +187,12 @@ window.SIE_META = {
       { type: "Tax-Equivalent Yield 公式", backing: "TEY = 市政免税收益率 ÷ (1 − 联邦边际税率)", risk: "反之税后 = 应税收益率 × (1 − 税率)" }
     ],
     retirement: [
-      { type: "Traditional IRA", key: "税前/可抵扣供款（有 401k 且高收入会取消抵扣），延税增长，取出普通税率；59½ 前罚 10%；73 岁 RMD" },
+      { type: "Traditional IRA", key: "税前/可抵扣供款（有 401k 且高收入会取消抵扣），延税增长，取出普通税率；59½ 前罚 10%；RMD 1951–1959 生 73 岁 / 1960+ 生 75 岁" },
       { type: "Roth IRA", key: "税后供款，本金随时免税免罚取；盈利免税须 5 年 + 59½；持有人生前无 RMD" },
       { type: "401(k) / 403(b) / 457(b)", key: "401k=私企；403b=公立学校/非营利医院；457b=州/地方政府（离职后免 10% 罚金）；员工自缴立即 100% 归属" },
       { type: "SEP-IRA / SIMPLE IRA", key: "SEP=自雇/小微（高额度、100% 归属）；SIMPLE=≤100 人小企业" },
       { type: "HSA（健康储蓄账户）", key: "搭 HDHP 享【三重免税】（供款抵扣+免税增长+医疗取出免税），永久滚存" },
-      { type: "529 vs Coverdell ESA", key: "529=控制权在父母、无收入上限、可换受益人；Coverdell=限 $2,000/年、30 岁前用完" },
+      { type: "529 vs Coverdell ESA", key: "529=控制权在父母、无收入上限、可换受益人、K–12 2026 年起 $20,000/年；Coverdell=限 $2,000/年、30 岁前用完" },
       { type: "UGMA / UTMA", key: "1 对 1 托管，不可撤销归未成年人，用孩子 SSN，禁融资融券，成年无条件移交" }
     ]
   }

@@ -52,7 +52,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "AT OR BELOW the public offering price (POP) to prevent the price from collapsing, and it must be disclosed in the prospectus",
-        "zh": "仅限**等于或低于**公开发行价（POP），且必须在招股说明书中披露"
+        "zh": "仅限等于或低于公开发行价（POP），且必须在招股说明书中披露"
       },
       {
         "key": "C",
@@ -309,7 +309,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Borrowers/debtors repaying fixed-dollar loans (since each dollar repaid becomes MORE valuable in real terms)",
-        "zh": "背负固定金额贷款的**借款人/债务人**（因为要归还的每一美元实际购买力变贵了）"
+        "zh": "背负固定金额贷款的借款人/债务人（因为要归还的每一美元实际购买力变贵了）"
       },
       {
         "key": "D",
@@ -381,7 +381,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Order of decreasing liquidity (cash first, then marketable securities, accounts receivable, inventory)",
-        "zh": "按**流动性由高到低**（现金最前 → 有价证券 → 应收账款 → 存货）"
+        "zh": "按流动性由高到低（现金最前 → 有价证券 → 应收账款 → 存货）"
       },
       {
         "key": "D",
@@ -489,7 +489,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Guaranteed full allocation of securities at the auction's winning (average/high) yield",
-        "zh": "保证按拍卖成交收益率**全额获配**（但无法自己指定利率）"
+        "zh": "保证按拍卖成交收益率全额获配（但无法自己指定利率）"
       },
       {
         "key": "D",
@@ -515,7 +515,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "To maintain a fair and orderly market in assigned stocks—stepping in with capital when temporary buy/sell imbalances occur",
-        "zh": "维持所负责股票的**公平有序市场**，在买卖临时失衡时动用自有资金提供流动性"
+        "zh": "维持所负责股票的公平有序市场，在买卖临时失衡时动用自有资金提供流动性"
       },
       {
         "key": "B",
@@ -556,7 +556,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Maximum employment and stable prices (controlled inflation)",
-        "zh": "**充分就业**与**物价稳定（控制通胀）**"
+        "zh": "充分就业与物价稳定（控制通胀）"
       },
       {
         "key": "C",
@@ -592,7 +592,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Different voting rights (e.g., founders' Class B shares may carry 10 votes per share vs 1 vote for public Class A)",
-        "zh": "不同的**投票权权重**（如创始人 B 类股每股 10 票，公众 A 类股每股 1 票）"
+        "zh": "不同的投票权权重（如创始人 B 类股每股 10 票，公众 A 类股每股 1 票）"
       },
       {
         "key": "C",
@@ -674,7 +674,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "A foreign tax credit to offset U.S. taxes owed on that dividend",
-        "zh": "**外国税收抵免（Foreign Tax Credit）**，以抵扣就该股息应缴的美国税款"
+        "zh": "外国税收抵免（Foreign Tax Credit），以抵扣就该股息应缴的美国税款"
       }
     ],
     "answer": "D",
@@ -736,7 +736,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Corporate/municipal: 30/360; U.S. Treasuries: Actual/Actual",
-        "zh": "公司债/市政债：**30/360**；美国国债：**Actual/Actual（实际天数）**"
+        "zh": "公司债/市政债：30/360；美国国债：Actual/Actual（实际天数）"
       },
       {
         "key": "C",
@@ -782,7 +782,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "AAA / Aaa (highest rating, because it is backed by U.S. Treasuries in escrow)",
-        "zh": "**AAA / Aaa 最高评级**（因为底层已由托管的美国国债全额担保）"
+        "zh": "AAA / Aaa 最高评级（因为底层已由托管的美国国债全额担保）"
       }
     ],
     "answer": "D",
@@ -818,7 +818,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Exempt from federal income tax, but generally taxable by California (out-of-state muni)",
-        "zh": "**免联邦所得税**，但通常须向居住地**加州缴纳州税**（外州市政债）"
+        "zh": "免联邦所得税，但通常须向居住地加州缴纳州税（外州市政债）"
       }
     ],
     "answer": "D",
@@ -844,7 +844,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "They are NON-marketable (cannot be bought or sold on a secondary market—redeemable only through the U.S. Treasury)",
-        "zh": "它们是**不可交易（Non-Marketable）**的，不能在二级市场买卖，只能向美国财政部兑付"
+        "zh": "它们是不可交易（Non-Marketable）的，不能在二级市场买卖，只能向美国财政部兑付"
       },
       {
         "key": "C",
@@ -926,7 +926,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "High-yield bonds tend to DROP along with equities (due to default fears), while U.S. Treasuries often RALLY (flight to quality)",
-        "zh": "高收益债常随股市**下跌**（违约担忧升温），而美国国债往往**上涨**（避险资金涌入）"
+        "zh": "高收益债常随股市下跌（违约担忧升温），而美国国债往往上涨（避险资金涌入）"
       }
     ],
     "answer": "D",
@@ -952,7 +952,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "A bond whose coupon rate increases according to a predetermined schedule over its life (often callable)",
-        "zh": "票面利率按预定时间表分阶段**上调**的债券（通常附带可赎回条款）"
+        "zh": "票面利率按预定时间表分阶段上调的债券（通常附带可赎回条款）"
       },
       {
         "key": "C",
@@ -993,7 +993,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Because in liquidation, subordinated debenture holders are paid AFTER senior creditors",
-        "zh": "因为在破产清算时，次级信用债的受偿顺位排在高级债权人**之后**，风险更高"
+        "zh": "因为在破产清算时，次级信用债的受偿顺位排在高级债权人之后，风险更高"
       },
       {
         "key": "D",
@@ -1029,7 +1029,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Wednesday's 4:00 PM ET NAV (the NEXT calculated NAV)",
-        "zh": "**周三 4:00 PM 的 NAV**（下一个计算出的净值）"
+        "zh": "周三 4:00 PM 的 NAV（下一个计算出的净值）"
       },
       {
         "key": "D",
@@ -1091,7 +1091,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "The investor is charged the retroactive higher sales charge on the $35,000 invested (funded from shares held in escrow)",
-        "zh": "投资者须按实际投入的 $35,000 **补缴较低断点对应的销售费差额**（通常从托管 Escrow 份额中扣除）"
+        "zh": "投资者须按实际投入的 $35,000 补缴较低断点对应的销售费差额（通常从托管 Escrow 份额中扣除）"
       },
       {
         "key": "B",
@@ -1127,7 +1127,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "It is a TAXABLE sale/redemption event—any capital gain or loss on the stock fund must be reported that year",
-        "zh": "构成**应税卖出事件**——股票基金上的盈亏须在当年报税"
+        "zh": "构成应税卖出事件——股票基金上的盈亏须在当年报税"
       },
       {
         "key": "B",
@@ -1199,7 +1199,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Standardized options contracts with expiration dates longer than 9 months (up to ~2–3 years)",
-        "zh": "到期期限超过 **9 个月**（最长约 2–3 年）的标准化长期期权合约"
+        "zh": "到期期限超过 9 个月（最长约 2–3 年）的标准化长期期权合约"
       },
       {
         "key": "B",
@@ -1271,7 +1271,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Investor must sell their 100 shares at $35 (called away), locking in a $700 total profit",
-        "zh": "必须按 **$35** 卖出 100 股（被叫走），锁定总盈利 **$700**"
+        "zh": "必须按 $35 卖出 100 股（被叫走），锁定总盈利 $700"
       },
       {
         "key": "B",
@@ -1322,7 +1322,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Buy 100 shares of XYZ at $40 per share ($37 effective cost basis after premium)",
-        "zh": "以每股 **$40** 买入 100 股 XYZ（扣除 $3 权利金后净成本 **$37**）"
+        "zh": "以每股 $40 买入 100 股 XYZ（扣除 $3 权利金后净成本 $37）"
       }
     ],
     "answer": "D",
@@ -1358,7 +1358,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "$0.01 per share",
-        "zh": "每股 **$0.01**"
+        "zh": "每股 $0.01"
       }
     ],
     "answer": "D",
@@ -1492,7 +1492,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "The GREATER of current account value OR total net premiums paid (minus withdrawals)",
-        "zh": "**当前账户市值**与**净已交保费总额**两者中的**较高者**"
+        "zh": "当前账户市值与净已交保费总额两者中的较高者"
       },
       {
         "key": "C",
@@ -1667,7 +1667,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Shares are redeemable directly with the issuer at NAV every business day (continuous issuance/redemption)",
-        "zh": "份额每个营业日可直接向基金公司按 NAV **申购与赎回**（规模不固定）"
+        "zh": "份额每个营业日可直接向基金公司按 NAV 申购与赎回（规模不固定）"
       },
       {
         "key": "B",
@@ -1744,7 +1744,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "YTM is GREATER than 6%",
-        "zh": "YTM **高于** 6%"
+        "zh": "YTM 高于 6%"
       },
       {
         "key": "C",
@@ -1841,8 +1841,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Options Basics",
     "topicZh": "备兑 vs 裸卖风险",
     "difficulty": "core",
-    "qEn": "Rank the following option strategies from LOWEST risk to HIGHEST risk:",
-    "qZh": "将以下期权策略按风险**从低到高**排序：",
+    "qEn": "Assume an investor writes a typical option on a $50 stock (ignore identical-payoff cash-secured parity). Which ordering places these strategies from LOWEST theoretical maximum loss (most limited/backed) to HIGHEST (unlimited)?",
+    "qZh": "假设标的为 $50 普通股（暂不考虑同履约价现金担保等价形态），按**理论最大亏损**从较低/有正股托底到无限风险排序：",
     "options": [
       {
         "key": "A",
@@ -1866,9 +1866,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "Covered call is backed by owned shares (lowest risk). Short put has large but capped loss (strike − premium, stock stops at $0). Naked short call has **unlimited** loss potential (highest risk).",
-    "expZh": "风险从低到高：**Covered Call**（有正股托底）< **Short Put**（亏至股价归零封顶）< **Naked Short Call**（理论无限亏损！）",
-    "corePoint": "Naked Short Call = 永远排在期权风险金字塔**最顶端**！",
+    "expEn": "An uncovered (naked) short call is ALWAYS the highest risk because upside stock loss is UNLIMITED. A short put has large but capped loss (strike − premium, stock stops at $0). Note: under identical strike/cost conditions, a cash-secured short put and a covered call can actually share the same payoff/risk profile at expiration—so always check strike, cost, and collateral!",
+    "expZh": "裸卖看涨（Naked Short Call）的理论亏损无上限，永远排在风险最顶端！补充严谨前提：若履约价与成本条件完全相同，现金担保卖出看跌（Cash-Secured Short Put）与备兑看涨（Covered Call）到期可具有相同的风险收益形态。",
+    "corePoint": "裸卖 Call = 理论最大亏损无限（永远排最顶端）；同条件现金担保 Short Put 与 Covered Call 形态等价。",
     "tip": "记住：只要期权账户批准权限里考到最高级（Level 4/5），一定就是 **Uncovered/Naked Calls**！"
   },
   {
@@ -1960,7 +1960,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "No—regular cash dividends do NOT adjust option contracts",
-        "zh": "**不调整**——常规现金股息不会调整期权合约"
+        "zh": "不调整——常规现金股息不会调整期权合约"
       },
       {
         "key": "C",
@@ -1991,7 +1991,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Gold-mining stocks carry company-specific operational, management, and debt risks in addition to gold price exposure",
-        "zh": "金矿股除了受金价影响外，还承担公司自身的经营、管理与负债等**非系统性风险**"
+        "zh": "金矿股除了受金价影响外，还承担公司自身的经营、管理与负债等非系统性风险"
       },
       {
         "key": "B",
@@ -2032,7 +2032,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Its intrinsic value as a straight fixed-income bond (the 'investment value' floor)",
-        "zh": "它作为普通固定收益债券的内在价值（**债底/投资价值下限**）"
+        "zh": "它作为普通固定收益债券的内在价值（债底/投资价值下限）"
       },
       {
         "key": "C",
@@ -2140,7 +2140,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "MLPs trade publicly on national stock exchanges, offering much greater liquidity (still issuing Schedule K-1)",
-        "zh": "MLP 在全国性证券交易所**公开挂牌交易**，流动性高得多（但仍派发 **K-1 税表**）"
+        "zh": "MLP 在全国性证券交易所公开挂牌交易，流动性高得多（但仍派发 K-1 税表）"
       },
       {
         "key": "C",

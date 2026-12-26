@@ -170,7 +170,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "The corporation gets proceeds from the 1M new shares; the founders get proceeds from the 500K existing shares",
-        "zh": "100 万股新股资金归**公司**；50 万股老股资金归**创始人**"
+        "zh": "100 万股新股资金归公司；50 万股老股资金归创始人"
       }
     ],
     "answer": "D",
@@ -191,7 +191,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "All $4M must be returned in full to investors from the escrow account, and the offering is canceled",
-        "zh": "必须从银行托管账户（Escrow）**全额退还全部 $4M** 给投资者，发行取消"
+        "zh": "必须从银行托管账户（Escrow）全额退还全部 $4M 给投资者，发行取消"
       },
       {
         "key": "B",
@@ -273,7 +273,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "5,000,000 shares",
-        "zh": "**500 万股**"
+        "zh": "500 万股"
       },
       {
         "key": "D",
@@ -453,7 +453,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "12 regional banks",
-        "zh": "**12 家**地区联储银行"
+        "zh": "12 家地区联储银行"
       },
       {
         "key": "D",
@@ -479,7 +479,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Exempt from state-level securities registration (though states may still collect notice filings/fees and prosecute fraud)",
-        "zh": "豁免**各州证券注册**（但各州仍可收取备案费并打击欺诈行为）"
+        "zh": "豁免各州证券注册（但各州仍可收取备案费并打击欺诈行为）"
       },
       {
         "key": "B",
@@ -515,7 +515,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Best PRICE first (highest bid for buyers, lowest ask for sellers), then TIME of entry",
-        "zh": "**价格优先（Price Priority）**（买单价高者先、卖单价低者先），同价再看**时间优先**"
+        "zh": "价格优先（Price Priority）（买单价高者先、卖单价低者先），同价再看时间优先"
       },
       {
         "key": "B",
@@ -561,7 +561,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Money market trades short-term debt (≤ 1 year); capital market trades long-term debt (> 1 year) and ALL equities",
-        "zh": "货币市场交易期限 **≤ 1 年**的短期债务；资本市场交易期限 **> 1 年**的长期债务及**所有股票**"
+        "zh": "货币市场交易期限 ≤ 1 年的短期债务；资本市场交易期限 > 1 年的长期债务及所有股票"
       },
       {
         "key": "D",
@@ -602,7 +602,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "A bond issued by one corporation whose interest/principal is guaranteed by ANOTHER corporation (typically a parent company)",
-        "zh": "由一家公司发行，但本息由**另一家公司（通常是母公司）**提供担保的债券"
+        "zh": "由一家公司发行，但本息由另一家公司（通常是母公司）提供担保的债券"
       }
     ],
     "answer": "D",
@@ -700,7 +700,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "A revenue bond backed by a state's non-binding pledge to cover shortfalls if the legislature chooses to appropriate funds",
-        "zh": "一种收益债，州政府仅做出**无强制法律约束力**的“如有缺口可在立法批准后补足”的道义承诺"
+        "zh": "一种收益债，州政府仅做出无强制法律约束力的“如有缺口可在立法批准后补足”的道义承诺"
       },
       {
         "key": "C",
@@ -731,7 +731,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "$1,000 (original par value floor at maturity)",
-        "zh": "**$1,000**（到期按原始面值与调整后本金取**较高者**，具有本金保底！）"
+        "zh": "$1,000（到期按原始面值与调整后本金取较高者，具有本金保底！）"
       },
       {
         "key": "B",
@@ -772,7 +772,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Taxable federally, but exempt from state and local income taxes",
-        "zh": "交联邦税，**免州及地方所得税**"
+        "zh": "交联邦税，免州及地方所得税"
       },
       {
         "key": "C",
@@ -885,7 +885,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "90%",
-        "zh": "**90%**"
+        "zh": "90%"
       },
       {
         "key": "D",
@@ -911,7 +911,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "The fund may own NO MORE than 10% of the outstanding voting securities of any single issuer",
-        "zh": "在 75% 资产池内，对任何单一公司持有的**有表决权股份不得超过该公司总量的 10%**"
+        "zh": "在 75% 资产池内，对任何单一公司持有的有表决权股份不得超过该公司总量的 10%"
       },
       {
         "key": "B",
@@ -957,7 +957,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "POP equals NAV (POP = NAV)",
-        "zh": "**POP 等于 NAV**"
+        "zh": "POP 等于 NAV"
       },
       {
         "key": "D",
@@ -993,7 +993,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "There is no guarantee the money will last for life—in a declining market, selling more shares each month can exhaust principal early",
-        "zh": "不保证资金能维持终身——若遇熊市下跌，每月被迫卖出更多份额可能**提前耗尽本金**"
+        "zh": "不保证资金能维持终身——若遇熊市下跌，每月被迫卖出更多份额可能提前耗尽本金"
       },
       {
         "key": "D",
@@ -1024,7 +1024,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Preferred stock and corporate bonds (debt)",
-        "zh": "**优先股与债券**（利用固定资本结构加杠杆）"
+        "zh": "优先股与债券（利用固定资本结构加杠杆）"
       },
       {
         "key": "C",
@@ -1101,7 +1101,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Debit (cash paid out for the premium)",
-        "zh": "**借方支出（Debit）**（向外支付权利金）"
+        "zh": "借方支出（Debit）（向外支付权利金）"
       },
       {
         "key": "D",
@@ -1137,7 +1137,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Buy Euro Calls (locks in the maximum USD cost per euro)",
-        "zh": "**买入欧元看涨期权（Buy Euro Calls）**（锁定每欧元的最高美元买入价）"
+        "zh": "买入欧元看涨期权（Buy Euro Calls）（锁定每欧元的最高美元买入价）"
       },
       {
         "key": "D",
@@ -1173,7 +1173,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Significant leverage with a much smaller dollar risk ($500 max loss), though the option expires and can lose 100% of its cost",
-        "zh": "显著的**高杠杆**和更低的绝对金额风险（最多亏 $500），但期权有到期日且可能 **100% 归零**"
+        "zh": "显著的高杠杆和更低的绝对金额风险（最多亏 $500），但期权有到期日且可能 100% 归零"
       },
       {
         "key": "D",
@@ -1199,7 +1199,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Blind pool (carries higher risk due to inability to inspect underlying assets)",
-        "zh": "**盲池（Blind Pool）**（因投资者无法提前审阅具体标的资产，风险更高）"
+        "zh": "盲池（Blind Pool）（因投资者无法提前审阅具体标的资产，风险更高）"
       },
       {
         "key": "B",
@@ -1250,7 +1250,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Depreciation (on buildings/improvements—NOT on raw land)",
-        "zh": "**折旧（Depreciation）**（仅限建筑物及改良，**土地不可折旧**！）"
+        "zh": "折旧（Depreciation）（仅限建筑物及改良，土地不可折旧！）"
       }
     ],
     "answer": "D",
@@ -1286,7 +1286,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Part is a tax-free return of principal (cost basis) and part is taxed as ordinary income (exclusion ratio)",
-        "zh": "一部分为免税的**本金返还**，另一部分按**普通所得税**计税（适用**排除比率 Exclusion Ratio**）"
+        "zh": "一部分为免税的本金返还，另一部分按普通所得税计税（适用排除比率 Exclusion Ratio）"
       }
     ],
     "answer": "D",
@@ -1312,7 +1312,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Linked to a stock index (e.g., S&P 500) with a downside floor (often 0%) and an upside cap or participation rate",
-        "zh": "挂钩股指（如标普 500），设有**下跌保底（常为 0%）**以及**上涨封顶（Cap）或参与率限制**"
+        "zh": "挂钩股指（如标普 500），设有下跌保底（常为 0%）以及上涨封顶（Cap）或参与率限制"
       },
       {
         "key": "C",
@@ -1343,7 +1343,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Property dividend (taxable at fair market value)",
-        "zh": "**实物/财产股息 (Property Dividend)**（按公允市价计税）"
+        "zh": "实物/财产股息 (Property Dividend)（按公允市价计税）"
       },
       {
         "key": "B",
@@ -1379,7 +1379,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Because investors know the issuer is likely to call the bond near its call price, creating a price ceiling (negative convexity)",
-        "zh": "因为投资者预期发行人会在赎回价附近提前赎回，导致债价涨到赎回价附近就遇“**价格天花板**”"
+        "zh": "因为投资者预期发行人会在赎回价附近提前赎回，导致债价涨到赎回价附近就遇“价格天花板”"
       },
       {
         "key": "B",
@@ -1420,7 +1420,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "$1,200",
-        "zh": "**$1,200**"
+        "zh": "$1,200"
       },
       {
         "key": "C",
@@ -1451,7 +1451,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "No—after the ex-rights date, the stock trades without the rights attached (rights trade separately)",
-        "zh": "**不能**——除权日及之后买入的股票不再附带配股权（Rights 已单独交易）"
+        "zh": "不能——除权日及之后买入的股票不再附带配股权（Rights 已单独交易）"
       },
       {
         "key": "B",
@@ -1502,7 +1502,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Up to 0.75% distribution/marketing fee + up to 0.25% shareholder service fee",
-        "zh": "最高 **0.75%** 分销/营销费 + 最高 **0.25%** 客户服务费"
+        "zh": "最高 0.75% 分销/营销费 + 最高 0.25% 客户服务费"
       }
     ],
     "answer": "D",
@@ -1528,7 +1528,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Currency exchange rate risk (the euro weakened sharply against the U.S. dollar)",
-        "zh": "**汇率风险（Currency Risk）**——欧元相对美元大幅贬值"
+        "zh": "汇率风险（Currency Risk）——欧元相对美元大幅贬值"
       },
       {
         "key": "C",
@@ -1595,7 +1595,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "On a bank discount yield basis (annualized % discount from par)",
-        "zh": "按**银行贴现收益率（Discount Yield）**报价（年化折价率）"
+        "zh": "按银行贴现收益率（Discount Yield）报价（年化折价率）"
       },
       {
         "key": "B",
@@ -1631,7 +1631,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "60 days",
-        "zh": "**60 天**"
+        "zh": "60 天"
       },
       {
         "key": "B",
@@ -1677,7 +1677,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Unlimited (because the Short Call exposes the writer to unlimited upside risk!)",
-        "zh": "**无限（Unlimited）**（因为其中的裸卖 Call 面临无限上涨亏损！）"
+        "zh": "无限（Unlimited）（因为其中的裸卖 Call 面临无限上涨亏损！）"
       },
       {
         "key": "D",
@@ -1708,7 +1708,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Zero-sum game (before commissions/fees: buyer's gain equals seller's loss)",
-        "zh": "**零和博弈（Zero-Sum Game）**（不计手续费时，买方盈利恰好等于卖方亏损）"
+        "zh": "零和博弈（Zero-Sum Game）（不计手续费时，买方盈利恰好等于卖方亏损）"
       },
       {
         "key": "C",
@@ -1754,7 +1754,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Issued by smaller municipalities (≤ $10M per year) allowing commercial banks to deduct 80% of their carrying interest expense",
-        "zh": "由小型地方政府发行（每年 ≤ **$1,000 万**），允许商业银行抵扣购债融资利息支出的 **80%**"
+        "zh": "由小型地方政府发行（每年 ≤ $1,000 万），允许商业银行抵扣购债融资利息支出的 80%"
       }
     ],
     "answer": "D",
@@ -1780,7 +1780,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Non-recourse mortgage debt (secured solely by the real estate property)",
-        "zh": "**无追索权抵押债务（Non-Recourse Debt）**（仅以房产抵押）"
+        "zh": "无追索权抵押债务（Non-Recourse Debt）（仅以房产抵押）"
       },
       {
         "key": "C",
@@ -1852,7 +1852,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "$120",
-        "zh": "**$120**"
+        "zh": "$120"
       },
       {
         "key": "C",
@@ -1898,7 +1898,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Style drift (violates the fund's stated investment objective)",
-        "zh": "**风格漂移（Style Drift）**（违背基金既定投资目标）"
+        "zh": "风格漂移（Style Drift）（违背基金既定投资目标）"
       }
     ],
     "answer": "D",
@@ -1929,7 +1929,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "$49.00",
-        "zh": "**$49.00**"
+        "zh": "$49.00"
       },
       {
         "key": "D",
@@ -1955,7 +1955,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Tax-exempt money market funds generally offer a lower nominal yield, making them best suited for investors in HIGH federal tax brackets",
-        "zh": "免税货币市场基金通常名义收益率较低，最适合**高联邦税率档位**的投资者"
+        "zh": "免税货币市场基金通常名义收益率较低，最适合高联邦税率档位的投资者"
       },
       {
         "key": "B",
@@ -1991,7 +1991,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "You have virtually zero default risk, but you still face substantial interest rate risk and purchasing power (inflation) risk",
-        "zh": "您几乎没有违约风险，但仍面临显著的**利率风险**和**购买力（通胀）风险**"
+        "zh": "您几乎没有违约风险，但仍面临显著的利率风险和购买力（通胀）风险"
       },
       {
         "key": "B",
@@ -2073,7 +2073,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Passed through and taxable to the unit holder in the year distributed (same conduit rule as mutual funds)",
-        "zh": "穿透分配并在**分配当年由持有人纳税**（与共同基金穿透规则相同）"
+        "zh": "穿透分配并在分配当年由持有人纳税（与共同基金穿透规则相同）"
       },
       {
         "key": "D",
@@ -2099,7 +2099,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Option trade settles Tuesday (T+1); exercised stock trade settles Wednesday (T+1 from exercise date)",
-        "zh": "期权权利金**周二 (T+1)** 交收；行权买股**周三 (T+1)** 交收"
+        "zh": "期权权利金周二 (T+1) 交收；行权买股周三 (T+1) 交收"
       },
       {
         "key": "B",
@@ -2150,7 +2150,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "A 45-year-old high-tax-bracket investor who has ALREADY maxed out their 401(k) and IRA and wants long-term tax-deferred retirement savings",
-        "zh": "一位 **45 岁、高税率、且已交满 401(k)/IRA**、追求长期延税退休储蓄的投资者"
+        "zh": "一位 45 岁、高税率、且已交满 401(k)/IRA、追求长期延税退休储蓄的投资者"
       }
     ],
     "answer": "D",

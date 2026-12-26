@@ -190,8 +190,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "$100 per person per year（2026年3月前旧限额）",
-        "zh": "每人每年 $100（2026 年 3 月前旧限额）"
+        "en": "$100 per person per year",
+        "zh": "每人每年 $100"
       },
       {
         "key": "B",
@@ -257,8 +257,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Private Securities Transactions",
     "topicZh": "私下证券交易 PST",
     "difficulty": "high-yield",
-    "qEn": "A registered representative wants to participate in a friend's private placement offering and receive a sales commission. This activity is known as:",
-    "qZh": "一名注册代表想参与朋友公司的私募发行推荐并收取销售佣金。若未经券商书面批准，该行为被称为：",
+    "qEn": "A registered representative participates in a friend's private placement offering and receives a sales commission WITHOUT prior written approval from the employing broker-dealer. This prohibited activity is known as:",
+    "qZh": "一名注册代表未获得所属券商事先书面批准，便私下参与朋友公司的私募发行并收取销售佣金。该违禁行为被称为：",
     "options": [
       {
         "key": "A",
@@ -282,8 +282,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "Engaging in a securities transaction outside the regular course of employment with the broker-dealer without prior written notice and—if compensated—prior written approval is prohibited as 'selling away' (FINRA Rule 3280).",
-    "expZh": "在所属券商正常业务范围之外参与证券交易，尤其涉及报酬却未经券商事先书面批准，即构成违禁的“私下销售 / Selling Away”（Rule 3280）。",
+    "expEn": "Under FINRA Rule 3280(b)-(d), participating in a Private Securities Transaction (PST) outside the firm requires prior written notice. If selling compensation is involved, prior written APPROVAL (and supervisory recording) is required; doing so without approval is prohibited 'selling away.' If NO selling compensation is involved, the rep must still give prior written notice and the firm must promptly acknowledge in writing and may impose conditions.",
+    "expZh": "Rule 3280(b)–(d)：涉及销售报酬的私下证券交易（PST）须事先书面批准并纳入账簿监督，未经批准即构成违禁 Selling Away；若不涉报酬，仍须事先书面通知，且公司应及时书面确认并可附加条件。",
     "corePoint": "Rule 3280 PST：凡涉报酬的外部证券交易，须券商事先书面批准并录入账簿监督。",
     "tip": "即使“不收佣金”的私下证券交易，也必须事先书面通知券商！"
   },

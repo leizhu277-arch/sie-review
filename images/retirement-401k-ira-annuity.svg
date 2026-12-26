@@ -51,7 +51,7 @@
   </g>
   <text x="690" y="428" font-size="24" font-weight="800" fill="#5B21B6">必考 3 个关键规则数字</text>
   <text x="690" y="468" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">59.5 岁前</tspan>：提前取税前账户通常交税 + <tspan fill="#DC2626" font-weight="800">10% 罚金</tspan></text>
-  <text x="690" y="504" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">73 岁</tspan>：Traditional 等必须开始 RMD（Roth 无生前 RMD）</text>
+  <text x="690" y="504" font-size="16" font-weight="600" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">RMD</tspan>：1951–59生 <tspan fill="#7C3AED" font-weight="800">73岁</tspan> / 1960+生 <tspan fill="#7C3AED" font-weight="800">75岁</tspan>（Roth 无生前 RMD）</text>
 
   <!-- Rollover strip -->
   <rect x="64" y="558" width="1152" height="54" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
@@ -59,5 +59,5 @@
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛风险，DC 员工自己扛；59.5 免罚金，73 强制取（Roth 除外）！</text>
+  <text x="640" y="672" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛、DC 员工扛；59.5 免罚金，73/75 岁强制取（Roth 除外）！</text>
 </svg>

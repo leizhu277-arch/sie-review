@@ -26,7 +26,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "The firm's SRO (e.g., FINRA / exchange) upon broker-dealer request",
-        "zh": "由券商向其自律组织（SRO，如 **FINRA** 或交易所）申请批准"
+        "zh": "由券商向其自律组织（SRO，如 FINRA 或交易所）申请批准"
       }
     ],
     "answer": "D",
@@ -57,7 +57,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "It remains at $40 (DNR prevents automatic reduction for cash dividends)",
-        "zh": "保持 **$40** 不变（DNR 阻止了现金分红引起的自动下调）"
+        "zh": "保持 $40 不变（DNR 阻止了现金分红引起的自动下调）"
       },
       {
         "key": "D",
@@ -119,7 +119,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "At the best available market price near $38 (because a triggered Stop becomes a Market Order)",
-        "zh": "在 **$38 附近**的最优可得市价成交（因止损单触发后变成**市价单**）"
+        "zh": "在 $38 附近的最优可得市价成交（因止损单触发后变成市价单）"
       },
       {
         "key": "B",
@@ -169,14 +169,14 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "A client who has held an account with the firm for at least 1 year (with deposit/securities) OR previously made 3 separate penny stock purchases on 3 different days",
-        "zh": "在该券商开户满 **1 年**（有入金/持仓），或此前在 3 个不同日期已买过 **3 次**不同低价股的客户"
+        "en": "A client whose account has had securities transactions or deposits of funds/securities for more than 1 year, OR who purchased penny stocks of 3 different issuers on 3 different days",
+        "zh": "在该券商账户有入金/交易超过 1 年，或此前在 3 个不同日期买过 3 家不同发行人的低价股"
       }
     ],
     "answer": "D",
-    "expEn": "Established customer exemption: (1) account held ≥ **1 year** with the firm, OR (2) purchased **3** different penny stocks on **3** separate days. (Note: **monthly statements** are still required!)",
-    "expZh": "老客户豁免条件二选一：① 开户满 **1 年**；② 在不同日期完成 **3 笔**不同低价股购买。但注意：只要持有低价股，**每月对账单依然强制**！",
-    "corePoint": "Penny Stock 老客户豁免 = **1 年** 或 **3 笔不同日**（月账单不可豁免）。",
+    "expEn": "Under SEC Rule 15g-9(c), established customer exemption requires: (1) holding the account for MORE than 1 year with securities transactions or deposits of funds/securities, OR (2) making 3 purchases of penny stocks of 3 DIFFERENT issuers on 3 different days. (Monthly statements remain mandatory.)",
+    "expZh": "按 Rule 15g-9(c)，老客户豁免二选一：① 账户有入金/证券交易超过 1 年；② 在 3 个不同日期购买过 3 家不同发行人的低价股。每月对账单仍强制不可豁免。",
+    "corePoint": "Penny Stock 老客户豁免 = 超过 1 年（有入金/交易）OR 3 个不同日买 3 家不同发行人。",
     "tip": "口诀：“**1 年 3 笔，月账单照寄**”！"
   },
   {
@@ -227,7 +227,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Place a temporary freeze on the account and require BOTH spouses' written instructions (or a court order)",
-        "zh": "暂停执行并冻结账户，要求**双方共同书面指令**或法院裁定"
+        "zh": "暂停执行并冻结账户，要求双方共同书面指令或法院裁定"
       },
       {
         "key": "B",
@@ -263,7 +263,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "The ex-spouse named on the IRA beneficiary designation form (beneficiary forms override wills!)",
-        "zh": "IRA 受益人表格上登记的**前配偶**（受益人指定**优先于遗嘱**！）"
+        "zh": "IRA 受益人表格上登记的前配偶（受益人指定优先于遗嘱！）"
       },
       {
         "key": "B",
@@ -345,7 +345,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "5 years (plus a qualifying trigger such as age 59½)",
-        "zh": "**5 年**（并须同时满足 59½ 岁等合格条件）"
+        "zh": "5 年（并须同时满足 59½ 岁等合格条件）"
       },
       {
         "key": "D",
@@ -412,7 +412,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "The employee's own salary-deferral contributions",
-        "zh": "**员工自己**从工资中缴纳的供款部分"
+        "zh": "员工自己从工资中缴纳的供款部分"
       },
       {
         "key": "C",
@@ -458,7 +458,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Yes—unauthorized trading is strictly prohibited regardless of whether the trade is profitable",
-        "zh": "**构成违规**——无论是否盈利，未经授权交易都是严禁的"
+        "zh": "构成违规——无论是否盈利，未经授权交易都是严禁的"
       }
     ],
     "answer": "D",
@@ -489,7 +489,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "An upcoming unannounced earnings miss, dividend cut, or merger/acquisition agreement",
-        "zh": "即将公布但尚未公告的**业绩暴雷、削减股息或并购协议**"
+        "zh": "即将公布但尚未公告的业绩暴雷、削减股息或并购协议"
       },
       {
         "key": "D",
@@ -551,7 +551,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "25% (plus one significant control person)",
-        "zh": "**25%**（外加一名具有重大控制权的高管）"
+        "zh": "25%（外加一名具有重大控制权的高管）"
       },
       {
         "key": "B",
@@ -623,7 +623,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "3 years (first 2 years in an easily accessible place)",
-        "zh": "**3 年**（前 2 年须置于随时可调取处）"
+        "zh": "3 年（前 2 年须置于随时可调取处）"
       },
       {
         "key": "B",
@@ -669,7 +669,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "30 calendar days from delivery of the notice",
-        "zh": "自通知发出起 **30 个自然日**"
+        "zh": "自通知发出起 30 个自然日"
       },
       {
         "key": "D",
@@ -710,7 +710,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Refuse immediately—customer checks must ALWAYS be made payable to the broker-dealer (or clearing firm), NEVER to an individual representative",
-        "zh": "**立即拒绝**——客户支票必须开给**券商/清算公司抬头**，严禁开给代表个人！"
+        "zh": "立即拒绝——客户支票必须开给券商/清算公司抬头，严禁开给代表个人！"
       }
     ],
     "answer": "D",
@@ -736,7 +736,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Trading does NOT halt—only a 20% drop (Level 3) halts trading after 3:25 PM ET",
-        "zh": "**不停盘**——3:25 PM 之后仅 **20%（三级熔断）** 才会全天休市"
+        "zh": "不停盘——3:25 PM 之后仅 20%（三级熔断） 才会全天休市"
       },
       {
         "key": "C",
@@ -772,7 +772,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "To prevent extreme flash-crash price moves in INDIVIDUAL stocks by pausing trading briefly if price breaches dynamic bands",
-        "zh": "防止**单只个股**出现极端闪崩/暴涨，在突破动态价格带时短暂暂停交易（通常 5 分钟）"
+        "zh": "防止单只个股出现极端闪崩/暴涨，在突破动态价格带时短暂暂停交易（通常 5 分钟）"
       },
       {
         "key": "C",
@@ -803,7 +803,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Either 'Long' or 'Short' (or 'Short Exempt')",
-        "zh": "必须标记为 **Long（多头卖出）**、**Short（融券卖空）**（或 Short Exempt）"
+        "zh": "必须标记为 Long（多头卖出）、Short（融券卖空）（或 Short Exempt）"
       },
       {
         "key": "B",
@@ -839,7 +839,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Change the beneficiary to another eligible family member (e.g., sibling) OR withdraw up to the scholarship amount penalty-free (earnings taxed)",
-        "zh": "将受益人变更为**其他合格家庭成员**（如兄弟姐妹），或在奖学金等额范围内免 10% 罚金取出（盈利缴所得税）"
+        "zh": "将受益人变更为其他合格家庭成员（如兄弟姐妹），或在奖学金等额范围内免 10% 罚金取出（盈利缴所得税）"
       },
       {
         "key": "B",
@@ -916,7 +916,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Bond interest payments and REIT dividends",
-        "zh": "**债券利息**以及 **REIT 股息**"
+        "zh": "债券利息以及 REIT 股息"
       },
       {
         "key": "C",
@@ -952,7 +952,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "$60 gain (carries over the donor's $20 original cost basis)",
-        "zh": "**$60**（沿用赠与人父母 **$20** 的原始成本基础）"
+        "zh": "$60（沿用赠与人父母 $20 的原始成本基础）"
       },
       {
         "key": "C",
@@ -988,7 +988,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Corporate resolution AND corporate charter/articles of incorporation confirming margin trading is authorized",
-        "zh": "**公司决议（Corporate Resolution）** 与 **公司章程（Corporate Charter）**（确认章程允许融资交易）"
+        "zh": "公司决议（Corporate Resolution） 与 公司章程（Corporate Charter）（确认章程允许融资交易）"
       },
       {
         "key": "C",
@@ -1034,7 +1034,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Court-issued letters of guardianship / appointment confirming the guardian's authority",
-        "zh": "法院签发的**监护任命书/授权文件**"
+        "zh": "法院签发的监护任命书/授权文件"
       }
     ],
     "answer": "D",
@@ -1049,7 +1049,7 @@ window.SIE_QUESTIONS.push(
     "topic": "Prohibited Activities",
     "topicZh": "禁止“无故推荐买高费份额”",
     "difficulty": "core",
-    "qEn": "A representative has a client investing $100,000 for 15 years in a mutual fund family. Recommending Class C shares instead of Class A shares (which offer breakpoints and much lower ongoing fees) would likely violate:",
+    "qEn": "A representative has a retail client investing $100,000 for 15 years in a mutual fund family. Recommending Class C shares instead of Class A shares (which offer breakpoints and much lower ongoing fees) would likely violate:",
     "qZh": "客户计划将 $100,000 长期投资 15 年于同一基金家族。代表却故意推荐高持续费率的 **C 类份额** 而非享受大额断点折扣的 **A 类份额**，这违反了：",
     "options": [
       {
@@ -1069,14 +1069,14 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "FINRA suitability rules and Reg BI (failing to act in the client's best interest / share-class suitability)",
-        "zh": "FINRA 适当性规则与 Reg BI（未以客户最佳利益行事 / 份额类别选择不当）"
+        "en": "Reg BI (Regulation Best Interest — failing to act in the retail client's best interest / improper share-class recommendation)",
+        "zh": "Reg BI（零售客户最佳利益规则——份额类别选择不当）"
       }
     ],
     "answer": "D",
-    "expEn": "For **$100,000 over 15 years**, **Class A shares** with breakpoint discounts and low 12b-1 fees are dramatically cheaper than Class C shares.",
-    "expZh": "大额 + 长期（$100K / 15 年）**必须**考虑 **Class A 断点折扣**！故意推高费 Class C 是 FINRA 近年重罚的违规行为！",
-    "corePoint": "大额长期却卖 Class C / 忽略断点 = **违反 Reg BI & Suitability**！",
+    "expEn": "For a retail client investing $100,000 over 15 years, Class A shares with breakpoint discounts and lower ongoing 12b-1 fees are dramatically cheaper than Class C shares. Note: Under FINRA Rule 2111.08, recommendations to retail customers that are subject to Reg BI are EXCLUDED from Rule 2111 (Reg BI governs instead).",
+    "expZh": "大额 + 长期零售客户（$100K / 15 年）应重点考虑 Class A 断点折扣。注意 FINRA Rule 2111.08：对适用 Reg BI 的同一零售客户建议，Rule 2111 明确排除适用（由 Reg BI 管辖；机构/非 Reg BI 场景仍看 2111）。",
+    "corePoint": "零售客户大额长期买 Class C → 违反 Reg BI（Rule 2111.08 排除双重适用）。",
     "tip": "看到“$100,000 / 15 years” → 份额类别必选 **Class A**！"
   },
   {
@@ -1101,7 +1101,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Regulation: fake trades with no change in ownership to inflate volume (illegal). IRS: selling at a loss and rebuying within ±30 days (disallows immediate tax loss deduction).",
-        "zh": "监管：无所有权变更的虚假对倒虚增成交量（违法操纵）；IRS：亏本卖出前后 **±30 天**内买回（当期亏损不得抵税）"
+        "zh": "监管：无所有权变更的虚假对倒虚增成交量（违法操纵）；IRS：亏本卖出前后 ±30 天内买回（当期亏损不得抵税）"
       },
       {
         "key": "D",
@@ -1127,7 +1127,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Disclose BOTH on Form U4 (they must be disclosed, though neither automatically causes statutory disqualification)",
-        "zh": "两项都必须如实**披露（Disclose）**（但不构成自动法定失格）"
+        "zh": "两项都必须如实披露（Disclose）（但不构成自动法定失格）"
       },
       {
         "key": "B",
@@ -1172,8 +1172,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Yes, within 30 days of filing (and provide a copy of any subsequent U5 amendments within 30 days)",
-        "zh": "必须——在提交后 **30 天内**向离职员工提供副本（后续如有修订亦同）"
+        "en": "Yes, concurrently at the time of filing with FINRA (and concurrently for any subsequent U5 amendments)",
+        "zh": "必须——向 FINRA 提交时同步向本人提供副本（后续修订亦须同步交付）"
       },
       {
         "key": "D",
@@ -1182,9 +1182,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "The firm must file Form U5 within **30 days** of termination and deliver a copy to the terminated representative within **30 days** (so they can review disclosures for accuracy).",
-    "expZh": "券商须在离职后 **30 天内**提交 U5，并在 **30 天内**将副本送达离职本人以便核对准确性。",
-    "corePoint": "Form U5 = 离职 **30 天**内交 FINRA + 副本给员工。",
+    "expEn": "The firm must file Form U5 within 30 calendar days of termination and deliver a copy to the terminated representative CONCURRENTLY at the time of filing with FINRA (and concurrently for any subsequent amendments).",
+    "expZh": "券商通常须在终止注册后 30 个日历日内向 FINRA 提交 Form U5，并在提交时同步向离职本人提供副本（初次及修订件均无额外 30 天宽限期）。",
+    "corePoint": "Form U5：离职 30 个日历日内申报 FINRA，并在提交时同步交付本人副本。",
     "tip": "同时记住：离职员工自己可在新雇主入职时用 U4 查看/说明相关披露！"
   },
   {
@@ -1250,7 +1250,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "No—product-specific sales contests offering non-cash compensation (trips/prizes) that bias recommendations are strictly prohibited",
-        "zh": "**禁止**——严禁针对单一产品的非现金销售竞赛（如旅游/大奖），以免扭曲客户利益"
+        "zh": "禁止——严禁针对单一产品的非现金销售竞赛（如旅游/大奖），以免扭曲客户利益"
       }
     ],
     "answer": "D",
@@ -1317,7 +1317,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "1 arbitrator (usually decided on written pleadings alone unless the customer requests a hearing)",
-        "zh": "**1 名**仲裁员（通常仅凭书面材料裁决，除非客户要求开庭）"
+        "zh": "1 名仲裁员（通常仅凭书面材料裁决，除非客户要求开庭）"
       },
       {
         "key": "D",
@@ -1358,7 +1358,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Apply mandatory 'backup withholding' (currently 24%) and remit it to the IRS",
-        "zh": "执行强制性“**备用预扣税（Backup Withholding，现行 24%）**”并上缴 IRS"
+        "zh": "执行强制性“备用预扣税（Backup Withholding，现行 24%）”并上缴 IRS"
       }
     ],
     "answer": "D",
@@ -1389,7 +1389,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Obtaining a standard market-rate mortgage from a bank that happens to be a customer of the representative",
-        "zh": "向刚好是自己客户的**银行**（专门从事放贷的金融机构）按市场利率申请常规房贷"
+        "zh": "向刚好是自己客户的银行（专门从事放贷的金融机构）按市场利率申请常规房贷"
       },
       {
         "key": "D",
@@ -1430,7 +1430,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Their registration is administratively terminated, and they generally must re-qualify (retake exams) before re-entering",
-        "zh": "其注册将被**行政终止**，重新执业通常须重新考试拿证"
+        "zh": "其注册将被行政终止，重新执业通常须重新考试拿证"
       }
     ],
     "answer": "D",

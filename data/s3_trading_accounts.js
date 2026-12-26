@@ -329,8 +329,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Margin Accounts",
     "topicZh": "维持保证金",
     "difficulty": "high-yield",
-    "qEn": "Under FINRA rules, what are the minimum maintenance margin requirements for a LONG stock position and a SHORT stock position, respectively?",
-    "qZh": "根据 FINRA 规则，股票**多头（Long）**仓位和**空头（Short）**仓位的最低维持保证金比例分别是多少？",
+    "qEn": "Under FINRA Rule 4210(c) (ignoring higher house requirements), what are the minimum percentage maintenance margin requirements for a LONG stock position and a SHORT stock position trading at $40 per share?",
+    "qZh": "根据 FINRA Rule 4210(c)（不考虑券商更高的内部要求），股价为 **$40/股** 的普通股多头与空头仓位，最低维持保证金比例分别是多少？",
     "options": [
       {
         "key": "A",
@@ -354,8 +354,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "FINRA minimum maintenance margin is **25%** of current market value for LONG margin accounts and **30%** of current market value for SHORT margin accounts (note: individual brokerages often set higher 'house' requirements, e.g., 30%–35%).",
-    "expZh": "FINRA 规定最低维持保证金：**多头 25%**，**空头 30%**（因为空头风险更大、理论无限亏损）。券商内部标准（House Requirement）可高于但不得低于此底线。",
+    "expEn": "FINRA minimum maintenance margin is 25% of market value for long equity positions and 30% for short equity positions trading at ≥$5/share (Rule 4210(c) also imposes per-share minimums: for short stocks ≥$5, the greater of $5/share or 30%; for short stocks <$5, the greater of $2.50/share or 100%). House requirements may be higher.",
+    "expZh": "FINRA 最低维持保证金：多头 25%，空头 30%（Rule 4210(c) 同时设每股底线：股价 ≥$5 时取每股 $5 与 30% 较大值；<$5 时取每股 $2.50 与 100% 较大值）。券商内部标准可更高。",
     "corePoint": "初始保证金 Reg T = 50%；维持保证金 FINRA = 多 25% / 空 30%。",
     "tip": "记住空头风险更高 → 要求更高（30% > 25%）！"
   },
@@ -694,8 +694,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "Traditional IRA has Required Minimum Distributions (RMDs) starting at age 73; Roth IRA has NO RMDs during the owner's lifetime",
-        "zh": "传统 IRA 自 73 岁起有强制最低提取额 (RMD)；Roth IRA 在持有人生前无 RMD"
+        "en": "For someone born 1951–1959, Traditional IRA RMDs start at age 73 (age 75 for born 1960+); Roth IRA has NO RMDs during the original owner's lifetime",
+        "zh": "1951–1959 年出生者的传统 IRA 自 73 岁起有 RMD（1960 年及以后出生为 75 岁）；Roth IRA 在原持有人生前无 RMD"
       },
       {
         "key": "B",
@@ -714,9 +714,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "Traditional IRAs offer tax-deferred growth, possible tax-deductible contributions, taxable withdrawals, and RMDs starting at age 73 (under SECURE 2.0). Roth IRAs use after-tax contributions, grow tax-free, offer tax-free qualified withdrawals (5-year rule + age 59½), and have **no RMDs** for the original owner.",
-    "expZh": "传统 IRA：税前/可抵扣供款、延税增长、取出按普通所得税计税、**73 岁起强制 RMD**。Roth IRA：税后供款、免税增长、合格取出全免税（满 5 年且 59½ 岁等）、**持有人生前无 RMD**。",
-    "corePoint": "供款前提 = 必须有**劳动收入（Earned Income）**（如工资，不含股息/利息/房租）；59½ 岁前取款罚 10%；RMD = 73 岁。",
+    "expEn": "Traditional IRAs offer tax-deferred growth, possible tax-deductible contributions, taxable withdrawals, and RMDs starting at age 73 for individuals born 1951–1959 (age 75 for those born in 1960 or later under SECURE 2.0 / IRS Notice 2024-33). Roth IRAs use after-tax contributions, grow tax-free, offer tax-free qualified withdrawals (5-year rule + age 59½), and have no RMDs for the original owner.",
+    "expZh": "传统 IRA：税前/可抵扣供款、延税增长、取出按普通所得税计税、1951–1959 年出生者 73 岁起强制 RMD（1960 年及以后出生者为 75 岁）。Roth IRA：税后供款、免税增长、合格取出全免税、原持有人生前无 RMD。",
+    "corePoint": "供款前提 = 劳动收入（Earned Income）；59½ 前早取罚 10%；RMD = 73 岁（1951–1959）/ 75 岁（1960+）。",
     "tip": "记住陷阱：一个只靠投资收股息的退休老人，能不能往 IRA 供款？**不能！** 因为没有 Earned Income！"
   },
   {
@@ -966,8 +966,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "Churning is excessive trading in a customer's account primarily to generate commissions, violating **Quantitative Suitability** (FINRA Rule 2111) and Reg BI.",
-    "expZh": "以赚取佣金为主要目的在客户账户中过度交易称为 **Churning**，违反了**定量适当性（Quantitative Suitability）**和 Reg BI。",
+    "expEn": "Churning is excessive trading in a customer's account primarily to generate commissions. For non-Reg BI / institutional contexts it violates Quantitative Suitability (FINRA Rule 2111); for retail customer recommendations covered by Reg BI, Rule 2111.08 excludes dual application and Reg BI's Care Obligation governs instead.",
+    "expZh": "以赚取佣金为主要目的在客户账户中过度交易称为 Churning。注：依据 Rule 2111.08，对适用 Reg BI 的零售客户同一建议，不再同时适用 2111，而由 Reg BI（Care Obligation）管辖；非 Reg BI 场景则适用定量适当性（Rule 2111）。",
     "corePoint": "Churning 认定两大要素：控制权（Control）+ 过度交易（Excessive Trading，衡量换手率/成本权益比）。",
     "tip": "记住：即使没有正式签 Discretionary，只要客户盲信代表“听你的”，也算具备事实控制权（De Facto Control）！"
   },
@@ -1055,7 +1055,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Hold mail only upon WRITTEN customer instruction stating the time period, generally limited (no more than 3 months without acceptable reason)",
-        "zh": "须凭客户**书面**指示及明确期限暂存，通常不得超过 3 个月（无合理理由不可无限延期）"
+        "zh": "须凭客户书面指示及明确期限暂存，通常不得超过 3 个月（无合理理由不可无限延期）"
       },
       {
         "key": "B",
@@ -1384,7 +1384,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "SAR within 30 days; STRICTLY PROHIBITED from tipping off the customer",
-        "zh": "30 天内提交 SAR；**严禁通知客户**（No Tipping Off）"
+        "zh": "30 天内提交 SAR；严禁通知客户（No Tipping Off）"
       },
       {
         "key": "C",
@@ -1816,7 +1816,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "The broker-dealer's (or its nominee/DTCC's) name, while the customer remains the beneficial owner",
-        "zh": "券商（或其托管机构 DTCC）的名称，而客户仍是**实际受益所有人（Beneficial Owner）**"
+        "zh": "券商（或其托管机构 DTCC）的名称，而客户仍是实际受益所有人（Beneficial Owner）"
       },
       {
         "key": "C",
@@ -2032,7 +2032,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Short sales may only be executed above the National Best Bid (NBB) for the remainder of that day and the next trading day",
-        "zh": "在当日剩余时间及下一个交易日内，卖空成交价必须**高于全国最优买价（NBB）**"
+        "zh": "在当日剩余时间及下一个交易日内，卖空成交价必须高于全国最优买价（NBB）"
       },
       {
         "key": "C",
@@ -2221,14 +2221,14 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "D",
-        "en": "Disclosure at account opening (and on the firm's website) explaining how the firm will handle significant business disruptions and two emergency contact persons",
-        "zh": "在开户时及官网披露重大业务中断应对方案，并向 FINRA 报备两名高管应急联系人"
+        "en": "A BCP disclosure at account opening (and on the firm's website, or by mail on request) explaining how significant business disruptions will be handled",
+        "zh": "在开户时书面披露（及官网刊登/应要求邮寄）重大业务中断应对方案说明"
       }
     ],
     "answer": "D",
-    "expEn": "Rule 4370 requires firms to create, maintain, and review **annually** a BCP addressing data backups, mission-critical systems, customer access to funds/securities, and **two emergency contact persons** (at least one a registered principal) submitted to FINRA.",
-    "expZh": "FINRA Rule 4370 要求券商制定并**每年**审查一次业务连续性计划（BCP），说明灾难/中断下的数据备份与客户取款途径，开户时及官网披露摘要，并向 FINRA 报备**两名应急联系人**。",
-    "corePoint": "BCP (Rule 4370)：每年审查 + 开户披露 + 2 名应急联系人（至少 1 名 Principal）。",
+    "expEn": "Under FINRA Rule 4370(e)-(f), customers receive a BCP disclosure summary at account opening, on the firm's website, and by mail upon request explaining how significant business disruptions will be handled. Two emergency contact persons are reported SEPARATELY to FINRA (not to customers).",
+    "expZh": "Rule 4370(e)–(f)：客户收到的是重大业务中断应对说明（开户书面披露、官网刊登、应要求邮寄）。两名应急联系人资料则另行报备给 FINRA（而非发给客户）。",
+    "corePoint": "BCP (Rule 4370)：给客户 = 中断应对说明；报 FINRA = 两名应急联系人。",
     "tip": "与 AML 一样，BCP 也是 **Annually（每年）** 必须审查更新！"
   }
 );

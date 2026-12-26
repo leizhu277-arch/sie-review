@@ -3,10 +3,10 @@ window.SIE_QUESTIONS.push(
     "id": "S3-156",
     "section": 3,
     "topic": "Margin Accounts",
-    "topicZh": "日内交易者 PDT 规则",
+    "topicZh": "日内交易 PDT（旧制/过渡期）",
     "difficulty": "high-yield",
-    "qEn": "Under FINRA's Pattern Day Trader (PDT) rule, what triggers PDT status and what is the MINIMUM equity requirement?",
-    "qZh": "根据 FINRA **模式日内交易者（PDT）** 规则，触发 PDT 身份的条件以及最低账户权益要求分别是多少？",
+    "qEn": "Under FINRA's LEGACY Pattern Day Trader (PDT) rule (still in transition at firms that have not yet switched under Notice 26-10), what triggers PDT status and what is the MINIMUM equity requirement?",
+    "qZh": "在 FINRA **旧制**模式日内交易者（PDT）规则下（FINRA 26-10 新制 2026-06-04 生效，过渡期至 2027-10-20），触发 PDT 的条件与最低权益要求是什么？",
     "options": [
       {
         "key": "A",
@@ -16,7 +16,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "4 or more day trades within 5 business days (in a margin account); minimum equity of $25,000",
-        "zh": "**5 个营业日内 ≥ 4 次日内交易**（保证金账户）；最低账户权益 **$25,000**"
+        "zh": "5 个营业日内 ≥ 4 次日内交易（保证金账户）；最低账户权益 $25,000"
       },
       {
         "key": "C",
@@ -30,9 +30,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "Executing **4+ day trades in 5 business days** (representing >6% of total trades) classifies the account as a **Pattern Day Trader**, requiring a **$25,000 minimum equity** (far above the $2,000 standard margin minimum!).",
-    "expZh": "在 **5 个营业日内**完成 **4 次及以上**日内交易（且超同期总交易 6%），即构成 **PDT**，须维持至少 **$25,000** 权益（远高于普通保证金的 $2,000）！",
-    "corePoint": "PDT = **4 次 / 5 个营业日** + 最低权益 **$25,000**。",
+    "expEn": "Under the LEGACY PDT rule: 4+ day trades in 5 business days (>6% of total trades) in a margin account required $25,000 minimum equity. **2026 Update (FINRA Regulatory Notice 26-10):** Effective June 4, 2026 (firm transition window through Oct 20, 2027), firms that adopt the new framework eliminate the PDT count designation and $25,000 minimum, replacing them with real-time intraday margin requirements.",
+    "expZh": "【2026 新旧过渡重要说明】旧制：5 个营业日内 ≥4 次日内交易（且超 6%）须维持 $25,000 最低权益。FINRA 26-10 新制已于 2026-06-04 生效（券商过渡期至 2027-10-20），已切换的券商取消 PDT 次数认定及统一 $25,000 门槛，改为实时盘中保证金监管。",
+    "corePoint": "旧制 PDT = 4 次/5 天 + $25,000；新制 (26-10，2026-06-04 起/过渡至 2027-10-20) 取消该门槛。",
     "tip": "记住：普通 Margin 最低 $2,000，PDT 最低 **$25,000**（数字差很远，极易考）！"
   },
   {
@@ -93,7 +93,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Immediately filling the customer's limit order at that price or better",
-        "zh": "立即按**同等或更优价格优先成交客户限价单**"
+        "zh": "立即按同等或更优价格优先成交客户限价单"
       },
       {
         "key": "D",
@@ -119,7 +119,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Spinning / Quid pro quo (prohibited under FINRA Rule 5131)",
-        "zh": "**利益输送/新股旋转配售（Spinning / Quid Pro Quo）**（违反 FINRA Rule 5131）"
+        "zh": "利益输送/新股旋转配售（Spinning / Quid Pro Quo）（违反 FINRA Rule 5131）"
       },
       {
         "key": "B",
@@ -191,7 +191,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "No—SEC Rule 14e-4 strictly prohibits short tendering",
-        "zh": "**禁止**——SEC Rule 14e-4 严禁卖空应约（Short Tendering）"
+        "zh": "禁止——SEC Rule 14e-4 严禁卖空应约（Short Tendering）"
       },
       {
         "key": "B",
@@ -232,7 +232,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Parking (illegal fraud / net capital violation)",
-        "zh": "**代持藏匿（Parking）**（违法欺诈与违反净资本规则）"
+        "zh": "代持藏匿（Parking）（违法欺诈与违反净资本规则）"
       },
       {
         "key": "C",
@@ -278,7 +278,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "The business day AFTER the Payable Date",
-        "zh": "**派发日（Payable Date）之后的第一个营业日**"
+        "zh": "派发日（Payable Date）之后的第一个营业日"
       }
     ],
     "answer": "D",
@@ -340,7 +340,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "$90 (10% below the highest price reached, $100)",
-        "zh": "**$90**（自最高价 $100 回落 10%）"
+        "zh": "$90（自最高价 $100 回落 10%）"
       },
       {
         "key": "C",
@@ -386,7 +386,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "It executes immediately at the best available price (~$60, which is BETTER than the $55 limit!)",
-        "zh": "立即以当前最优可得价（约 **$60**，优于 $55 限价！）成交"
+        "zh": "立即以当前最优可得价（约 $60，优于 $55 限价！）成交"
       }
     ],
     "answer": "D",
@@ -407,7 +407,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Foreign shell banks (banks with NO physical presence in any country)",
-        "zh": "**外国空壳银行（Shell Banks）**（在任何国家均无实体办公场所的银行）"
+        "zh": "外国空壳银行（Shell Banks）（在任何国家均无实体办公场所的银行）"
       },
       {
         "key": "B",
@@ -458,7 +458,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "FinCEN, law enforcement, and SEC/FINRA regulators upon request (NEVER the customer/subject!)",
-        "zh": "仅限 **FinCEN、执法部门及 SEC/FINRA 监管机构**（严禁告知客户本人！）"
+        "zh": "仅限 FinCEN、执法部门及 SEC/FINRA 监管机构（严禁告知客户本人！）"
       }
     ],
     "answer": "D",
@@ -484,7 +484,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Concentration (non-systematic) risk—losing both their job AND their retirement savings simultaneously if the employer fails",
-        "zh": "**集中度风险（非系统性风险）**——一旦公司倒闭，将同时失去**工作收入和全部养老积蓄**"
+        "zh": "集中度风险（非系统性风险）——一旦公司倒闭，将同时失去工作收入和全部养老积蓄"
       },
       {
         "key": "C",
@@ -525,7 +525,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Establish a liquid emergency fund (typically 3–6 months of living expenses in cash/CDs/MMF) BEFORE investing long-term in volatile equities",
-        "zh": "先预留 **3–6 个月生活费**作为高流动性应急储备金（现金/存单/货币基金），再进行长期股票投资"
+        "zh": "先预留 3–6 个月生活费作为高流动性应急储备金（现金/存单/货币基金），再进行长期股票投资"
       },
       {
         "key": "D",
@@ -566,7 +566,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "403(b) plan",
-        "zh": "**403(b) 计划**"
+        "zh": "403(b) 计划"
       }
     ],
     "answer": "D",
@@ -592,7 +592,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Tax deductibility of Traditional IRA contributions phases out above IRS income (MAGI) thresholds (though non-deductible contributions are still allowed!)",
-        "zh": "税前抵扣资格随收入超标而**逐步取消**（但仍可进行税后非抵扣供款！）"
+        "zh": "税前抵扣资格随收入超标而逐步取消（但仍可进行税后非抵扣供款！）"
       },
       {
         "key": "C",
@@ -623,7 +623,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "No—the firm may label the account with a number internally, but MUST still collect and verify the real owner's name/CIP/SSN on file",
-        "zh": "**不能**——券商内部可用编号代替姓名展示，但必须在合规档案中核验并留存**真实姓名/CIP/SSN**"
+        "zh": "不能——券商内部可用编号代替姓名展示，但必须在合规档案中核验并留存真实姓名/CIP/SSN"
       },
       {
         "key": "B",
@@ -659,7 +659,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "The Partnership Agreement (specifying authorized partners and any margin authority)",
-        "zh": "**合伙协议（Partnership Agreement）**（列明授权交易合伙人及是否允许融资）"
+        "zh": "合伙协议（Partnership Agreement）（列明授权交易合伙人及是否允许融资）"
       },
       {
         "key": "B",
@@ -705,7 +705,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Public appearance (no pre-use script approval required, but must follow fair/balanced content standards and be supervised)",
-        "zh": "**公开露面（Public Appearance）**（无需事前审批逐字稿，但须符合公平平衡内容准则并受事后监督）"
+        "zh": "公开露面（Public Appearance）（无需事前审批逐字稿，但须符合公平平衡内容准则并受事后监督）"
       },
       {
         "key": "D",
@@ -736,7 +736,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Type of security, availability/liquidity, dollar size of the transaction, and price of the security",
-        "zh": "证券类型、市场可得性/流动性、**交易金额大小**与单价高低"
+        "zh": "证券类型、市场可得性/流动性、交易金额大小与单价高低"
       },
       {
         "key": "C",
@@ -777,7 +777,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Prohibited—sharing in profits/losses requires prior written firm approval AND must be strictly proportionate to capital contributed",
-        "zh": "**禁止**——与客户共担盈亏必须获**券商事先书面批准**且严格**按各自出资比例**分担"
+        "zh": "禁止——与客户共担盈亏必须获券商事先书面批准且严格按各自出资比例分担"
       },
       {
         "key": "D",
@@ -808,7 +808,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Immediately close out the position by purchasing shares in the open market ('buy-in') at the customer's expense",
-        "zh": "在公开市场立即强行**买回平仓（Buy-In）**，费用由客户承担"
+        "zh": "在公开市场立即强行买回平仓（Buy-In），费用由客户承担"
       },
       {
         "key": "C",
@@ -849,7 +849,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "It only shares NPI under legal exceptions (does NOT trigger opt-out) AND its privacy policies have NOT changed since the last notice",
-        "zh": "仅在法定豁免范围内共享信息（不触发 Opt-Out）且自上次通知以来**隐私政策未发生变化**"
+        "zh": "仅在法定豁免范围内共享信息（不触发 Opt-Out）且自上次通知以来隐私政策未发生变化"
       },
       {
         "key": "D",
@@ -921,7 +921,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Orders face lower liquidity, wider bid-ask spreads, higher volatility, and news-driven price gaps",
-        "zh": "面临**流动性较低、买卖价差较宽、波动性更大**以及财报消息引发的跳空风险"
+        "zh": "面临流动性较低、买卖价差较宽、波动性更大以及财报消息引发的跳空风险"
       },
       {
         "key": "D",
@@ -951,8 +951,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "Municipal bonds in the **taxable** account; high-yield corporate bonds in the **IRA**",
-        "zh": "市政债放**应税账户**；高收益公司债放 **IRA 延税账户**"
+        "en": "Municipal bonds in the taxable account; high-yield corporate bonds in the IRA",
+        "zh": "市政债放应税账户；高收益公司债放 IRA 延税账户"
       },
       {
         "key": "C",
@@ -998,7 +998,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "It may not be representative of other clients' experiences, is not a guarantee of future performance, and is a paid endorsement",
-        "zh": "该证言可能不代表其他客户体验、不保证未来业绩，且必须披露其为**付费推荐**"
+        "zh": "该证言可能不代表其他客户体验、不保证未来业绩，且必须披露其为付费推荐"
       }
     ],
     "answer": "D",
@@ -1029,7 +1029,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "They are turned over to the state unclaimed property fund (escheatment)",
-        "zh": "依法上缴至州级无人认领财产基金（**Escheatment 归公托管**）"
+        "zh": "依法上缴至州级无人认领财产基金（Escheatment 归公托管）"
       },
       {
         "key": "D",
@@ -1047,7 +1047,7 @@ window.SIE_QUESTIONS.push(
     "id": "S3-185",
     "section": 3,
     "topic": "Prohibited Activities",
-    "topicZh": "禁止“买回保本”",
+    "topicZh": "散播不实传闻",
     "difficulty": "core",
     "qEn": "A representative tells a client: 'I have insider news that ABC is announcing a buyout next week—buy now!' Even if the rumor turns out to be FALSE, what has the representative done?",
     "qZh": "代表对客户说：“我有内幕消息，ABC 下周要宣布被收购——快买！”哪怕后来证实这条消息其实是**假的**，代表是否违规？",
@@ -1060,7 +1060,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Violated FINRA anti-fraud and rumor-spreading rules (misrepresentation / fabricating material rumors is strictly prohibited)",
-        "zh": "**严重违规**——散布虚假重大谣言与误导性陈述本身就违反反欺诈及 FINRA 规则"
+        "zh": "严重违规——散布虚假重大谣言与误导性陈述本身就违反反欺诈及 FINRA 规则"
       },
       {
         "key": "C",
@@ -1101,7 +1101,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Mandatory 20% federal income tax withholding",
-        "zh": "强制预扣 **20%** 联邦所得税"
+        "zh": "强制预扣 20% 联邦所得税"
       },
       {
         "key": "D",
@@ -1142,7 +1142,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "$250 per election",
-        "zh": "每次选举 **$250**"
+        "zh": "每次选举 $250"
       }
     ],
     "answer": "D",
@@ -1173,7 +1173,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Letter of Acceptance, Waiver, and Consent (AWC)",
-        "zh": "接受、放弃与同意书 (**AWC**)"
+        "zh": "接受、放弃与同意书 (AWC)"
       },
       {
         "key": "D",
@@ -1199,7 +1199,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Prison / jail sentence (criminal imprisonment)",
-        "zh": "**判处监禁/坐牢（刑事监禁）**"
+        "zh": "判处监禁/坐牢（刑事监禁）"
       },
       {
         "key": "B",
@@ -1240,7 +1240,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "No—SIE is a co-requisite; the individual must ALSO associate with a member firm and pass a top-off exam (e.g., Series 7)",
-        "zh": "**不能**——SIE 只是共同前提，必须同时挂靠会员券商并**通过对应的 Top-Off 资格考试**（如 Series 7）"
+        "zh": "不能——SIE 只是共同前提，必须同时挂靠会员券商并通过对应的 Top-Off 资格考试（如 Series 7）"
       },
       {
         "key": "C",
@@ -1271,7 +1271,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Series 24 (General Securities Principal)",
-        "zh": "**Series 24**（综合证券主管）"
+        "zh": "Series 24（综合证券主管）"
       },
       {
         "key": "B",
@@ -1307,7 +1307,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "No—uncompensated volunteer/charitable work with no expectation of compensation is generally NOT a reportable OBA (check firm internal policies!)",
-        "zh": "**通常不算**——无报酬且无盈利预期的纯志愿公益一般不构成 OBA（但须留意公司内部制度）"
+        "zh": "通常不算——无报酬且无盈利预期的纯志愿公益一般不构成 OBA（但须留意公司内部制度）"
       },
       {
         "key": "B",
@@ -1394,7 +1394,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "To resolve qualifying securities industry disputes through binding FINRA arbitration (pre-dispute arbitration clause)",
-        "zh": "通过具有约束力的 **FINRA 仲裁** 解决符合条件的相关行业纠纷（争议前仲裁条款）"
+        "zh": "通过具有约束力的 FINRA 仲裁 解决符合条件的相关行业纠纷（争议前仲裁条款）"
       }
     ],
     "answer": "D",
@@ -1415,7 +1415,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "(1) Within 15 calendar days after quarter-end; (2) Within 30 calendar days of discovery",
-        "zh": "① 季末后 **15 天**内；② 知晓后 **30 天**内"
+        "zh": "① 季末后 15 天内；② 知晓后 30 天内"
       },
       {
         "key": "B",

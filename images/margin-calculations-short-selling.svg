@@ -54,7 +54,7 @@
 
   <!-- PDT strip -->
   <rect x="64" y="554" width="1152" height="60" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
-  <text x="640" y="591" text-anchor="middle" font-size="18" font-weight="700" fill="#92400E">PDT 模式日内交易者：5 个营业日内做 ≥ 4 次日内交易（且超总笔数 6%）→ 账户最低净权益必须维持 $25,000！</text>
+  <text x="640" y="591" text-anchor="middle" font-size="16" font-weight="700" fill="#92400E">PDT（2026 新旧过渡）：旧制 5 日内 ≥4 次须 $25,000；FINRA 26-10 已于 2026-06-04 生效（过渡至 2027-10-20）取消该门槛！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>

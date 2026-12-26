@@ -57,7 +57,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "The stop is triggered at $40, turning into a Sell Limit at $43—so it does NOT execute while the stock stays below $43",
-        "zh": "止损被触发并转为 $43 卖出限价单——只要股价低于 $43 就**不会成交**"
+        "zh": "止损被触发并转为 $43 卖出限价单——只要股价低于 $43 就不会成交"
       },
       {
         "key": "D",
@@ -185,7 +185,7 @@ window.SIE_QUESTIONS.push(
     "topic": "Senior Exploitation",
     "topicZh": "老年人保护 Rule 2165",
     "difficulty": "high-yield",
-    "qEn": "Under FINRA Rule 2165, if a firm reasonably believes that financial exploitation of a specified adult (age 65+ or mentally impaired 18+) is occurring, how long may it INITIALLY place a temporary hold on disbursements or transactions?",
+    "qEn": "Under FINRA Rule 2165, if a firm reasonably believes that financial exploitation of a specified adult (age 65+, or age 18+ with a mental or physical impairment rendering them unable to protect their own interests) is occurring, how long may it INITIALLY place a temporary hold on disbursements or transactions?",
     "qZh": "根据 FINRA Rule 2165，若券商有合理理由相信特定成年人（65 岁以上或 18 岁以上身心受损者）正遭遇金融诈骗/剥削，**首次**可临时冻结出金或可疑交易最长多少个营业日？",
     "options": [
       {
@@ -210,8 +210,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "Rule 2165 permits an initial temporary hold of up to **15 business days** (can extend an extra 10 business days, and an extra 30 business days if reported to a state regulator/agency). The firm must notify authorized parties and the Trusted Contact within **2 business days**.",
-    "expZh": "Rule 2165 允许首次临时冻结最多 **15 个营业日**（经内部核查可再延 10 个营业日；已上报州监管机构的可再延 30 个营业日），并须在 **2 个营业日内**通知相关方与可信联系人。",
+    "expEn": "Rule 2165 permits an initial temporary hold of up to 15 business days (extendable by 10 business days after internal review, and 30 more if reported to a state regulator/agency). The firm must notify authorized parties and the Trusted Contact within 2 business days unless unavailable or reasonably suspected of involvement in the exploitation.",
+    "expZh": "Rule 2165 允许首次临时冻结最多 15 个营业日（内部核查可再延 10 天，上报州监管机构可再延 30 天），并须在 2 个营业日内通知相关方与可信联系人（若无法联系或疑涉金融剥削则有通知例外）。",
     "corePoint": "Rule 2165：65+ 岁（或 18+ 受损）| 首次冻结 **15 个营业日** | 2 个营业日内通知。",
     "tip": "保护对象年龄数字记牢：**65 岁**！可信联系人须满 **18 岁**！"
   },
@@ -530,7 +530,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "At least 10 business days PRIOR to first use",
-        "zh": "至少在首次使用前 **10 个营业日**"
+        "zh": "至少在首次使用前 10 个营业日"
       }
     ],
     "answer": "D",
@@ -628,7 +628,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Payable jointly to ALL account owners' names",
-        "zh": "必须写明**全部联名持有人**的姓名"
+        "zh": "必须写明全部联名持有人的姓名"
       },
       {
         "key": "C",
@@ -659,7 +659,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Freeze the account, cancel all open orders, and mark it deceased—awaiting death certificate & letters testamentary",
-        "zh": "立即**冻结账户、撤销全部未成交挂单**并标注已故，等待死亡证明及遗嘱执行授权书"
+        "zh": "立即冻结账户、撤销全部未成交挂单并标注已故，等待死亡证明及遗嘱执行授权书"
       },
       {
         "key": "B",
@@ -695,7 +695,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "The gift is irrevocable, belongs to the minor (using the minor's SSN), and transfers outright when the minor reaches the state's age of majority",
-        "zh": "该赠与**不可撤销**，资产归未成年人所有（用未成年人 SSN），成年后必须全额移交给本人"
+        "zh": "该赠与不可撤销，资产归未成年人所有（用未成年人 SSN），成年后必须全额移交给本人"
       },
       {
         "key": "B",
@@ -741,7 +741,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "In a DB plan, the employer bears the investment risk to meet a promised payout formula; in a DC plan, the employee bears the investment risk",
-        "zh": "DB 计划由雇主承担投资风险以兑现承诺的养老金公式；DC 计划由**员工**自行承担投资风险"
+        "zh": "DB 计划由雇主承担投资风险以兑现承诺的养老金公式；DC 计划由员工自行承担投资风险"
       },
       {
         "key": "D",
@@ -1047,7 +1047,7 @@ window.SIE_QUESTIONS.push(
     "id": "S3-092",
     "section": 3,
     "topic": "Customer Accounts",
-    "topicZh": "禁止向 FINRA 员工开户未通知",
+    "topicZh": "其他会员公司雇员开户",
     "difficulty": "core",
     "qEn": "A prospective client reveals on the new account form that they are an employee of another FINRA member broker-dealer. Before opening the account, what must the executing broker-dealer ensure?",
     "qZh": "一位潜在客户在新开户表上披露自己是另一家 FINRA 会员券商的员工。在为其开户前，执行券商必须确保做到什么？",
@@ -1065,7 +1065,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Confirm prior written consent from the employer firm and send duplicate confirmations/statements upon request (Rule 3210)",
-        "zh": "确认其已获得雇主券商的**事先书面同意**，并在雇主要求时抄送确认单与对账单（Rule 3210）"
+        "zh": "确认其已获得雇主券商的事先书面同意，并在雇主要求时抄送确认单与对账单（Rule 3210）"
       },
       {
         "key": "D",
@@ -1178,7 +1178,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "30 days routine; 10 days statutory disqualification",
-        "zh": "常规变更 **30 天**内；法定失格重大事件 **10 天**内"
+        "zh": "常规变更 30 天内；法定失格重大事件 10 天内"
       }
     ],
     "answer": "D",
@@ -1235,7 +1235,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Violation of Rule 8210 itself, which can result in suspension or permanent BAR from the securities industry",
-        "zh": "构成严重违反 Rule 8210，可导致暂停执业甚至**永久禁入（Permanent Bar）**"
+        "zh": "构成严重违反 Rule 8210，可导致暂停执业甚至永久禁入（Permanent Bar）"
       },
       {
         "key": "B",
@@ -1281,7 +1281,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Ordinary business entertainment where the representative personally attends, and de minimis promotional logo items",
-        "zh": "代表**亲自陪同出席**的正常商务招待，以及小额带公司 Logo 的宣传品"
+        "zh": "代表亲自陪同出席的正常商务招待，以及小额带公司 Logo 的宣传品"
       },
       {
         "key": "D",

@@ -345,7 +345,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Buyers have the RIGHT to exercise; sellers have the OBLIGATION to fulfill if assigned",
-        "zh": "买方享有行权**权利**；卖方在被指派时负有履约**义务**"
+        "zh": "买方享有行权权利；卖方在被指派时负有履约义务"
       },
       {
         "key": "D",
@@ -854,7 +854,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "They are converted into a fixed number of annuity units",
-        "zh": "转换为**固定数量**的年金单位（Annuity Units）"
+        "zh": "转换为固定数量的年金单位（Annuity Units）"
       }
     ],
     "answer": "D",
@@ -1002,9 +1002,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "529 plans use after-tax federal dollars (some states offer state deductions), grow tax-deferred, and come out tax-free for qualified education expenses (plus up to $10k/yr K-12 tuition and certain limited Roth IRA rollovers). Account owners retain control and can change beneficiaries.",
-    "expZh": "529 计划使用税后资金投入（联邦不可抵扣，部分州可抵州税），延税增长，用于合格教育支出**提取全免税**，无收入限制，且账户持有人可变更受益人。每年限额 $2,000 的是 **Coverdell ESA**！",
-    "corePoint": "529：联邦税后供款 + 合格支出免税 + 无收入限制 + 控制权在父母/出资人；Coverdell ESA = 限 $2,000/年。",
+    "expEn": "529 plans use after-tax federal dollars (some states offer state deductions), grow tax-deferred, and come out tax-free for qualified education expenses (starting 2026 under IRS Topic 313, up to $20,000/yr per beneficiary aggregated across all 529 plans for qualified K-12 expenses—previously $10,000—plus certain limited Roth IRA rollovers). Account owners retain control and can change beneficiaries.",
+    "expZh": "529 计划使用税后资金投入（联邦不可抵扣，部分州可抵州税），延税增长，用于合格教育支出提取全免税，无收入限制，且账户持有人可变更受益人。2026 年起（IRS Topic 313），同一受益人所有 529 计划合计每年最多 $20,000 可用于合格 K–12 支出（原 $10,000）。每年限额 $2,000 的是 Coverdell ESA！",
+    "corePoint": "529：联邦税后供款 + 合格支出免税 + K–12 2026 年起 $20,000/年；Coverdell ESA 限 $2,000/年。",
     "tip": "记住常考对比：529 是市政基金证券（Municipal Fund Security），由 MSRB 监管。"
   },
   {

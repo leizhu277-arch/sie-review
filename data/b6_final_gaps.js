@@ -11,7 +11,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Chapter 11",
-        "zh": "**Chapter 11（破产重组）**"
+        "zh": "Chapter 11（破产重组）"
       },
       {
         "key": "B",
@@ -52,7 +52,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "SOFR (Secured Overnight Financing Rate)",
-        "zh": "**SOFR（有担保隔夜融资利率）**"
+        "zh": "SOFR（有担保隔夜融资利率）"
       },
       {
         "key": "C",
@@ -92,8 +92,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Promptly make public disclosure of the information (e.g., via Form 8-K or press release) to the entire market—within 24 hours if unintentional",
-        "zh": "立即向全市场公开披露（如发 **Form 8-K** 或新闻稿；无意泄露须在 **24 小时内**公开）"
+        "en": "Promptly make public disclosure (e.g., via Form 8-K or press release)—no later than the later of 24 hours or the start of the next NYSE trading day",
+        "zh": "尽快向全市场公开披露（如发 Form 8-K 或新闻稿；无意泄露不得晚于得知后 24 小时与纽交所下一交易日开盘两者较晚者）"
       },
       {
         "key": "D",
@@ -102,8 +102,8 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "**Regulation FD** prohibits **selective disclosure** of material nonpublic information to analysts or favored institutional investors. Intentional disclosure must be simultaneous to the public; unintentional leaks must be publicly disclosed promptly (generally within 24 hours via Form 8-K/press release).",
-    "expZh": "**Reg FD（公平披露）**严禁“选择性披露”（只偏袒机构/分析师不告诉散户）：故意披露必须同步公开，无意说漏嘴须在 **24 小时内**通过 Form 8-K 或公告向全市场补发！",
+    "expEn": "Regulation FD prohibits selective disclosure of material nonpublic information. Intentional disclosure must be simultaneous to the public. For unintentional disclosure, under 17 CFR 243.101(d), public disclosure must be made promptly—no later than the LATER of 24 hours or the commencement of the next day's trading on the NYSE after a senior official learns of the leak.",
+    "expZh": "Reg FD（公平披露）严禁选择性披露：故意披露须同步公开；无意泄露按 17 CFR 243.101(d)，须在高级人员得知并符合认知条件后，于 24 小时与纽交所下一交易日开盘【两者较晚者】之前尽快公开（不能笼统只写 24 小时）。",
     "corePoint": "Reg FD = **禁止选择性披露**（保障散户与机构平等获取重大信息）。",
     "tip": "记忆：**FD** = **F**air **D**isclosure（公平披露，人人平等）！"
   },
@@ -134,7 +134,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Regulation M",
-        "zh": "**Regulation M**"
+        "zh": "Regulation M"
       }
     ],
     "answer": "D",
@@ -165,7 +165,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Sarbanes-Oxley Act of 2002 (SOX) and Dodd-Frank Act of 2010",
-        "zh": "**《2002 年萨班斯-奥克斯利法案》(SOX)** 与 **《2010 年多德-弗兰克法案》(Dodd-Frank)**"
+        "zh": "《2002 年萨班斯-奥克斯利法案》(SOX) 与 《2010 年多德-弗兰克法案》(Dodd-Frank)"
       },
       {
         "key": "D",
@@ -206,7 +206,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Variable life / Variable universal life insurance (VUL)",
-        "zh": "**变额寿险 / 变额万能寿险 (Variable Life / VUL)**"
+        "zh": "变额寿险 / 变额万能寿险 (Variable Life / VUL)"
       }
     ],
     "answer": "D",
@@ -227,7 +227,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "S&P 500 Exchange-Traded Fund (ETF)",
-        "zh": "**标普 500 ETF**"
+        "zh": "标普 500 ETF"
       },
       {
         "key": "B",
@@ -267,8 +267,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "UTMA permits a broader range of assets—including **real estate, fine art, and patents**—whereas UGMA is limited to cash and securities",
-        "zh": "**UTMA** 允许持有更广泛的资产（包括**房地产、艺术品、专利**等），而 **UGMA** 仅限现金与证券"
+        "en": "UTMA permits a broader range of assets—including real estate, fine art, and patents—whereas UGMA is limited to cash and securities",
+        "zh": "UTMA 允许持有更广泛的资产（包括房地产、艺术品、专利等），而 UGMA 仅限现金与证券"
       },
       {
         "key": "C",
@@ -309,7 +309,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "FINRA Rule 2090 (Know Your Customer / KYC)",
-        "zh": "**FINRA Rule 2090（了解你的客户 / KYC）**"
+        "zh": "FINRA Rule 2090（了解你的客户 / KYC）"
       },
       {
         "key": "D",
@@ -350,7 +350,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Written Supervisory Procedures (WSPs), assigning every registered rep to a supervisor, and an annual compliance meeting",
-        "zh": "**书面监管程序（WSPs）**、为每位注册代表指派主管，以及每年召开**年度合规会议（Annual Compliance Meeting）**"
+        "zh": "书面监管程序（WSPs）、为每位注册代表指派主管，以及每年召开年度合规会议（Annual Compliance Meeting）"
       }
     ],
     "answer": "D",

@@ -88,7 +88,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Sell up to 15% additional shares at the offering price to stabilize the stock price in the aftermarket",
-        "zh": "在需求旺盛时按发行价额外多售最高 **15%** 的新股，以稳定上市初期股价"
+        "zh": "在需求旺盛时按发行价额外多售最高 15% 的新股，以稳定上市初期股价"
       },
       {
         "key": "C",
@@ -124,7 +124,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Rule 506(c) permits general solicitation/advertising, but ALL purchasers must be verified accredited investors",
-        "zh": "Rule 506(c) 允许公开广告招揽，但所有买方必须是**经核验的合格投资者**"
+        "zh": "Rule 506(c) 允许公开广告招揽，但所有买方必须是经核验的合格投资者"
       },
       {
         "key": "C",
@@ -159,8 +159,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "B",
-        "en": "An individual with net worth exceeding $1,000,000 (excluding primary residence) OR annual income over $200,000 ($300,000 joint) for the past 2 years",
-        "zh": "净资产超 $1,000,000（不含自住房），或过去两年年收入个人超 $200,000（夫妻超 $300,000）"
+        "en": "An individual with net worth exceeding $1,000,000 (excluding primary residence) OR income over $200,000 ($300,000 joint) in each of the past 2 years with a reasonable expectation of the same this year",
+        "zh": "净资产超 $1,000,000（不含自住房），或过去两年年收入个人超 $200,000（夫妻超 $300,000）且合理预期今年达标"
       },
       {
         "key": "C",
@@ -196,7 +196,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Qualified Institutional Buyers (QIBs) managing at least $100 million in securities",
-        "zh": "管理至少 **$1 亿美元**证券资产的合格机构买家 (QIBs)"
+        "zh": "管理至少 $1 亿美元证券资产的合格机构买家 (QIBs)"
       },
       {
         "key": "C",
@@ -700,7 +700,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "B",
         "en": "Because corporate investors receive a 50% (or higher) dividends-received deduction (DRD) on dividends from domestic corporations",
-        "zh": "因为企业持有本土公司股票可享受 **50%**（持股多更高）的股息免税扣除优惠 (DRD)"
+        "zh": "因为企业持有本土公司股票可享受 50%（持股多更高）的股息免税扣除优惠 (DRD)"
       },
       {
         "key": "C",
@@ -962,7 +962,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "D",
         "en": "Municipal bond issuers (states, cities, counties)",
-        "zh": "市政债**发行人**（州政府、市政府、郡县等）"
+        "zh": "市政债发行人（州政府、市政府、郡县等）"
       }
     ],
     "answer": "D",
@@ -1163,7 +1163,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "A",
         "en": "Higher internal trading costs and larger short-term capital gains tax distributions",
-        "zh": "更高的内部交易成本，以及更大规模的**短期资本利得分配税负**"
+        "zh": "更高的内部交易成本，以及更大规模的短期资本利得分配税负"
       },
       {
         "key": "B",
@@ -1425,7 +1425,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Third Friday of the expiration month",
-        "zh": "到期月的**第三个星期五**"
+        "zh": "到期月的第三个星期五"
       },
       {
         "key": "D",
@@ -1497,7 +1497,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "$400 profit (keeps the entire premium as the call expires worthless)",
-        "zh": "净赚 **$400**（期权作废，全部权利金落袋）"
+        "zh": "净赚 $400（期权作废，全部权利金落袋）"
       },
       {
         "key": "D",
@@ -1533,7 +1533,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Both Call and Put premiums INCREASE",
-        "zh": "Call 与 Put 的权利金**同时上涨**"
+        "zh": "Call 与 Put 的权利金同时上涨"
       },
       {
         "key": "D",
@@ -1785,7 +1785,7 @@ window.SIE_QUESTIONS.push(
       {
         "key": "C",
         "en": "Annual contributions are capped at $2,000 per beneficiary (with income limits for contributors), and funds must be used by age 30",
-        "zh": "每名受益人每年供款上限 **$2,000**（供款人有收入上限限制），且须在受益人满 **30 岁**前用完"
+        "zh": "每名受益人每年供款上限 $2,000（供款人有收入上限限制），且须在受益人满 30 岁前用完"
       },
       {
         "key": "D",

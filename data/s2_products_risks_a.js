@@ -802,8 +802,8 @@ window.SIE_QUESTIONS.push(
     "options": [
       {
         "key": "A",
-        "en": "The principal adjusts semi-annually based on CPI while the coupon rate stays fixed",
-        "zh": "本金每半年随 CPI 调整，而票面利率保持固定"
+        "en": "The principal adjusts daily based on the CPI Index Ratio while the coupon rate stays fixed (interest paid semi-annually)",
+        "zh": "本金按每日 CPI 指数比率调整，票面利率固定（每半年付息）"
       },
       {
         "key": "B",
@@ -822,9 +822,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "TIPS have a FIXED coupon rate, but the principal adjusts semi-annually with the Consumer Price Index (CPI). Thus interest dollars rise during inflation. At maturity, investors receive the inflation-adjusted principal or original $1,000, whichever is higher.",
-    "expZh": "TIPS 的**票面利率固定**，但**本金**每半年随消费者物价指数（CPI）向上或向下调整。由于利息 = 固定利率 × 新本金，通胀上升时利息金额也随之增加；到期按调整后本金与原始面值 $1,000 取较高者偿付。",
-    "corePoint": "TIPS：Rate 固定，Principal 随 CPI 浮动！",
+    "expEn": "TIPS have a FIXED coupon rate, but the principal adjusts DAILY based on the CPI Index Ratio (interest is paid semi-annually on the adjusted principal). At maturity, investors receive the inflation-adjusted principal or original par ($1,000), whichever is higher.",
+    "expZh": "TIPS 的票面利率固定，但本金按每日 CPI 指数比率向上或向下调整（每半年按调整后本金支付利息）。到期按调整后本金与原始面值 $1,000 取较高者偿付。",
+    "corePoint": "TIPS：票息固定，本金按每日 CPI 指数比率调整，每半年付息！",
     "tip": "极高频陷阱：选项会互换“本金固定”和“利率固定”，一定牢记 **Principal adjusts, Coupon stays fixed**！"
   },
   {

@@ -1876,7 +1876,7 @@
       title: "Traditional IRA vs Roth IRA（退休账户税务）",
       tag: "退休账户 · S3",
       img: "images/traditional-vs-roth-ira.jpg",
-      summary: "传统 IRA 先省税后交税（73 岁有 RMD）；Roth IRA 先交税后全免（满足 59.5+ 且满 5 年，终身无 RMD）。"
+      summary: "传统 IRA 先省税后交税（RMD 1951–59生 73 岁 / 1960+生 75 岁）；Roth IRA 先交税后全免（原主生前无 RMD）。"
     },
     {
       id: "retirement-401k-ira-annuity",
@@ -1908,7 +1908,7 @@
       title: "保证金计算与卖空规则",
       tag: "保证金卖空 · S3",
       img: "images/margin-calculations-short-selling.svg",
-      summary: "LMV−DR=Equity；追保线 DR÷0.75；SMA 只增不减；空头 150%/30%、Reg SHO Locate、PDT $25,000。"
+      summary: "LMV−DR=Equity；追保线 DR÷0.75；SMA 只增不减；空头 150%/30%、Reg SHO；PDT 旧制 $25K（26-10 过渡至 2027-10）。"
     },
     {
       id: "orders-types-slobs-bliss",
@@ -1981,7 +1981,7 @@
       title: "从业注册 U4/U5 与仲裁 vs 调解",
       tag: "监管框架 · S4",
       img: "images/u4-u5-arbitration-mediation.svg",
-      summary: "U4/U5 均 30 天、重罪禁业 10 年、2026 新规送礼上限 $300/年；仲裁终局有约束力，调解自愿无约束力。"
+      summary: "U4/U5 均 30 天（U5 同步给本人副本）、重罪禁业 10 年、2026 新规送礼 $300/年；仲裁终局有约束力，调解自愿。"
     },
     {
       id: "employee-rules-oba-pst-records",
@@ -3088,7 +3088,7 @@
     tic: "Tenants in Common → 按份共有，比例自由，死了各回各家进遗产",
     etn: "Note = 欠条 → 银行打的无担保欠条，防银行倒闭风险",
     etf: "Fund = 基金 → 隔离托管的一篮子真资产，不怕发行方倒",
-    rmd: "Required Minimum Distribution → 73 岁“必须最少取一点”交税（Roth 生前无）",
+    rmd: "Required Minimum Distribution → 1951–59生 73 岁 / 1960+生 75 岁“必须最少取”交税（Roth 生前无）",
     roa: "Rights of Accumulation → 靠“累积总市值(含涨幅)”拿折扣，无期限",
     loi: "Letter of Intent → 签“意向书”13 个月内凑新入金（可追溯 90 天）",
     oba: "Outside Business Activity → 非证券外部兼职，只需事先书面【通知】",

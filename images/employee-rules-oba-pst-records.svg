@@ -23,7 +23,7 @@
   <text x="94" y="188" font-size="23" font-weight="800" fill="#1E3A8A">OBA (3270) vs PST (3280)</text>
   <text x="94" y="226" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OBA 外部有偿兼职（非证券）</tspan>：须【事先书面通知】</text>
   <text x="94" y="262" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">PST 私下证券交易（涉报酬）</tspan>：须【事先书面批准】</text>
-  <text x="94" y="298" font-size="15" fill="#475569">（无报酬公益志愿活动通常不触发 OBA；PST 未批 = Selling Away）</text>
+  <text x="94" y="298" font-size="14.5" fill="#475569">（无报酬 PST 仍须事先书面通知 + 公司书面确认并可附条件；未批 = Selling Away）</text>
 
   <!-- Card 2: Rule 5130 vs 5131 -->
   <g filter="url(#cardShadow)">
