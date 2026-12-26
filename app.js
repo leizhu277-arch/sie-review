@@ -577,6 +577,33 @@
       caseText: "每股 $100 买入，$80 卖出（亏 $20），10 天后又以 $85 买回同一股票 → $20 亏损当期不能抵税，新股成本基础调高为 $85 + $20 = $105。",
       trap: "窗口为卖出日前后各 30 天（共 61 天），仅限「亏钱卖出」触发。",
       rx: /wash sale/i
+    },
+    {
+      id: "bond-semiannual-coupon",
+      cat: "bonds",
+      title: "债券单次半年付息额（Coupon Payment）",
+      expr: "单次付息 = ($1,000 × 票面利率) ÷ 2",
+      caseText: "面值 $1,000、票面利率 6% 的公司债，全年利息 $60 → 因为默认半年付息一次（semi-annually），每半年实际发 $30。",
+      trap: "考场最爱把“年息”混进选项里诱你选错，看到 semi-annual 一定要 ÷ 2！",
+      rx: /semi-?annual|coupon payment|interest payment/i
+    },
+    {
+      id: "equity-cumulative-voting",
+      cat: "equity",
+      title: "累积投票总票数（Cumulative Voting）",
+      expr: "总票数 = 持股数 × 待选董事席位数",
+      caseText: "你持有 100 股，本次要选 3 位董事 → 累积投票制下共拥有 100 × 3 = 300 票，可全部集中投给 1 位心仪候选人。",
+      trap: "累积投票保护小股东；法定投票（Statutory）则是每席最多投 100 票，不能合并，利好大股东。",
+      rx: /cumulative voting|statutory voting/i
+    },
+    {
+      id: "equity-total-real-return",
+      cat: "equity",
+      title: "总回报率 & 真实回报率（Total / Real Return）",
+      expr: "Total Return = (股息/利息 + 价差) ÷ 买入成本 ； Real Return ≈ 名义回报率 − 通胀率 (CPI)",
+      caseText: "股票 $50 买入，一年收股息 $2、涨到 $53 卖出 → 总回报率 = ($2 + $3) ÷ $50 = 10%；若当年通胀 3%，真实回报率 ≈ 7%。",
+      trap: "问“扣除通胀后的实际购买力收益”就是 Real Return，直接减 CPI。",
+      rx: /total return|real return|inflation-adjusted/i
     }
   ];
 
