@@ -2446,26 +2446,130 @@
     render();
   }
 
-  function cleanSpeakText(text) {
-    return String(text || "")
-      .replace(/\s*\([^)]*\)/g, "")
-      .replace(/\s*\/\s*/g, ", or ")
+  const SPEAK_ACRONYMS = {
+    IRA: "I R A", ETN: "E T N", ETF: "E T F", SEC: "S E C", SIPC: "S I P C",
+    FDIC: "F D I C", MSRB: "M S R B", OCC: "O C C", DTCC: "D T C C", CFTC: "C F T C",
+    AML: "A M L", BSA: "B S A", CTR: "C T R", SAR: "S A R", CIP: "C I P", CDD: "C D D",
+    OFAC: "O F A C", POA: "P O A", TIC: "T I C", JTWROS: "J T W R O S", RMD: "R M D",
+    ROA: "R O A", LOI: "L O I", UIT: "U I T", DPP: "D P P", DPPs: "D P P s",
+    OMO: "O M O", GDP: "G D P", CPI: "C P I", PPI: "P P I", ADR: "A D R", ADRs: "A D R s",
+    IPO: "I P O", NAV: "N A V", POP: "P O P", YTM: "Y T M", YTC: "Y T C",
+    PDT: "P D T", SMA: "S M A", ODD: "O D D", OBA: "O B A", PST: "P S T",
+    OSJ: "O S J", WSP: "W S P", BCP: "B C P", GTC: "G T C", FOK: "F O K",
+    IOC: "I O C", AON: "A O N", DNR: "D N R", NBBO: "N B B O", DMM: "D M M",
+    ECN: "E C N", OTC: "O T C", FINRA: "Fin-rah", ACATS: "A-cats",
+    LIFO: "lie-fo", FIFO: "fie-fo", GO: "G O", IDR: "I D R", AMT: "A M T",
+    CMO: "C M O", MBS: "M B S", GNMA: "Ginnie Mae", FNMA: "Fannie Mae", FHLMC: "Freddie Mac",
+    FHLB: "F H L B", FFCB: "F F C B", EPS: "E P S", SAI: "S A I", CD: "C D",
+    UGMA: "ug-mah", UTMA: "ut-mah", TOD: "T O D", KYC: "K Y C", SRO: "S R O",
+    QIB: "Q I B", MNPI: "M N P I", GFV: "G F V", DRIP: "drip", AIR: "A I R",
+    SEP: "S E P", HSA: "H S A", ERISA: "uh-riss-uh", TCPA: "T C P A", DNC: "D N C"
+  };
+
+  let cachedAudioEl = null;
+
+  function normalizeSpeakText(raw, isSentence = false) {
+    let s = String(raw || "").trim();
+    if (!isSentence) {
+      const mParen = s.match(/^([A-Z0-9\/\-\s]{2,12})\s*\(([^)]+)\)$/);
+      if (mParen && /[a-z]/.test(mParen[2])) {
+        s = mParen[2].trim();
+      } else {
+        s = s.replace(/\(([^)]*)\)/g, ", $1");
+      }
+      s = s.replace(/\s*\/\s*/g, ", ");
+    }
+    return s
+      .replace(/½/g, " and a half")
+      .replace(/\+/g, " plus ")
+      .replace(/&/g, " and ")
+      .replace(/[\u2013\u2014]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
 
-  function speakWord(text, isSentence = false) {
+  function applyAcronymHints(text) {
+    return text.replace(/\b[A-Z]{2,6}s?\b/g, (w) => SPEAK_ACRONYMS[w] || w);
+  }
+
+  function pickBestEnglishVoice() {
+    const voices = window.speechSynthesis?.getVoices?.() || [];
+    if (!voices.length) return null;
+    const score = (v) => {
+      const lang = (v.lang || "").toLowerCase();
+      const name = (v.name || "").toLowerCase();
+      if (!lang.startsWith("en")) return -1;
+      let sc = lang === "en-us" || lang === "en_us" ? 50 : 25;
+      if (/natural|neural|enhanced|premium/.test(name)) sc += 30;
+      if (/google us english|samantha|ava|allison|aria|jenny|zira/.test(name)) sc += 20;
+      if (/albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|compact|espeak/.test(name)) sc -= 60;
+      return sc;
+    };
+    let best = null, bestSc = -1;
+    for (const v of voices) {
+      const sc = score(v);
+      if (sc > bestSc) { best = v; bestSc = sc; }
+    }
+    return best;
+  }
+
+  function speakWithTTS(rawText, isSentence = false) {
     try {
       if (!("speechSynthesis" in window)) { showToast("当前浏览器不支持语音朗读"); return; }
       window.speechSynthesis.cancel();
-      const spoken = isSentence ? String(text || "").trim() : cleanSpeakText(text);
-      const u = new SpeechSynthesisUtterance(spoken);
+      const cleaned = applyAcronymHints(normalizeSpeakText(rawText, isSentence));
+      const u = new SpeechSynthesisUtterance(cleaned);
       u.lang = "en-US";
       u.rate = isSentence ? 0.94 : 0.9;
+      u.pitch = 1.0;
+      const bestVoice = pickBestEnglishVoice();
+      if (bestVoice) {
+        u.voice = bestVoice;
+        u.lang = bestVoice.lang || "en-US";
+      }
       window.speechSynthesis.speak(u);
     } catch {
       showToast("语音播放失败");
     }
+  }
+
+  function speakWord(text, isSentence = false) {
+    const cleanForAudio = normalizeSpeakText(text, isSentence);
+    if (!cleanForAudio) return;
+
+    try { window.speechSynthesis?.cancel(); } catch {}
+    if (cachedAudioEl) {
+      try { cachedAudioEl.pause(); cachedAudioEl.currentTime = 0; } catch {}
+    }
+
+    // Prefer Youdao US English real-voice audio for short terms when online; fallback to best en-US TTS
+    const useOnlineAudio = !isSentence && navigator.onLine && cleanForAudio.length <= 48 && !/^\d/.test(cleanForAudio);
+    if (useOnlineAudio) {
+      try {
+        const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanForAudio)}&type=2`);
+        cachedAudioEl = audio;
+        let fellBack = false;
+        const fallback = () => {
+          if (fellBack) return;
+          fellBack = true;
+          speakWithTTS(text, isSentence);
+        };
+        const timer = setTimeout(fallback, 2200);
+        audio.addEventListener("canplaythrough", () => clearTimeout(timer), { once: true });
+        audio.addEventListener("error", () => { clearTimeout(timer); fallback(); }, { once: true });
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => { clearTimeout(timer); fallback(); });
+        }
+        return;
+      } catch {}
+    }
+
+    speakWithTTS(text, isSentence);
+  }
+
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    try { window.speechSynthesis.getVoices(); } catch {}
   }
 
   function toggleKnownWord(term) {
