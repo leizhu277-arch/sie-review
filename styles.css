@@ -2688,3 +2688,116 @@ body.modal-open {
   .visual-lightbox-actions,
   .visual-lightbox-hint { display: none; }
 }
+
+/* Online Proctor Dialogue */
+.proctor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+}
+
+.proctor-stage {
+  margin-bottom: 20px;
+}
+
+.proctor-stage-head {
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border);
+}
+
+.proctor-stage-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.proctor-stage-head p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.proctor-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proctor-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.proctor-line.is-playing {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+}
+
+.proctor-line-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.proctor-en {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.proctor-zh {
+  font-size: 13.5px;
+  color: var(--text-secondary, var(--text-muted));
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.proctor-tip {
+  font-size: 12.5px;
+  color: #059669;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.proctor-speak-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.proctor-replies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.proctor-reply-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .proctor-line { align-items: flex-start; }
+  .proctor-replies-grid { grid-template-columns: 1fr; }
+}

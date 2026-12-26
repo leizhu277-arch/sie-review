@@ -2030,6 +2030,137 @@
     `;
   }
 
+  const PROCTOR_STAGES = [
+    {
+      title: "阶段 1：开场与音视频测试",
+      desc: "连上监考官后的第一波对话，确认双方能听到、看到",
+      lines: [
+        { en: "Hello, I am your proctor today. Can you hear me clearly?", zh: "你好，我是你今天的监考官。你能听清我说话吗？", tip: "点头 + 答：Yes, I can hear you clearly." },
+        { en: "Can you please make sure your camera and microphone are turned on?", zh: "请确认你的摄像头和麦克风已经打开。", tip: "答：Yes, they are on." }
+      ]
+    },
+    {
+      title: "阶段 2：身份核验（ID 检查）",
+      desc: "提前把护照 / 驾照拿在手边，确保名字和报名一致",
+      lines: [
+        { en: "Please hold your government-issued photo ID up to the camera.", zh: "请把政府签发的带照片证件举到摄像头前。", tip: "把证件正面对准镜头中间，稍微停 2~3 秒。" },
+        { en: "Please bring it a little closer and hold it still for a moment.", zh: "请拿近一点，保持不动几秒钟。", tip: "别抖，屏幕太亮反光时稍微倾斜一点。" },
+        { en: "Now please turn the ID over so I can see the back.", zh: "现在请把证件翻过来，让我看一下背面。", tip: "护照一般跳过这步，驾照/身份证必看。" },
+        { en: "Please look directly at the camera so I can take your photo.", zh: "请直视摄像头，我帮你拍一张核验照。", tip: "摘掉反光/帽子，正脸看镜头。" }
+      ]
+    },
+    {
+      title: "阶段 3：360° 房间环境扫描",
+      desc: "最容易听懵的一段！动作放慢，听到什么关键词就照什么角落",
+      lines: [
+        { en: "Please slowly pick up your laptop and do a 360-degree scan of the room.", zh: "请慢慢拿起笔记本，环绕房间 360 度扫一圈。", tip: "关键词：360-degree scan。动作一定要慢！" },
+        { en: "Please show me your desk surface, including underneath your desk.", zh: "请给我看你的桌面，以及桌子底下。", tip: "关键词：desk surface / underneath。" },
+        { en: "Please show me the floor around your chair and the walls behind your monitor.", zh: "请给我看椅子周围的地面，以及显示器后面的墙。", tip: "关键词：floor / walls。" },
+        { en: "Please show me both sides of your empty hands and roll up your sleeves.", zh: "请展示双手正反面（确认空手），并卷起袖子。", tip: "关键词：both hands / sleeves。" },
+        { en: "Are there any other monitors, phones, smartwatches, or notes in the room?", zh: "房间里还有其他显示器、手机、智能手表或笔记吗？", tip: "如有手机直接说：I will put my phone away right now." },
+        { en: "Please place your phone out of reach and show me where you put it.", zh: "请把手机放到伸手够不到的地方，并让我看到你放哪了。", tip: "放到身后的床/桌上，镜头拍过去给监考看一眼。" }
+      ]
+    },
+    {
+      title: "阶段 4：眼镜、耳朵与口袋检查",
+      desc: "重点确认没有耳机、智能手表和小抄",
+      lines: [
+        { en: "If you are wearing glasses, please remove them and hold them up to the camera so I can inspect both sides.", zh: "如果你戴眼镜，请摘下来举到镜头前，让我检查正反两面。", tip: "摘下来正反转动一圈，再戴回去。" },
+        { en: "Please pull your pockets inside out to show they are empty.", zh: "请把口袋翻出来，证明里面是空的。", tip: "把裤子/外套口袋翻出来拍一下。" },
+        { en: "Please move your hair aside so I can check both ears for earbuds.", zh: "请把头发撩开，让我检查双耳有没有戴耳机。", tip: "左右转头，露出耳朵。" },
+        { en: "Please remove any watches, jewelry, hats, or hoodies.", zh: "请摘掉手表、首饰、帽子，或者把连帽衫帽子放下。", tip: "提前全部摘掉最省事！" }
+      ]
+    },
+    {
+      title: "阶段 5：考场规则与开考",
+      desc: "确认完基本就能点开始考试了，深呼吸！",
+      lines: [
+        { en: "Please stay within the camera frame at all times during the exam.", zh: "考试期间请始终保持在摄像头画面内。", tip: "别低头趴桌太低，别凑得太近。" },
+        { en: "Do not read the questions out loud, cover your mouth, or leave your seat without permission.", zh: "不要小声读题、不要捂嘴、未经允许不要离开座位。", tip: "这条最重要！默读千万别动嘴出声。" },
+        { en: "No scrap paper or physical calculator is allowed. Please use the on-screen scratch pad and calculator.", zh: "不允许使用草稿纸或实体计算器，请用屏幕上的草稿板和计算器。", tip: "SIE 计算很少，屏幕工具完全够用。" },
+        { en: "If you need assistance or a break, please use the chat box.", zh: "如果需要帮助或休息，请使用聊天框联系。", tip: "点头说：Got it, thank you." },
+        { en: "Everything looks good. I am launching your exam now. Good luck!", zh: "一切没问题了，我现在为你启动考试，祝你好运！", tip: "回复：Thank you!" }
+      ]
+    },
+    {
+      title: "阶段 6：考中常见提醒（万一弹出来别慌）",
+      desc: "大多数时候只是常规提醒，照做即可继续答题",
+      lines: [
+        { en: "Please stop reading the questions out loud and keep your eyes on the screen.", zh: "请停止出声读题，保持眼睛看屏幕。", tip: "立刻闭嘴点头，回到屏幕继续答题。" },
+        { en: "Please adjust your camera so your face is fully visible.", zh: "请调整一下摄像头，让你的整张脸都清楚可见。", tip: "把屏幕稍微往后扳一点。" }
+      ]
+    }
+  ];
+
+  const PROCTOR_REPLIES = [
+    { en: "Yes, I can hear you clearly.", zh: "是的，我能听清你说话。" },
+    { en: "Sure, one moment please.", zh: "好的，请稍等一下。" },
+    { en: "Could you please repeat that slowly?", zh: "能请你慢一点再说一遍吗？" },
+    { en: "Is this clear enough?", zh: "这样够清楚了吗？" },
+    { en: "I put my phone over there, out of reach.", zh: "我把手机放到那边伸手够不到的地方了。" },
+    { en: "Got it, thank you. I am ready to start.", zh: "明白了，谢谢！我准备好开始了。" }
+  ];
+
+  let proctorPlayAllToken = 0;
+  let proctorPlayingIdx = -1;
+  let proctorRate = 0.88;
+
+  function stopProctorPlayback() {
+    proctorPlayAllToken++;
+    proctorPlayingIdx = -1;
+    try { window.speechSynthesis?.cancel(); } catch {}
+    $$(".proctor-line.is-playing").forEach((n) => n.classList.remove("is-playing"));
+    const btn = $("#proctorPlayAllBtn");
+    if (btn) btn.textContent = "▶ 顺序连播全流程";
+  }
+
+  function speakProctorText(text, rate = proctorRate, onDone) {
+    try {
+      if (!("speechSynthesis" in window)) { showToast("当前浏览器不支持语音朗读"); onDone?.(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text || "").trim());
+      u.lang = "en-US";
+      u.rate = rate;
+      u.pitch = 1.0;
+      const best = typeof pickBestEnglishVoice === "function" ? pickBestEnglishVoice() : null;
+      if (best) { u.voice = best; u.lang = best.lang || "en-US"; }
+      u.onend = () => onDone?.();
+      u.onerror = () => onDone?.();
+      window.speechSynthesis.speak(u);
+    } catch {
+      onDone?.();
+    }
+  }
+
+  function playAllProctorLines() {
+    const allNodes = Array.from($$(".proctor-line[data-pline]"));
+    if (!allNodes.length) return;
+    if (proctorPlayingIdx >= 0) { stopProctorPlayback(); return; }
+
+    const myToken = ++proctorPlayAllToken;
+    const btn = $("#proctorPlayAllBtn");
+    if (btn) btn.textContent = "⏹ 停止连播";
+
+    const step = (i) => {
+      if (myToken !== proctorPlayAllToken) return;
+      if (i >= allNodes.length) {
+        stopProctorPlayback();
+        showToast("全流程监考对话播放完毕 ✅");
+        return;
+      }
+      proctorPlayingIdx = i;
+      $$(".proctor-line.is-playing").forEach((n) => n.classList.remove("is-playing"));
+      const node = allNodes[i];
+      node.classList.add("is-playing");
+      node.scrollIntoView({ behavior: "smooth", block: "center" });
+      speakProctorText(node.dataset.pline, proctorRate, () => {
+        if (myToken !== proctorPlayAllToken) return;
+        setTimeout(() => step(i + 1), 650);
+      });
+    };
+    step(0);
+  }
+
   function renderCheatSheet() {
     const cs = META.cheatSheet;
     const kw = cheatSearch.trim().toLowerCase();
@@ -2038,6 +2169,7 @@
     const tabs = [
       { id: "mustknow", label: "🎯 考前15分钟必背" },
       { id: "visuals", label: `🖼️ 大白话秒记图卡 (${VISUAL_CARDS.length})` },
+      { id: "proctor", label: "🎧 线上监考对话" },
       { id: "formulas", label: `🧮 计算公式大全 (${SIE_FORMULAS.length})` },
       { id: "grammar", label: "📐 英文语法与句式" },
       { id: "numbers", label: "核心数字与时限" },
@@ -2050,7 +2182,70 @@
     ];
 
     let content = "";
-    if (cheatTab === "visuals") {
+    if (cheatTab === "proctor") {
+      const stagesHtml = PROCTOR_STAGES.map((st) => {
+        const lines = st.lines.filter((l) => match(st.title, l.en, l.zh, l.tip));
+        if (!lines.length) return "";
+        return `
+          <section class="proctor-stage">
+            <div class="proctor-stage-head">
+              <h3>${esc(st.title)}</h3>
+              <p>${esc(st.desc)}</p>
+            </div>
+            <div class="proctor-lines">
+              ${lines.map((l) => `
+                <div class="proctor-line" data-pline="${esc(l.en)}">
+                  <div class="proctor-line-main">
+                    <div class="proctor-en">${esc(l.en)}</div>
+                    <div class="proctor-zh">${esc(l.zh)}</div>
+                    <div class="proctor-tip">💡 ${esc(l.tip)}</div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm proctor-speak-btn" data-proctor-speak="${esc(l.en)}" title="朗读此句">🔊 听</button>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      const replies = PROCTOR_REPLIES.filter((r) => match(r.en, r.zh));
+      content = `
+        <div class="proctor-toolbar no-print">
+          <div>
+            <strong>🎧 线上考试监考官高频对话（Prometric ProProctor）</strong>
+            <div class="page-sub" style="margin:2px 0 0;font-size:13px">每句可单独点击听发音，也可以一键顺序连播提前磨耳朵（听不懂直接说 repeat slowly）。</div>
+          </div>
+          <div class="btn-group">
+            <select id="proctorRateSelect" class="input-ctrl" aria-label="语速">
+              <option value="0.78" ${proctorRate === 0.78 ? "selected" : ""}>慢速 0.78x</option>
+              <option value="0.88" ${proctorRate === 0.88 ? "selected" : ""}>舒适 0.88x</option>
+              <option value="1" ${proctorRate === 1 ? "selected" : ""}>常速 1.0x</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="proctorPlayAllBtn">▶ 顺序连播全流程</button>
+          </div>
+        </div>
+        ${stagesHtml || `<div class="card empty-state"><h3>未找到匹配对话</h3></div>`}
+        ${replies.length ? `
+          <section class="proctor-stage">
+            <div class="proctor-stage-head">
+              <h3>🗣️ 你会用到的 6 句万能英文回复</h3>
+              <p>考前跟着读 3 遍，开考时完全不用慌</p>
+            </div>
+            <div class="proctor-replies-grid">
+              ${replies.map((r) => `
+                <div class="proctor-reply-card">
+                  <div>
+                    <div class="proctor-en">${esc(r.en)}</div>
+                    <div class="proctor-zh">${esc(r.zh)}</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-proctor-speak="${esc(r.en)}">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        ` : ""}
+      `;
+    } else if (cheatTab === "visuals") {
       const masteredCount = VISUAL_CARDS.filter((c) => state.masteredCards.includes(c.id)).length;
       const pct = Math.round((masteredCount / VISUAL_CARDS.length) * 100);
       const filtered = VISUAL_CARDS.filter((c) => {
@@ -3174,6 +3369,15 @@
     $("#gHideKnown")?.addEventListener("change", (e) => { glossaryHideKnown = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
     $("#gMaskZh")?.addEventListener("change", (e) => { glossaryMaskZh = e.target.checked; glossaryRevealedTerms.clear(); render(); });
     $("#exportAnkiBtn")?.addEventListener("click", exportGlossaryAnki);
+    $$("[data-proctor-speak]").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopProctorPlayback();
+      const line = b.closest(".proctor-line");
+      line?.classList.add("is-playing");
+      speakProctorText(b.dataset.proctorSpeak, proctorRate, () => line?.classList.remove("is-playing"));
+    }));
+    $("#proctorPlayAllBtn")?.addEventListener("click", playAllProctorLines);
+    $("#proctorRateSelect")?.addEventListener("change", (e) => { proctorRate = Number(e.target.value) || 0.88; });
     $$("[data-speak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speak, false); }));
     $$("[data-speak-ex]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speakEx, true); }));
     $$("[data-known]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleKnownWord(b.dataset.known); }));
