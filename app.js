@@ -39,6 +39,8 @@
     lastQuestionId: null,
     mockHistory: [], // [{ date, mode, score, total, passed, bySection }]
     knownWords: [], // [term]
+    wordProgress: {}, // { [term]: { level: 0|1|2, due: ms, reviews: n } }
+    lastFlashTerm: null,
     masteredCards: [] // [cardId]
   };
 
@@ -59,6 +61,8 @@
         wrongBank: Array.isArray(parsed.wrongBank) ? parsed.wrongBank : [],
         mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
         knownWords: Array.isArray(parsed.knownWords) ? parsed.knownWords : [],
+        wordProgress: parsed.wordProgress && typeof parsed.wordProgress === "object" ? parsed.wordProgress : {},
+        lastFlashTerm: typeof parsed.lastFlashTerm === "string" ? parsed.lastFlashTerm : null,
         masteredCards: Array.isArray(parsed.masteredCards) ? parsed.masteredCards : []
       };
     } catch {
@@ -83,7 +87,9 @@
     section: "all", // all | 1..4
     difficulty: "all", // all | high-yield | core | tricky
     status: "all", // all | unanswered | wrong | bookmarked
-    search: ""
+    search: "",
+    qIds: null, // optional string[] when jumping from a glossary term
+    qIdsLabel: ""
   };
   let filteredList = [];
   let practiceIdx = 0;
@@ -100,31 +106,121 @@
   let glossaryCat = "all";
   let glossarySearch = "";
   let glossaryOnlyHard = false;
+  let glossaryOnlyWrong = false;
+  let glossaryOnlyDue = false;
+  let glossaryOnlyAbbr = false;
+  let glossaryOnlyPair = false;
   let glossaryHideKnown = false;
-  let glossaryMode = "list"; // list | flashcard
-  let glossarySort = "freq"; // freq | default
+  let glossaryMaskZh = false;
+  let glossaryRevealedTerms = new Set();
+  let glossaryMode = "list"; // list | flashcard | quiz
+  let glossarySort = "freq"; // freq | default | top50
+  let flashDir = "en2zh"; // en2zh | zh2en | cloze
+  let flashShuffle = false;
+  let flashShuffleOrder = [];
   let flashIdx = 0;
   let flashFlipped = false;
+  let gQuizSession = null; // { mode: "en2zh"|"cloze", items: [{ w, choices, answer, prompt, picked }], idx, finished }
 
-  // Precompute live term hit counts inside our 600-question bank
+  // Precompute accurate word-boundary term -> matching question IDs index
   const GLOSSARY_COUNTS = new Map();
-  (function buildGlossaryCounts() {
-    const corpus = ALL_QUESTIONS.map((q) => [q.qEn, q.expEn, ...q.options.map((o) => o.en)].join(" ").toLowerCase());
-    GLOSSARY.forEach((w) => {
-      const tokens = w.term
-        .replace(/\([^)]*\)/g, "")
-        .split("/")
-        .map((t) => t.trim().toLowerCase())
-        .filter((t) => t.length >= 3);
-      let hits = 0;
-      if (tokens.length) {
-        for (const text of corpus) {
-          if (tokens.some((tok) => text.includes(tok))) hits++;
+  const GLOSSARY_MATCHES = new Map();
+  const GLOSSARY_MATCHERS = new Map();
+
+  const KEEP_ALT_PAREN = /^(smurfing|nominal yield|offer|repurchase agreement|exchange-traded fund|exercise price|flow-through|sell-out)$/i;
+  const SKIP_ACRONYM_PAREN = /^(IRS|FINRA|SEC|MSRB|CBOE|OCC|NYSE|FED|US|U\.S\.)$/;
+  const SHARED_TAIL_PREFIX = /^(statutory|premium|discount|prepayment|extension|intrinsic|sponsored|leading|coincident|stock|limit|market|call|put|long|short|cash|margin|open|closed|fixed|variable|traditional|roth|limited|full|formal|informal|primary|secondary|general|specific|simple|compound)$/i;
+
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function buildTermMatchers(term) {
+    const matchers = [];
+    const seen = new Set();
+    const add = (tok, caseSensitive = false, allowPlural = false) => {
+      const key = `${caseSensitive ? "CS" : "CI"}:${tok}`;
+      if (!tok || seen.has(key)) return;
+      seen.add(key);
+      const escTok = escapeRegex(tok);
+      const suffix = allowPlural && /^[a-z][a-z\s\-]*[a-z]$/i.test(tok) && tok.length >= 4 && !tok.endsWith("s") ? "(?:s|es)?" : "";
+      matchers.push(new RegExp(`(?:^|[^A-Za-z0-9])${escTok}${suffix}(?![A-Za-z0-9])`, caseSensitive ? "" : "i"));
+    };
+
+    for (const m of term.matchAll(/\(([^)]+)\)/g)) {
+      const p = m[1].trim();
+      if (KEEP_ALT_PAREN.test(p)) {
+        add(p, false, true);
+      } else if (/^[A-Z0-9][A-Z0-9+/&-]*$/.test(p) && p.length >= 2 && p.length <= 8 && !SKIP_ACRONYM_PAREN.test(p)) {
+        add(p, true, false);
+      } else if (/^Rule\s+\d+[A-Za-z]*$/i.test(p) || p === "bp" || p === "bps") {
+        add(p, false, p === "bp");
+      }
+    }
+
+    const base = term.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    if (base.includes("/")) {
+      const parts = base.split("/").map((t) => t.trim()).filter(Boolean);
+      if (/Out-of-the-Money/i.test(base)) {
+        add("in-the-money");
+        add("at-the-money");
+        add("out-of-the-money");
+      } else if (base === "Short / Long-Term Capital Gain") {
+        add("short-term capital gain", false, true);
+        add("long-term capital gain", false, true);
+      } else if (base === "Current / Quick Ratio") {
+        add("current ratio", false, true);
+        add("quick ratio", false, true);
+      } else if (base === "Defined Benefit / Contribution") {
+        add("defined benefit", false, false);
+        add("defined contribution", false, false);
+      } else if (parts.every((p) => /^[A-Z0-9]{2,5}$/.test(p))) {
+        for (const p of parts) add(p, true, false);
+      } else {
+        const lastWords = parts[parts.length - 1].split(/\s+/);
+        const tail = lastWords.length >= 2 ? lastWords[lastWords.length - 1] : null;
+        const firstSingleWord = parts[0].split(/\s+/).length === 1;
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i];
+          if (i < parts.length - 1 && tail && part.split(/\s+/).length === 1 && (!firstSingleWord || SHARED_TAIL_PREFIX.test(part))) {
+            add(`${part} ${tail}`, false, true);
+          } else if (part.length >= 3) {
+            const isShortUpper = /^[A-Z]{2,5}$/.test(part);
+            add(part, isShortUpper, !isShortUpper);
+          }
         }
       }
-      GLOSSARY_COUNTS.set(w.term, hits);
+    } else if (base.length >= 2) {
+      const isShortUpper = /^[A-Z]{2,5}$/.test(base);
+      add(base, isShortUpper, !isShortUpper);
+    }
+    return matchers;
+  }
+
+  function rebuildGlossaryIndex() {
+    GLOSSARY_COUNTS.clear();
+    GLOSSARY_MATCHES.clear();
+    const corpus = ALL_QUESTIONS.map((q) => ({
+      id: q.id,
+      text: [q.qEn, q.expEn, ...(q.options || []).map((o) => o.en)].join(" ")
+    }));
+    GLOSSARY.forEach((w) => {
+      let matchers = GLOSSARY_MATCHERS.get(w.term);
+      if (!matchers) {
+        matchers = buildTermMatchers(w.term);
+        GLOSSARY_MATCHERS.set(w.term, matchers);
+      }
+      const ids = [];
+      if (matchers.length) {
+        for (const c of corpus) {
+          if (matchers.some((rx) => rx.test(c.text))) ids.push(c.id);
+        }
+      }
+      GLOSSARY_MATCHES.set(w.term, ids);
+      GLOSSARY_COUNTS.set(w.term, ids.length);
     });
-  })();
+  }
+  rebuildGlossaryIndex();
 
   // Mock Exam state
   let mockSession = null;
@@ -217,7 +313,9 @@
 
   function computeFilteredList() {
     const kw = practiceFilters.search.trim().toLowerCase();
+    const idSet = Array.isArray(practiceFilters.qIds) && practiceFilters.qIds.length ? new Set(practiceFilters.qIds) : null;
     filteredList = ALL_QUESTIONS.filter((q) => {
+      if (idSet && !idSet.has(q.id)) return false;
       if (practiceFilters.section !== "all" && String(q.section) !== String(practiceFilters.section)) return false;
       if (practiceFilters.difficulty !== "all" && q.difficulty !== practiceFilters.difficulty) return false;
       if (practiceFilters.status === "unanswered" && state.answers[q.id]) return false;
@@ -255,7 +353,9 @@
       section: opts.section !== undefined ? opts.section : "all",
       difficulty: opts.difficulty || "all",
       status: opts.status || "all",
-      search: opts.search || ""
+      search: opts.search || "",
+      qIds: Array.isArray(opts.qIds) && opts.qIds.length ? opts.qIds : null,
+      qIdsLabel: opts.qIdsLabel || ""
     };
     if (opts.practiceMode) state.practiceMode = opts.practiceMode;
     computeFilteredList();
@@ -479,6 +579,12 @@
 
         <button class="btn btn-ghost btn-sm" id="togglePaletteBtn">${showPalette ? "隐藏题卡" : "显示题卡"}</button>
       </div>
+      ${practiceFilters.qIds && practiceFilters.qIds.length ? `
+        <div class="practice-term-banner">
+          <span>🔗 当前正在练习词汇 <strong>${esc(practiceFilters.qIdsLabel || "关联真题")}</strong> 的 <strong>${filteredList.length}</strong> 道题</span>
+          <button class="btn btn-ghost btn-sm" id="clearTermFilterBtn">退出词汇筛选</button>
+        </div>
+      ` : ""}
     `;
 
     if (!q) {
@@ -1804,11 +1910,67 @@
   }
 
   // Event Binding
+  function isAcronymTerm(term) {
+    return /\([A-Z0-9][A-Z0-9+/&-]{1,7}\)/.test(term) || /\b[A-Z]{2,5}\b/.test(term.replace(/\([^)]*\)/g, ""));
+  }
+
+  function isPairTerm(term) {
+    return term.replace(/\([^)]*\)/g, "").includes("/");
+  }
+
+  function getWrongHitCount(term) {
+    const ids = GLOSSARY_MATCHES.get(term);
+    if (!ids || !ids.length || !state.wrongBank.length) return 0;
+    const wrongSet = new Set(state.wrongBank);
+    let n = 0;
+    for (const id of ids) if (wrongSet.has(id)) n++;
+    return n;
+  }
+
+  function isWordDue(term) {
+    const p = state.wordProgress && state.wordProgress[term];
+    if (!p) return false;
+    return p.level === 0 || (p.due && p.due <= Date.now());
+  }
+
+  function rateWordSrs(term, level, advance = false) {
+    const now = Date.now();
+    const DAY = 24 * 60 * 60 * 1000;
+    const prev = state.wordProgress[term] || { level: 0, reviews: 0 };
+    const reviews = (prev.reviews || 0) + 1;
+    let due = now;
+    if (level === 0) due = now;
+    else if (level === 1) due = now + 3 * DAY;
+    else due = now + (prev.level === 2 ? 14 : 10) * DAY;
+    state.wordProgress[term] = { level, due, reviews };
+
+    const ki = state.knownWords.indexOf(term);
+    if (level === 2 && ki < 0) state.knownWords.push(term);
+    else if (level < 2 && ki >= 0) state.knownWords.splice(ki, 1);
+
+    if (advance) {
+      const list = getFlashcardList();
+      if (flashIdx < list.length - 1) {
+        flashIdx++;
+        state.lastFlashTerm = list[flashIdx].term;
+      } else {
+        showToast("🎉 当前词组已刷完一轮！");
+      }
+      flashFlipped = false;
+    }
+    saveState();
+    render();
+  }
+
   function getFilteredGlossary() {
     const kw = glossarySearch.trim().toLowerCase();
-    const arr = GLOSSARY.filter((w) => {
+    let arr = GLOSSARY.filter((w) => {
       if (glossaryCat !== "all" && w.cat !== glossaryCat) return false;
       if (glossaryOnlyHard && !w.hard) return false;
+      if (glossaryOnlyWrong && getWrongHitCount(w.term) === 0) return false;
+      if (glossaryOnlyDue && !isWordDue(w.term)) return false;
+      if (glossaryOnlyAbbr && !isAcronymTerm(w.term)) return false;
+      if (glossaryOnlyPair && !isPairTerm(w.term)) return false;
       if (glossaryHideKnown && state.knownWords.includes(w.term)) return false;
       if (kw) {
         const hay = `${w.term} ${w.zh} ${w.explain} ${w.example}`.toLowerCase();
@@ -1816,19 +1978,55 @@
       }
       return true;
     });
-    if (glossarySort === "freq") {
+    if (glossarySort === "freq" || glossarySort === "top50") {
       arr.sort((a, b) => (GLOSSARY_COUNTS.get(b.term) || 0) - (GLOSSARY_COUNTS.get(a.term) || 0));
+      if (glossarySort === "top50") arr = arr.slice(0, 50);
     }
     return arr;
   }
 
-  function speakWord(text) {
+  function getFlashcardList() {
+    const base = getFilteredGlossary();
+    if (!flashShuffle || !base.length) return base;
+    const byTerm = new Map(base.map((w) => [w.term, w]));
+    const ordered = flashShuffleOrder.map((t) => byTerm.get(t)).filter(Boolean);
+    const inOrder = new Set(ordered.map((w) => w.term));
+    for (const w of base) if (!inOrder.has(w.term)) ordered.push(w);
+    return ordered;
+  }
+
+  function shuffleFlashcards() {
+    const arr = getFilteredGlossary().map((w) => w.term);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    flashShuffle = true;
+    flashShuffleOrder = arr;
+    flashIdx = 0;
+    flashFlipped = false;
+    state.lastFlashTerm = arr[0] || null;
+    saveState();
+    showToast(`已乱序洗牌 ${arr.length} 个词`);
+    render();
+  }
+
+  function cleanSpeakText(text) {
+    return String(text || "")
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/\s*\/\s*/g, ", or ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function speakWord(text, isSentence = false) {
     try {
       if (!("speechSynthesis" in window)) { showToast("当前浏览器不支持语音朗读"); return; }
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const spoken = isSentence ? String(text || "").trim() : cleanSpeakText(text);
+      const u = new SpeechSynthesisUtterance(spoken);
       u.lang = "en-US";
-      u.rate = 0.92;
+      u.rate = isSentence ? 0.94 : 0.9;
       window.speechSynthesis.speak(u);
     } catch {
       showToast("语音播放失败");
@@ -1837,40 +2035,283 @@
 
   function toggleKnownWord(term) {
     const i = state.knownWords.indexOf(term);
-    if (i >= 0) state.knownWords.splice(i, 1);
-    else state.knownWords.push(term);
+    if (i >= 0) {
+      state.knownWords.splice(i, 1);
+      delete state.wordProgress[term];
+    } else {
+      state.knownWords.push(term);
+      state.wordProgress[term] = { level: 2, due: Date.now() + 10 * 24 * 60 * 60 * 1000, reviews: ((state.wordProgress[term]?.reviews) || 0) + 1 };
+    }
     saveState();
     render();
+  }
+
+  function renderPairedTermHtml(term) {
+    const parenIdx = term.indexOf("(");
+    if (parenIdx < 0 && term.includes("/")) {
+      return term.split("/").map((p) => esc(p.trim())).join(`<span class="glossary-sep">/</span>`);
+    }
+    return esc(term);
+  }
+
+  function buildClozeText(w) {
+    const ex = String(w.example || "");
+    if (!ex) return "";
+    const matchers = GLOSSARY_MATCHERS.get(w.term) || buildTermMatchers(w.term);
+    let masked = ex;
+    for (const rx of matchers) {
+      const globalSrc = rx.source.replace(/^\(\?:\^\|(\[\^A-Za-z0-9\]\))/, "");
+      const safeRx = new RegExp(`(^|[^A-Za-z0-9])(${globalSrc.replace(/^\(\?:\^\|/, "")})`, rx.flags.includes("i") ? "gi" : "g");
+      if (safeRx.test(masked)) {
+        masked = masked.replace(safeRx, "$1{{BLANK}}");
+        break;
+      }
+    }
+    if (masked === ex) {
+      // Fallback: mask first meaningful word >= 4 chars from term
+      const fallbackWord = w.term.replace(/\([^)]*\)/g, " ").split(/[\s/]+/).find((t) => t.length >= 4 && !/^(with|from|into|over|under|term)$/i.test(t));
+      if (fallbackWord) {
+        masked = ex.replace(new RegExp(`(^|[^A-Za-z0-9])(${escapeRegex(fallbackWord)}\\w*)`, "i"), "$1{{BLANK}}");
+      }
+    }
+    return esc(masked).replace(/\{\{BLANK\}\}/g, `<span class="flash-blank">______</span>`);
+  }
+
+  function openTermQuestionsModal(term) {
+    const ids = GLOSSARY_MATCHES.get(term) || [];
+    if (!ids.length) { showToast("当前题库暂未匹配到该词的英文题干"); return; }
+    document.getElementById("termQuestionsModal")?.remove();
+    const wrongSet = new Set(state.wrongBank);
+    const qs = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+    const backdrop = document.createElement("div");
+    backdrop.id = "termQuestionsModal";
+    backdrop.className = "modal-backdrop";
+    backdrop.innerHTML = `
+      <div class="modal-card" role="dialog" aria-modal="true" style="max-width:680px">
+        <div class="modal-header">
+          <div>
+            <h2 style="font-size:16px">关联真题：${esc(term)}</h2>
+            <div class="page-sub" style="margin:2px 0 0;font-size:12px">共匹配 ${qs.length} 道仿真题，点击任意题目直达练习</div>
+          </div>
+          <button class="icon-btn" id="closeTermQBtn" aria-label="关闭">✕</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+            <span class="page-sub" style="margin:0;font-size:12.5px">含错题 <strong>${qs.filter((q) => wrongSet.has(q.id)).length}</strong> 道</span>
+            <button class="btn btn-primary btn-sm" id="practiceAllTermQBtn">在刷题页练全部 ${qs.length} 题 →</button>
+          </div>
+          <div class="term-q-list">
+            ${qs.map((q) => {
+              const ans = state.answers[q.id];
+              const isW = wrongSet.has(q.id);
+              const badge = isW ? `<span class="tag tag-wrong-hit">错题</span>` : ans ? (ans.correct ? `<span class="tag tag-srs-ok">已答对</span>` : `<span class="tag tag-srs-due">曾答错</span>`) : `<span class="tag">未答</span>`;
+              return `
+                <div class="term-q-item" data-jump-term-q="${esc(q.id)}">
+                  <div class="term-q-head">
+                    <span class="tag tag-id">${esc(q.id)}</span>
+                    <span class="tag">${esc(q.topicZh || q.topic)}</span>
+                    ${badge}
+                  </div>
+                  <div class="term-q-en">${esc(q.qEn)}</div>
+                  <div class="term-q-zh">${esc(q.qZh)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    document.body.classList.add("modal-open");
+    const close = () => { backdrop.remove(); document.body.classList.remove("modal-open"); };
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+    $("#closeTermQBtn", backdrop)?.addEventListener("click", close);
+    $("#practiceAllTermQBtn", backdrop)?.addEventListener("click", () => {
+      close();
+      jumpToPractice({ qIds: ids, qIdsLabel: term });
+    });
+    $$("[data-jump-term-q]", backdrop).forEach((el) => {
+      el.addEventListener("click", () => {
+        const qid = el.dataset.jumpTermQ;
+        close();
+        jumpToPractice({ qIds: ids, qIdsLabel: term }, qid);
+      });
+    });
+  }
+
+  function exportGlossaryAnki() {
+    const list = getFilteredGlossary();
+    if (!list.length) { showToast("当前筛选结果为空，无可导出词条"); return; }
+    const cell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ").trim();
+    const header = "#separator:tab\n#html:false\n#columns:Front\tPhonetic\tChinese\tExplain\tExample\tCategory\tTags\n";
+    const rows = list.map((w) => {
+      const tags = [
+        "SIE",
+        w.cat,
+        w.hard ? "hard" : "",
+        isAcronymTerm(w.term) ? "abbr" : "",
+        isPairTerm(w.term) ? "pair" : "",
+        getWrongHitCount(w.term) > 0 ? "wrong_bank" : ""
+      ].filter(Boolean).join(" ");
+      return [cell(w.term), cell(w.phonetic), cell(w.zh), cell(w.explain), cell(w.example), cell(w.cat), tags].join("\t");
+    });
+    downloadFile("SIE_高频词汇_Anki.tsv", "\uFEFF" + header + rows.join("\n"), "text/tab-separated-values;charset=utf-8");
+    showToast(`已导出 ${list.length} 条（可直接导入 Anki / Excel）`);
+  }
+
+  function startGlossaryQuiz(customList = null, mode = "en2zh") {
+    let pool = Array.isArray(customList) && customList.length ? customList : getFilteredGlossary();
+    if (mode === "cloze") {
+      const clozePool = pool.filter((w) => buildClozeText(w).includes("flash-blank"));
+      if (clozePool.length >= 4) pool = clozePool;
+    }
+    if (pool.length < 4) {
+      showToast("至少需要 4 个词才能生成 4 选 1 小测");
+      return;
+    }
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+    const allPool = GLOSSARY.length >= 4 ? GLOSSARY : pool;
+    const items = shuffled.map((w) => {
+      const distractors = allPool
+        .filter((x) => x.term !== w.term && (x.cat === w.cat || Math.random() < 0.35))
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      while (distractors.length < 3) {
+        const pick = allPool[Math.floor(Math.random() * allPool.length)];
+        if (pick.term !== w.term && !distractors.some((d) => d.term === pick.term)) distractors.push(pick);
+      }
+      const choices = [...distractors, w].sort(() => Math.random() - 0.5).map((c) => ({
+        term: c.term,
+        label: mode === "en2zh" ? c.zh : c.term
+      }));
+      return { w, choices, answer: w.term, picked: null, mode };
+    });
+    gQuizSession = { mode, items, idx: 0, finished: false };
+    glossaryMode = "quiz";
+    render();
+  }
+
+  function renderGlossaryQuiz(toolbar) {
+    if (!gQuizSession || !gQuizSession.items.length) {
+      return toolbar + `
+        <div class="card empty-state">
+          <h3>准备开始 4 选 1 词汇小测</h3>
+          <p class="page-sub">从当前筛选词表随机抽取最多 10 词，答错会自动标为「不熟」进入待复习。</p>
+          <div class="btn-group" style="justify-content:center;margin-top:12px">
+            <button class="btn btn-primary" id="startGQuizEnBtn">英选中文 (10 题)</button>
+            <button class="btn btn-secondary" id="startGQuizClozeBtn">例句填空选词 (10 题)</button>
+          </div>
+        </div>
+      `;
+    }
+    if (gQuizSession.finished) {
+      const total = gQuizSession.items.length;
+      const right = gQuizSession.items.filter((it) => it.picked === it.answer).length;
+      const wrongWords = gQuizSession.items.filter((it) => it.picked !== it.answer).map((it) => it.w);
+      return toolbar + `
+        <div class="gquiz-wrap">
+          <div class="card gquiz-card" style="text-align:center">
+            <h2 style="margin:0 0 6px">本轮小测完成：${right} / ${total}</h2>
+            <p class="page-sub">${wrongWords.length ? `已将答错的 ${wrongWords.length} 个词自动标为「不熟」，方便稍后集中复习。` : "全部答对，掌握非常稳！"}</p>
+            ${wrongWords.length ? `
+              <div style="text-align:left;margin:14px 0;display:flex;flex-direction:column;gap:6px">
+                ${wrongWords.map((w) => `<div class="glossary-ex" style="font-style:normal"><span><strong>${esc(w.term)}</strong> — ${esc(w.zh)}</span><button class="glossary-ex-speak" data-speak="${esc(w.term)}" title="朗读">🔊</button></div>`).join("")}
+              </div>
+            ` : ""}
+            <div class="btn-group" style="justify-content:center;margin-top:14px">
+              ${wrongWords.length >= 4 ? `<button class="btn btn-danger btn-sm" id="retryGQuizWrongBtn">重测错词 (${wrongWords.length})</button>` : ""}
+              <button class="btn btn-primary btn-sm" id="startGQuizEnBtn">再来一轮英选中</button>
+              <button class="btn btn-secondary btn-sm" id="startGQuizClozeBtn">挑战例句填空</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    const it = gQuizSession.items[gQuizSession.idx];
+    const pct = Math.round(((gQuizSession.idx + (it.picked ? 1 : 0)) / gQuizSession.items.length) * 100);
+    const isAnswered = it.picked !== null;
+    const isRight = it.picked === it.answer;
+    return toolbar + `
+      <div class="gquiz-wrap">
+        <div class="flash-controls">
+          <span class="tag">第 ${gQuizSession.idx + 1} / ${gQuizSession.items.length} 题 · ${gQuizSession.mode === "cloze" ? "例句填空" : "英选中文"}</span>
+          <button class="btn btn-ghost btn-sm" id="exitGQuizBtn">退出重选</button>
+        </div>
+        <div class="flash-progress-track"><div class="flash-progress-fill" style="width:${pct}%"></div></div>
+        <div class="card gquiz-card">
+          ${gQuizSession.mode === "cloze" ? `
+            <div class="flash-cloze" style="text-align:left;max-width:none">${buildClozeText(it.w)}</div>
+            <div class="page-sub" style="margin:6px 0 0;font-size:13px">提示：${esc(it.w.zh)}</div>
+          ` : `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div>
+                <div class="flash-term" style="font-size:26px">${esc(it.w.term)}</div>
+                <div class="flash-phonetic" style="margin:2px 0 0">${esc(it.w.phonetic || "")}</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-speak="${esc(it.w.term)}">🔊 朗读</button>
+            </div>
+          `}
+          <div class="gquiz-options">
+            ${it.choices.map((c, idx) => {
+              const cls = !isAnswered ? "" : c.term === it.answer ? "is-correct" : c.term === it.picked ? "is-wrong" : "";
+              return `<button class="gquiz-opt ${cls}" data-gqpick="${esc(c.term)}" ${isAnswered ? "disabled" : ""}><span class="gquiz-key">${idx + 1}</span><span>${esc(c.label)}</span></button>`;
+            }).join("")}
+          </div>
+          ${isAnswered ? `
+            <div class="gquiz-rationale">
+              <strong style="color:${isRight ? "var(--correct)" : "var(--wrong)"}">${isRight ? "✓ 回答正确" : `✗ 正确答案：${esc(gQuizSession.mode === "en2zh" ? it.w.zh : it.w.term)}`}</strong>
+              <div style="margin-top:5px">${esc(it.w.explain)}</div>
+              <div style="margin-top:5px;color:var(--text-muted);font-style:italic">${esc(it.w.example)}</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px">
+              <button class="btn btn-primary btn-sm" id="gQuizNextBtn">${gQuizSession.idx >= gQuizSession.items.length - 1 ? "查看成绩" : "下一题 →"}</button>
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
   }
 
   function renderGlossary() {
     const list = getFilteredGlossary();
     const knownCount = GLOSSARY.filter((w) => state.knownWords.includes(w.term)).length;
     const hardCount = GLOSSARY.filter((w) => w.hard).length;
-    if (flashIdx >= list.length) flashIdx = Math.max(0, list.length - 1);
+    const dueCount = GLOSSARY.filter((w) => isWordDue(w.term)).length;
+    const wrongWordCount = GLOSSARY.filter((w) => getWrongHitCount(w.term) > 0).length;
 
     const toolbar = `
       <div class="section-header">
         <div>
-          <h1 class="page-title">SIE Top 300+ 高频英语词汇</h1>
-          <p class="page-sub">共 ${GLOSSARY.length} 个核心词条（含 ${hardCount} 个难词/陷阱词），按本库 ${ALL_QUESTIONS.length} 道仿真题实时统计出现频次 · 已掌握 ${knownCount} / ${GLOSSARY.length}</p>
+          <h1 class="page-title">SIE 高频英语词汇 (${GLOSSARY.length})</h1>
+          <p class="page-sub">含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于 ${ALL_QUESTIONS.length} 题词边界精准统计）</p>
         </div>
-        <div class="btn-group">
+        <div class="glossary-toolbar-actions">
           <div class="segmented" title="排序方式">
-            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">按题库词频</button>
-            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">按考纲分类</button>
+            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">词频</button>
+            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">Top 50</button>
+            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">考纲</button>
           </div>
           <div class="segmented">
-            <button class="seg-btn ${glossaryMode === "list" ? "active" : ""}" data-gmode="list">列表速查</button>
-            <button class="seg-btn ${glossaryMode === "flashcard" ? "active" : ""}" data-gmode="flashcard">闪卡背词</button>
+            <button class="seg-btn ${glossaryMode === "list" ? "active" : ""}" data-gmode="list">列表</button>
+            <button class="seg-btn ${glossaryMode === "flashcard" ? "active" : ""}" data-gmode="flashcard">闪卡</button>
+            <button class="seg-btn ${glossaryMode === "quiz" ? "active" : ""}" data-gmode="quiz">小测</button>
           </div>
+          <button class="btn btn-secondary btn-sm" id="exportAnkiBtn" title="导出当前筛选结果（兼容 Anki / Excel）">导出 Anki</button>
         </div>
       </div>
 
       <div class="practice-toolbar">
-        <input type="search" class="input-ctrl search-input" id="glossarySearchInput" placeholder="搜索英文单词或中文含义（如 Indenture / 质押 / 违约）..." value="${esc(glossarySearch)}" />
-        <label class="glossary-check"><input type="checkbox" id="gOnlyHard" ${glossaryOnlyHard ? "checked" : ""} /> 仅看难词/陷阱词</label>
-        <label class="glossary-check"><input type="checkbox" id="gHideKnown" ${glossaryHideKnown ? "checked" : ""} /> 隐藏已掌握</label>
+        <input type="search" class="input-ctrl search-input" id="glossarySearchInput" placeholder="搜索英文、缩写、中文含义（如 Indenture / IPO / 质押）..." value="${esc(glossarySearch)}" />
+      </div>
+
+      <div class="glossary-filter-row">
+        <label class="glossary-check"><input type="checkbox" id="gOnlyHard" ${glossaryOnlyHard ? "checked" : ""} /> 易错难词</label>
+        <label class="glossary-check"><input type="checkbox" id="gOnlyWrong" ${glossaryOnlyWrong ? "checked" : ""} /> 错题词 (${wrongWordCount})</label>
+        <label class="glossary-check"><input type="checkbox" id="gOnlyDue" ${glossaryOnlyDue ? "checked" : ""} /> 待复习 (${dueCount})</label>
+        <label class="glossary-check"><input type="checkbox" id="gOnlyAbbr" ${glossaryOnlyAbbr ? "checked" : ""} /> 仅缩写</label>
+        <label class="glossary-check"><input type="checkbox" id="gOnlyPair" ${glossaryOnlyPair ? "checked" : ""} /> 易混对</label>
+        <label class="glossary-check"><input type="checkbox" id="gHideKnown" ${glossaryHideKnown ? "checked" : ""} /> 隐藏已会</label>
+        ${glossaryMode === "list" ? `<label class="glossary-check"><input type="checkbox" id="gMaskZh" ${glossaryMaskZh ? "checked" : ""} /> 遮住中文自测</label>` : ""}
       </div>
 
       <div class="cheat-tabs">
@@ -1878,36 +2319,77 @@
       </div>
     `;
 
+    if (glossaryMode === "quiz") return renderGlossaryQuiz(toolbar);
+
     if (!list.length) {
-      return toolbar + `<div class="card empty-state"><h3>当前筛选下没有单词</h3><p>试试取消勾选“隐藏已掌握”或更换关键词。</p></div>`;
+      return toolbar + `<div class="card empty-state"><h3>当前筛选下没有单词</h3><p>试试取消勾选筛选条件（如“待复习”“错题词”“隐藏已会”）或更换关键词。</p></div>`;
     }
 
     if (glossaryMode === "flashcard") {
-      const w = list[flashIdx];
-      const isKnown = state.knownWords.includes(w.term);
+      const fList = getFlashcardList();
+      if (flashIdx >= fList.length) flashIdx = Math.max(0, fList.length - 1);
+      const w = fList[flashIdx];
+      const hits = GLOSSARY_COUNTS.get(w.term) || 0;
+      const wrongHits = getWrongHitCount(w.term);
+      const srs = state.wordProgress[w.term];
+      const pct = Math.round(((flashIdx + 1) / fList.length) * 100);
+
+      let frontHtml = "";
+      if (flashDir === "zh2en") {
+        frontHtml = `<div class="flash-term is-zh">${esc(w.zh)}</div><div class="flash-hint">${flashFlipped ? "" : "先回想对应的英文术语，再点击翻面"}</div>`;
+      } else if (flashDir === "cloze") {
+        frontHtml = `<div class="flash-cloze">${buildClozeText(w)}</div><div class="page-sub" style="margin:10px 0 0;font-size:13px">${esc(w.zh)}</div><div class="flash-hint">${flashFlipped ? "" : "先想出横线里的英文词，再点击翻面"}</div>`;
+      } else {
+        frontHtml = `<div class="flash-term">${renderPairedTermHtml(w.term)}</div><div class="flash-phonetic">${esc(w.phonetic || "")}</div>${flashFlipped ? "" : `<div class="flash-hint">点击卡片或按 Space 翻面查看中文含义</div>`}`;
+      }
+
       return toolbar + `
         <div class="flash-wrap">
+          <div class="flash-controls">
+            <div class="segmented" title="闪卡方向">
+              <button class="seg-btn ${flashDir === "en2zh" ? "active" : ""}" data-fdir="en2zh">英 → 中</button>
+              <button class="seg-btn ${flashDir === "zh2en" ? "active" : ""}" data-fdir="zh2en">中 → 英</button>
+              <button class="seg-btn ${flashDir === "cloze" ? "active" : ""}" data-fdir="cloze">例句填空</button>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-secondary btn-sm" id="flashShuffleBtn">🔀 ${flashShuffle ? "重新洗牌" : "乱序洗牌"}</button>
+              ${flashShuffle ? `<button class="btn btn-ghost btn-sm" id="flashUnshuffleBtn">还原顺序</button>` : ""}
+            </div>
+          </div>
+          <div class="flash-progress-track"><div class="flash-progress-fill" style="width:${pct}%"></div></div>
           <div class="card flash-card ${flashFlipped ? "flipped" : ""}" id="flashCardBox" role="button" tabindex="0">
             <div class="flash-top">
-              <span class="tag">${flashIdx + 1} / ${list.length}</span>
-              ${w.hard ? `<span class="tag tag-tricky">⚠️ 易错难词</span>` : `<span class="tag">高频</span>`}
-              <button class="btn btn-ghost btn-sm" data-speak="${esc(w.term)}" title="点击发音">🔊 发音</button>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+                <span class="tag">${flashIdx + 1} / ${fList.length}</span>
+                ${w.hard ? `<span class="tag tag-tricky">⚠️ 易错</span>` : ""}
+                ${wrongHits > 0 ? `<span class="tag tag-wrong-hit">错题 ${wrongHits}</span>` : ""}
+                ${srs ? (srs.level === 2 ? `<span class="tag tag-srs-ok">已掌握</span>` : srs.level === 1 ? `<span class="tag tag-srs-due">模糊</span>` : `<span class="tag tag-wrong-hit">不熟</span>`) : ""}
+              </div>
+              <button class="btn btn-ghost btn-sm" data-speak="${esc(w.term)}" title="朗读发音 (S)">🔊 发音</button>
             </div>
-            <div class="flash-term">${esc(w.term)}</div>
-            <div class="flash-phonetic">${esc(w.phonetic || "")}</div>
+            ${frontHtml}
             ${flashFlipped ? `
               <div class="flash-answer">
+                ${flashDir !== "en2zh" ? `<div class="flash-term" style="font-size:24px">${renderPairedTermHtml(w.term)}</div><div class="flash-phonetic" style="margin-bottom:8px">${esc(w.phonetic || "")}</div>` : ""}
                 <div class="flash-zh">${esc(w.zh)}</div>
                 <div class="flash-exp">${esc(w.explain)}</div>
-                <div class="flash-ex"><em>例句：</em>${esc(w.example)}</div>
+                <div class="flash-ex"><span><em>例句：</em>${esc(w.example)}</span><button class="glossary-ex-speak" data-speak-ex="${esc(w.example)}" title="朗读例句">🔊</button></div>
+                <div class="flash-answer-actions">
+                  ${hits > 0 ? `<button class="glossary-hit-btn" data-open-term-q="${esc(w.term)}">🔗 查看 ${hits} 道关联真题</button>` : ""}
+                </div>
               </div>
-            ` : `<div class="flash-hint">点击卡片翻面查看中文含义与真题语境</div>`}
+            ` : ""}
           </div>
-          <div class="q-nav-bar" style="border-top:none;margin-top:14px;justify-content:center">
-            <button class="btn btn-secondary" id="flashPrevBtn" ${flashIdx === 0 ? "disabled" : ""}>← 上一个</button>
-            <button class="btn ${isKnown ? "btn-secondary" : "btn-primary"}" data-known="${esc(w.term)}">${isKnown ? "✓ 已掌握（取消）" : "标记已掌握"}</button>
-            <button class="btn btn-secondary" id="flashNextBtn" ${flashIdx >= list.length - 1 ? "disabled" : ""}>下一个 →</button>
+          <div class="flash-srs-bar">
+            <button class="srs-btn srs-btn-again" data-srs="0" data-srs-term="${esc(w.term)}">1 · 不熟<span>加入待复习</span></button>
+            <button class="srs-btn srs-btn-hard" data-srs="1" data-srs-term="${esc(w.term)}">2 · 模糊<span>3 天后复习</span></button>
+            <button class="srs-btn srs-btn-good" data-srs="2" data-srs-term="${esc(w.term)}">3 · 秒懂<span>标已会 · 10天</span></button>
           </div>
+          <div class="q-nav-bar" style="border-top:none;margin-top:10px;justify-content:center">
+            <button class="btn btn-secondary btn-sm" id="flashPrevBtn" ${flashIdx === 0 ? "disabled" : ""}>← 上一个</button>
+            <button class="btn btn-secondary btn-sm" id="flashNextBtn" ${flashIdx >= fList.length - 1 ? "disabled" : ""}>下一个 →</button>
+          </div>
+          <div class="flash-kbd-hint">快捷键：<code>Space</code> 翻面 · <code>← / →</code> 切词 · <code>1 / 2 / 3</code> 评分 · <code>S</code> 朗读</div>
         </div>
       `;
     }
@@ -1917,29 +2399,49 @@
         ${list.map((w, idx) => {
           const isKnown = state.knownWords.includes(w.term);
           const hits = GLOSSARY_COUNTS.get(w.term) || 0;
+          const wrongHits = getWrongHitCount(w.term);
+          const due = isWordDue(w.term);
+          const srs = state.wordProgress[w.term];
+          const masked = glossaryMaskZh && !glossaryRevealedTerms.has(w.term);
           return `
-            <div class="card glossary-card ${isKnown ? "is-known" : ""}">
+            <div class="card glossary-card ${isKnown ? "is-known" : ""} ${due ? "is-due" : ""} ${masked ? "is-masked" : ""}" ${masked ? `data-reveal-term="${esc(w.term)}"` : ""}>
               <div class="glossary-head">
-                <div>
-                  <span class="tag tag-id" style="margin-right:6px;padding:1px 6px;font-size:11px">#${idx + 1}</span>
-                  <span class="glossary-term">${esc(w.term)}</span>
-                  <span class="glossary-phonetic">${esc(w.phonetic || "")}</span>
-                  ${hits > 0 ? `<span class="tag" style="margin-left:5px;font-size:11px">${hits}题出现</span>` : ""}
-                  ${w.hard ? `<span class="tag tag-tricky" style="margin-left:4px">易错</span>` : ""}
+                <div style="min-width:0">
+                  <div>
+                    <span class="tag tag-id" style="margin-right:5px;padding:1px 6px;font-size:11px">#${idx + 1}</span>
+                    <span class="glossary-term">${renderPairedTermHtml(w.term)}</span>
+                    <span class="glossary-phonetic">${esc(w.phonetic || "")}</span>
+                  </div>
+                  <div class="glossary-meta-row">
+                    ${hits > 0 ? `<button type="button" class="glossary-hit-btn" data-open-term-q="${esc(w.term)}" title="点击查看关联真题">${hits} 题出现</button>` : `<span class="tag" style="font-size:10.5px">补充词</span>`}
+                    ${wrongHits > 0 ? `<span class="tag tag-wrong-hit">错题 ${wrongHits}</span>` : ""}
+                    ${w.hard ? `<span class="tag tag-tricky">易错</span>` : ""}
+                    ${isAbbrHelper(w.term) ? `<span class="tag tag-abbr">缩写</span>` : ""}
+                    ${isPairTerm(w.term) ? `<span class="tag tag-pair">易混对</span>` : ""}
+                    ${due ? `<span class="tag tag-srs-due">待复习</span>` : srs && srs.level === 1 ? `<span class="tag">模糊</span>` : ""}
+                  </div>
                 </div>
-                <div style="display:flex;gap:4px">
+                <div style="display:flex;gap:4px;flex-shrink:0">
                   <button class="icon-btn" data-speak="${esc(w.term)}" title="朗读发音" style="width:28px;height:28px;font-size:13px">🔊</button>
                   <button class="btn ${isKnown ? "btn-secondary" : "btn-ghost"} btn-sm" data-known="${esc(w.term)}" style="padding:3px 8px;font-size:12px">${isKnown ? "✓ 已会" : "标已会"}</button>
                 </div>
               </div>
-              <div class="glossary-zh">${esc(w.zh)}</div>
-              <div class="glossary-exp">${esc(w.explain)}</div>
-              <div class="glossary-ex">${esc(w.example)}</div>
+              ${masked ? `
+                <div class="glossary-mask-hint">点击卡片显示中文释义与例句</div>
+              ` : `
+                <div class="glossary-zh">${esc(w.zh)}</div>
+                <div class="glossary-exp">${esc(w.explain)}</div>
+                <div class="glossary-ex"><span>${esc(w.example)}</span><button type="button" class="glossary-ex-speak" data-speak-ex="${esc(w.example)}" title="朗读例句">🔊</button></div>
+              `}
             </div>
           `;
         }).join("")}
       </div>
     `;
+  }
+
+  function isAbbrHelper(term) {
+    return isAcronymTerm(term);
   }
 
   function bindViewEvents() {
@@ -1967,6 +2469,13 @@
     $$("[data-lang]").forEach((b) => b.addEventListener("click", () => { state.langMode = b.dataset.lang; revealZhTemp = false; saveState(); render(); }));
     $("#togglePaletteBtn")?.addEventListener("click", () => { showPalette = !showPalette; render(); });
     $("#clearFiltersBtn")?.addEventListener("click", () => jumpToPractice({}));
+    $("#clearTermFilterBtn")?.addEventListener("click", () => {
+      practiceFilters.qIds = null;
+      practiceFilters.qIdsLabel = "";
+      practiceIdx = 0;
+      computeFilteredList();
+      render();
+    });
     $("#revealZhBtn")?.addEventListener("click", () => { revealZhTemp = true; render(); });
     $("#bookmarkBtn")?.addEventListener("click", () => { const q = filteredList[practiceIdx]; if (q) toggleBookmark(q.id); });
     $("#redoQBtn")?.addEventListener("click", () => {
@@ -2078,9 +2587,18 @@
     $("#printCheatBtn")?.addEventListener("click", () => window.print());
 
     // Glossary
-    $$("[data-gmode]").forEach((b) => b.addEventListener("click", () => { glossaryMode = b.dataset.gmode; flashFlipped = false; render(); }));
-    $$("[data-gsort]").forEach((b) => b.addEventListener("click", () => { glossarySort = b.dataset.gsort; flashIdx = 0; flashFlipped = false; render(); }));
-    $$("[data-gcat]").forEach((b) => b.addEventListener("click", () => { glossaryCat = b.dataset.gcat; flashIdx = 0; flashFlipped = false; render(); }));
+    $$("[data-gmode]").forEach((b) => b.addEventListener("click", () => {
+      glossaryMode = b.dataset.gmode;
+      flashFlipped = false;
+      if (glossaryMode === "flashcard" && state.lastFlashTerm) {
+        const savedIdx = getFlashcardList().findIndex((x) => x.term === state.lastFlashTerm);
+        if (savedIdx >= 0) flashIdx = savedIdx;
+      }
+      render();
+    }));
+    $$("[data-gsort]").forEach((b) => b.addEventListener("click", () => { glossarySort = b.dataset.gsort; flashIdx = 0; flashFlipped = false; flashShuffle = false; render(); }));
+    $$("[data-gcat]").forEach((b) => b.addEventListener("click", () => { glossaryCat = b.dataset.gcat; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); }));
+    $$("[data-fdir]").forEach((b) => b.addEventListener("click", () => { flashDir = b.dataset.fdir; flashFlipped = false; render(); }));
     $("#glossarySearchInput")?.addEventListener("input", (e) => {
       glossarySearch = e.target.value;
       flashIdx = 0;
@@ -2089,12 +2607,33 @@
       const input = $("#glossarySearchInput");
       if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
     });
-    $("#gOnlyHard")?.addEventListener("change", (e) => { glossaryOnlyHard = e.target.checked; flashIdx = 0; flashFlipped = false; render(); });
-    $("#gHideKnown")?.addEventListener("change", (e) => { glossaryHideKnown = e.target.checked; flashIdx = 0; flashFlipped = false; render(); });
-    $$("[data-speak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speak); }));
+    $("#gOnlyHard")?.addEventListener("change", (e) => { glossaryOnlyHard = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
+    $("#gOnlyWrong")?.addEventListener("change", (e) => { glossaryOnlyWrong = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
+    $("#gOnlyDue")?.addEventListener("change", (e) => { glossaryOnlyDue = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
+    $("#gOnlyAbbr")?.addEventListener("change", (e) => { glossaryOnlyAbbr = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
+    $("#gOnlyPair")?.addEventListener("change", (e) => { glossaryOnlyPair = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
+    $("#gHideKnown")?.addEventListener("change", (e) => { glossaryHideKnown = e.target.checked; flashIdx = 0; flashFlipped = false; gQuizSession = null; render(); });
+    $("#gMaskZh")?.addEventListener("change", (e) => { glossaryMaskZh = e.target.checked; glossaryRevealedTerms.clear(); render(); });
+    $("#exportAnkiBtn")?.addEventListener("click", exportGlossaryAnki);
+    $$("[data-speak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speak, false); }));
+    $$("[data-speak-ex]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakWord(b.dataset.speakEx, true); }));
     $$("[data-known]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleKnownWord(b.dataset.known); }));
+    $$("[data-open-term-q]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openTermQuestionsModal(b.dataset.openTermQ); }));
+    $$("[data-reveal-term]").forEach((card) => card.addEventListener("click", () => { glossaryRevealedTerms.add(card.dataset.revealTerm); render(); }));
+    $$("[data-srs]").forEach((b) => b.addEventListener("click", () => rateWordSrs(b.dataset.srsTerm, Number(b.dataset.srs), true)));
+    $("#flashShuffleBtn")?.addEventListener("click", shuffleFlashcards);
+    $("#flashUnshuffleBtn")?.addEventListener("click", () => { flashShuffle = false; flashShuffleOrder = []; flashIdx = 0; flashFlipped = false; state.lastFlashTerm = getFlashcardList()[0]?.term || null; saveState(); render(); });
     $("#flashCardBox")?.addEventListener("click", () => { flashFlipped = !flashFlipped; render(); });
-    $("#flashPrevBtn")?.addEventListener("click", () => { if (flashIdx > 0) { flashIdx--; flashFlipped = false; render(); } });
+    $("#flashPrevBtn")?.addEventListener("click", () => {
+      if (flashIdx > 0) {
+        flashIdx--;
+        flashFlipped = false;
+        const fl = getFlashcardList();
+        state.lastFlashTerm = fl[flashIdx]?.term || null;
+        saveState();
+        render();
+      }
+    });
 
     const fBox = $("#flashCardBox");
     if (fBox) {
@@ -2110,8 +2649,40 @@
       }, { passive: true });
     }
     $("#flashNextBtn")?.addEventListener("click", () => {
-      const len = getFilteredGlossary().length;
-      if (flashIdx < len - 1) { flashIdx++; flashFlipped = false; render(); }
+      const fl = getFlashcardList();
+      if (flashIdx < fl.length - 1) {
+        flashIdx++;
+        flashFlipped = false;
+        state.lastFlashTerm = fl[flashIdx]?.term || null;
+        saveState();
+        render();
+      }
+    });
+
+    // Glossary Quiz
+    $("#startGQuizEnBtn")?.addEventListener("click", () => startGlossaryQuiz(null, "en2zh"));
+    $("#startGQuizClozeBtn")?.addEventListener("click", () => startGlossaryQuiz(null, "cloze"));
+    $("#retryGQuizWrongBtn")?.addEventListener("click", () => {
+      const wrongs = (gQuizSession?.items || []).filter((it) => it.picked !== it.answer).map((it) => it.w);
+      startGlossaryQuiz(wrongs, gQuizSession?.mode || "en2zh");
+    });
+    $("#exitGQuizBtn")?.addEventListener("click", () => { gQuizSession = null; render(); });
+    $$("[data-gqpick]").forEach((b) => b.addEventListener("click", () => {
+      if (!gQuizSession) return;
+      const it = gQuizSession.items[gQuizSession.idx];
+      if (!it || it.picked !== null) return;
+      it.picked = b.dataset.gqpick;
+      if (it.picked !== it.answer) {
+        rateWordSrs(it.w.term, 0, false);
+        return;
+      }
+      render();
+    }));
+    $("#gQuizNextBtn")?.addEventListener("click", () => {
+      if (!gQuizSession) return;
+      if (gQuizSession.idx >= gQuizSession.items.length - 1) gQuizSession.finished = true;
+      else gQuizSession.idx++;
+      render();
     });
   }
 
@@ -2208,6 +2779,7 @@
           customQuestions = mergeQuestions(customQuestions, valid);
           localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(customQuestions));
           ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
+          rebuildGlossaryIndex();
           computeFilteredList();
           status.hidden = false;
           status.textContent = `✓ 成功导入 ${valid.length} 道题，当前题库共 ${ALL_QUESTIONS.length} 道题！`;
@@ -2284,11 +2856,47 @@
       showToast("学习进度已清空");
     });
 
-    // Keyboard shortcuts in Practice view
+    // Keyboard shortcuts in Practice & Glossary views
     document.addEventListener("keydown", (e) => {
-      if (currentView !== "practice") return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (document.getElementById("termQuestionsModal")) {
+        if (e.key === "Escape") { document.getElementById("termQuestionsModal")?.remove(); document.body.classList.remove("modal-open"); }
+        return;
+      }
+
+      if (currentView === "glossary") {
+        if (glossaryMode === "flashcard") {
+          const fl = getFlashcardList();
+          const w = fl[flashIdx];
+          if (!w) return;
+          if (e.key === " " || e.key === "Enter") { e.preventDefault(); flashFlipped = !flashFlipped; render(); }
+          else if (e.key === "ArrowRight") { if (flashIdx < fl.length - 1) { flashIdx++; flashFlipped = false; state.lastFlashTerm = fl[flashIdx].term; saveState(); render(); } }
+          else if (e.key === "ArrowLeft") { if (flashIdx > 0) { flashIdx--; flashFlipped = false; state.lastFlashTerm = fl[flashIdx].term; saveState(); render(); } }
+          else if (e.key === "1") rateWordSrs(w.term, 0, true);
+          else if (e.key === "2") rateWordSrs(w.term, 1, true);
+          else if (e.key === "3") rateWordSrs(w.term, 2, true);
+          else if (e.key.toUpperCase() === "S") speakWord(w.term, false);
+        } else if (glossaryMode === "quiz" && gQuizSession && !gQuizSession.finished) {
+          const it = gQuizSession.items[gQuizSession.idx];
+          if (!it) return;
+          if (["1", "2", "3", "4"].includes(e.key) && it.picked === null) {
+            const c = it.choices[Number(e.key) - 1];
+            if (c) {
+              it.picked = c.term;
+              if (it.picked !== it.answer) rateWordSrs(it.w.term, 0, false);
+              else render();
+            }
+          } else if ((e.key === "Enter" || e.key === "ArrowRight") && it.picked !== null) {
+            if (gQuizSession.idx >= gQuizSession.items.length - 1) gQuizSession.finished = true;
+            else gQuizSession.idx++;
+            render();
+          }
+        }
+        return;
+      }
+
+      if (currentView !== "practice") return;
       const q = filteredList[practiceIdx];
       if (!q) return;
 
