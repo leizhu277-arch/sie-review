@@ -397,7 +397,7 @@
 
   // High-yield SIE calculation formulas, each paired with a concrete worked case
   const FORMULA_CATS = [
-    { id: "all", label: "全部 (26)" },
+    { id: "all", label: "全部 (27)" },
     { id: "bonds", label: "债券与固收" },
     { id: "equity", label: "股票与财报" },
     { id: "funds", label: "共同基金" },
