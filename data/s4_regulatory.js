@@ -102,10 +102,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "Statutory disqualification is triggered by ANY felony conviction or any securities/money-related misdemeanor conviction within the past 10 years, or a court injunction/SEC expulsion. Personal bankruptcy and non-securities misdemeanors must be disclosed on Form U4, but do NOT automatically disqualify.",
-    "expZh": "法定失格的触发条件包括：过去 10 年内任何重罪（Felony）定罪，或涉及证券/欺诈/资金类的轻罪（Misdemeanor）定罪，或被 SEC/FINRA 永久驱逐或禁业。个人破产需在 U4 上披露，但不构成自动失格。",
-    "corePoint": "10 年内任何 Felony（重罪） 或 涉证券/金融 Misdemeanor（轻罪） = 法定失格。",
-    "tip": "注意区分“必须披露（Disclose）”与“法定失格（Disqualify）”：破产、留置权（Lien）要披露但不失格！"
+    "expEn": "Any felony conviction or certain misdemeanor convictions trigger statutory disqualification for 10 years from conviction. Securities-related court injunctions and regulatory bars can also trigger it. Form U4 asks about any felony and specified misdemeanor charges and convictions ever, and personal bankruptcy filings in the past 10 years. A charge or bankruptcy alone does not disqualify.",
+    "expZh": "任何重罪或法定列举的轻罪一经定罪，自定罪日起失格 10 年。特定证券相关法院禁令、监管禁业令也可导致失格。U4 要申报曾经受到的重罪和指定轻罪指控及定罪，以及近 10 年的个人破产申请。仅被指控或申请破产本身不会导致失格。",
+    "corePoint": "ANY felony 包括与证券无关的重罪。10 年从定罪日算。",
+    "tip": "15 年前的重罪定罪仍须在 U4 披露，但该次定罪的失格期已满。"
   },
   {
     "id": "S4-004",

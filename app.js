@@ -2239,7 +2239,7 @@
       img: "images/discretionary-regbi-seniors.svg",
       summary: "动 3A 须客户事先书面授权、券商书面接受账户。只定时间或价格默认当天有效，普通零售客户跨日须明确书面指示并签名、注明日期；Reg BI：向零售客户作证券推荐（含账户类型）时，客户利益优先。D-C-C-C（披露、勤勉、利益冲突、合规）。仅披露冲突不够，须考虑成本但不必选最低费用产品，规则本身不要求持续监控账户；Trusted Contact 拒填仍可开户且无交易权；Rule 2165 暂缓符合条件可按 15+10+30 营业日延长，须在 2 个营业日内口头或书面通知相关方并说明原因（有例外）。"
     },
-    // S4 监管框架 (3)
+    // S4 监管框架 (4)
     {
       id: "u4-u5-arbitration-mediation",
       section: "S4",
@@ -2247,6 +2247,14 @@
       tag: "监管框架 · S4",
       img: "images/u4-u5-arbitration-mediation.svg",
       summary: "U4 常规 30 天/法定禁业 10 营业日，Rule 3110(e) 30 天背调；U5 30 天同步副本；2026 送礼 $300（球票例）；仲裁终局 30 天赔付/≤$50K 书审/6 年时效。"
+    },
+    {
+      id: "sd-vs-u4",
+      section: "S4",
+      title: "法定失格 SD 与 Form U4 披露",
+      tag: "监管框架 · S4",
+      img: "images/sd-vs-u4.svg",
+      summary: "Statutory Disqualification：任何重罪或法定特定轻罪自定罪日起算 10 年。U4 刑事问题问曾经（EVER），个人破产问近 10 年。仅被指控或破产本身不导致失格。"
     },
     {
       id: "employee-rules-oba-pst-records",

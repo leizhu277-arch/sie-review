@@ -1,10 +1,10 @@
-const CACHE_NAME = "sie-review-pwa-v45";
+const CACHE_NAME = "sie-review-pwa-v46";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css?v=39",
-  "./app.js?v=45",
+  "./app.js?v=46",
   "./data/grammar.js?v=35",
   "./grammar.js?v=35",
   "./manifest.json",
@@ -30,6 +30,7 @@ const PRECACHE_URLS = [
   "./images/treasuries-comparison.svg",
   "./images/fed-monetary-vs-fiscal.svg",
   "./images/orders-types-slobs-bliss.svg",
+  "./images/sd-vs-u4.svg",
   "./images/u4-u5-arbitration-mediation.svg",
   "./images/bond-seesaw-yields.svg",
   "./images/corporate-debt-seniority.svg",
@@ -83,7 +84,7 @@ const PRECACHE_URLS = [
   "./data/s2_products_risks_a.js?v=35",
   "./data/s2_products_risks_b.js?v=35",
   "./data/s3_trading_accounts.js?v=41",
-  "./data/s4_regulatory.js",
+  "./data/s4_regulatory.js?v=46",
   "./data/b2_s1_s2.js?v=35",
   "./data/b2_s3_s4.js?v=41",
   "./data/b3_s1_s2.js",
