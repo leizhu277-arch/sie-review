@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif"><title>全权委托   /   客户把哪一步交给你？</title>
+<rect x="0" y="0" width="1280" height="720" rx="16" fill="#f7f3eb"/>
+<text x="40" y="61" font-size="38" font-weight="800" fill="#163454">全权委托   /   客户把哪一步交给你？</text>
+<text x="1010" y="55" font-size="21" font-weight="600" fill="#006d61">S3    ·    FINRA 3260</text>
+<text x="42" y="111" font-size="26" font-weight="600" fill="#163454">先找三个 A。客户已定好证券、买卖方向和数量，才看时间与价格。</text>
+<rect x="34" y="140" width="1212" height="70" rx="16" fill="#fff"/>
+<text x="55" y="185" font-size="26" font-weight="600" fill="#163454">“买 100 股科技股，具体哪只你挑。”</text>
+<text x="687" y="185" font-size="25" font-weight="750" fill="#ae392c">Asset</text>
+<text x="874" y="185" font-size="22" font-weight="600" fill="#ae392c">选证券</text>
+<text x="1072" y="185" font-size="25" font-weight="750" fill="#ae392c">需要全权</text>
+<rect x="34" y="219" width="1212" height="70" rx="16" fill="#fff"/>
+<text x="55" y="264" font-size="26" font-weight="600" fill="#163454">“苹果股票交易 100 股，买还是卖你决定。”</text>
+<text x="687" y="264" font-size="25" font-weight="750" fill="#ae392c">Action</text>
+<text x="874" y="264" font-size="22" font-weight="600" fill="#ae392c">选方向</text>
+<text x="1072" y="264" font-size="25" font-weight="750" fill="#ae392c">需要全权</text>
+<rect x="34" y="298" width="1212" height="70" rx="16" fill="#fff"/>
+<text x="55" y="343" font-size="26" font-weight="600" fill="#163454">“帮我买苹果股票，买多少股你定。”</text>
+<text x="687" y="343" font-size="25" font-weight="750" fill="#ae392c">Amount</text>
+<text x="874" y="343" font-size="22" font-weight="600" fill="#ae392c">定数量</text>
+<text x="1072" y="343" font-size="25" font-weight="750" fill="#ae392c">需要全权</text>
+<rect x="34" y="377" width="1212" height="70" rx="16" fill="#ddf2e9"/>
+<text x="55" y="422" font-size="26" font-weight="600" fill="#163454">“今天买 100 股苹果，时机和价格你看着办。”</text>
+<text x="687" y="422" font-size="25" font-weight="750" fill="#006d61">Time / Price</text>
+<text x="874" y="422" font-size="22" font-weight="600" fill="#006d61">只定时机、价格</text>
+<text x="1072" y="422" font-size="25" font-weight="750" fill="#006d61">无需全权</text>
+<rect x="34" y="465" width="594" height="148" rx="16" fill="#fbe5de"/>
+<rect x="640" y="465" width="606" height="148" rx="16" fill="#ddf2e9"/>
+<text x="56" y="504" font-size="25" font-weight="750" fill="#ae392c">涉及任一 A   /   Discretionary</text>
+<text x="56" y="548" font-size="23" font-weight="600" fill="#163454">客户事先书面授权，券商书面接受该账户。</text>
+<text x="56" y="585" font-size="23" font-weight="600" fill="#163454">每笔全权订单还须及时获得书面批准。</text>
+<text x="661" y="504" font-size="25" font-weight="750" fill="#006d61">仅时间或价格   /   普通零售账户</text>
+<text x="661" y="548" font-size="22" font-weight="600" fill="#163454">默认到授权日营业结束，使用裁量须记入订单。</text>
+<text x="661" y="585" font-size="22" font-weight="600" fill="#163454">跨日须有客户签名并注明日期的明确书面指示。</text>
+<rect x="34" y="630" width="1212" height="66" rx="16" fill="#163454"/>
+<text x="62" y="673" font-size="25" font-weight="600" fill="white">自测    “今天买 100 股，苹果和微软你挑。”    →    股票没定，属于 Asset，仍需全权授权。</text>
+</svg>

@@ -1,10 +1,10 @@
-const CACHE_NAME = "sie-review-pwa-v38";
+const CACHE_NAME = "sie-review-pwa-v39";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=38",
-  "./app.js?v=38",
+  "./styles.css?v=39",
+  "./app.js?v=39",
   "./data/grammar.js?v=35",
   "./grammar.js?v=35",
   "./manifest.json",
@@ -47,10 +47,12 @@ const PRECACHE_URLS = [
   "./images/rule144-144a-restricted.svg",
   "./images/mutual-fund-roa-loi-fees.svg",
   "./images/investment-tax-pairs.svg",
+  "./images/discretionary-3a.svg",
   "./images/discretionary-regbi-seniors.svg",
   "./images/financial-statements-ratios.svg",
   "./images/options-mechanics-strategies.svg",
   "./images/margin-calculations-short-selling.svg",
+  "./images/short-selling-profit.svg",
   "./images/short-selling-4210-sho.svg",
   "./images/order-tif-nbbo-circuit-breakers.svg",
   "./images/settlement-corporate-actions-adr.svg",
@@ -73,7 +75,7 @@ const PRECACHE_URLS = [
   "./images/hedge-fund-pe-reit-tiers.svg",
   "./images/fee-based-vs-commission-457b.svg",
   "./images/prohibited-advanced-sho-penny.svg",
-  "./data/meta.js?v=38",
+  "./data/meta.js?v=39",
   "./data/glossary.js",
   "./data/glossary_extra.js",
   "./data/glossary_v34.js",

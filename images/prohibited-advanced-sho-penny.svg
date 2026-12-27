@@ -11,7 +11,7 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="58" text-anchor="middle" font-size="35" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：高危违规补集（伪造签字 · 私聊 · 低价股 · 强平）</text>
+  <text x="640" y="58" text-anchor="middle" font-size="35" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：高危违规补集（伪造签字 · 私聊 · 低价股 · 补券）</text>
   <text x="640" y="92" text-anchor="middle" font-size="18.5" font-weight="500" fill="#64748B">代签/预签空白表 · 站外微信私聊 · SEC 低价股 15g-9 · Reg SHO 204</text>
 
   <!-- Quadrant 1: Forgery / Pre-Signed Forms -->
@@ -61,8 +61,8 @@
   <text x="684" y="484" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Marking the Close</tspan>：收盘前拉砸做收盘价</text>
   <text x="684" y="512" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Backing Away</tspan>：做市商拒按公开报价成交</text>
   <rect x="684" y="528" width="508" height="70" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
-  <text x="700" y="556" font-size="14.5" font-weight="800" fill="#5B21B6">Reg SHO 204 强平规则：</text>
-  <text x="700" y="582" font-size="14.5" font-weight="700" fill="#1E293B">卖空交割失败 (FTD) → <tspan fill="#DC2626" font-weight="800">T+2 开盘强平</tspan>买回！</text>
+  <text x="700" y="556" font-size="14.5" font-weight="800" fill="#5B21B6">Reg SHO 204 卖空交收失败 (FTD)</text>
+  <text x="700" y="582" font-size="14.5" font-weight="700" fill="#1E293B">清算参与者通常最迟于 <tspan fill="#DC2626" font-weight="800">T+2 开盘</tspan>买入或借入证券</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>

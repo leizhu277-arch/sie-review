@@ -2144,12 +2144,20 @@
       summary: "LMV−DR=Equity、最低 $2K、25% 追保线 LMV=DR÷0.75；SMA 1:2 买力且市价跌不自动冲减；140% 再质押；FINRA 26-10 PDT 新旧制过渡。"
     },
     {
+      id: "short-selling-profit",
+      section: "S3",
+      title: "卖空入门 · 股价涨跌与盈亏",
+      tag: "卖空盈亏 · S3",
+      img: "images/short-selling-profit.svg",
+      summary: "卖空看跌（Bearish）。保证金账户借股卖出，再买回归还。盈亏＝（卖价－回补价）× 股数，忽略费用和股息。股价归零时利润最大，亏损理论上无限。卖空者向出借人补偿股息，可用市价上方的 Buy Stop 控制风险。"
+    },
+    {
       id: "short-selling-4210-sho",
       section: "S3",
       title: "卖空机制、Rule 4210 空头保证金与 Reg SHO",
       tag: "卖空规则 · S3",
       img: "images/short-selling-4210-sho.svg",
-      summary: "空头 150% Rule（无 <$2K 豁免）；Rule 4210 分档（≥$5 取 max($5, 30%)，<$5 取 max($2.50, 100%)）；Reg SHO 203(b) Locate 与 204 T+2 开盘强平。"
+      summary: "空头 150% Rule（无 <$2K 豁免）；Rule 4210 分档（≥$5 取 max($5, 30%)，<$5 取 max($2.50, 100%)）；Reg SHO 203(b) 接单前确认券源并留档。普通美股卖空交收失败，Rule 204 通常要求清算参与者最迟在 T+2 开盘时买入或借入补券。"
     },
     {
       id: "orders-types-slobs-bliss",
@@ -2216,12 +2224,20 @@
       summary: "赠与 Carryover（含亏损双基准）vs 继承 Step-Up/Down（自动长期）；卖股 FIFO vs 年金 LIFO；Wash Sale 61 天窗口（含 Call/可转债/IRA）；年抵 $3K。"
     },
     {
+      id: "discretionary-3a",
+      section: "S3",
+      title: "全权委托 · 3A 还是 Time / Price？",
+      tag: "客户指令 · S3",
+      img: "images/discretionary-3a.svg",
+      summary: "客户让经纪人决定 Asset、Action、Amount 中任何一项，都需事先书面授权及券商书面接受账户。只定时间或价格，默认至当天营业结束，普通零售客户跨日须签名并注明日期的明确书面指示。"
+    },
+    {
       id: "discretionary-regbi-seniors",
       section: "S3",
       title: "全权 3A vs Time/Price & 客户保护",
       tag: "合规保护 · S3",
       img: "images/discretionary-regbi-seniors.svg",
-      summary: "动 3A 须书面授权，仅时间/价格当日免批；Reg BI D-C-C-C；Trusted Contact 拒填仍可开户且无交易权；Rule 2165 暂缓 15+10+30=55 营业日（2 日通知）。"
+      summary: "动 3A 须客户事先书面授权、券商书面接受账户。只定时间或价格默认当天有效，普通零售客户跨日须明确书面指示并签名、注明日期；Reg BI D-C-C-C；Trusted Contact 拒填仍可开户且无交易权；Rule 2165 暂缓符合条件可按 15+10+30 营业日延长，须在 2 个营业日内口头或书面通知相关方并说明原因（有例外）。"
     },
     // S4 监管框架 (3)
     {

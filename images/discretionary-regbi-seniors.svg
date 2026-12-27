@@ -20,7 +20,7 @@
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
   <text x="640" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：全权 3A vs Time/Price &amp; 客户保护</text>
-  <text x="640" y="92" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">全权 3A · Reg BI · 可信联系人铁律 · Rule 2165 最长 55 营业日</text>
+  <text x="640" y="92" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">全权 3A · Reg BI · 可信联系人铁律 · Rule 2165 一般最长 55 营业日</text>
 
   <!-- Left: Discretionary 3A vs Time & Price -->
   <g filter="url(#cardShadow)">
@@ -32,14 +32,14 @@
   <rect x="90" y="202" width="500" height="150" rx="16" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
   <text x="110" y="236" font-size="18.5" font-weight="800" fill="#6D28D9">✅ 动 3A 任一项 = 全权委托</text>
   <text x="110" y="270" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED">Asset</tspan>(哪只)/<tspan fill="#7C3AED">Action</tspan>(买卖)/<tspan fill="#7C3AED">Amount</tspan>(多少)</text>
-  <text x="110" y="304" font-size="15" font-weight="700" fill="#DC2626">须：客户书面授权+主管事前签批+逐笔审</text>
+  <text x="110" y="304" font-size="15" font-weight="700" fill="#DC2626">客户事先书面授权，券商书面接受账户，逐单及时书面批准</text>
   <text x="110" y="334" font-size="14" fill="#475569">（无书面授权擅挑股或数量=违规！）</text>
 
   <rect x="90" y="368" width="500" height="146" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
   <text x="110" y="402" font-size="18.5" font-weight="800" fill="#065F46">⚡ 仅定 Time &amp; Price = 非全权</text>
   <text x="110" y="436" font-size="15.5" font-weight="700" fill="#1E293B">例：“帮我今天找好价钱买 100 股苹果”</text>
-  <text x="110" y="468" font-size="15" font-weight="700" fill="#059669">→ 无需书面全权，但仅限【当日有效】！</text>
-  <text x="110" y="496" font-size="14" fill="#475569">（跨日再挑价须书面全权授权）</text>
+  <text x="110" y="468" font-size="15" font-weight="700" fill="#059669">→ 无需书面全权，默认至授权当天营业结束</text>
+  <text x="110" y="496" font-size="14" fill="#475569">零售客户跨日须明确书面指示，签名并注明日期</text>
 
   <!-- Right: Reg BI & Senior Protection (Rule 2165) -->
   <g filter="url(#cardShadow)">
@@ -57,9 +57,9 @@
   <text x="708" y="356" font-size="17" font-weight="800" fill="#92400E">👴 老人防诈（65岁+/身心障碍）</text>
   <text x="708" y="386" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">可信联系人</tspan>：① 拒绝提供<tspan fill="#059669" font-weight="800">仍可开户</tspan>；</text>
   <text x="722" y="410" font-size="14.5" font-weight="700" fill="#1E293B">② <tspan fill="#DC2626" font-weight="800">无任何交易或取款权限</tspan></text>
-  <text x="708" y="440" font-size="14.5" font-weight="800" fill="#DC2626">• Rule 2165 临时暂缓（最长 55 营业日）：</text>
-  <text x="722" y="466" font-size="14" font-weight="700" fill="#1E293B">初 <tspan fill="#DC2626" font-weight="800">15</tspan> + 内部延 <tspan fill="#DC2626" font-weight="800">10</tspan> + 监管再延 <tspan fill="#DC2626" font-weight="800">30</tspan> 营业日</text>
-  <text x="722" y="494" font-size="14" font-weight="700" fill="#92400E">且 <tspan fill="#DC2626" font-weight="800">2 个营业日内</tspan> 须书面通知！</text>
+  <text x="708" y="440" font-size="14.5" font-weight="800" fill="#DC2626">• Rule 2165 临时暂缓（一般最长 55 营业日）：</text>
+  <text x="722" y="466" font-size="14" font-weight="700" fill="#1E293B">初 <tspan fill="#DC2626" font-weight="800">15</tspan> + 内部延 <tspan fill="#DC2626" font-weight="800">10</tspan> + 符合报告等条件再延 <tspan fill="#DC2626" font-weight="800">30</tspan> 营业日</text>
+  <text x="722" y="494" font-size="14" font-weight="700" fill="#92400E">且 <tspan fill="#DC2626" font-weight="800">2 个营业日内</tspan> 须口头或书面通知并说明原因</text>
 
   <!-- Privacy & Account verification & AML strip -->
   <rect x="64" y="550" width="1152" height="68" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
@@ -68,5 +68,5 @@
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="671" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">口诀：动 3A 要书面、仅价时限当日；可信联系人无权交易；2165 暂缓 15+10+30=55 日(2 日通知)！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">口诀：动 3A 要书面、仅价时默认当天；可信联系人无权交易；2165 暂缓 15+10+30=55 营业日（依条件）！</text>
 </svg>
