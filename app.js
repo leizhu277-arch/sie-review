@@ -2117,7 +2117,7 @@
       title: "Fee-Based vs Commission（反向刷佣）+ 457(b)",
       tag: "账户与退休 · S3",
       img: "images/fee-based-vs-commission-457b.svg",
-      summary: "长持不动放 Fee-Based 年费账户 = Reverse Churning；政府 457(b) 离职早取免 10% 罚金，非政府 457(b) 面临雇主债权人风险且不可直转 IRA。"
+      summary: "Reg BI 选户看交易频率、服务需求和总成本。长期持有且无需持续建议，按次付佣通常更省，但可能另有账户费。交易少却持续收费、未提供相应服务，才需警惕 Reverse Churning。为赚佣金而过度交易则是 Churning。政府 457(b) 离职早取免 10% 罚金，非政府 457(b) 面临雇主债权人风险且不可直转 IRA。"
     },
     {
       id: "ugma-utma-vs-529",
