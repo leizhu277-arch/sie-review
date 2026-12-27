@@ -1,10 +1,10 @@
-const CACHE_NAME = "sie-review-pwa-v41-tax";
+const CACHE_NAME = "sie-review-pwa-v42";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css?v=39",
-  "./app.js?v=41",
+  "./app.js?v=42",
   "./data/grammar.js?v=35",
   "./grammar.js?v=35",
   "./manifest.json",
@@ -75,9 +75,9 @@ const PRECACHE_URLS = [
   "./images/hedge-fund-pe-reit-tiers.svg",
   "./images/fee-based-vs-commission-457b.svg",
   "./images/prohibited-advanced-sho-penny.svg",
-  "./data/meta.js?v=39",
+  "./data/meta.js?v=42",
   "./data/glossary.js",
-  "./data/glossary_extra.js",
+  "./data/glossary_extra.js?v=42",
   "./data/glossary_v34.js",
   "./data/s1_capital_markets.js?v=35",
   "./data/s2_products_risks_a.js?v=35",
@@ -91,7 +91,7 @@ const PRECACHE_URLS = [
   "./data/b4_s1_s2.js",
   "./data/b4_s3_s4.js",
   "./data/b5_s1_s2.js",
-  "./data/b5_s3_s4.js?v=41",
+  "./data/b5_s3_s4.js?v=42",
   "./data/b6_final_gaps.js",
   "./data/b7_audit_gaps.js?v=35"
 ];

@@ -169,7 +169,7 @@ window.SIE_META = {
     prohibited: [
       { name: "Churning（过度交易）", desc: "控制账户并违背客户利益频繁刷单赚佣金（违定量适当性）" },
       { name: "Front-Running (Rule 5270)", desc: "抢在已知客户大额订单之前提前交易" },
-      { name: "Manning Rule (Rule 5320)", desc: "抢在客户限价单之前自营同价或更优价成交（须客户优先！）" },
+      { name: "Manning Rule (Rule 5320)", desc: "自营同股同向成交价满足客户订单，却未立即按自营价或更优价为客户成交相应数量" },
       { name: "Trading Ahead of Research (5280)", desc: "在看多/看空研究报告发布前抢先自营交易" },
       { name: "Selling Away (Rule 3280)", desc: "未经券商书面批准私自推销外部证券" },
       { name: "Spinning / Quid Pro Quo (5131)", desc: "向投行客户高管私配热门 IPO 以换取业务" },

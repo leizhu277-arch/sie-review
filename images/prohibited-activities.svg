@@ -11,8 +11,8 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：6 大高频违禁行为（红线速辨）</text>
-  <text x="640" y="98" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">考场情景题最爱出！记住每个英文词背后的「坏心思」就能秒选</text>
+  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：7 种交易违规行为</text>
+  <text x="640" y="98" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">5270 看是否利用大单消息抢跑　｜　5320 看自营成交时有没有保护客户订单</text>
 
   <!-- Row 1 -->
   <!-- Card 1: Churning -->
@@ -32,12 +32,14 @@
     <rect x="457" y="128" width="366" height="228" rx="18" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
     <path d="M475 128 h330 a18 18 0 0 1 18 18 v10 h-366 v-10 a18 18 0 0 1 18 -18 z" fill="#F97316"/>
   </g>
-  <text x="481" y="188" font-size="23" font-weight="800" fill="#9A3412">Front Running（抢跑）</text>
-  <rect x="481" y="202" width="150" height="30" rx="15" fill="#FFF7ED"/>
-  <text x="556" y="223" text-anchor="middle" font-size="15" font-weight="700" fill="#EA580C">🏃 偷偷先插队</text>
-  <text x="481" y="266" font-size="16" font-weight="600" fill="#334155">知道客户马上要下大单，</text>
-  <text x="481" y="294" font-size="16" font-weight="600" fill="#334155">先替自己账户下单坐轿子。</text>
-  <text x="481" y="332" font-size="14" font-weight="700" fill="#64748B">特征：抢在客户大单成交前</text>
+  <text x="481" y="184" font-size="20" font-weight="800" fill="#9A3412">Front Running · 5270</text>
+  <text x="481" y="208" font-size="15" fill="#334155">得知大宗交易即将发生，利用这一重大</text>
+  <text x="481" y="228" font-size="15" fill="#334155">非公开信息抢先为自己交易。</text>
+  <path d="M481 240 H799" stroke="#FED7AA" stroke-width="2"/>
+  <text x="481" y="265" font-size="20" font-weight="800" fill="#9A3412">Manning Rule · 5320</text>
+  <text x="481" y="288" font-size="15" fill="#334155">同股同向，自营成交价满足客户订单时，</text>
+  <text x="481" y="310" font-size="15" fill="#334155">须立即按自营价或更优价为客户成交。</text>
+  <text x="481" y="335" font-size="14" font-weight="700" fill="#9A3412">客户限买 500 股，自营买 100 股 → 保护 100 股</text>
 
   <!-- Card 3: Freeriding -->
   <g filter="url(#cardShadow)">

@@ -75,10 +75,10 @@ window.SIE_QUESTIONS.push(
     "id": "S3-158",
     "section": 3,
     "topic": "Prohibited Activities",
-    "topicZh": "Manning Rule 抢跑客户限价单",
+    "topicZh": "Manning Rule 客户订单优先",
     "difficulty": "high-yield",
     "qEn": "Under FINRA Rule 5320 (Manning Rule), a market maker holding a customer's limit order to buy 500 shares at $25.00 may NOT buy shares for its own proprietary account at $25.00 (or lower) without:",
-    "qZh": "根据 FINRA Rule 5320（曼宁规则），做市商在持有客户 `$25.00` 买入限价单时，若未做到以下哪一点，严禁先为自营账户在 `$25.00`（或更低价）买入？",
+    "qZh": "根据 FINRA Rule 5320，做市商持有客户以 $25.00 限价买入 500 股的订单。若未满足以下哪项条件，做市商不得为自营账户以 $25.00 或更低价买入同一股票？",
     "options": [
       {
         "key": "A",
@@ -92,8 +92,8 @@ window.SIE_QUESTIONS.push(
       },
       {
         "key": "C",
-        "en": "Filling the customer's limit order at that price or better",
-        "zh": "按同等或更优价格优先成交客户限价单"
+        "en": "Immediately filling the corresponding quantity at the proprietary price or better",
+        "zh": "立即按自营成交价或更优价格为客户成交相应数量"
       },
       {
         "key": "D",
@@ -102,10 +102,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "The **Manning Rule (Rule 5320)** prohibits trading ahead of a customer's limit order (customer comes FIRST!). If the firm buys at $25.00 for itself, it must immediately fill the customer at $25.00 or better.",
-    "expZh": "**Manning Rule（Rule 5320）**：**客户限价单优先！** 若券商自营按客户限价或更优价成交，必须立即优先成交客户单！",
-    "corePoint": "Rule 5320 (Manning Rule) = **严禁抢跑客户 Limit Order**（Customer First）。",
-    "tip": "与 Front-Running（抢跑大额市价单 Rule 5270）一起记！"
+    "expEn": "**Rule 5320** generally protects held customer equity orders, including market and limit orders. If the firm trades the same stock on the same side at a price that satisfies the order, it must immediately fill the customer at that price or better, up to the smaller of the proprietary trade size and the remaining order size.",
+    "expZh": "**Manning Rule（5320）** 一般保护尚未成交的客户股票订单，包括市价单和限价单。客户限价 $25 买 500 股，券商自营以 $24.90 买入同一股票 100 股，就须立即为客户以 **$24.90 或更低价**买入 **100 股**。按 $25 成交仍会让客户吃亏。",
+    "corePoint": "同股同向，自营价满足客户订单时，立即按自营价或更优价成交。数量取自营成交量和客户剩余量中的较小值。买入越低越好，卖出越高越好。",
+    "tip": "**5320** 看已有客户订单和自营成交价，无须是大单。**5270 Front Running** 看是否利用即将发生的大宗交易的重大非公开信息抢先交易。"
   },
   {
     "id": "S3-159",

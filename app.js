@@ -2186,10 +2186,10 @@
     {
       id: "prohibited-activities",
       section: "S3",
-      title: "6 大高频违禁行为速辨",
+      title: "7 种交易违规行为速辨",
       tag: "合规红线 · S3",
       img: "images/prohibited-activities.svg",
-      summary: "Churning 刷佣、Front Running 抢跑、Freeriding 冻 90 天、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading（信义违背+私利+知情，民事最高罚 3 倍）。"
+      summary: "Churning 刷佣、Front Running（5270）利用大宗交易的重大非公开信息抢跑、Manning Rule（5320）客户订单优先：同股同向，自营价满足客户单时须立即按自营价或更优价成交相应数量、Freeriding 冻 90 天、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading（信义违背+私利+知情，民事最高罚 3 倍）。"
     },
     {
       id: "prohibited-advanced-sho-penny",
