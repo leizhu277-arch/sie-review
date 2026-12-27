@@ -1,5 +1,25 @@
 window.SIE_QUESTIONS.push(
   {
+    "id": "S1-108",
+    "section": 1,
+    "topic": "Underwriting & Offerings",
+    "topicZh": "新证券发行的等待期与收款时点",
+    "difficulty": "core",
+    "qEn": "A broker-dealer is permitted to accept payment for a new issue from a new customer when the:",
+    "qZh": "在什么情况下，券商可以接受新客户购买新发行证券的认购款？",
+    "options": [
+      {"key":"A","en":"registration is effective.","zh":"注册声明已生效。"},
+      {"key":"B","en":"red herring is delivered.","zh":"初步招股说明书已送达。"},
+      {"key":"C","en":"preliminary prospectus is amended.","zh":"初步招股说明书已修改。"},
+      {"key":"D","en":"transaction takes place during the cooling-off period.","zh":"交易发生在等待期内。"}
+    ],
+    "answer": "A",
+    "expEn": "A. For this registered offering, the broker-dealer must wait until the registration statement is effective before accepting payment. During the waiting period, it may distribute a preliminary prospectus and collect nonbinding indications of interest. Delivering or amending the document does not make the registration effective.",
+    "expZh": "选 A。注册声明生效前，券商不能收取认购款。B 只是把初步招股说明书交给客户。易误选的 C 只说明文件改过，不能据此判断注册已生效。D 仍在等待期内，客户可以表示有兴趣购买 1,000 股，但没有必须购买的义务，券商也不能收钱。",
+    "corePoint": "Red herring 和 preliminary prospectus 都指初步招股说明书。等待期（cooling-off period）可以接受无约束力的购买意向（indication of interest）。",
+    "tip": "Amended 是已修改，effective 是已生效。看到 accept payment（收款），先找 registration is effective（注册生效）。"
+  },
+  {
     "id": "S1-001",
     "section": 1,
     "topic": "Regulatory Entities",
