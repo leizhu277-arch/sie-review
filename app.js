@@ -168,8 +168,30 @@
   let formulaCat = "all"; // all | bonds | equity | funds | options | margin | tax
 
   // Glossary state
-  const GLOSSARY = Array.isArray(window.SIE_GLOSSARY) ? window.SIE_GLOSSARY : [];
-  const GLOSSARY_CATS = Array.isArray(window.SIE_GLOSSARY_CATS) ? window.SIE_GLOSSARY_CATS : [];
+  let GLOSSARY = Array.isArray(window.SIE_GLOSSARY) ? window.SIE_GLOSSARY : [];
+  let GLOSSARY_CATS = Array.isArray(window.SIE_GLOSSARY_CATS) ? window.SIE_GLOSSARY_CATS : [];
+  let study75 = false;
+  const studyCategories = [
+    {id:"all", label:"全部重点词"}, {id:"freq75", label:"高频 · ≥3 题"},
+    {id:"read", label:"读题英语"}, {id:"hard75", label:"疑难词"},
+    {id:"finance", label:"金融基础"}
+  ];
+  function setWordScope(enabled) {
+    if (enabled === study75) return;
+    study75 = enabled;
+    GLOSSARY = enabled ? window.SIE_WORDS75 : window.SIE_GLOSSARY;
+    GLOSSARY_CATS = enabled ? studyCategories : window.SIE_GLOSSARY_CATS;
+    glossaryCat = "all";
+    glossarySort = "freq";
+    glossarySearch = "";
+    glossaryOnlyHard = glossaryOnlyWrong = glossaryOnlyDue = false;
+    glossaryOnlyAbbr = glossaryOnlyPair = glossaryHideKnown = false;
+    flashIdx = 0;
+    flashFlipped = flashShuffle = false;
+    gQuizSession = null;
+    glossaryRevealedTerms.clear();
+    rebuildGlossaryIndex();
+  }
   let glossaryCat = "all";
   let glossarySearch = "";
   let glossaryOnlyHard = false;
@@ -303,6 +325,16 @@
     GLOSSARY_COUNTS.clear();
     GLOSSARY_LAYERED.clear();
     GLOSSARY_MATCHES.clear();
+    if (study75) {
+      for (const w of GLOSSARY) {
+        // One hit per question, even when both the stem and choices match.
+        const ids = [...new Set([...w.stems, ...w.opts])];
+        GLOSSARY_MATCHES.set(w.term, ids);
+        GLOSSARY_COUNTS.set(w.term, ids.length);
+        GLOSSARY_LAYERED.set(w.term, {stem:w.stems.length, opt:w.opts.length, expOnly:0, total:ids.length});
+      }
+      return;
+    }
     const corpus = ALL_QUESTIONS.map((q) => {
       const stem = q.qEn || "";
       const opt = (q.options || []).map((o) => o.en || "").join(" ");
@@ -763,7 +795,7 @@
 
   function buildRouteHash() {
     if (currentView === "cheatsheet") return `#cheatsheet/${cheatTab}`;
-    if (currentView === "glossary") return `#glossary/${glossaryMode}`;
+    if (currentView === "glossary") return `#glossary/${glossaryMode}${study75 ? "/75" : ""}`;
     if (currentView === "practice") {
       const q = filteredList[practiceIdx];
       return q ? `#practice?q=${encodeURIComponent(q.id)}` : "#practice";
@@ -805,6 +837,7 @@
     if (view === "cheatsheet" && segs[1]) {
       cheatTab = segs[1];
     } else if (view === "glossary" && segs[1] && ["list", "flashcard", "quiz"].includes(segs[1])) {
+      setWordScope(segs[2] === "75");
       glossaryMode = segs[1];
     } else if (view === "practice" && queryPart) {
       const params = new URLSearchParams(queryPart);
@@ -3418,7 +3451,11 @@ ${privateMode ? `          <div class="card mock-option-card featured">
   function getFilteredGlossary() {
     const kw = glossarySearch.trim().toLowerCase();
     let arr = GLOSSARY.filter((w) => {
-      if (glossaryCat !== "all" && w.cat !== glossaryCat) return false;
+      if (glossaryCat === "freq75") {
+        if (GLOSSARY_COUNTS.get(w.term) < 3) return false;
+      } else if (glossaryCat === "hard75") {
+        if (!w.hard) return false;
+      } else if (glossaryCat !== "all" && w.cat !== glossaryCat) return false;
       if (glossaryOnlyHard && !w.hard) return false;
       if (glossaryOnlyWrong && getWrongHitCount(w.term) === 0) return false;
       if (glossaryOnlyDue && !isWordDue(w.term)) return false;
@@ -3436,6 +3473,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       arr.sort((a, b) => {
         const la = GLOSSARY_LAYERED.get(a.term) || { stem: 0, total: 0 };
         const lb = GLOSSARY_LAYERED.get(b.term) || { stem: 0, total: 0 };
+        if (study75) return lb.total - la.total || lb.stem - la.stem;
         return (lb.stem - la.stem) || (lb.total - la.total);
       });
       if (glossarySort === "top50") arr = arr.slice(0, 50);
@@ -3664,6 +3702,10 @@ ${privateMode ? `          <div class="card mock-option-card featured">
   }
 
   function openTermQuestionsModal(term) {
+    if (study75 && !privateMode) {
+      showToast("请先在设置中导入或切换至个人 75 题，再查看关联原题");
+      return;
+    }
     const ids = GLOSSARY_MATCHES.get(term) || [];
     const lay = GLOSSARY_LAYERED.get(term) || { stem: 0, opt: 0, expOnly: 0, total: ids.length };
     if (!ids.length) { showToast("当前题库暂未匹配到该词"); return; }
@@ -3954,16 +3996,20 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     const wrongWordCount = GLOSSARY.filter((w) => getWrongHitCount(w.term) > 0).length;
 
     const toolbar = `
+      <div class="cheat-tabs" aria-label="词库">
+        <button class="chip-tab ${study75 ? "" : "active"}" data-scope="all" aria-pressed="${!study75}">本站词库</button>
+        <button class="chip-tab ${study75 ? "active" : ""}" data-scope="75" aria-pressed="${study75}">75 题重点词</button>
+      </div>
       <div class="section-header">
         <div>
-          <h1 class="page-title">SIE 高频英语词汇 (${GLOSSARY.length})</h1>
-          <p class="page-sub">含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于本站 ${ALL_QUESTIONS.length} 题分层统计：题干 / 选项 / 仅解析）</p>
+          <h1 class="page-title">${study75 ? "75 题重点词" : "SIE 高频英语词汇"} (${GLOSSARY.length})</h1>
+          <p class="page-sub">${study75 ? `高频 ${GLOSSARY.filter(w => GLOSSARY_COUNTS.get(w.term)>=3).length} · 疑难 ${hardCount} · 已掌握 ${knownCount} · 当前显示 ${list.length} 条<br>按英文题干和选项统计，每题只计一次。建议先学「读题英语」，再看「错题词」。` : `含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于本站 ${ALL_QUESTIONS.length} 题分层统计：题干 / 选项 / 仅解析）`}</p>
         </div>
         <div class="glossary-toolbar-actions">
           <div class="segmented" title="排序方式">
-            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">本站词频</button>
-            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">本站 Top 50</button>
-            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">考纲分类</button>
+            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">${study75 ? "按题数" : "本站词频"}</button>
+            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">Top 50</button>
+            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">${study75 ? "按类别" : "考纲分类"}</button>
           </div>
           <div class="segmented">
             <button class="seg-btn ${glossaryMode === "list" ? "active" : ""}" data-gmode="list">列表</button>
@@ -4090,10 +4136,12 @@ ${privateMode ? `          <div class="card mock-option-card featured">
                     <span class="glossary-phonetic">${esc(w.phonetic || "")}</span>
                   </div>
                   <div class="glossary-meta-row">
+                    ${study75 && hits >= 3 ? '<span class="tag tag-high-yield">高频</span>' : ""}
+                    ${study75 && w.cat === "read" ? '<span class="tag">读题</span>' : ""}
                     ${hits > 0 ? `<button type="button" class="glossary-hit-btn" data-open-term-q="${esc(w.term)}" title="题干 ${lay.stem} / 选项 ${lay.opt} / 仅解析 ${lay.expOnly}">题干 ${lay.stem} · 共 ${hits} 题</button>` : `<span class="tag" style="font-size:10.5px">补充词</span>`}
                     ${lay.expOnly > 0 && lay.stem === 0 && lay.opt === 0 ? `<span class="tag" style="font-size:10.5px">仅解析提及</span>` : ""}
                     ${wrongHits > 0 ? `<span class="tag tag-wrong-hit">错题 ${wrongHits}</span>` : ""}
-                    ${w.hard ? `<span class="tag tag-tricky">易错</span>` : ""}
+                    ${w.hard ? `<span class="tag tag-tricky">${study75 ? "疑难" : "易错"}</span>` : ""}
                     ${isAbbrHelper(w.term) ? `<span class="tag tag-abbr">缩写</span>` : ""}
                     ${isPairTerm(w.term) ? `<span class="tag tag-pair">易混对</span>` : ""}
                     ${due ? `<span class="tag tag-srs-due">待复习</span>` : srs && srs.level === 1 ? `<span class="tag">模糊</span>` : ""}
@@ -4285,6 +4333,11 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     $("#printCheatBtn")?.addEventListener("click", () => window.print());
 
     // Glossary
+    $$("[data-scope]").forEach(b => b.addEventListener("click", () => {
+      setWordScope(b.dataset.scope === "75");
+      syncUrlHash(false);
+      render();
+    }));
     $$("[data-gmode]").forEach((b) => b.addEventListener("click", () => {
       glossaryMode = b.dataset.gmode;
       flashFlipped = false;

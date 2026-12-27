@@ -1,10 +1,11 @@
-const CACHE_NAME = "sie-review-pwa-v64";
+const CACHE_NAME = "sie-review-pwa-v65";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css?v=53",
-  "./app.js?v=64",
+  "./app.js?v=65",
+  "./data/words75.js?v=65",
   "./data/grammar.js?v=35",
   "./grammar.js?v=35",
   "./manifest.json",
