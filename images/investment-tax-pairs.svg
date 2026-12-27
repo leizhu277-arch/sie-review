@@ -58,11 +58,12 @@
     <rect x="660" y="354" width="556" height="198" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
     <path d="M678 354 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
   </g>
-  <text x="684" y="402" font-size="21" font-weight="800" fill="#065F46">资本利得与亏损抵税</text>
-  <text x="684" y="436" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">长期</tspan>：持有 <tspan fill="#059669" font-weight="800">&gt;1 年</tspan>（低税率）</text>
-  <text x="684" y="468" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">短期</tspan>：持有 <tspan fill="#D97706" font-weight="800">≤1 年</tspan>（普通税率）</text>
-  <text x="684" y="500" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">净亏损</tspan>：每年最多抵普通收入 <tspan fill="#DC2626" font-weight="800">$3,000</tspan></text>
-  <text x="698" y="528" font-size="14" fill="#475569">（先抵利得，超 $3,000 无限结转）</text>
+  <text x="684" y="407" font-size="21" font-weight="800" fill="#065F46">资本亏损先抵资本利得，不受 $3,000 限制</text>
+  <text x="684" y="433" font-size="16" fill="#334155">长期（&gt;1 年）利得通常享优惠税率，短期（≤1 年）按普通税率。</text>
+  <text x="684" y="459" font-size="16" font-weight="700" fill="#1E293B">净亏损每年最多抵普通收入 <tspan fill="#B42318">$3,000</tspan>（夫妻分开报税每人 $1,500）。</text>
+  <rect x="675" y="471" width="526" height="69" rx="10" fill="#ECFDF5"/>
+  <text x="688" y="495" font-size="16" fill="#065F46">例：单身，已实现亏损 $10,000，资本利得 $0，工资充足。</text>
+  <text x="688" y="525" font-size="19" font-weight="800" fill="#065F46">今年抵工资收入 $3,000  →  余下 $7,000 无限期结转</text>
 
   <!-- Withholding note -->
   <rect x="64" y="566" width="1152" height="50" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
@@ -70,5 +71,5 @@
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="671" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">口诀：赠与亏看双基准、继承重置自动长期；61 天 Wash 含 Call/IRA；亏年抵 $3,000！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">口诀：赠与亏看双基准、继承重置自动长期；61 天 Wash 含 Call/IRA；先抵利得，再抵普通收入！</text>
 </svg>
