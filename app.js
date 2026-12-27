@@ -5,7 +5,16 @@
   const CUSTOM_Q_KEY = "sie_custom_questions_v1";
 
   const META = window.SIE_META;
-  const BASE_QUESTIONS = Array.isArray(window.SIE_QUESTIONS) ? window.SIE_QUESTIONS : [];
+  const BANK_KEY = "sie_private_75_v1";
+  const MODE_KEY = "sie_private_active";
+  const personal = JSON.parse(localStorage.getItem(BANK_KEY) || "[]");
+  const privateMode = personal.length === 75 && localStorage.getItem(MODE_KEY) === "1";
+  const BASE_QUESTIONS = privateMode ? personal : window.SIE_QUESTIONS;
+  if (privateMode) {
+    for (const key of ["full", "official80"]) {
+      Object.assign(META.mockConfig[key], {counts:{1:16,2:32,3:20,4:7},total:75,pretest:0});
+    }
+  }
 
   function loadCustomQuestions() {
     try {
@@ -19,7 +28,20 @@
   }
 
   let customQuestions = loadCustomQuestions();
-  let ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
+  let ALL_QUESTIONS = privateMode ? personal : mergeQuestions(BASE_QUESTIONS, customQuestions);
+  function savedQuestion(id) {
+    return customQuestions.find(q => q.id === id)
+      || window.SIE_QUESTIONS.find(q => q.id === id)
+      || personal.find(q => q.id === id);
+  }
+  function reviewPool() {
+    const active = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+    const saved = new Set([...state.wrongBank, ...state.bookmarks]);
+    for (const q of [...personal, ...window.SIE_QUESTIONS, ...customQuestions]) {
+      if (saved.has(q.id)) active.set(q.id, q);
+    }
+    return [...active.values()];
+  }
 
   function mergeQuestions(base, custom) {
     const map = new Map();
@@ -704,7 +726,7 @@
   function computeFilteredList() {
     const kw = practiceFilters.search.trim().toLowerCase();
     const idSet = Array.isArray(practiceFilters.qIds) && practiceFilters.qIds.length ? new Set(practiceFilters.qIds) : null;
-    filteredList = ALL_QUESTIONS.filter((q) => {
+    filteredList = (idSet || ["wrong","bookmarked"].includes(practiceFilters.status) ? reviewPool() : ALL_QUESTIONS).filter((q) => {
       if (idSet && !idSet.has(q.id)) return false;
       if (practiceFilters.section !== "all" && String(q.section) !== String(practiceFilters.section)) return false;
       if (practiceFilters.difficulty !== "all" && q.difficulty !== practiceFilters.difficulty) return false;
@@ -788,6 +810,10 @@
       const params = new URLSearchParams(queryPart);
       const qid = params.get("q");
       if (qid) {
+        if (!ALL_QUESTIONS.some(q=>q.id===qid)) {
+          if(state.wrongBank.includes(qid)) practiceFilters.status="wrong";
+          else if(state.bookmarks.includes(qid)) practiceFilters.status="bookmarked";
+        }
         computeFilteredList();
         const idx = filteredList.findIndex((x) => x.id === qid);
         if (idx >= 0) practiceIdx = idx;
@@ -798,7 +824,7 @@
     return true;
   }
 
-  const ACTIVE_MOCK_KEY = "SIE_ACTIVE_MOCK_V1";
+  const ACTIVE_MOCK_KEY = privateMode ? "SIE_PRIVATE_MOCK_V1" : "SIE_ACTIVE_MOCK_V1";
 
   function markSeenIds(ids) {
     if (!ids || !ids.length) return;
@@ -922,6 +948,8 @@
       qIds: Array.isArray(opts.qIds) && opts.qIds.length ? opts.qIds : null,
       qIdsLabel: opts.qIdsLabel || ""
     };
+    if (targetQId && !ALL_QUESTIONS.some(q=>q.id===targetQId) && state.wrongBank.includes(targetQId)) practiceFilters.status="wrong";
+    else if (targetQId && !ALL_QUESTIONS.some(q=>q.id===targetQId) && state.bookmarks.includes(targetQId)) practiceFilters.status="bookmarked";
     if (opts.practiceMode) state.practiceMode = opts.practiceMode;
     computeFilteredList();
     if (targetQId) {
@@ -961,7 +989,7 @@
       state.wrongCounts[q.id] = (state.wrongCounts[q.id] || 0) + 1;
       if (wi === -1) state.wrongBank.push(q.id);
     }
-    if (isCorrect && wi >= 0) {
+    if (!personal.length && isCorrect && wi >= 0) {
       // Auto-clear from active wrong bank once corrected in practice
       state.wrongBank.splice(wi, 1);
     }
@@ -1023,7 +1051,7 @@
           <div class="hero-eyebrow">FINRA Securities Industry Essentials · Plan A</div>
           <h1 class="hero-title">SIE 考前双语冲刺复习站</h1>
           <p class="hero-desc">
-            精选 ${stats.total} 道严格按官方考纲权重（16% / 44% / 31% / 9%）编排的中英双语高频核心题，遵循现行 <strong>T+1 交收</strong> 与 <strong>Reg T (T+3)</strong> 规则。每题均附核心考点与解题技巧，并支持 JSON 持续扩展至 1080+ 题。
+${privateMode ? `            本地个人练习 · 75 道英文题及答案 © FINRA，中文翻译与双语解析为独立编写。错题和收藏跨题库保留。` : `            精选 ${stats.total} 道严格按官方考纲权重（16% / 44% / 31% / 9%）编排的中英双语高频核心题，遵循现行 <strong>T+1 交收</strong> 与 <strong>Reg T (T+3)</strong> 规则。每题均附核心考点与解题技巧，并支持 JSON 持续扩展至 1080+ 题。`}
           </p>
           <div class="btn-group hero-actions">
             <button class="btn btn-hero-light btn-lg" id="heroStartBtn">${lastQ ? `继续刷题 (${lastQ.id})` : "开始高频刷题"}</button>
@@ -1117,6 +1145,7 @@
     const isBookmarked = q ? state.bookmarks.includes(q.id) : false;
 
     const toolbar = `
+      ${privateMode ? '<p class="page-sub">个人练习 · 75 题 · 仅保存在本浏览器</p>' : ""}
       <div class="practice-toolbar">
         <select class="select-ctrl" id="filterSection" aria-label="模块筛选">
           <option value="all" ${practiceFilters.section === "all" ? "selected" : ""}>全部模块 (${ALL_QUESTIONS.length})</option>
@@ -1351,7 +1380,7 @@
     const totalSeconds = cfg.minutes * 60;
     const endsAt = Date.now() + totalSeconds * 1000;
     const titles = {
-      official80: "全真盲测模拟考 (80 题 · 75 计分 + 5 隐藏试验题)",
+      official80: privateMode ? "个人盲测 (75 题)" : "全真盲测模拟考 (80 题 · 75 计分 + 5 隐藏试验题)",
       full: "标准模拟考 (75 题)",
       mini: "迷你速测卷 (25 题)"
     };
@@ -1507,7 +1536,31 @@
           </div>
         </div>
         <div class="mock-setup-grid">
-          <div class="card mock-option-card featured">
+${privateMode ? `          <div class="card mock-option-card featured">
+            <div class="tag tag-high-yield" style="align-self:flex-start">★ 本地练习</div>
+            <h3>🎯 75 题全真盲测模考</h3>
+            <p class="page-sub">全英文作答，隐藏模块提示</p>
+            <ul class="mock-spec-list">
+              <li>共 <strong>75 题</strong> = <strong>75 道计分题</strong>（16/32/20/7）</li>
+              <li>倒计时 <strong>105 分钟</strong>（按绝对截止时间计表，切走不暂停）</li>
+              <li><strong>全程强制英文</strong>：关闭中文辅助、隐藏章节/考点/难度标签</li>
+              <li><strong>终身见题统计</strong>：从未见过 <strong>${neverSeenCount}</strong> · 已见未答 <strong>${seenUnansCount}</strong> · 已答过 <strong>${practicedAllCount}</strong>（刷完后轮换但绝不清零终身记录）</li>
+              <li>交卷后才统一评分（按 75 题原始正确率 <strong>≥70% / 53 题</strong> 为本站练习目标）</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" id="startOfficial80Btn">开始 75 题全真盲测</button>
+          </div>
+          <div class="card mock-option-card">
+            <h3>🏆 标准模考（75 题练习版）</h3>
+            <p class="page-sub">适合复习中期练手，可按需切看中文</p>
+            <ul class="mock-spec-list">
+              <li>共 <strong>75 道计分题</strong>（S1: 16 · S2: 32 · S3: 20 · S4: 7）</li>
+              <li>倒计时 <strong>105 分钟</strong>（1 小时 45 分钟）</li>
+              <li>练习目标：<strong>70%（≥ 53 题原始分）</strong></li>
+              <li>考中可标记 Flag、可随时切换中英双语提示</li>
+            </ul>
+            <button class="btn btn-secondary btn-lg" id="startFullMockBtn">开始 75 题标准模考</button>
+          </div>
+` : `          <div class="card mock-option-card featured">
             <div class="tag tag-high-yield" style="align-self:flex-start">★ 对标正式考制 · 强烈推荐</div>
             <h3>🎯 80 题全真盲测模考</h3>
             <p class="page-sub">隐藏 5 道不计分试验题，全程锁死全英文与模块提示</p>
@@ -1531,7 +1584,7 @@
             </ul>
             <button class="btn btn-secondary btn-lg" id="startFullMockBtn">开始 75 题标准模考</button>
           </div>
-          <div class="card mock-option-card">
+`}          <div class="card mock-option-card">
             <h3>⚡ 迷你速测卷（25 题）</h3>
             <p class="page-sub">碎片时间检验掌握情况与答题节奏</p>
             <ul class="mock-spec-list">
@@ -1733,7 +1786,7 @@
 
   function renderReview() {
     const ids = reviewTab === "wrong" ? state.wrongBank : state.bookmarks;
-    const list = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+    const list = ids.map((id) => savedQuestion(id)).filter(Boolean);
 
     const body = list.length
       ? list.map((q) => {
@@ -3067,7 +3120,7 @@
         { q: "1960 年及以后出生者，传统 IRA 的 RMD 从几岁开始？", a: "75 岁！（1951–1959 出生为 73 岁；税后不可抵扣供款不重税；Roth 原主生前无 RMD）。" }
       ];
       const personalWeak = state.wrongBank
-        .map((id) => ALL_QUESTIONS.find((q) => q.id === id))
+        .map((id) => savedQuestion(id))
         .filter(Boolean)
         .sort((a, b) => ((state.wrongCounts && state.wrongCounts[b.id]) || 0) - ((state.wrongCounts && state.wrongCounts[a.id]) || 0))
         .slice(0, 12);
@@ -3616,7 +3669,7 @@
     if (!ids.length) { showToast("当前题库暂未匹配到该词"); return; }
     document.getElementById("termQuestionsModal")?.remove();
     const wrongSet = new Set(state.wrongBank);
-    const qs = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+    const qs = ids.map((id) => savedQuestion(id)).filter(Boolean);
     const backdrop = document.createElement("div");
     backdrop.id = "termQuestionsModal";
     backdrop.className = "modal-backdrop";
@@ -4468,6 +4521,33 @@
       downloadFile("sie_question_template.json", JSON.stringify(sample, null, 2), "application/json");
     });
 
+    const switcher = $("#switchBank");
+    switcher.hidden = !personal.length;
+    switcher.textContent = privateMode ? "切回原题库" : "使用个人题库";
+    $("#bankStatus").textContent = privateMode ? "当前使用个人 75 题，错题和收藏保留。" : "导入专用文件后切换，仅在本浏览器保存。";
+    $("#importJsonInput").closest(".setting-row").style.display = privateMode ? "none" : "";
+    switcher.onclick = () => {
+      localStorage.setItem(MODE_KEY, privateMode ? "0" : "1");
+      location.reload();
+    };
+    $("#personalFile").onchange = async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const bytes = await file.arrayBuffer();
+        // Only accept the reviewed pack, since the renderer trusts question metadata.
+        const hash = await crypto.subtle.digest("SHA-256", bytes);
+        const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,"0")).join("");
+        if (hex !== "8da8977c41484b99a695a9c85cffae3923ad074ea5d3b2da150521d3efd1f213") throw Error("请使用配套的个人练习75题.json");
+        localStorage.setItem(BANK_KEY, new TextDecoder().decode(bytes));
+        localStorage.setItem(MODE_KEY, "1");
+        location.reload();
+      } catch (err) {
+        $("#bankStatus").textContent = "导入失败：" + err.message;
+        event.target.value = "";
+      }
+    };
+
     // Import JSON question bank
     $("#importJsonInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
@@ -4501,7 +4581,7 @@
 
     // Export wrong bank as Markdown
     $("#exportWrongMdBtn").addEventListener("click", () => {
-      const wrongQs = state.wrongBank.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+      const wrongQs = state.wrongBank.map((id) => savedQuestion(id)).filter(Boolean);
       if (!wrongQs.length) { showToast("错题本为空，暂无可导出内容"); return; }
       const md = [
         "# SIE 错题复习笔记",
