@@ -1816,10 +1816,10 @@
     {
       id: "rule144-144a-restricted",
       section: "S1",
-      title: "Rule 144 原始股解禁 & Rule 144A（QIB）",
+      title: "Rule 144 受限股与控制股 · Rule 144A（QIB）",
       tag: "发行豁免 · S1",
       img: "images/rule144-144a-restricted.svg",
-      summary: "受限股锁 6 月/1 年、控制股 0 锁期；关联人按控制关系（离任 90 天尾巴）滚 3 月限卖 Max(1%, 4 周均量) 且 >5,000 股/$50K 报 Form 144；144A 限 QIB ≥$100M。"
+      summary: "受限股看来源，控制股看卖方身份，两者可重叠。关联人公开买入的非受限股无持有期，仍有限卖条件。非关联人须现在及过去 3 个月均无关联。报告义务已满 90 天的发行人，其受限股通常须持有 6 个月，非关联人持满半年未满一年还需最新公开信息。其他发行人通常须满 1 年。144A 看买方是否为 QIB。"
     },
     {
       id: "financial-statements-ratios",

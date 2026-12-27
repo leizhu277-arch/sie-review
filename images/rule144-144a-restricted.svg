@@ -1,83 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
-  <defs>
-    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
-    </filter>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FCF9F4"/>
-      <stop offset="100%" stop-color="#F5EFE6"/>
-    </linearGradient>
-    <linearGradient id="redTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#F87171"/>
-      <stop offset="100%" stop-color="#DC2626"/>
-    </linearGradient>
-    <linearGradient id="purpleTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#A78BFA"/>
-      <stop offset="100%" stop-color="#7C3AED"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="1280" height="720" fill="url(#bgGrad)"/>
-
-  <text x="640" y="56" text-anchor="middle" font-size="33" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：Rule 144（原始股解禁）&amp; Rule 144A（QIB 私募转售）</text>
-  <text x="640" y="90" text-anchor="middle" font-size="19.5" font-weight="500" fill="#64748B">受限股 vs 控制股 · 关联人 vs 非关联人 · QIB 绿通</text>
-
-  <!-- Left Main Card: Rule 144 -->
-  <g filter="url(#cardShadow)">
-    <rect x="64" y="114" width="756" height="502" rx="22" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
-    <path d="M86 114 h712 a22 22 0 0 1 22 22 v10 h-756 v-10 a22 22 0 0 1 22 -22 z" fill="url(#redTop)"/>
-  </g>
-  <text x="90" y="168" font-size="23" font-weight="800" fill="#991B1B">Rule 144 三大规则</text>
-
-  <!-- Restricted vs Control contrast strip -->
-  <rect x="90" y="182" width="704" height="44" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
-  <text x="442" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#991B1B"><tspan fill="#DC2626" font-weight="800">Restricted 受限股</tspan>(私募→须锁) vs <tspan fill="#059669" font-weight="800">Control 控制股</tspan>(公开买→0天锁)</text>
-
-  <!-- Rule 1 -->
-  <text x="90" y="258" font-size="16" font-weight="800" fill="#DC2626">① 锁定期（仅限受限股）：</text>
-  <text x="108" y="286" font-size="15.5" fill="#1E293B">Reporting 满 <tspan font-weight="800" fill="#DC2626">6 个月</tspan>；Non-Reporting 满 <tspan font-weight="800" fill="#DC2626">1 年</tspan>；控制股 <tspan font-weight="800" fill="#059669">0 天锁！</tspan></text>
-
-  <!-- Rule 2 -->
-  <text x="90" y="326" font-size="16" font-weight="800" fill="#D97706">② 关联人 Affiliate vs 非关联人：</text>
-  <text x="108" y="354" font-size="15" fill="#1E293B">Affiliate 按控制关系（董监高/控盘，≠ §16 的 &gt;10%），离任有 <tspan font-weight="800">90 天尾巴</tspan></text>
-  <text x="108" y="380" font-size="15" font-weight="700" fill="#059669">非关联人满锁定期可无限量卖，免交 Form 144！</text>
-
-  <!-- Rule 3 -->
-  <text x="90" y="420" font-size="16" font-weight="800" fill="#2563EB">③ 关联人销量 &amp; Form 144：</text>
-  <text x="108" y="448" font-size="15" fill="#1E293B">滚 3 月限卖 <tspan font-weight="800" fill="#1E3A8A">Max(流通股 1%, 前 4 周周均量)</tspan>（OTC 粉单仅 1%）</text>
-  <text x="108" y="474" font-size="15" fill="#1E293B">3 月内拟卖 <tspan font-weight="800" fill="#DC2626">&gt;5,000股</tspan>或<tspan font-weight="800" fill="#DC2626">&gt;$50K</tspan> 须交 Form 144（90天）</text>
-
-  <!-- Concrete Numeric Example Box -->
-  <rect x="90" y="494" width="704" height="104" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-  <text x="110" y="522" font-size="15.5" font-weight="800" fill="#B45309">🧮 数字实战例：</text>
-  <text x="110" y="550" font-size="15" fill="#1E293B">例：流通股 <tspan font-weight="800">1,000 万股</tspan>（1% = 10 万股），前 4 周周均成交 <tspan font-weight="800" fill="#2563EB">12 万股</tspan></text>
-  <text x="110" y="578" font-size="15" font-weight="800" fill="#991B1B">→ CEO 未来 90 天最多卖 12 万股，且必须提前交 Form 144！</text>
-
-  <!-- Right Card: Rule 144A -->
-  <g filter="url(#cardShadow)">
-    <rect x="842" y="114" width="374" height="502" rx="22" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
-    <path d="M864 114 h330 a22 22 0 0 1 22 22 v10 h-374 v-10 a22 22 0 0 1 22 -22 z" fill="url(#purpleTop)"/>
-  </g>
-  <text x="1029" y="168" text-anchor="middle" font-size="23" font-weight="800" fill="#5B21B6">Rule 144A（机构绿通）</text>
-  <rect x="904" y="182" width="250" height="32" rx="16" fill="#F5F3FF"/>
-  <text x="1029" y="203" text-anchor="middle" font-size="15" font-weight="700" fill="#7C3AED">仅限 QIB 机构间转售</text>
-
-  <!-- QIB Big Box -->
-  <rect x="866" y="228" width="326" height="132" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
-  <text x="1029" y="258" text-anchor="middle" font-size="15.5" font-weight="800" fill="#5B21B6">QIB（合格机构买家）</text>
-  <text x="1029" y="294" text-anchor="middle" font-size="30" font-weight="900" fill="#7C3AED">≥ $100M</text>
-  <text x="1029" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">拥有并全权投资合格非关联证券</text>
-  <text x="1029" y="346" text-anchor="middle" font-size="14" font-weight="700" fill="#DC2626">（非普通 AUM；个人禁入）</text>
-
-  <text x="868" y="398" font-size="15.5" font-weight="800" fill="#1E293B">• 机构间直转未注册私募债/股</text>
-  <text x="868" y="438" font-size="15.5" font-weight="800" fill="#059669">• 无 Rule 144 锁定期！</text>
-  <text x="868" y="478" font-size="15.5" font-weight="800" fill="#DC2626">• 亿万个人也不算 QIB</text>
-
-  <rect x="866" y="528" width="326" height="64" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
-  <text x="1029" y="555" text-anchor="middle" font-size="14.5" font-weight="700" fill="#065F46">📌 养老金、保险、共同基金</text>
-  <text x="1029" y="579" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">（BD 自营门槛为 $10M）</text>
-
-  <!-- Bottom Memory Banner -->
-  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="671" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：受限锁6月/1年、控制0锁；高管滚3月卖Max(1%,4周均)报144；144A仅QIB无锁！</text>
+<title>Rule 144 受限股与控制股 · Rule 144A</title>
+<desc>先判断卖方是否为关联人，再判断股票是否受限。两种条件可以同时适用。</desc>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f6f1e9"/>
+<text x="36" y="53" font-size="34" fill="#193451" font-weight="800">Rule 144   先看谁卖，再看股票怎么来的</text>
+<text x="883" y="50" font-size="20" fill="#6141a1" font-weight="700">SIE    /    证券转售    •    144 与 144A</text>
+<rect x="30" y="82" width="794" height="552" rx="14" fill="white"/>
+<rect x="844" y="82" width="406" height="308" rx="14" fill="white"/>
+<rect x="844" y="406" width="406" height="228" rx="14" fill="#eee9fa"/>
+<text x="54" y="122" font-size="25" fill="#ad392c" font-weight="750">01    两个条件可以同时成立</text>
+<rect x="50" y="141" width="754" height="47" rx="6" fill="#193451"/>
+<text x="63" y="172" font-size="19" fill="white" font-weight="650">股票来源</text>
+<text x="295" y="172" font-size="19" fill="white" font-weight="650">非关联人¹</text>
+<text x="492" y="172" font-size="19" fill="white" font-weight="650">关联人 Affiliate</text>
+<rect x="50" y="190" width="754" height="47" rx="6" fill="#f0f5fa"/>
+<text x="63" y="221" font-size="19" fill="#193451" font-weight="650">公开买入的非受限股</text>
+<text x="295" y="221" font-size="19" fill="#193451" font-weight="650">通常自由卖出</text>
+<text x="492" y="221" font-size="19" fill="#193451" font-weight="650">无持有期，仍受限卖规则约束</text>
+<rect x="50" y="239" width="754" height="47" rx="6" fill="#fff0e9"/>
+<text x="63" y="270" font-size="19" fill="#193451" font-weight="650">私募取得的受限股</text>
+<text x="295" y="270" font-size="19" fill="#193451" font-weight="650">满足持有期等条件</text>
+<text x="492" y="270" font-size="19" fill="#ad392c" font-weight="650">持有期和限卖规则都适用</text>
+<text x="54" y="318" font-size="20" fill="#193451" font-weight="500">¹ 现在及过去 3 个月均非关联人。看实际控制关系，不能只看离职日。</text>
+<text x="54" y="365" font-size="24" fill="#ad392c" font-weight="750">02    受限股 Restricted Stock 要等多久？</text>
+<text x="54" y="402" font-size="20" fill="#193451" font-weight="500">发行人已连续受报告义务约束满 90 天，通常至少持有 6 个月。</text>
+<text x="54" y="435" font-size="20" fill="#193451" font-weight="500">非关联人持满 6 个月、未满 1 年，还要有最新公开信息。</text>
+<text x="54" y="468" font-size="20" fill="#193451" font-weight="500">持满 1 年后，非关联人通常可自由转售。其余发行人的受限股须持满 1 年。</text>
+<text x="54" y="516" font-size="24" fill="#ad392c" font-weight="750">03    关联人还要查什么？</text>
+<text x="54" y="553" font-size="20" fill="#193451" font-weight="500">查最新公开信息、出售方式和滚动 3 个月销量。申报另看门槛。</text>
+<text x="54" y="585" font-size="20" fill="#ad392c" font-weight="650">3 个月内拟售超过 5,000 股或总价超过 $50,000，须报 Form 144。</text>
+<text x="54" y="614" font-size="18" fill="#193451" font-weight="500">通常在下卖单或直接与做市商成交时提交。</text>
+<text x="866" y="123" font-size="24" fill="#ad392c" font-weight="750">例题    关联人卖上市股票</text>
+<text x="866" y="162" font-size="21" fill="#193451" font-weight="500">滚动 3 个月的限额取较大值</text>
+<text x="866" y="204" font-size="20" fill="#193451" font-weight="500">同类流通在外股数的 1%</text>
+<text x="866" y="235" font-size="22" fill="#193451" font-weight="700">1,000 万股 × 1% ＝ 10 万股</text>
+<text x="866" y="274" font-size="20" fill="#193451" font-weight="500">申报前 4 个日历周的平均周成交量</text>
+<text x="866" y="305" font-size="22" fill="#193451" font-weight="700">假设每周平均成交 12 万股</text>
+<text x="866" y="355" font-size="23" fill="#ad392c" font-weight="750">此前未卖过，最多卖 12 万股</text>
+<text x="866" y="447" font-size="25" fill="#6141a1" font-weight="750">Rule 144A    私下转售</text>
+<text x="866" y="484" font-size="20" fill="#6141a1" font-weight="650">买方为 QIB（合格机构买家）</text>
+<text x="866" y="515" font-size="19" fill="#193451" font-weight="500">或卖方有合理依据相信其为 QIB。</text>
+<text x="866" y="547" font-size="19" fill="#193451" font-weight="500">常见合资格机构须持有并自主投资</text>
+<text x="866" y="576" font-size="19" fill="#193451" font-weight="500">至少 1 亿美元的非关联发行人证券。</text>
+<text x="866" y="607" font-size="17" fill="#193451" font-weight="500">注册交易商自营门槛通常为 1,000 万美元。</text>
+<rect x="30" y="650" width="1220" height="54" rx="14" fill="#193451"/>
+<text x="62" y="686" font-size="23" fill="white" font-weight="650">记忆口诀     受限股看来源，控制股看身份。两者重叠，两套条件都要查。144A 看买方。</text>
 </svg>
