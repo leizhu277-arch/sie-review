@@ -1,5 +1,25 @@
 window.SIE_QUESTIONS.push(
   {
+    "id": "S2-285",
+    "section": 2,
+    "topic": "Bond Pricing & Yields",
+    "topicZh": "债券提前赎回条款",
+    "difficulty": "core",
+    "qEn": "The call provision of a bond stipulates which of the following factors?",
+    "qZh": "债券的提前赎回条款规定了以下哪些要素？",
+    "options": [
+      {"key":"A","en":"Maturity date","zh":"到期日"},
+      {"key":"B","en":"Call date and call price","zh":"赎回日期和赎回价格"},
+      {"key":"C","en":"Original issue discount","zh":"原始发行折价"},
+      {"key":"D","en":"Coupon rate and call date","zh":"票面利率和赎回日期"}
+    ],
+    "answer": "B",
+    "expEn": "B. The call provision specifies when the issuer may redeem the bond before maturity and at what price. D includes the date but substitutes the coupon rate, which determines interest payments. A gives the scheduled maturity date. C concerns pricing at issuance.",
+    "expZh": "选 B。赎回条款规定发行人何时可以提前赎回债券（call date），以及按什么价格赎回（call price）。易误选 D，它答对了日期，却把赎回价格换成了计算利息的票面利率。A 是原定到期日，C 是发行时的折价。",
+    "corePoint": "假设一张 10 年期债券面值 1,000 美元，票面利率 6%，每年利息为 60 美元。若条款允许发行人在第 5 年末以 1,050 美元赎回，第 5 年末和 1,050 美元就是题目要找的两个要素。超出面值的 50 美元是赎回溢价。",
+    "tip": "Stipulate 表示明确规定。看到 call provision（赎回条款），先问 When（何时赎回），再问 How much（赎回价多少）。"
+  },
+  {
     "id": "S2-284",
     "section": 2,
     "topic": "Common Stock",
