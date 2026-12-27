@@ -12,7 +12,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>SIE 备考复习站 · 双语题库与考前速记</title>
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -142,7 +142,7 @@
         <div class="setting-row">
           <div>
             <div class="setting-label">备份 / 恢复学习进度</div>
-            <div class="setting-desc">导出或恢复做题记录、错题和收藏</div>
+            <div class="setting-desc">导出或恢复做题记录、拆句进度、错题和收藏</div>
           </div>
           <div class="btn-group">
             <button class="btn btn-secondary btn-sm" id="exportProgressBtn">导出进度</button>
@@ -156,7 +156,7 @@
         <div class="setting-row danger-zone">
           <div>
             <div class="setting-label">重置学习进度</div>
-            <div class="setting-desc">清空作答记录、错题本和收藏（不会删除题库）</div>
+            <div class="setting-desc">清空作答记录、拆句进度、错题本和收藏（不会删除题库）</div>
           </div>
           <button class="btn btn-danger btn-sm" id="resetProgressBtn">清空进度</button>
         </div>
@@ -175,22 +175,24 @@
   <script src="data/glossary.js"></script>
   <script src="data/glossary_extra.js"></script>
   <script src="data/glossary_v34.js"></script>
-  <script src="data/s1_capital_markets.js"></script>
-  <script src="data/s2_products_risks_a.js"></script>
-  <script src="data/s2_products_risks_b.js"></script>
+  <script src="data/s1_capital_markets.js?v=35"></script>
+  <script src="data/s2_products_risks_a.js?v=35"></script>
+  <script src="data/s2_products_risks_b.js?v=35"></script>
   <script src="data/s3_trading_accounts.js"></script>
   <script src="data/s4_regulatory.js"></script>
-  <script src="data/b2_s1_s2.js"></script>
+  <script src="data/b2_s1_s2.js?v=35"></script>
   <script src="data/b2_s3_s4.js"></script>
   <script src="data/b3_s1_s2.js"></script>
   <script src="data/b3_s3_s4.js"></script>
   <script src="data/b4_s1_s2.js"></script>
   <script src="data/b4_s3_s4.js"></script>
   <script src="data/b5_s1_s2.js"></script>
-  <script src="data/b5_s3_s4.js"></script>
+  <script src="data/b5_s3_s4.js?v=35"></script>
   <script src="data/b6_final_gaps.js"></script>
-  <script src="data/b7_audit_gaps.js"></script>
-  <script src="app.js?v=34"></script>
+  <script src="data/b7_audit_gaps.js?v=35"></script>
+  <script src="data/grammar.js?v=35"></script>
+  <script src="grammar.js?v=35"></script>
+  <script src="app.js?v=35"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {

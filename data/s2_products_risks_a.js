@@ -185,8 +185,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Preferred Stock",
     "topicZh": "优先股",
     "difficulty": "core",
-    "qEn": "ABC Corporation has cumulative preferred stock paying $6 per year. It skipped dividends for the past 2 years. Before ABC may pay ANY dividend to common stockholders this year, how much must it pay per preferred share?",
-    "qZh": "ABC 公司有一只年息 $6 的累积优先股（Cumulative Preferred），过去两年未派息。今年在向普通股派发任何股息前，每股累积优先股必须先支付多少？",
+    "qEn": "ABC's cumulative preferred stock pays an annual dividend of $6 per share. ABC missed the last two annual payments, and this year's dividend is now due. How much must ABC pay per preferred share before it can pay a dividend on its common stock?",
+    "qZh": "ABC 公司的累积优先股每股每年应付股息 6 美元。过去两年的股息尚未支付，今年的股息也已到期。向普通股股东分红前，ABC 必须先为每股优先股支付多少股息？",
     "options": [
       {
         "key": "A",
@@ -210,10 +210,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "With cumulative preferred stock, missed dividends ('dividends in arrears') accumulate. ABC must pay 2 missed years ($12) plus the current year ($6) = $18 per preferred share before paying common dividends.",
-    "expZh": "累积优先股的历年欠息（Dividends in Arrears）会不断累计。今年向普通股分红前，必须先付清过去 2 年欠息（$12）加上今年当年股息（$6），合计 **$18/股**。",
-    "corePoint": "累积优先股必算：欠息年数 × 年息 + 今年当年股息。",
-    "tip": "考试经典坑：很容易忘了加“今年（This Year）”那一份而误选 $12！读题一定圈出“this year”。"
+    "expEn": "The two missed dividends total $12 per preferred share. This year's $6 dividend is also due, so ABC must pay $18 per preferred share before paying a common dividend.",
+    "expZh": "每股优先股过去两年的欠付股息合计 12 美元，加上本期已到期的 6 美元，合计应付 **18 美元**。",
+    "corePoint": "累积优先股的应付股息包括以前各期的欠付股息及本期已到期的股息。",
+    "tip": "圈出 per share（每股）和 is now due（现已到期）。本题有三期股息需要计算。"
   },
   {
     "id": "S2-007",
@@ -437,8 +437,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Corporate Bonds",
     "topicZh": "公司债券基础",
     "difficulty": "high-yield",
-    "qEn": "Which corporate bond is backed ONLY by the issuer's full faith and credit with no specific collateral pledged?",
-    "qZh": "以下哪种公司债券仅由发行人的信用做担保，而没有任何特定抵押品？",
+    "qEn": "Which type of corporate bond is backed ONLY by the issuer's creditworthiness, with no specific assets pledged as collateral?",
+    "qZh": "哪类公司债券仅靠发行人的信用支持，没有以特定资产作抵押？",
     "options": [
       {
         "key": "A",

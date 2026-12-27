@@ -1,10 +1,12 @@
-const CACHE_NAME = "sie-review-pwa-v34";
+const CACHE_NAME = "sie-review-pwa-v35";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=34",
-  "./app.js?v=34",
+  "./styles.css?v=35",
+  "./app.js?v=35",
+  "./data/grammar.js?v=35",
+  "./grammar.js?v=35",
   "./manifest.json",
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -67,21 +69,21 @@ const PRECACHE_URLS = [
   "./data/glossary.js",
   "./data/glossary_extra.js",
   "./data/glossary_v34.js",
-  "./data/s1_capital_markets.js",
-  "./data/s2_products_risks_a.js",
-  "./data/s2_products_risks_b.js",
+  "./data/s1_capital_markets.js?v=35",
+  "./data/s2_products_risks_a.js?v=35",
+  "./data/s2_products_risks_b.js?v=35",
   "./data/s3_trading_accounts.js",
   "./data/s4_regulatory.js",
-  "./data/b2_s1_s2.js",
+  "./data/b2_s1_s2.js?v=35",
   "./data/b2_s3_s4.js",
   "./data/b3_s1_s2.js",
   "./data/b3_s3_s4.js",
   "./data/b4_s1_s2.js",
   "./data/b4_s3_s4.js",
   "./data/b5_s1_s2.js",
-  "./data/b5_s3_s4.js",
+  "./data/b5_s3_s4.js?v=35",
   "./data/b6_final_gaps.js",
-  "./data/b7_audit_gaps.js"
+  "./data/b7_audit_gaps.js?v=35"
 ];
 
 self.addEventListener("install", (event) => {

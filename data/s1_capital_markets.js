@@ -5,8 +5,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Regulatory Entities",
     "topicZh": "监管机构",
     "difficulty": "high-yield",
-    "qEn": "Which entity has the authority to write rules governing municipal securities broker-dealers, but does NOT have the power to enforce them?",
-    "qZh": "以下哪一机构有权制定规范市政证券券商的规则，但本身没有执法权？",
+    "qEn": "Which entity has the authority to write rules for municipal securities dealers but does NOT have the authority to enforce those rules?",
+    "qZh": "哪家机构有权为市政证券交易商制定规则，却无权执行这些规则？",
     "options": [
       {
         "key": "A",
@@ -257,7 +257,7 @@ window.SIE_QUESTIONS.push(
     "topic": "Primary & Secondary Markets",
     "topicZh": "一级与二级市场",
     "difficulty": "tricky",
-    "qEn": "The Third Market refers to which type of securities trading?",
+    "qEn": "What does the term 'third market' refer to?",
     "qZh": "“三级市场（Third Market）”指的是以下哪种证券交易？",
     "options": [
       {
@@ -437,8 +437,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Underwriting & Offerings",
     "topicZh": "承销与发行",
     "difficulty": "core",
-    "qEn": "Under a Best Efforts (All-or-None) offering, where must customer funds be held until the contingency is met?",
-    "qZh": "在尽力代销的“全额或取消（All-or-None）”发行中，在达成发行条件前，客户资金必须存放在哪里？",
+    "qEn": "In a best-efforts offering with an all-or-none condition, the broker-dealer is affiliated with the issuer. Where must customer funds be held until the condition is met?",
+    "qZh": "在一项附有“全额售出或取消”条件的尽力代销发行中，券商与发行人有关联关系。满足发行条件前，客户资金必须存放在哪里？",
     "options": [
       {
         "key": "A",
@@ -462,10 +462,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "Under SEC Rule 15c2-4, customer funds collected during a contingent offering (All-or-None or Mini-Max) must be promptly placed in a separate bank escrow account until all contingencies are met.",
-    "expZh": "根据 SEC 规则 15c2-4，在附加条件的发行（All-or-None 或 Mini-Max）中，所收客户资金必须迅速存入独立的银行托管账户（Escrow Account），直至满足全部条件。",
-    "corePoint": "AON / Mini-Max 附加条件发行 → 资金必须存入银行 Escrow 托管账户。",
-    "tip": "绝不能放进券商或发行人自己的运营账户！如果发行失败，钱须全额退还投资者。"
+    "expEn": "Because the broker-dealer is affiliated with the issuer, it must promptly forward customer funds to an independent bank acting as escrow agent. None of the other accounts meets this requirement. See SEC Rule 15c2-4(b) and FINRA Regulatory Notice 16-08.",
+    "expZh": "券商与发行人存在关联关系，因此须及时将客户资金交给担任托管代理人的独立银行。其他选项中的账户均不合格。参见 SEC Rule 15c2-4(b) 和 FINRA Regulatory Notice 16-08。",
+    "corePoint": "附条件发行要看券商与发行人的关系。存在关联关系时，要由独立银行托管。",
+    "tip": "圈出 affiliated with the issuer。符合条件的非关联券商另有单独银行账户的安排，不能把本题结论套用到所有发行。"
   },
   {
     "id": "S1-014",
@@ -509,8 +509,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Underwriting & Offerings",
     "topicZh": "承销与发行",
     "difficulty": "tricky",
-    "qEn": "Which SEC rule allows a company to register a securities offering once and sell it in portions over a period of up to three years?",
-    "qZh": "以下哪项 SEC 规则允许公司一次性注册证券发行，并在最多三年内分批出售？",
+    "qEn": "Which SEC rule generally allows an eligible issuer to register a securities offering once and sell the securities in stages over a period of up to three years?",
+    "qZh": "哪项 SEC 规则通常允许符合条件的发行人一次性注册一项证券发行，并在最长三年内分批出售相关证券？",
     "options": [
       {
         "key": "A",

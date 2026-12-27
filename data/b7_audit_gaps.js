@@ -618,8 +618,8 @@ window.SIE_QUESTIONS.push(
     "topic": "U.S. Government Securities",
     "topicZh": "TIPS 每日指数比率计算",
     "difficulty": "high-yield",
-    "qEn": "An investor buys a $1,000 par TIPS carrying a 3% fixed coupon. After inflation pushes the CPI Index Ratio to 1.04, what is the adjusted principal and the next semi-annual interest payment?",
-    "qZh": "投资者买入面值 $1,000、固定票息 3% 的 TIPS。若通胀推动 CPI 指数比率升至 1.04，调整后的本金与下一次半年付息额分别是？",
+    "qEn": "An investor owns a Treasury inflation-protected security (TIPS) with an original principal of $1,000 and a fixed annual coupon rate of 3%. If the index ratio is 1.04 on the next interest payment date, what are the adjusted principal and the semiannual interest payment?",
+    "qZh": "投资者持有一只原始本金为 1,000 美元、固定年票面利率为 3% 的美国通胀保值国债（TIPS）。若下一个付息日的指数比率为 1.04，调整后的本金和当期半年利息分别是多少？",
     "options": [
       {
         "key": "A",

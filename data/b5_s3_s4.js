@@ -1049,35 +1049,35 @@ window.SIE_QUESTIONS.push(
     "topic": "Prohibited Activities",
     "topicZh": "散播不实传闻",
     "difficulty": "core",
-    "qEn": "A representative tells a client: 'I have insider news that ABC is announcing a buyout next week—buy now!' Even if the rumor turns out to be FALSE, what has the representative done?",
-    "qZh": "代表对客户说：“我有内幕消息，ABC 下周要宣布被收购——快买！”哪怕后来证实这条消息其实是**假的**，代表是否违规？",
+    "qEn": "A registered representative invents a rumor that ABC, a Nasdaq-listed company, is about to be acquired. The representative presents the rumor to a client as fact and urges the client to buy ABC stock. Even if the client never trades, which statement is TRUE?",
+    "qZh": "一名注册代表捏造了纳斯达克上市公司 ABC 即将被收购的传闻，把它当作事实告诉客户，并劝客户买入 ABC 股票。即使客户最终没有交易，以下哪项说法仍然正确？",
     "options": [
       {
         "key": "A",
-        "en": "Exempt because Reg D covers verbal recommendations",
-        "zh": "因 Reg D 涵盖口头推荐而获豁免"
+        "en": "The statement is permitted because it was made orally.",
+        "zh": "由于消息是口头传达的，该说法符合规定。"
       },
       {
         "key": "B",
-        "en": "Violated FINRA anti-fraud and false-rumor rules",
-        "zh": "违反 FINRA 反欺诈与散布虚假谣言规则"
+        "en": "The representative violated FINRA rules by knowingly making a false statement about ABC stock.",
+        "zh": "注册代表明知信息虚假，仍就 ABC 股票作出虚假陈述，违反了 FINRA 规则。"
       },
       {
         "key": "C",
-        "en": "No violation because the rumor proved to be false",
-        "zh": "不违规，因为该传闻事后被证实为假"
+        "en": "A violation occurs only if the client buys ABC stock.",
+        "zh": "只有客户买入 ABC 股票才构成违规。"
       },
       {
         "key": "D",
-        "en": "Permissible provided the client profits on the trade",
-        "zh": "只要客户在该笔交易中盈利即属允许"
+        "en": "A violation occurs only if the rumor changes the price of ABC stock.",
+        "zh": "只有传闻改变 ABC 股价才构成违规。"
       }
     ],
     "answer": "B",
-    "expEn": "FINRA Rule 6140 prohibits circulating **false or sensational rumors** to affect market prices or induce trading—whether true (insider trading!) OR false (fraud/manipulation!).",
-    "expZh": "不管是**真的**（构成内幕交易！）还是**假的**（构成散布谣言/欺诈！），只要说出这种话就是**双重违规死罪**！",
-    "corePoint": "真内幕 = Insider Trading；假内幕 = **Circulating False Rumors（欺诈）**。",
-    "tip": "考试经典逻辑：两头都违规！"
+    "expEn": "FINRA Rule 6140(e) covers false or misleading statements about an NMS stock when the speaker knows or has reasonable grounds to believe the statement is false or misleading. The representative made up the rumor. Neither a trade nor a price change is required here.",
+    "expZh": "FINRA Rule 6140(e) 涉及对 NMS 股票作出的虚假或误导性陈述。本题中，注册代表亲自编造了传闻，明知陈述虚假。即使客户没有交易、股价没有变化，这一行为仍然违规。",
+    "corePoint": "判断说话时是否明知或有合理理由相信陈述虚假或具有误导性。",
+    "tip": "even if the client never trades 表示“即使客户最终没有交易”。主问题仍然问哪项正确。"
   },
   {
     "id": "S3-186",

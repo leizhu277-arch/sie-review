@@ -581,7 +581,7 @@ window.SIE_QUESTIONS.push(
     "topic": "Options Strategies",
     "topicZh": "保护性看跌 Protective Put",
     "difficulty": "core",
-    "qEn": "An investor who owns 500 shares of a stock with a large unrealized gain wants to protect against a sudden price drop without selling the shares yet. Which option strategy is MOST suitable?",
+    "qEn": "An investor who owns 500 shares of XYZ stock wants to protect a large unrealized gain against a sharp price decline without selling the shares. Which options strategy is MOST suitable?",
     "qZh": "一名持有 500 股某股票且已有巨额浮盈的投资者，希望在不立即卖出股票的情况下防范股价突然暴跌。哪种期权策略最合适？",
     "options": [
       {

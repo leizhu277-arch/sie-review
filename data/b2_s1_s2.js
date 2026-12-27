@@ -797,7 +797,7 @@ window.SIE_QUESTIONS.push(
     "topic": "Bond Characteristics",
     "topicZh": "债息支付计算",
     "difficulty": "core",
-    "qEn": "An investor owns ten $1,000 par corporate bonds with a 6.5% coupon paying semi-annually. How much total interest cash does the investor receive every 6 months?",
+    "qEn": "An investor owns 10 corporate bonds, each with a par value of $1,000 and an annual coupon rate of 6.5%. The bonds pay interest semiannually. How much interest does the investor receive in total every six months?",
     "qZh": "投资者持有 10 张面值 $1,000、票面利率 6.5%、半年付息一次的公司债。每 6 个月投资者共收到多少现金利息？",
     "options": [
       {
@@ -822,7 +822,7 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "Annual interest per bond = 6.5% × $1,000 = $65.00. For 10 bonds = $650.00/year. Paid semi-annually = $650.00 ÷ 2 = $325.00 every 6 months.",
+    "expEn": "Each bond pays $65 in interest per year. All 10 bonds pay $650 per year, so the investor receives $325 every six months.",
     "expZh": "10 张债券总面值 = $10,000；年总利息 = 6.5% × $10,000 = $650；半年付息一次 = **$325.00**。",
     "corePoint": "总利息 = 张数 × $1,000 × 票面利率；半年付息记得除以 2！",
     "tip": "SIE 算术题最爱考“semi-annually（忘记 ÷ 2）”和“10 bonds（忘记 × 10）”两个陷阱。"
