@@ -45,11 +45,16 @@
     <rect x="64" y="342" width="556" height="208" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
     <path d="M82 342 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="88" y="388" font-size="21" font-weight="800" fill="#92400E">G-37 · 2341 非现金报酬 · 未注册</text>
-  <text x="88" y="422" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">G-37</tspan>：有投票权≤<tspan fill="#DC2626" font-weight="800">$250</tspan>/选；无权/超额禁 <tspan fill="#DC2626" font-weight="800">2 年</tspan>协商</text>
-  <text x="88" y="458" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Rule 2341 非现金报酬</tspan>：基金/年金赞助会须合规</text>
-  <text x="100" y="484" font-size="14" fill="#475569">培训地，禁拿高额礼品/旅游换销量！</text>
-  <text x="88" y="520" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">未注册人员</tspan>：绝禁接任何单(含客户主动)！</text>
+  <text x="88" y="391" font-size="20" font-weight="800" fill="#92400E">G-37 政治捐款 · Pay-to-Play</text>
+  <g font-size="15" font-weight="700" fill="#1E293B">
+    <text x="88" y="416">MFP 有权投给该候选人：每次选举累计 ≤ <tspan fill="#047857">$250</tspan> 可享豁免</text>
+    <text x="88" y="439">初选与大选分别计算，均有投票权时可各捐 $250</text>
+    <text x="88" y="462" fill="#B91C1C">超额或无投票权（哪怕 $1），都可能触发 2 年业务禁令</text>
+    <text x="88" y="485">所在券商不得为该发行人协商承销，仍可参与竞争性投标</text>
+    <path d="M88 495 H596" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="88" y="516" font-size="14"><tspan fill="#7C3AED">2341 非现金报酬</tspan>　培训地点须合规，禁用高额礼品或旅游换销量</text>
+    <text x="88" y="538" font-size="14"><tspan fill="#B91C1C">未注册人员</tspan>　不得接单，即使客户主动下单</text>
+  </g>
 
   <!-- Card 4: Books & Records 3-4-6-Lifetime -->
   <g filter="url(#cardShadow)">

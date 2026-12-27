@@ -1121,8 +1121,8 @@ window.SIE_QUESTIONS.push(
     "topic": "MSRB Rule G-37",
     "topicZh": "Pay-to-Play 政治献金",
     "difficulty": "high-yield",
-    "qEn": "Under MSRB Rule G-37 (Pay-to-Play), what is the MAXIMUM political contribution a Municipal Finance Professional (MFP) may make to an elected official **for whom they are entitled to vote** without triggering a 2-year ban on negotiated municipal business?",
-    "qZh": "根据 MSRB Rule G-37（政治献金“付费参与”禁令），市政金融专业人员（MFP）向其**拥有投票权**的候选官员捐款上限是多少，超过即触发 **2 年**禁止承销市政债协商业务？",
+    "qEn": "Under MSRB Rule G-37, what is the MAXIMUM total contribution covered by the de minimis exception for a municipal finance professional (MFP) who is **entitled to vote** for the municipal official?",
+    "qZh": "根据 MSRB Rule G-37，市政融资专业人员（MFP）**有资格投票给某位市政官员**。向该官员捐款时，小额捐款豁免的累计上限是多少？",
     "options": [
       {
         "key": "A",
@@ -1146,10 +1146,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "D",
-    "expEn": "Under **MSRB Rule G-37**, MFPs may give up to **$250 per election** ONLY to officials **for whom they can vote**. Giving >$250 (or **even $1** to someone they **cannot** vote for!) triggers a **2-year ban** on negotiated municipal underwriting business with that issuer.",
-    "expZh": "**MSRB Rule G-37**：\n- 对**自己有投票权**的官员：每次选举上限 **$250**\n- 对**自己无投票权**的官员：**$0（哪怕捐 $1 也违规！）**\n- 违规后果：触发 **2 年禁止**与该发行人开展协商承销市政债业务！",
-    "corePoint": "Rule G-37：**$250/次**（仅限可投票人）| 超额 = **2 年禁接协商业务**。",
-    "tip": "SIE 与 Series 7/63 超级高频经典题，**$250 & 2 years** 必背！"
+    "expEn": "The exception covers **$250 per official per election** if the MFP is entitled to vote for that official. Primary and general elections count separately. Exceeding the limit, or giving even $1 without voting eligibility, can trigger a **two-year restriction on the dealer** with that issuer. It covers negotiated underwriting but excludes competitive bidding.",
+    "expZh": "有资格投给该候选人时，MFP 对同一候选人每次选举累计捐款不超过 **$250** 可享小额豁免。超额捐款，或无投票资格时仅捐 $1，均可能触发业务禁令。自捐款日起 **2 年内**，所在券商不得为该发行人协商承销，仍可参与竞争性投标。捐款本身不因此自动违法。",
+    "corePoint": "初选（Primary）和大选（General）分别计算。两次都有投票资格时，可各捐 $250。同一场选举分两笔捐 $200 和 $100，合计 $300，超出豁免额度。",
+    "tip": "看清禁令对象和业务类型：所在券商与该发行人的协商承销（Negotiated Underwriting）受限，竞争性投标（Competitive Bidding）不受此禁令限制。"
   },
   {
     "id": "S4-047",
