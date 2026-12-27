@@ -1512,6 +1512,26 @@ window.SIE_QUESTIONS.push(
     "tip": "四象限：Short 的对手是 Buy to Close；Long 的对手是 Sell to Close。"
   },
   {
+    "id": "S2-283",
+    "section": 2,
+    "topic": "Asset-Backed Securities",
+    "topicZh": "资产支持证券与加权平均寿命",
+    "difficulty": "core",
+    "qEn": "Which of the following investments are generally traded according to their average life rather than their stated maturity dates?",
+    "qZh": "以下哪类投资通常按预计平均寿命而非合同规定的到期日进行交易？",
+    "options": [
+      {"key":"A","en":"Corporate bonds","zh":"公司债券"},
+      {"key":"B","en":"Government bonds","zh":"政府债券"},
+      {"key":"C","en":"Asset-backed securities","zh":"资产支持证券（ABS）"},
+      {"key":"D","en":"Fixed-rate capital securities","zh":"固定利率资本证券"}
+    ],
+    "answer": "C",
+    "expEn": "C. Loans backing ABS can repay principal in installments or ahead of schedule. Expected weighted average life estimates how long each dollar of principal stays invested. Ordinary corporate and government bonds often repay principal at maturity. A fixed rate alone says nothing about the timing of principal repayments.",
+    "expZh": "选 C。汽车贷款等底层资产会分期还本，借款人还可能提前还款。交易 ABS 时，投资者因此更关注每一美元本金预计平均多久收回。易误选 A。普通公司债（A）和政府债（B）通常到期一次还本。D 的固定利率只说明计息方式，无法据此判断本金回收时间。",
+    "corePoint": "假设 1 万美元本金在第 1 至第 5 年末依次收回 20%、30%、30%、10%、10%。最后一笔在第 5 年收回，加权平均寿命（WAL）为 1×20% + 2×30% + 3×30% + 4×10% + 5×10% = 2.6 年。只计算本金，不计利息。",
+    "tip": "A rather than B 表示选 A 而非 B。Stated maturity 看合同写的到期日，average life 看本金平均多久收回。提前还款（prepayment）越快，平均寿命通常越短。"
+  },
+  {
     "id": "S2-282",
     "section": 2,
     "topic": "Interest Rate Risk",
