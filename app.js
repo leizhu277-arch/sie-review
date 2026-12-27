@@ -2261,8 +2261,8 @@
       section: "S4",
       title: "员工行为红线与档案保存（S4）",
       tag: "员工合规 · S4",
-      img: "images/employee-rules-oba-pst-records.svg",
-      summary: "OBA 通知 vs 有报酬 PST 批准入账/无报酬通知确认；5130/5131；G-37 Pay-to-Play：MFP 有权投给该候选人时，每次选举累计 ≤$250 可享豁免，初选与大选分开算。超额捐款，或无投票权时仅捐 $1，均可能触发所在券商对该发行人的 2 年协商承销禁令，竞争性投标不受限。Negotiated Underwriting vs Competitive Bidding；2341 非现金报酬；档案 3-4-6-终身：业务邮件、广告、订单 Order Ticket 和确认单 3 年，FINRA 书面投诉 4 年，MSRB 市政证券投诉、交易流水 Blotter、总账和客户分类账 6 年。公司章程、会议记录簿 Minute Books、股票证书登记簿 Stock Certificate Books、Form BD 终身保存。U4/U5 离职后 3 年，WORM/审计轨迹。"
+      img: "images/employee-rules-oba-pst-records.svg?v=50",
+      summary: "OBA 与 PST 均须事先书面通知。无报酬 PST 须由券商及时书面确认收到（Acknowledgment），可附条件。已获或可能获得销售报酬（含介绍费、股票、期权、相关费用报销）须事先获书面批准（Approval），券商须入账并监督。未经批准私下销售可能构成卖飞单（Selling Away）。5130/5131；G-37 Pay-to-Play：MFP 有权投给该候选人时，每次选举累计 ≤$250 可享豁免，初选与大选分开算。超额捐款，或无投票权时仅捐 $1，均可能触发所在券商对该发行人的 2 年协商承销禁令，竞争性投标不受限。Negotiated Underwriting vs Competitive Bidding；2341 非现金报酬；档案 3-4-6-终身：业务邮件、广告、订单 Order Ticket 和确认单 3 年，FINRA 书面投诉 4 年，MSRB 市政证券投诉、交易流水 Blotter、总账和客户分类账 6 年。公司章程、会议记录簿 Minute Books、股票证书登记簿 Stock Certificate Books、Form BD 终身保存。U4/U5 离职后 3 年，WORM/审计轨迹。"
     },
     {
       id: "s4-enforcement-supervision",

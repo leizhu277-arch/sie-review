@@ -20,13 +20,16 @@
     <rect x="64" y="110" width="556" height="218" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
     <path d="M82 110 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
   </g>
-  <text x="88" y="156" font-size="21" font-weight="800" fill="#1E3A8A">OBA (3270) vs PST (3280)</text>
-  <text x="88" y="186" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OBA(非证券)</tspan>：事先<tspan fill="#2563EB" font-weight="800">书面通知</tspan></text>
-  <text x="88" y="213" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">有报酬 PST</tspan>：事先<tspan fill="#DC2626" font-weight="800">书面批+入账</tspan>（未批=卖飞单）</text>
-  <text x="88" y="240" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">无报酬 PST</tspan>：事先书面通知+书面确认</text>
-  <rect x="88" y="254" width="508" height="60" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
-  <text x="104" y="279" font-size="14" font-weight="700" fill="#1E3A8A">例：下班开网约车=OBA（书面通知）；</text>
-  <text x="104" y="303" font-size="14" font-weight="700" fill="#DC2626">帮朋友卖私募拿佣金=有报酬 PST（书面批准+入账）</text>
+  <g font-size="15" font-weight="700" fill="#1E293B">
+    <text x="86" y="133" fill="#FFFFFF" font-size="18">OBA 3270 与 PST 3280　｜　均须事先书面通知券商</text>
+    <text x="86" y="163"><tspan fill="#1D4ED8">OBA 外部兼职</tspan>　例如下班开网约车，券商可限制或禁止。</text>
+    <text x="86" y="190"><tspan fill="#047857">无报酬 PST</tspan>　券商须及时书面确认收到，可附加参与条件。</text>
+    <text x="86" y="217"><tspan fill="#B91C1C">有报酬 PST</tspan>　须先获书面批准，券商须将交易入账并监督。</text>
+    <rect x="80" y="230" width="524" height="85" rx="10" fill="#EFF6FF"/>
+    <text x="94" y="252" fill="#1E3A8A">确认收到 Acknowledgment ≠ 批准 Approval</text>
+    <text x="94" y="278">帮朋友卖私募，即使只是<tspan fill="#B91C1C">可能获得</tspan>介绍费，也要先获批准。</text>
+    <text x="94" y="302">销售报酬也含股票、期权、费用报销。警惕卖飞单 Selling Away。</text>
+  </g>
 
   <!-- Card 2: Rule 5130 vs 5131 -->
   <g filter="url(#cardShadow)">
@@ -83,5 +86,5 @@
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="671" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">口诀：网约车 OBA 通知、私募 PST 批；U4/U5 离职后存 3 年，电子 WORM 或审计轨迹！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">PST 先通知，无偿要回执，有偿先获批、入账并监督　｜　U4/U5 离职后存 3 年　｜　WORM 或审计轨迹</text>
 </svg>
