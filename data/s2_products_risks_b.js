@@ -1512,6 +1512,26 @@ window.SIE_QUESTIONS.push(
     "tip": "四象限：Short 的对手是 Buy to Close；Long 的对手是 Sell to Close。"
   },
   {
+    "id": "S2-282",
+    "section": 2,
+    "topic": "Interest Rate Risk",
+    "topicZh": "债券期限与利率风险",
+    "difficulty": "core",
+    "qEn": "Stability in the value of a debt portfolio is greatest when:",
+    "qZh": "在什么情况下，债券投资组合的价值最稳定？",
+    "options": [
+      {"key":"A","en":"interest rates are rising.","zh":"市场利率正在上升。"},
+      {"key":"B","en":"interest rates are falling.","zh":"市场利率正在下降。"},
+      {"key":"C","en":"maturities of the debt securities are long.","zh":"债券的剩余期限较长。"},
+      {"key":"D","en":"maturities of the debt securities are short.","zh":"债券的剩余期限较短。"}
+    ],
+    "answer": "D",
+    "expEn": "D. All else equal, shorter-term fixed-rate bonds are less sensitive to interest rate changes because investors get their principal back sooner. Rising rates (A) generally push prices down and falling rates (B) push them up. Neither direction implies stability. Longer maturities (C) usually magnify price swings.",
+    "expZh": "选 D。其他条件相同时，短期固定利率债券更早还本，投资者很快就能按新的市场利率再投资，所以价格受利率变化的影响较小。A 利率升，债券价格通常跌。B 利率降，价格通常涨。涨跌只说明方向，涨得多也算波动大。C 期限长，价格通常更敏感。",
+    "corePoint": "同样是面值 100 美元、票息 3%、每年付息一次的普通债券，市场收益率从 3% 升至 5% 时，1 年期价格约从 100 跌至 98.10 美元，30 年期约从 100 跌至 69.26 美元。短期债券价格更稳定。",
+    "tip": "易误选 B。Stability 看波动大小，appreciation 看升值多少。Maturity 是到期期限。记住：利率决定涨跌方向，其他条件相同时，期限越短，价格越稳。"
+  },
+  {
     "id": "S2-281",
     "section": 2,
     "topic": "DPPs / Limited Partnerships",
