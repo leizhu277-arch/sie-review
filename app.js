@@ -2133,7 +2133,7 @@
       title: "现金账户 vs 保证金账户（Reg T）",
       tag: "账户与杠杆 · S3",
       img: "images/cash-vs-margin-reg-t.svg",
-      summary: "现金 T+1 交收、Reg T T+3 付款宽限（Freeriding 90 天须备足已结算现金）；保证金 50% 首付、最低 $2K、Credit/Hypothecation 必签、Loan Consent 可选。"
+      summary: "现金 T+1 交收、Reg T T+3 付款宽限（Freeriding 90 天须备足已结算现金）；空账户首次买可融资普通股（无额外要求），初始保证金按 Reg T 和 FINRA 4210 分三档：不超过 $2,000 付全款，超过 $2,000 但不足 $4,000 存 $2,000，$4,000 及以上存 50%。Credit/Hypothecation 必签、Loan Consent 可选。"
     },
     {
       id: "margin-calculations-short-selling",
@@ -2141,7 +2141,7 @@
       title: "多头保证金计算、SMA 与 PDT 新旧制",
       tag: "保证金 · S3",
       img: "images/margin-calculations-short-selling.svg",
-      summary: "LMV−DR=Equity、最低 $2K、25% 追保线 LMV=DR÷0.75；SMA 1:2 买力且市价跌不自动冲减；140% 再质押；FINRA 26-10 PDT 新旧制过渡。"
+      summary: "空账户首次买可融资普通股（无额外要求），初始保证金按 Reg T 和 FINRA 4210 分三档：不超过 $2,000 付全款，超过 $2,000 但不足 $4,000 存 $2,000，$4,000 及以上存 50%。买 $3,600 须存 $2,000，可借 $1,600。LMV−DR=Equity，25% 追保线 LMV=DR÷0.75；SMA 1:2 买力且市价跌不自动冲减；140% 再质押；FINRA 26-10 PDT 新旧制过渡。"
     },
     {
       id: "short-selling-profit",

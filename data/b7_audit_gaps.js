@@ -825,7 +825,7 @@ window.SIE_QUESTIONS.push(
     "answer": "C",
     "expEn": "Under Reg T, 50% of $3,600 is **$1,800**. However, FINRA Rule 4210(b) ALSO requires a **$2,000 minimum initial equity** for a new margin account (if the purchase is under $2,000, pay 100%). Because $1,800 < $2,000, the client must deposit **$2,000**.",
     "expZh": "Reg T 按 50% 算是 `$3,600 × 50% = $1,800`，但 **FINRA 4210(b)** 还卡了一条底线——**新保证金账户最低初始权益 $2,000**！因为 `$1,800 < $2,000`，所以必须存 **$2,000**！（若买额本身不到 $2,000，则全额付 100%。）",
-    "corePoint": "买额 $2,000~$4,000 区间：50% 不够 $2,000 → 最低交 $2,000！",
+    "corePoint": "新账户首次买可融资普通股，无额外要求时，$2,000 及以下付全款，超过 $2,000 但不足 $4,000 时存 $2,000，$4,000 起存 50%。买 $4,000 时，一半正好是 $2,000。",
     "tip": "记住 3 档：买 $1,500 → 交 $1,500；买 $3,600 → 交 $2,000；买 $10,000 → 交 $5,000！"
   },
   {
