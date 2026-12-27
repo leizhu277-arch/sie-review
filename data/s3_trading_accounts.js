@@ -1,5 +1,25 @@
 window.SIE_QUESTIONS.push(
   {
+    "id": "S3-202",
+    "section": 3,
+    "topic": "Prohibited Activities",
+    "topicZh": "内幕信息与公开披露",
+    "difficulty": "core",
+    "qEn": "A customer is an officer of a company that is involved in some significant changes. All of the following items are examples of corporate affairs that could be considered insider information if the customer shares them with his registered representative except:",
+    "qZh": "一名客户是某家正在经历重大变动的公司的高管。如果他向自己的注册证券代表透露下列公司事务，除哪一项外，其余都可能被视为内幕信息？",
+    "options": [
+      {"key":"A","en":"pending transactions.","zh":"尚未完成的交易"},
+      {"key":"B","en":"declared stock dividends.","zh":"已宣布的股票股息"},
+      {"key":"C","en":"top management changes.","zh":"高层管理人员变动"},
+      {"key":"D","en":"imminent financial liquidity problems.","zh":"即将出现的资金周转困难"}
+    ],
+    "answer": "B",
+    "expEn": "B. The question treats declared stock dividends as publicly announced. A dividend decision known only to the board could still be material nonpublic information. Pending deals, leadership changes and looming cash shortages can all be material if they matter to a reasonable investor.",
+    "expZh": "选 B。题目把 declared 理解为已向公众宣布。若董事会仅在内部决定分红，尚未公开，仍可能属于重大非公开信息。A 中正在洽谈的重大交易、C 中的高管变动，都可能影响投资决策。易误选 D。公司即将缺钱，可能还不上到期债务。如果消息重大且未公开，同样属于内幕信息。",
+    "corePoint": "MNPI = Material Nonpublic Information。先看消息是否重要到足以影响理性投资者的判断，再看公众是否已经知晓。利好和利空都可能符合条件。",
+    "tip": "EXCEPT 要找例外。Pending 是尚未完成，imminent 是迫在眉睫。两者只说明时间状态，不能单凭这两个词判断消息是否公开。"
+  },
+  {
     "id": "S3-201",
     "section": 3,
     "topic": "Custodial Accounts",
