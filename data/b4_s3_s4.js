@@ -966,10 +966,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "B",
-    "expEn": "For **gifted** securities sold at a **gain**, the recipient **carries over** the donor's original cost basis ($20) → $80 − $20 = **$60 gain**! (Remember: **inherited** securities step UP to date-of-death value!)",
-    "expZh": "**生前赠与**在盈利卖出时**沿用赠与人原始成本（Carryover Basis = $20）**：$80 − $20 = **$60 应税盈利**！",
-    "corePoint": "Gifted（赠与）= **Carryover 原成本**；Inherited（继承）= **Step-Up 身故日市价**。",
-    "tip": "别把生前送礼（Gift）和身后继承（Inherit）搞混！"
+    "expEn": "The child uses the parent’s **$20 adjusted basis** and includes the parent’s holding period. The taxable gain is **$80 − $20 = $60 per share**. The $60 market price on the gift date is not the basis. Inherited stock generally takes its date-of-death value, up or down, and gains or losses are long-term.",
+    "expZh": "子女沿用父母的 **$20 计税成本**，也承接父母的持有期。每股应税盈利为 **$80 − $20 = $60**。题中两个 $60 含义不同：一个是赠与日市价，另一个是卖出时的盈利。",
+    "corePoint": "赠与（Carryover Basis）沿用赠与人成本时，持有期也延续。继承股票通常按身故日市价重置成本（Step-Up 或 Step-Down），即使次日卖出，盈亏也算长期。",
+    "tip": "赠与时市价低于原成本才要区分双重成本。原成本 $100，赠与日市价 $70：卖 $120 赚 $20，卖 $90 无盈亏，卖 $60 亏 $10。按 $70 算亏损时，持有期从受赠次日起算。"
   },
   {
     "id": "S3-152",

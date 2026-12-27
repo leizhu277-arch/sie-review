@@ -2221,7 +2221,7 @@
       title: "投资税务四大易混对",
       tag: "税务基础 · S3",
       img: "images/investment-tax-pairs.svg",
-      summary: "赠与 Carryover（含亏损双基准）vs 继承 Step-Up/Down（自动长期）；卖股 FIFO vs 年金 LIFO；Wash Sale 61 天窗口（含 Call/可转债/IRA）；年抵 $3K。"
+      summary: "赠与 Gift 沿用原成本（Carryover Basis）时承接持有期。双重成本 Dual Basis：赠与时跌价，按原成本算盈利，按赠与日市价算亏损，卖价居中无盈亏。继承 Inherited 通常按身故日市价重置（Step-Up / Step-Down），盈亏算长期；卖股 FIFO vs 年金 LIFO；Wash Sale 61 天窗口（含 Call/可转债/IRA）；年抵 $3K。"
     },
     {
       id: "discretionary-3a",

@@ -67,7 +67,7 @@ window.SIE_META = {
         { a: "TRACE / EMMA / EDGAR", b: "BrokerCheck", diff: "TRACE=公司债成交(15min)；EMMA=市政债(MSRB)；EDGAR=公司财报(SEC)；BrokerCheck=查从业者背景(FINRA)" },
         { a: "ROA (累积权益)", b: "LOI (意向书)", diff: "均依基金招募书条款：ROA 通常计入合格已有持仓（如现市值）且无期限；LOI 为最长 13 个月（常见可回溯 90 天）计划购买承诺，无强制约束力" },
         { a: "FIFO (默认卖股)", b: "LIFO (年金部分取)", diff: "未指定批次卖股默认先进先出 FIFO；非合格年金积累期部分取款按后进先出 LIFO（盈利先出、普通税率）" },
-        { a: "Gifted (生前赠与)", b: "Inherited (身后继承)", diff: "赠与盈利沿用原成本（Carryover Basis）；继承按身故日市价 Step-Up 并自动算长期！" },
+        { a: "Gifted (生前赠与)", b: "Inherited (身后继承)", diff: "赠与沿用原成本时承接持有期，按赠与日市价算亏损时从受赠次日起算。继承股票通常按身故日市价重置成本，可升可降，盈亏算长期。" },
         { a: "Fixed Annuity", b: "Variable Annuity", diff: "固定年金 = 保险公司担风险 = 【非证券】；变额年金 = 客户担风险 = 【证券】（须证券+保险双执照）" },
         { a: "GO Bond", b: "Revenue Bond", diff: "按还款来源分：GO 靠信用/税源（常见需投票、多竞争招标）；Revenue 靠项目收费/契约（常见不需投票、多协商承销）；投票与承销方式均为常见特征而非绝对" },
         { a: "Stop Order", b: "Stop-Limit Order", diff: "触发后普通 Stop 变【市价单】（不保价）；Stop-Limit 变【限价单】（仅保价边界，不保成交）" },
