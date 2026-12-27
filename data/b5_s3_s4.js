@@ -1085,8 +1085,8 @@ window.SIE_QUESTIONS.push(
     "topic": "Retirement Plans",
     "topicZh": "Rollover 20% 预扣税",
     "difficulty": "core",
-    "qEn": "An employee leaves a job and asks their 401(k) administrator to send a distribution check made payable **directly to them personally** (indirect rollover). What tax withholding applies?",
-    "qZh": "员工离职时要求 401(k) 管理人开具抬头为**本人姓名**的支票（间接转存 Indirect Rollover）。这会触发什么强制备用预扣税？",
+    "qEn": "An employee requests an eligible rollover distribution from a pre-tax 401(k). The check is payable **to the employee**. What federal withholding generally applies?",
+    "qZh": "员工从税前 401(k) 领取符合转存条件的款项，支票抬头为**员工本人**。通常须强制预扣多少联邦所得税？",
     "options": [
       {
         "key": "A",
@@ -1110,9 +1110,9 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "An **indirect rollover** from a 401(k) paid directly to the employee triggers **mandatory 20% federal withholding** (to avoid it, use a **direct trustee-to-trustee rollover**!).",
-    "expZh": "从 401(k) 把钱直接开给个人支票会触发 **20% 强制预扣税**！因此永远建议做 **Direct Rollover（机构直转，0 预扣）**！",
-    "corePoint": "401(k) 间接转存 = **20% 强制预扣**；Direct Rollover = **0 预扣**。",
+    "expEn": "An eligible rollover distribution paid to the employee generally requires **20% federal withholding** on the taxable amount. A check payable to the receiving plan or IRA avoids withholding even if mailed to the employee.",
+    "expZh": "看支票抬头。符合转存条件的款项付给本人，应税部分通常强制预扣 **20%**。若抬头是接收计划或 IRA，即使支票寄给本人转交，也不预扣。",
+    "corePoint": "401(k) 可转存款项：付给本人通常预扣应税部分的 **20%**，直接转存 **不预扣**。",
     "tip": "数字记住：**20%**（对比 W-9 缺失备用预扣税是 **24%**）！"
   },
   {

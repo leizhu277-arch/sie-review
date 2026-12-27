@@ -58,19 +58,20 @@
     <rect x="660" y="336" width="556" height="202" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
     <path d="M680 336 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#DC2626"/>
   </g>
-  <text x="686" y="384" font-size="21.5" font-weight="800" fill="#991B1B">401(k) 换工作滚存陷阱</text>
-  <text x="686" y="416" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">直接滚存 (Direct)</tspan>：不预扣且不限次！</text>
-  <text x="686" y="446" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">间接滚存（支票寄个人）</tspan>：强扣 <tspan fill="#DC2626" font-weight="900">20%</tspan> 联邦税！</text>
+  <text x="686" y="384" font-size="21.5" font-weight="800" fill="#991B1B">401(k) 转存看支票抬头</text>
+  <text x="686" y="416" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Direct Rollover</tspan>：抬头为接收计划或 IRA，不预扣</text>
+  <text x="686" y="446" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">抬头为本人</tspan>：可转存款项的应税部分通常预扣 <tspan fill="#DC2626" font-weight="900">20%</tspan> 联邦税！</text>
 
   <rect x="684" y="460" width="508" height="64" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
-  <text x="700" y="486" font-size="14.5" font-weight="800" fill="#991B1B">🚨 例：$100K 支票寄个人 → 到手 $80K（扣 $20K）</text>
-  <text x="700" y="512" font-size="14.5" font-weight="700" fill="#1E293B">60 天内自掏补足 $20K 才全免税，否则交税+罚金</text>
+  <text x="700" y="486" font-size="14.5" font-weight="800" fill="#991B1B">例：税前 $100K 支付给本人 → 预扣 $20K，到手 $80K</text>
+  <text x="700" y="512" font-size="14.5" font-weight="700" fill="#1E293B">想全额转入传统 IRA，须在 60 天内另补 $20K，一共存入 $100K</text>
 
   <!-- Rollover & Pitfall Strip -->
   <rect x="64" y="554" width="1152" height="60" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
-  <text x="640" y="590" text-anchor="middle" font-size="16" font-weight="800" fill="#065F46">⚠️ IRA 间间接滚存每滚动 12 个月限 1 次 ｜ 退休户忌放市政债/变额年金（重复延税）</text>
+  <text x="640" y="578" text-anchor="middle" font-size="16" font-weight="800" fill="#065F46">IRA → IRA 间接转存（Indirect Rollover）　收到款项后 60 个自然日内存入｜个人名下所有 IRA 合计每 12 个月限 1 次</text>
+  <text x="640" y="602" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">机构直转（Trustee-to-Trustee Transfer）不限次、不预扣｜401(k) → IRA、传统 IRA 转 Roth IRA 也不受上述次数限制</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="671" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛、DC 员工扛；Qualified 普惠税前；401(k) 寄支票扣 20%，直转免扣！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">DB 公司扛、DC 员工扛｜Qualified 通常税前｜退休户内市政债、变额年金通常无额外税惠</text>
 </svg>

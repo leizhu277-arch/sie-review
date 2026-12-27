@@ -2109,7 +2109,7 @@
       title: "美国退休计划全家桶（401k / DB / DC / SEP）",
       tag: "退休计划 · S3",
       img: "images/retirement-401k-ira-annuity.svg",
-      summary: "401(k)/403(b)、DB vs DC、SEP vs SIMPLE；Qualified(ERISA) vs Non-Qualified；401(k) 间接滚存强制预扣 20% vs 直接滚存免预扣不限次。"
+      summary: "401(k)/403(b)、DB vs DC、SEP vs SIMPLE；Qualified(ERISA) vs Non-Qualified；IRA → IRA 间接转存（Indirect Rollover）通常限 60 个自然日，所有 IRA 合计每 12 个月 1 次。机构直转（Trustee-to-Trustee Transfer）不限次、不预扣。401(k) → IRA 和 Roth Conversion 不受次数限制。401(k) 可转存款项付给本人通常预扣应税部分的 20%，直接滚存不预扣。"
     },
     {
       id: "fee-based-vs-commission-457b",
@@ -3675,7 +3675,7 @@
     "beneficiary": "bene-（善/好）+ fic（做）→ 受益拿钱的人",
     "irrevocable": "ir-（不）+ re-（回）+ voc（叫）→ 不可撤销（如 UGMA/UTMA 赠与）",
     "probate": "prob-（证明）→ 法院核验遗嘱分配遗产的认证程序",
-    "rollover": "roll（滚）+ over（过去）→ 退休账户转存；60 天/12 个月 1 次主要约束 IRA 到 IRA 间接转存",
+    "rollover": "roll（滚）+ over（过去）→ 退休账户转存；间接转存通常限 60 天；IRA 到 IRA 间接转存另限每人每 12 个月 1 次",
     "stagflation": "stagnation（停滞）+ inflation（通胀）→ 经济停滞叠加高通胀",
     "disinflation": "dis-（减缓）+ inflation → 通胀率回落仍在涨价（别混通缩 Deflation）",
     "recession": "re-（退）+ cess（走）→ 衰退（连续两季 GDP 下滑是常用经验法，非唯一硬定义）",

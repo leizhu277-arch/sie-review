@@ -753,7 +753,7 @@ window.SIE_QUESTIONS.push(
     "expEn": "Penalty exceptions (income tax still applies on Traditional IRAs!): death, permanent disability, qualified higher education, first-time home purchase (up to $10,000 lifetime), certain unreimbursed medical expenses, and health insurance premiums while unemployed.",
     "expZh": "免除 **10% 罚金**（传统 IRA 仍需交普通所得税！）的常见例外：身故、永久残障、合格高等教育费用、**首次购房（终身限 $10,000）**、超额医疗费、失业期间医保保费。",
     "corePoint": "豁免只免 **10% 罚金**，传统 IRA 取款仍须缴纳普通所得税！",
-    "tip": "注意：60 天内完成一次 IRA 转存（Rollover）免税免罚，且每人每 12 个月仅限 1 次间接 Rollover。"
+    "tip": "IRA → IRA 间接转存通常须在收到款项后 60 个自然日内完成，个人名下所有 IRA 合计每连续 12 个月限 1 次。机构间直接转户不受此限。"
   },
   {
     "id": "S3-022",

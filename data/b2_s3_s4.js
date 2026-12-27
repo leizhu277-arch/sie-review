@@ -786,10 +786,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "C",
-    "expEn": "An **indirect rollover** (money touches the client's hands) must be completed within **60 calendar days** and is limited to **once per 12 months**. A **direct trustee-to-trustee transfer** has NO limit on frequency and NO tax withholding.",
-    "expZh": "**间接转存（Rollover）**：须在 **60 个自然日内**重新存入，且每 **12 个月仅限 1 次**！若是**机构间直接转户（Direct Transfer）**，则**次数不限且无预扣税**。",
-    "corePoint": "Rollover = **60 天 + 每年 1 次**；Direct Trustee-to-Trustee Transfer = **无限次**。",
-    "tip": "考题陷阱：若钱从公司 **401(k)** 间接转出给本人支票，会触发 **20% 强制预扣税**——所以永远优先选 Direct Rollover！"
+    "expEn": "For an **indirect Traditional IRA-to-IRA rollover**, generally redeposit the funds within **60 calendar days** of receipt. The limit is **one rollover per rolling 12 months** across all your IRAs combined. Direct **trustee-to-trustee transfers** have no frequency limit or tax withholding.",
+    "expZh": "传统 IRA 转到另一传统 IRA，款项先付给本人，一般须在收到后 **60 个自然日内**存入。个人名下所有 IRA 合计 **每连续 12 个月限 1 次**间接转存。机构间直接转户不限次、不预扣税。",
+    "corePoint": "IRA → IRA 间接转存：**60 个自然日，12 个月合计 1 次**。换一家机构或跨年都不会重置次数。",
+    "tip": "**401(k) → IRA** 和 **传统 IRA 转 Roth IRA** 不受这一次数限制。401(k) 可转存款项付给本人时，应税部分通常强制预扣 **20%**。"
   },
   {
     "id": "S3-085",
