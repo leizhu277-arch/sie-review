@@ -2267,10 +2267,10 @@
     {
       id: "s4-enforcement-supervision",
       section: "S4",
-      title: "FINRA 纪律程序、CE 与监督",
+      title: "FINRA 调查与纪律程序、MQP 与监督",
       tag: "纪律监督 · S4",
-      img: "images/s4-enforcement-supervision.svg",
-      summary: "8210 调查→听证/AWC（既不承认也不否认）→NAC(25 天)→SEC(30 天)；MQP 延 5 年；OSJ 年检/非 OSJ 3 年检；Rule 4530 $15K/$25K 30 天报（U4/U5 已报免重报）。"
+      img: "images/s4-enforcement-supervision.svg?v=48",
+      summary: "Rule 8210：FINRA 无政府传票权（Subpoena Power），会员公司和关联人员仍须按要求提供记录及证词。拒绝配合本身违规，可被暂停或永久禁业。注册终止后通常保留 2 年管辖权，可追查在职期间的行为。个人禁业 Bar，开除公司会员资格 Expulsion。调查→听证/AWC（既不承认也不否认）→NAC(25 天)→SEC(30 天)；MQP 延 5 年；OSJ 年检/非 OSJ 3 年检；Rule 4530 $15K/$25K 30 天报（U4/U5 已报免重报）。"
     }
   ];
 

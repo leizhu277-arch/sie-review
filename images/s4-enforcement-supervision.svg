@@ -11,19 +11,20 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：FINRA 纪律程序、MQP 与监督</text>
-  <text x="640" y="92" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">AWC 既不承认也不否认 · MQP 5 年 · OSJ/分支检查 · Rule 4530</text>
+  <text x="640" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">FINRA 调查与纪律程序 · MQP 与监督</text>
+  <text x="640" y="92" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">Rule 8210　FINRA 作为自律组织（SRO）没有政府传票权（Subpoena Power），会员公司及关联人员仍须配合调查。</text>
 
   <!-- Top: Disciplinary Pipeline (Code of Procedure) -->
   <g filter="url(#cardShadow)">
     <rect x="64" y="114" width="1152" height="174" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
   </g>
-  <text x="90" y="150" font-size="19" font-weight="800" fill="#991B1B">FINRA 纪律流程（Code of Procedure · Rule 9000）：</text>
+  <text x="90" y="150" font-size="19" font-weight="800" fill="#991B1B">纪律流程 · Rule 9000 系列</text>
+  <text x="395" y="150" font-size="18" font-weight="700" fill="#991B1B">须按要求提交记录、接受询问并作证。即使原指控未获证实，拒绝配合本身也违规。</text>
 
   <rect x="88" y="168" width="186" height="98" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
   <text x="181" y="198" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">① 调查 8210</text>
   <text x="181" y="224" text-anchor="middle" font-size="13.5" fill="#475569">Wells Notice</text>
-  <text x="181" y="248" text-anchor="middle" font-size="13.5" font-weight="700" fill="#DC2626">拒答可永久禁入</text>
+  <text x="181" y="248" text-anchor="middle" font-size="13.5" font-weight="700" fill="#DC2626">拒答可暂停执业或永久禁入</text>
 
   <text x="285" y="224" text-anchor="middle" font-size="20" font-weight="900" fill="#94A3B8">→</text>
 
@@ -50,8 +51,8 @@
 
   <rect x="990" y="168" width="202" height="98" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
   <text x="1091" y="198" text-anchor="middle" font-size="16" font-weight="800" fill="#991B1B">FINRA 处罚权</text>
-  <text x="1091" y="224" text-anchor="middle" font-size="13.5" fill="#334155">训诫/罚款/暂停/开除</text>
-  <text x="1091" y="248" text-anchor="middle" font-size="13.5" font-weight="800" fill="#DC2626">❌ 不能判坐牢</text>
+  <text x="1091" y="224" text-anchor="middle" font-size="13.5" fill="#334155">训诫、罚款、暂停资格</text>
+  <text x="1091" y="248" text-anchor="middle" font-size="13.5" font-weight="800" fill="#DC2626">无权判刑</text>
 
   <!-- Bottom Left: MQP & Branch Inspections / WSP / BCP -->
   <g filter="url(#cardShadow)">
@@ -60,7 +61,7 @@
   </g>
   <text x="88" y="362" font-size="21" font-weight="800" fill="#1E3A8A">MQP &amp; 分支检查</text>
   <text x="88" y="396" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">MQP 维持资格</tspan>：离职后<tspan fill="#DC2626" font-weight="800">每年按时做 CE</tspan>，</text>
-  <text x="102" y="422" font-size="15" font-weight="700" fill="#1E293B">执照保最长 <tspan fill="#DC2626" font-weight="900">5 年</tspan>（普通离职 2 年）</text>
+  <text x="102" y="422" font-size="15" font-weight="700" fill="#1E293B">考试资格最长保留 <tspan fill="#DC2626" font-weight="900">5 年</tspan>（未参加 MQP 通常保留 2 年）</text>
   <rect x="88" y="438" width="508" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
   <text x="104" y="468" font-size="14" font-weight="700" fill="#1E3A8A">例：离职读研 4 年每年做 CE → 回行免重考！</text>
   <text x="88" y="516" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">OSJ</tspan>：驻主管，<tspan fill="#DC2626" font-weight="800">每年检查 (Annual)</tspan></text>
@@ -83,6 +84,7 @@
   <text x="698" y="588" font-size="15" font-weight="700" fill="#059669">→ 免重复按 4530 上报！</text>
 
   <!-- Bottom Memory Banner -->
-  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="671" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">口诀：AWC 既不认也不否；OSJ 年查/分支 3 年；MQP 保 5 年；4530 个人&gt;1.5万/公司&gt;2.5万(U4免重复)！</text>
+  <rect x="64" y="629" width="1152" height="80" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="661" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF"><tspan fill="#FDE68A">保留管辖权  ·  通常 2 年</tspan>　注册终止后，FINRA 仍可追查在职期间的行为。例：离职 18 个月收到相关调查函，仍须配合。</text>
+  <text x="640" y="692" text-anchor="middle" font-size="18" font-weight="700" fill="#C7E8FF">个人禁业 Bar　｜　公司开除会员资格 Expulsion　｜　保留管辖权与考试资格有效期是两件事</text>
 </svg>
