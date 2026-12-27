@@ -1,5 +1,25 @@
 window.SIE_QUESTIONS.push(
   {
+    "id": "S3-200",
+    "section": 3,
+    "topic": "Corporate Actions",
+    "topicZh": "要约回购与按比例分配",
+    "difficulty": "core",
+    "qEn": "A company announces a tender offer to its shareholders with the intent to buy a maximum of 1 million shares of its outstanding stock at $10 per share and sets no minimum number of shares to be purchased. An investor wants to participate in this offer and tenders his 1,000 share position. At the close of the offer period, only 900,000 shares have been tendered. How many, if any, of the investor's shares will the company purchase?",
+    "qZh": "公司向股东发出回购要约，拟以每股 10 美元最多回购 100 万股已发行在外的股票，不设最低回购数量。一名投资者提交了所持的全部 1,000 股。截至要约期结束，全体股东共提交 90 万股。公司会买下这名投资者的多少股（如果购买的话）？",
+    "options": [
+      {"key":"A","en":"0","zh":"0 股"},
+      {"key":"B","en":"100","zh":"100 股"},
+      {"key":"C","en":"900","zh":"900 股"},
+      {"key":"D","en":"1,000","zh":"1,000 股"}
+    ],
+    "answer": "D",
+    "expEn": "D. With no minimum and only 900,000 shares tendered against a 1,000,000-share cap, the company can accept all shares. The 90% measures how much of the cap is used. The investor sells all 1,000 shares for $10,000.",
+    "expZh": "选 D。公司不设最低收购量，排除 A。股东共提交 90 万股，距离 100 万股上限还差 10 万股，全部都能成交。误选 C 是把额度使用率 90% 当成了个人成交比例。剩余的 10% 是未用额度，也不能据此选 B。投资者卖出 1,000 股，每股 10 美元，共得 10,000 美元。",
+    "corePoint": "只有超额提交时才需要考虑按比例分配（pro rata）。若上限仍是 100 万股，股东共提交 200 万股，按比例收购时每人可卖出 50%，提交 1,000 股就成交 500 股。",
+    "tip": "Tender offer 是收购要约，tender shares 是提交股票。先看 minimum（下限）是否满足，再看是否超过 maximum（上限）。"
+  },
+  {
     "id": "S3-001",
     "section": 3,
     "topic": "Settlement Rules",
