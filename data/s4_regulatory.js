@@ -357,7 +357,7 @@ window.SIE_QUESTIONS.push(
     "expEn": "FINRA requires customer complaints to be retained for 4 years (MSRB requires 6 years for municipal complaints). Firms must report summary statistical complaint data to FINRA quarterly, within 15 days after quarter-end (Rule 4530).",
     "expZh": "FINRA 规定客户投诉记录必须保存 **4 年**（若是市政债相关投诉，MSRB 要求保存 **6 年**）。同时券商须在每季度结束后 15 天内向 FINRA 提交投诉统计季报。",
     "corePoint": "投诉保存：FINRA 4 年 / MSRB 6 年；季报提交：季末后 15 天内。",
-    "tip": "SIE 档案保存数字口诀：“3 邮件订单，4 投诉，6 账单账簿，终身章程股东名册”！"
+    "tip": "3 年业务邮件和订单，4 年 FINRA 书面投诉，6 年流水和账簿，终身保存章程、会议记录簿、股票证书登记簿及 Form BD。"
   },
   {
     "id": "S4-011",
@@ -390,10 +390,10 @@ window.SIE_QUESTIONS.push(
       }
     ],
     "answer": "A",
-    "expEn": "Lifetime records include corporate formation documents (articles of incorporation, bylaws, board minutes, partnership agreements, stock certificate books) and Form BD / amendments. Order tickets & emails = 3 years; customer statements & blotters = 6 years.",
-    "expZh": "终身保存的档案包括公司设立文件（章程、董事会纪要、合伙协议、股东名册）及 Form BD 修订记录。订单与邮件保存 3 年；客户对账单与总账保存 6 年。",
-    "corePoint": "3 年（邮件/订单/确认单/广告）；4 年（客户投诉）；6 年（对账单/总账/开户表）；终身（公司章程、董事会纪要、股东名册等设立文件）。",
-    "tip": "只有跟“公司出生证明/股东根基”有关的才要终身保存；日常流水 3 年，账本对账单 6 年。"
+    "expEn": "Rule 17a-4(d) requires retention for the life of the firm and any successor. Examples include the corporate charter, minute books, stock certificate books and Form BD with amendments. Keep order tickets and business emails for at least 3 years, and trade blotters and general ledgers for at least 6 years.",
+    "expZh": "终身指券商及承继企业的存续期。公司章程、会议记录簿（Minute Books）、股票证书登记簿（Stock Certificate Books）、Form BD 及其修订记录均须终身保存。",
+    "corePoint": "3 年存业务邮件、订单、确认单和广告；4 年存 FINRA 客户书面投诉；6 年存交易流水、总账和客户分类账。市政证券客户投诉按 MSRB 规定存 6 年。",
+    "tip": "一笔委托看 Order Ticket，至少存 3 年。按日汇总交易看 Blotter，至少存 6 年。两者前 2 年都须易于调取。"
   },
   {
     "id": "S4-012",

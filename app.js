@@ -2262,7 +2262,7 @@
       title: "员工行为红线与档案保存（S4）",
       tag: "员工合规 · S4",
       img: "images/employee-rules-oba-pst-records.svg",
-      summary: "OBA 通知 vs 有报酬 PST 批准入账/无报酬通知确认；5130/5131；G-37 $250；2341 非现金报酬；档案 3-4-6-终身（U4/U5 离职后 3 年，WORM/审计轨迹）。"
+      summary: "OBA 通知 vs 有报酬 PST 批准入账/无报酬通知确认；5130/5131；G-37 $250；2341 非现金报酬；档案 3-4-6-终身：业务邮件、广告、订单 Order Ticket 和确认单 3 年，FINRA 书面投诉 4 年，MSRB 市政证券投诉、交易流水 Blotter、总账和客户分类账 6 年。公司章程、会议记录簿 Minute Books、股票证书登记簿 Stock Certificate Books、Form BD 终身保存。U4/U5 离职后 3 年，WORM/审计轨迹。"
     },
     {
       id: "s4-enforcement-supervision",

@@ -56,11 +56,21 @@
     <rect x="660" y="342" width="556" height="208" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
     <path d="M678 342 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
   </g>
-  <text x="684" y="388" font-size="21" font-weight="800" fill="#065F46">档案年限（3-4-6-终身）</text>
-  <text x="684" y="424" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">3 年</tspan>：邮件/广告/订单/确认单(前2年易取)</text>
-  <text x="684" y="456" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">离职后 3 年</tspan>：<tspan fill="#DC2626" font-weight="800">U4/U5</tspan>（SEA 17a-4(e)(1)）</text>
-  <text x="684" y="488" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">4 年</tspan>：FINRA 书面投诉（MSRB 存 6 年）</text>
-  <text x="684" y="520" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">6 年</tspan>：对账单/总账｜<tspan fill="#7C3AED" font-weight="800">终身</tspan>：章程/Form BD</text>
+  <text x="684" y="391" font-size="20" font-weight="800" fill="#065F46">档案保存年限</text>
+  <text x="1192" y="390" text-anchor="end" font-size="14" font-weight="700" fill="#475569">U4 / U5 从离职起存 3 年</text>
+  <g font-size="15" font-weight="700" fill="#1E293B">
+    <rect x="677" y="401" width="522" height="26" rx="6" fill="#ECFDF5"/>
+    <text x="688" y="420" fill="#047857">3 年</text>
+    <text x="750" y="420">订单 Order Ticket、业务邮件、广告、成交确认单</text>
+    <text x="688" y="447" fill="#0F766E">4 年</text>
+    <text x="750" y="447">FINRA 客户书面投诉（市政证券投诉按 MSRB 存 6 年）</text>
+    <rect x="677" y="455" width="522" height="26" rx="6" fill="#EFF6FF"/>
+    <text x="688" y="474" fill="#1D4ED8">6 年</text>
+    <text x="750" y="474">交易流水 Blotter、总账、客户分类账</text>
+    <text x="688" y="501" fill="#7C3AED">终身</text>
+    <text x="750" y="501">公司章程、会议记录簿、股票证书登记簿、Form BD</text>
+  </g>
+  <text x="684" y="531" font-size="14" font-weight="600" fill="#475569">订单和流水前 2 年须易于调取｜终身指公司及承继企业存续期</text>
 
   <!-- Electronic Storage Strip -->
   <rect x="64" y="564" width="1152" height="52" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
