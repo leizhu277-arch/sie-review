@@ -1,10 +1,10 @@
-const CACHE_NAME = "sie-review-pwa-v52";
+const CACHE_NAME = "sie-review-pwa-v53";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=39",
-  "./app.js?v=52",
+  "./styles.css?v=53",
+  "./app.js?v=53",
   "./data/grammar.js?v=35",
   "./grammar.js?v=35",
   "./manifest.json",
@@ -77,7 +77,7 @@ const PRECACHE_URLS = [
   "./images/hedge-fund-pe-reit-tiers.svg",
   "./images/fee-based-vs-commission-457b.svg",
   "./images/prohibited-advanced-sho-penny.svg",
-  "./data/meta.js?v=51",
+  "./data/meta.js?v=53",
   "./data/glossary.js",
   "./data/glossary_extra.js?v=49",
   "./data/glossary_v34.js",

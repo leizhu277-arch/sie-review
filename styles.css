@@ -3065,3 +3065,21 @@ body.modal-open {
   color: #fde68a;
   background: rgba(245, 158, 11, 0.14);
 }
+
+/* SIE numeric review */
+.num-study {line-height:1.6;overflow-wrap:anywhere}
+.num-study h3 {margin:22px 0 10px;font-size:18px}
+.num-study h4 {font-size:15px;margin:0 0 5px}
+.num-row {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.num-row button {border:1px solid var(--border);color:inherit;background:var(--surface);border-radius:12px;cursor:pointer;padding:8px 12px;font-size:14px}
+.num-row button[aria-pressed=true] {background:#194771;color:white}
+.num-map,.num-deck {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num-map {background:#153957;color:white;padding:14px 16px;border-radius:14px;margin-bottom:10px;font-size:15px;font-weight:600}
+.num-map span+span {color:#acede3}
+.num-deck article {padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;break-inside:avoid}
+.num-deck strong {display:block;font-size:18px;color:var(--primary);font-variant-numeric:tabular-nums}
+.num-deck p {font-size:15px;margin:7px 0}
+.num-deck details {font-size:14px;margin-top:7px}
+.num-deck summary {cursor:pointer;padding:6px 0;color:var(--primary);font-weight:600}
+@media(max-width:760px){.num-deck,.num-map{grid-template-columns:1fr}.num-row button{padding:8px 10px}.num-deck article{padding:14px}}
+@media print{.num-row{display:none}.num-map,.num-map span+span{color:black;background:white}}

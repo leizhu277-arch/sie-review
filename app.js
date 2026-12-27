@@ -107,6 +107,41 @@
 
   let reviewTab = "wrong"; // wrong | bookmark
   let cheatTab = "mustknow"; // mustknow | visuals | formulas | grammar | numbers | bonds | options | agencies | acts | prohibited | munis
+  const numberTopics = [
+    ["交收与融资", [1,2,7,8,9,29], "交易 T → 交收 T+1 → Reg T 付款 T+3", "首次买入　全款 → $2,000 → 50%"],
+    ["金额与保障", [3,4,5,6,28], "SIPC 总额 $500,000 ⊃ 现金 $250,000", "FDIC $250,000 看人、银行、类别"],
+    ["门槛与等号", [10,11,12,18,19], "不含等号　CTR > $10,000 · 持股 > 5% / > 10%", "含等号　SAR ≥ $5,000 · 受益所有权 ≥ 25%"],
+    ["基金与发行", [13,14,15,16,17], "分销 0.75% ＋ 服务 0.25% → 合计 1%", "Reg CF → A1 → A2　$5M → $20M → $75M"],
+    ["注册与监管", [22,23,24,25,26,27], "获悉变更 → U4 通常 30 天 · 法定失格 10 天", "离职 → U5 30 天　｜　转户 → 1 + 3 营业日"],
+    ["限售与熔断", [20,21], "上市股限卖　1% 与 4 周平均周成交量取大", "标普跌幅　7% → 13% → 20% 停至收盘"]
+  ];
+  let numberTopic = -1, numberMode = "学习";
+  function numberCards(items, query) {
+    const normalize = s => s.normalize("NFKC").toLowerCase().replace(/(\d),(?=\d{3})/g,"$1").replace(/[\s$]/g,"").replace(/(\d+)k\b/g,(_,n)=>n+"000");
+    const term = normalize(query);
+    const quiz = numberMode === "自测", quick = numberMode === "5 分钟冲刺";
+    const tabs = (list, active, key) => list.map((name,i) =>
+      `<button type="button" data-n${key}="${i}" aria-pressed="${active===i}">${name}</button>`).join("");
+    let count = 0;
+    const sections = numberTopics.map(([name,ids,line1,line2],index) => {
+      if(numberTopic !== -1 && numberTopic !== index) return "";
+      const cards = ids.map(id => {
+        const {label,value,note,example} = items[id-1];
+        const hay = normalize([label,value,note,example].join("|"));
+        if(term && !(/^\d+$/.test(term) ? new RegExp("(^|[^0-9])"+term+"([^0-9]|$)").test(hay) : hay.includes(term))) return "";
+        count++;
+        const answer = `<strong>${esc(value)}</strong><p>${esc(example)}</p>`;
+        const detail = `<details ${term && !quiz ? "open" : ""}><summary>适用条件与易错点</summary>${esc(note)}</details>`;
+        return `<article><h4>${esc(label)}</h4>${quiz ? `<details><summary>揭晓答案</summary>${answer}${detail}</details>` : quick ? `<strong>${esc(value)}</strong><details ${term?"open":""}><summary>查看例子与条件</summary><p>${esc(example)}</p>${esc(note)}</details>` : answer+detail}</article>`;
+      }).join("");
+      return cards ? `<section><h3>0${index+1}　${name}</h3>${quiz||term?"":`<div class="num-map"><span>${line1}</span><span>${line2}</span></div>`}<div class="num-deck">${cards}</div></section>` : "";
+    }).join("");
+    return `<div class="num-study">
+      <div class="num-row">${tabs(["学习","自测","5 分钟冲刺"],["学习","自测","5 分钟冲刺"].indexOf(numberMode),"mode")}</div>
+      <div class="num-row">${tabs(["全部",...numberTopics.map(t=>t[0])],numberTopic+1,"topic")}</div>
+      <small aria-live="polite">${count} / ${items.length} 张　${quiz?"先回忆数字和起算点，再逐张揭晓":quick?"每张约 10 秒，拿不准再展开":"先看对比，再看例题。T 表示交易日。"}</small>
+      ${sections || "<p>没有匹配项，请切换到全部或更换关键词。</p>"}</div>`;
+  }
   let cheatSearch = "";
   let formulaCat = "all"; // all | bonds | equity | funds | options | margin | tax
 
@@ -3096,18 +3131,7 @@
         </div>
       `;
     } else if (cheatTab === "numbers") {
-      const nums = cs.keyNumbers.filter((item) => match(item.label, item.value, item.note));
-      content = `<div class="numbers-grid">
-        ${nums.map((item) => `
-          <div class="num-tile">
-            <div>
-              <div class="num-label">${esc(item.label)}</div>
-              <div class="num-note">${esc(item.note)}</div>
-            </div>
-            <div class="num-val">${esc(item.value)}</div>
-          </div>
-        `).join("") || `<div class="card empty-state"><h3>未找到匹配数字</h3></div>`}
-      </div>`;
+      content = numberCards(cs.keyNumbers, kw);
     } else if (cheatTab === "bonds") {
       content = `
         <div class="svg-diagram-box">
@@ -4191,6 +4215,11 @@
       const input = $("#cheatSearchInput");
       if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
     });
+    $$("[data-nmode],[data-ntopic]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.nmode !== undefined) numberMode = ["学习","自测","5 分钟冲刺"][Number(b.dataset.nmode)];
+      else numberTopic = Number(b.dataset.ntopic)-1;
+      render();
+    }));
     $("#printCheatBtn")?.addEventListener("click", () => window.print());
 
     // Glossary
