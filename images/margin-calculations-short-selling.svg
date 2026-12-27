@@ -29,14 +29,19 @@
   </g>
   <text x="342" y="158" text-anchor="middle" font-size="22.5" font-weight="800" fill="#1E3A8A">① 多头公式与追保线</text>
 
-  <rect x="92" y="174" width="500" height="66" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
-  <text x="342" y="204" text-anchor="middle" font-size="21" font-weight="900" fill="#1D4ED8">LMV − DR = Equity（净权益）</text>
-  <text x="342" y="229" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">FINRA 维持保证金：Equity ≥ 25% × LMV</text>
-
-  <rect x="92" y="252" width="500" height="114" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
-  <text x="112" y="280" font-size="17" font-weight="800" fill="#B91C1C">⚡ 追保速算：LMV = DR ÷ 0.75</text>
-  <text x="112" y="310" font-size="15" font-weight="700" fill="#1E293B">💡 例：买 $10,000（自掏 $5,000 借 $5,000）</text>
-  <text x="112" y="340" font-size="15" font-weight="800" fill="#DC2626">→ 跌破 $6,667 触发 Maintenance Call！</text>
+  <rect x="92" y="171" width="500" height="82" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <g font-size="16" font-weight="700" fill="#1E3A8A">
+    <text x="110" y="194">净权益 Equity = 市值 LMV − 借款 DR</text>
+    <text x="110" y="218">买入　$10,000 − $5,000 = $5,000 自有资金</text>
+    <text x="110" y="242">追保线　DR ÷ 0.75 = $5,000 ÷ 0.75 ≈ $6,666.67</text>
+  </g>
+  <rect x="92" y="261" width="500" height="108" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <g font-size="15.5" font-weight="700" fill="#334155">
+    <text x="110" y="284" fill="#991B1B">市值跌至 $6,000，借款不变，按 25% 维持要求计算</text>
+    <text x="110" y="308">实际权益　$6,000 − $5,000 = $1,000</text>
+    <text x="110" y="332">最低权益　$6,000 × 25% = $1,500</text>
+    <text x="110" y="357" fill="#B91C1C" font-weight="800">补交现金　$1,500 − $1,000 = $500（补到 25%，非 50%）</text>
+  </g>
 
   <rect x="92" y="378" width="500" height="114" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
   <g text-anchor="middle" font-size="15" font-weight="700" fill="#1E293B">
