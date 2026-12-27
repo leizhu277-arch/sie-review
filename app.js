@@ -771,10 +771,11 @@
     const view = validViews.includes(segs[0]) ? segs[0] : "dashboard";
     isApplyingHash = true;
     currentView = view;
-    if (view === "review" && new URLSearchParams(queryPart).get("add") === "S2-280") {
+    const reviewId = new URLSearchParams(queryPart).get("add");
+    if (view === "review" && reviewId && ALL_QUESTIONS.some(q => q.id === reviewId)) {
       reviewTab = "wrong";
-      if (!state.wrongBank.includes("S2-280") && ALL_QUESTIONS.some(q => q.id === "S2-280")) {
-        state.wrongBank.unshift("S2-280");
+      if (!state.wrongBank.includes(reviewId)) {
+        state.wrongBank.unshift(reviewId);
         saveState();
       }
       history.replaceState(null, "", "#review");

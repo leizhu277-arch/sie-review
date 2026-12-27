@@ -1512,6 +1512,26 @@ window.SIE_QUESTIONS.push(
     "tip": "四象限：Short 的对手是 Buy to Close；Long 的对手是 Sell to Close。"
   },
   {
+    "id": "S2-281",
+    "section": 2,
+    "topic": "DPPs / Limited Partnerships",
+    "topicZh": "直接参与计划与资产相关性",
+    "difficulty": "core",
+    "qEn": "Direct participation programs (DPPs) provide:",
+    "qZh": "直接参与计划（DPP）能为投资者提供什么？",
+    "options": [
+      {"key":"A","en":"liquidity and transparency.","zh":"流动性和透明度。"},
+      {"key":"B","en":"exposure to non-correlated assets.","zh":"投资于与传统市场走势缺乏明显关联的资产的机会。"},
+      {"key":"C","en":"market-related correlations with higher average returns.","zh":"与市场走势相关且平均回报更高的投资。"},
+      {"key":"D","en":"investors with direct purchases of stock from public companies.","zh":"让投资者直接向公众公司购买股票。"}
+    ],
+    "answer": "B",
+    "expEn": "A DPP can give investors exposure to projects such as rental real estate. Rents and occupancy may move independently of stock prices, offering potential diversification. Non-traded interests can be hard to sell and price (A). Higher returns are not assured (C). Direct stock purchases describe a DSPP (D).",
+    "expZh": "选 B。假设你通过 DPP 参与出租公寓项目。股市本月下跌，租客仍可能照常交租。项目收入受租金、出租率等因素影响，和股市未必同步，因此可能分散风险。A 错在非上市项目往往难转手，也难实时估价。C 错在不能据此推断平均回报更高。D 描述的是直接购股计划（DSPP）。",
+    "corePoint": "Exposure to 表示投资某类资产并承担其涨跌风险。Non-correlated 表示没有稳定的同涨同跌关系。股市跌，项目不一定涨，也可能一起跌。",
+    "tip": "DPP 的 P 是 Participation（参与项目）。DSPP 多了 S，Stock（股票）。记住：不一定同步，不等于反向。"
+  },
+  {
     "id": "S2-280",
     "section": 2,
     "topic": "Options Concepts",
