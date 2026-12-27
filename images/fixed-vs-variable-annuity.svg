@@ -9,77 +9,89 @@
     </linearGradient>
     <linearGradient id="greenTop" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#6EE7B7"/>
-      <stop offset="100%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
     <linearGradient id="purpleTop" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#A78BFA"/>
-      <stop offset="100%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
     </linearGradient>
   </defs>
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="68" text-anchor="middle" font-size="40" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：Fixed vs Variable Annuity</text>
-  <text x="640" y="106" text-anchor="middle" font-size="22" font-weight="500" fill="#64748B">本质都是把钱换成未来「退休工资」，区别在：谁扛涨跌风险？</text>
+  <text x="640" y="56" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：Fixed vs Variable Annuity（年金对比）</text>
+  <text x="640" y="88" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">本质都是把钱换成未来「退休工资」，核心区别：谁扛涨跌风险？是否属证券？</text>
 
   <!-- Left Card: Fixed Annuity -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="2"/>
-    <path d="M86 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#greenTop)"/>
+    <rect x="64" y="110" width="552" height="378" rx="22" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M86 110 h508 a22 22 0 0 1 22 22 v10 h-552 v-10 a22 22 0 0 1 22 -22 z" fill="url(#greenTop)"/>
   </g>
-  <text x="340" y="212" text-anchor="middle" font-size="28" font-weight="800" fill="#065F46">Fixed Annuity（固定年金）</text>
-  <rect x="220" y="226" width="240" height="36" rx="18" fill="#ECFDF5"/>
-  <text x="340" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">吃固定利息 · 保险公司兜底</text>
+  <text x="340" y="172" text-anchor="middle" font-size="26" font-weight="800" fill="#065F46">Fixed Annuity（固定年金）</text>
+  <rect x="200" y="184" width="280" height="30" rx="15" fill="#ECFDF5"/>
+  <text x="340" y="205" text-anchor="middle" font-size="15.5" font-weight="800" fill="#047857">吃保证利率 · 保险公司兜底</text>
 
-  <!-- Illustration: Steady line + shield -->
-  <rect x="96" y="278" width="488" height="118" rx="16" fill="#F0FDF4"/>
-  <polyline points="140,356 220,342 300,328 380,314 460,300" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="140" cy="356" r="6" fill="#059669"/>
-  <circle cx="300" cy="328" r="6" fill="#059669"/>
-  <circle cx="460" cy="300" r="8" fill="#059669"/>
-  <text x="275" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">稳稳的保证利率（进 General Account）</text>
-  <!-- Shield -->
-  <path d="M518 296 l34 12 v26 c0 24 -15 39 -34 48 c-19 -9 -34 -24 -34 -48 v-26 z" fill="#10B981"/>
-  <path d="M506 336 l9 9 l17 -19" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Illustration Left: Steady line + shield -->
+  <rect x="90" y="224" width="500" height="72" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+  <polyline points="122,272 195,262 268,252 342,242 415,233" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="122" cy="272" r="5" fill="#059669"/>
+  <circle cx="268" cy="252" r="5" fill="#059669"/>
+  <circle cx="415" cy="233" r="6" fill="#059669"/>
+  <text x="276" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">进 General Account（保险公司总账户）</text>
+  <path d="M532 234 l24 8 v18 c0 16 -10 26 -24 32 c-14 -6 -24 -16 -24 -32 v-18 z" fill="#10B981"/>
+  <path d="M523 261 l6 6 l12 -13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Vivid Inflation Example Box -->
+  <rect x="90" y="304" width="500" height="40" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="340" y="330" text-anchor="middle" font-size="14.5" font-weight="800" fill="#92400E">例：固定月领 $2,000，20 年后物价翻倍 → 购买力腰斩！</text>
 
   <!-- Left bullets -->
-  <text x="108" y="432" font-size="20" font-weight="600" fill="#1E293B">• 算不算证券：<tspan fill="#047857" font-weight="800">❌ 不是证券</tspan>（无需 SEC 注册）</text>
-  <text x="108" y="470" font-size="20" font-weight="600" fill="#1E293B">• 投资风险：<tspan fill="#047857" font-weight="800">保险公司承担</tspan></text>
-  <text x="108" y="508" font-size="20" font-weight="600" fill="#1E293B">• 最大隐患：<tspan fill="#B45309" font-weight="700">通胀风险</tspan>（利率跑不赢物价）</text>
+  <text x="94" y="374" font-size="15.5" font-weight="700" fill="#1E293B">• 证券属性：<tspan fill="#047857" font-weight="800">非证券</tspan>（免 SEC 注册，仅需保险执照）</text>
+  <text x="94" y="405" font-size="15.5" font-weight="700" fill="#1E293B">• 投资风险：<tspan fill="#047857" font-weight="800">保险公司承担</tspan>（看保司信用赔付能力）</text>
+  <text x="94" y="436" font-size="15.5" font-weight="700" fill="#1E293B">• 最大隐患：<tspan fill="#B45309" font-weight="800">通胀 / 购买力风险</tspan>（跑不赢物价）</text>
+  <text x="94" y="467" font-size="15.5" font-weight="700" fill="#1E293B">• 保障边界：<tspan fill="#DC2626" font-weight="800">无 FDIC / SIPC 保护</tspan>（早退有退保费）</text>
 
   <!-- VS -->
-  <circle cx="640" cy="336" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
-  <text x="640" y="344" text-anchor="middle" font-size="20" font-weight="800" fill="#1E3A5F">VS</text>
+  <circle cx="640" cy="298" r="26" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" filter="url(#cardShadow)"/>
+  <text x="640" y="305" text-anchor="middle" font-size="19" font-weight="800" fill="#1E3A5F">VS</text>
 
   <!-- Right Card: Variable Annuity -->
   <g filter="url(#cardShadow)">
-    <rect x="664" y="138" width="552" height="398" rx="22" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="2"/>
-    <path d="M686 138 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#purpleTop)"/>
+    <rect x="664" y="110" width="552" height="378" rx="22" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M686 110 h508 a22 22 0 0 1 22 22 v10 h-552 v-10 a22 22 0 0 1 22 -22 z" fill="url(#purpleTop)"/>
   </g>
-  <text x="940" y="212" text-anchor="middle" font-size="28" font-weight="800" fill="#6B21A8">Variable Annuity（变额年金）</text>
-  <rect x="810" y="226" width="260" height="36" rx="18" fill="#F5F3FF"/>
-  <text x="940" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#7C3AED">投基金跟市场走 · 风险自担</text>
+  <text x="940" y="172" text-anchor="middle" font-size="26" font-weight="800" fill="#5B21B6">Variable Annuity（变额年金）</text>
+  <rect x="794" y="184" width="292" height="30" rx="15" fill="#F5F3FF"/>
+  <text x="940" y="205" text-anchor="middle" font-size="15.5" font-weight="800" fill="#7C3AED">投子账户跟市场走 · 风险自担</text>
 
-  <!-- Illustration: Rollercoaster chart -->
-  <rect x="696" y="278" width="488" height="118" rx="16" fill="#FAF5FF"/>
-  <polyline points="736,348 790,308 845,356 905,296 965,342 1030,292" fill="none" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="905" cy="296" r="7" fill="#EC4899"/>
-  <circle cx="845" cy="356" r="7" fill="#7C3AED"/>
-  <text x="890" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#6D28D9">随市场波动（进 Separate Account 独立账户）</text>
-  <!-- Warning Triangle -->
-  <path d="M1116 298 l34 62 h-68 z" fill="#F59E0B" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
-  <text x="1116" y="350" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+  <!-- Illustration Right: Rollercoaster -->
+  <rect x="690" y="224" width="500" height="72" rx="14" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <polyline points="722,268 772,240 822,272 878,234 934,264 996,232" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="878" cy="234" r="5.5" fill="#EC4899"/>
+  <circle cx="822" cy="272" r="5.5" fill="#7C3AED"/>
+  <text x="876" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#6D28D9">进 Separate Account（独立账户 · 抗通胀）</text>
+  <path d="M1130 236 l24 44 h-48 z" fill="#F59E0B" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="1130" y="273" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">!</text>
+
+  <!-- Fee Highlight Box -->
+  <rect x="690" y="304" width="500" height="40" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="940" y="330" text-anchor="middle" font-size="14.5" font-weight="800" fill="#5B21B6">费用高：M&amp;E 死亡及费用险费 + 管理费 + 退保费 CDSC</text>
 
   <!-- Right bullets -->
-  <text x="708" y="432" font-size="20" font-weight="600" fill="#1E293B">• 算不算证券：<tspan fill="#7C3AED" font-weight="800">✅ 是证券</tspan>（需发招股书 Prospectus）</text>
-  <text x="708" y="470" font-size="20" font-weight="600" fill="#1E293B">• 投资风险：<tspan fill="#DC2626" font-weight="800">客户自己承担</tspan>（不保本）</text>
-  <text x="708" y="508" font-size="20" font-weight="600" fill="#1E293B">• 费用结构：<tspan fill="#B45309" font-weight="700">费用高</tspan>（管理费 + 死亡/附加费）</text>
+  <text x="694" y="374" font-size="15.5" font-weight="700" fill="#1E293B">• 证券属性：<tspan fill="#7C3AED" font-weight="800">是证券</tspan>（须发招股书 + 证券/保险双执照）</text>
+  <text x="694" y="405" font-size="15.5" font-weight="700" fill="#1E293B">• 投资风险：<tspan fill="#DC2626" font-weight="800">客户自担</tspan>（不保本，但长期抗通胀）</text>
+  <text x="694" y="436" font-size="15.5" font-weight="700" fill="#1E293B">• 强监管：<tspan fill="#2563EB" font-weight="800">FINRA Rule 2330</tspan> 须主管签批适宜性</text>
+  <text x="694" y="467" font-size="15.5" font-weight="700" fill="#1E293B">• 保护/退保：<tspan fill="#DC2626" font-weight="800">无 FDIC / SIPC</tspan>；早退收递减 CDSC</text>
 
-  <!-- Common Rule Strip -->
-  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="18" font-weight="700" fill="#1E40AF">共同考点：都可递延纳税（59.5 岁前取收益交税 + 10% 罚金）；⚠️ 一般不建议把变额年金放进 IRA（重复延税+白交高费）！</text>
+  <!-- Common Tax & IRA Rule Box -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="504" width="1152" height="112" rx="16" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  </g>
+  <text x="92" y="535" font-size="16" font-weight="800" fill="#1E3A8A">必考税务铁律：<tspan fill="#DC2626">所有年金盈利取出（即使超过 59½ 岁）一律按「普通所得税」交税！</tspan></text>
+  <text x="92" y="567" font-size="15.5" font-weight="700" fill="#1E293B">• 59½ 岁前早取：盈利部分除交普通所得税外，再<tspan fill="#DC2626" font-weight="900">额外加收 10% 早取罚金</tspan>（递增收益递延纳税）</text>
+  <text x="92" y="598" font-size="15.5" font-weight="700" fill="#1E293B">• 放进 IRA 考点：IRA 本身已延税，放入须有<tspan fill="#047857" font-weight="800">非税务保障理由（如终身领 / 死亡赔付）</tspan>，否则涉嫌违规</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">口诀：固定怕通胀（公司兜底），变额抗通胀但自扛涨跌！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：固定怕通胀、变额自扛跌；盈利全交普通税，59½ 前加 10% 罚；2330 主管签批！</text>
 </svg>

@@ -11,47 +11,61 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：市政债进阶（TEY · 文件 · 特殊债）</text>
-  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">补齐 GO vs Revenue 之外的市政高频必考：等税收益率 · 官方声明 OS · AMT · 预再融资</text>
+  <text x="640" y="56" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：市政债进阶（TEY · 文件 · 特殊市政债）</text>
+  <text x="640" y="88" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">等税收益率 TEY + 市政专属文件 OS + 4 种高频特殊市政债（2026 准确版）</text>
 
   <!-- Top Formula Box: TEY -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="122" width="1152" height="118" rx="20" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2.5"/>
+    <rect x="64" y="108" width="1152" height="110" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2.5"/>
   </g>
-  <text x="96" y="160" font-size="21" font-weight="800" fill="#1E3A8A">必考计算：等税收益率 TEY（Tax-Equivalent Yield）</text>
-  <text x="96" y="202" font-size="26" font-weight="900" fill="#1D4ED8">TEY = 免税市政债收益率 ÷ (1 − 联邦边际税率)</text>
-  <text x="770" y="176" font-size="16" font-weight="700" fill="#059669">例：买 4% 市政债，税率 25%</text>
-  <text x="770" y="206" font-size="18" font-weight="800" fill="#047857">TEY = 4% ÷ 0.75 = 5.33%（高税率更划算！）</text>
+  <text x="92" y="144" font-size="20" font-weight="800" fill="#1E3A8A">必考计算：等税收益率 TEY</text>
+  <text x="92" y="188" font-size="23.5" font-weight="900" fill="#1D4ED8">TEY = 免税收益率 ÷ (1 − 联邦边际税率)</text>
+
+  <rect x="740" y="124" width="452" height="78" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="760" y="154" font-size="15.5" font-weight="700" fill="#059669">例：买 4% 市政债，税率 25%</text>
+  <text x="760" y="184" font-size="16.5" font-weight="800" fill="#047857">TEY = 4% ÷ 0.75 = 5.33%（高税率划算）</text>
 
   <!-- Middle Left: Disclosure & Legal Docs -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="260" width="556" height="276" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M84 260 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#059669"/>
+    <rect x="64" y="234" width="534" height="308" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M82 234 h498 a18 18 0 0 1 18 18 v10 h-534 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
   </g>
-  <text x="94" y="320" font-size="23" font-weight="800" fill="#065F46">市政债专属文件与规则</text>
-  <text x="94" y="360" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Official Statement (OS)</tspan>：市政债版「招股书」，官方发行说明</text>
-  <text x="94" y="396" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Legal Opinion（法律意见书）</tspan>：律师背书债券合法且免联邦税</text>
-  <text x="94" y="432" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">Trust Indenture</tspan>：收益债契约（含 DSCR 覆盖率要求）</text>
-  <text x="94" y="468" font-size="16" fill="#475569">• <tspan fill="#1E3A5F" font-weight="700">Tower Amendment</tspan>：禁止 SEC/MSRB 直接要求市政发行人申报</text>
-  <text x="94" y="504" font-size="16" fill="#475569">• 所有市政债成交与披露统一查 <tspan fill="#D97706" font-weight="800">EMMA</tspan>；报价计息 30/360</text>
+  <text x="90" y="292" font-size="21.5" font-weight="800" fill="#065F46">市政债专属文件与规则</text>
+  <text x="90" y="330" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Official Statement (OS)</tspan>：市政债版招股书</text>
+  <text x="90" y="366" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">Legal Opinion</tspan>：律师背书合法且免联邦税</text>
+  <text x="90" y="402" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">Trust Indenture</tspan>：收益债契约（含 DSCR）</text>
+  <text x="90" y="438" font-size="15.5" font-weight="700" fill="#475569">• <tspan fill="#1E3A5F" font-weight="800">Tower Amendment</tspan>：禁强求发行人申报</text>
+  <text x="90" y="474" font-size="15.5" font-weight="700" fill="#475569">• 成交披露查 <tspan fill="#D97706" font-weight="800">EMMA</tspan>；计息按 30/360</text>
+  <rect x="88" y="490" width="486" height="36" rx="8" fill="#ECFDF5"/>
+  <text x="331" y="513" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">注：免 1933 登记，但绝不豁免反欺诈！</text>
 
-  <!-- Middle Right: Special Muni Bonds -->
+  <!-- Middle Right: 4 Special Muni Bonds -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="260" width="556" height="276" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
-    <path d="M680 260 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#D97706"/>
+    <rect x="618" y="234" width="598" height="308" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M636 234 h562 a18 18 0 0 1 18 18 v10 h-598 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="690" y="320" font-size="23" font-weight="800" fill="#92400E">4 种高频「特殊市政债」</text>
-  <text x="690" y="360" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Pre-Refunded（预再融资债）</tspan>：背后托管美国国债，最高级 AAA</text>
-  <text x="690" y="396" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">Double-Barreled（双重担保）</tspan>：项目收费 + 税收兜底（归 GO）</text>
-  <text x="690" y="432" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">IDR（工业发展债）</tspan>：挂政府名帮私企建厂，信用看企业！</text>
-  <text x="690" y="468" font-size="16" fill="#DC2626">  ⚠️ IDR/私营活动债可能触发 <tspan font-weight="800">AMT 替代最低税</tspan></text>
-  <text x="690" y="504" font-size="16" fill="#475569">• <tspan fill="#7C3AED" font-weight="700">TAN / RAN / BAN</tspan>：短期市政票据（等税/等收入/等发债款）</text>
+  <text x="644" y="290" font-size="21.5" font-weight="800" fill="#92400E">4 种高频「特殊市政债」（大白话）</text>
+
+  <rect x="642" y="302" width="550" height="58" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="660" y="326" font-size="15" font-weight="800" fill="#065F46">① Pre-Refunded（预再融资）：托管美债/SLGS，信用极高</text>
+  <text x="660" y="349" font-size="13.5" font-weight="700" fill="#334155">随托管美债信用定价（2026 三大评级对美债已无 AAA/Aaa）</text>
+
+  <rect x="642" y="368" width="550" height="50" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="660" y="390" font-size="15" font-weight="800" fill="#1E3A8A">② Double-Barreled（双重担保）：收费 + 税收双保险</text>
+  <text x="660" y="410" font-size="13.5" font-weight="700" fill="#334155">项目不够税收补齐，因此按 GO 债归类！</text>
+
+  <rect x="642" y="426" width="550" height="54" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="660" y="449" font-size="15" font-weight="800" fill="#991B1B">③ IDR（工业发展债）：政府借名帮私企建厂</text>
+  <text x="660" y="471" font-size="13.5" font-weight="700" fill="#DC2626">还钱靠企业信用，可能触发 AMT 税！</text>
+
+  <rect x="642" y="488" width="550" height="40" rx="10" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <text x="660" y="514" font-size="14.5" font-weight="800" fill="#5B21B6">④ TAN/RAN/BAN：短期过桥借钱（等税/等收入/等发债）</text>
 
   <!-- Tax Trap Strip -->
-  <rect x="64" y="556" width="1152" height="56" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
-  <text x="640" y="591" text-anchor="middle" font-size="18" font-weight="700" fill="#991B1B">考试铁律：市政债【免利息的联邦税】，但低买高卖的资本利得照样交税！也不要把市政债放进 IRA（浪费免税优势）！</text>
+  <rect x="64" y="556" width="1152" height="58" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+  <text x="640" y="591" text-anchor="middle" font-size="17" font-weight="800" fill="#991B1B">铁律：市政债【免利息联邦税】，低买高卖资本利得照交税！切勿放 IRA（浪费免税）！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：TEY 除以(1−税率)；市政看 OS 与法律意见书；预再融资最稳 AAA！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：TEY 除以 (1−税率)；市政看 OS 与法律意见书；预再融资托美债信用极高！</text>
 </svg>

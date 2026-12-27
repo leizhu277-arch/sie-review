@@ -7,54 +7,76 @@
       <stop offset="0%" stop-color="#FCF9F4"/>
       <stop offset="100%" stop-color="#F5EFE6"/>
     </linearGradient>
+    <linearGradient id="blueTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="purpleTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
   </defs>
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：年金进阶（单位 · 领取方式 · 1035）</text>
-  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">积累期 vs 年金化期 · 除外比率（Exclusion Ratio）· 1035 免税交换 · AIR 假定利率</text>
+  <text x="640" y="56" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 生动图卡：年金进阶（单位 · AIR · 领取 · 1035）</text>
+  <text x="640" y="88" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">非合格年金税法 + AIR 例 + 终身领取 + 1035 交换</text>
 
-  <!-- Top: Two Phases Timeline -->
+  <!-- Top Left: Accumulation Phase -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="122" width="556" height="238" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-    <path d="M84 122 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+    <rect x="64" y="110" width="556" height="258" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 110 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="url(#blueTop)"/>
   </g>
-  <text x="94" y="180" font-size="22" font-weight="800" fill="#1E3A8A">① 积累期 Accumulation（攒钱）</text>
-  <text x="94" y="218" font-size="17" font-weight="700" fill="#1E293B">• 买入的是：<tspan fill="#2563EB" font-weight="800">Accumulation Units（积累单位）</tspan></text>
-  <text x="94" y="252" font-size="16" fill="#475569">  数量随缴费增加，单位价格随投资组合波动</text>
-  <text x="94" y="288" font-size="17" font-weight="700" fill="#1E293B">• 期间部分取钱：<tspan fill="#DC2626" font-weight="800">按 LIFO（盈利先出）</tspan>交普通税</text>
-  <text x="94" y="322" font-size="15" fill="#64748B">• 死亡赔付至少保住“已投本金 − 已取金额”</text>
+  <text x="90" y="166" font-size="21" font-weight="800" fill="#1E3A8A">① 积累期 Accumulation</text>
+  <text x="90" y="198" font-size="15.5" font-weight="700" fill="#1E293B">• 买 <tspan fill="#2563EB" font-weight="800">积累单位</tspan>：随缴费增加、净值波动</text>
+  <text x="90" y="226" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">非合格(Non-Qualified)</tspan>早取：LIFO 盈利先出</text>
 
-  <g filter="url(#cardShadow)">
-    <rect x="660" y="122" width="556" height="238" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
-    <path d="M680 122 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#7C3AED"/>
-  </g>
-  <text x="690" y="180" font-size="22" font-weight="800" fill="#5B21B6">② 年金化期 Annuitization（领钱）</text>
-  <text x="690" y="218" font-size="17" font-weight="700" fill="#1E293B">• 转换为：<tspan fill="#7C3AED" font-weight="800">Annuity Units（年金单位）</tspan> — <tspan fill="#DC2626">数量固定不变！</tspan></text>
-  <text x="690" y="252" font-size="16" fill="#475569">  变额年金每月发钱 = 固定单位数 × 当月单位价值</text>
-  <text x="690" y="288" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Exclusion Ratio（除外比率）</tspan>：每笔里本金部分免税</text>
-  <text x="690" y="322" font-size="15" fill="#64748B">• <tspan fill="#1E3A5F" font-weight="700">AIR</tspan>：实际回报 &gt; AIR 下月多发，&lt; AIR 下月少发</text>
+  <!-- Exclusion Ratio Vivid Example Box -->
+  <rect x="88" y="244" width="508" height="106" rx="12" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="106" y="271" font-size="14.5" font-weight="800" fill="#1D4ED8">非合格年金例（投 $100K 领年金）：</text>
+  <text x="106" y="298" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">除外比率 Exclusion Ratio</tspan>：退本免税</text>
+  <text x="106" y="326" font-size="14.5" font-weight="800" fill="#DC2626">• 领完 $100K 本金后，每笔 100% 交普通税！</text>
 
-  <!-- Bottom: Payout Options & 1035 Exchange -->
+  <!-- Top Right: Annuitization Phase -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="380" width="668" height="232" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <rect x="660" y="110" width="556" height="258" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M680 110 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="url(#purpleTop)"/>
   </g>
-  <text x="94" y="420" font-size="22" font-weight="800" fill="#065F46">3 种常见领取方式（越少保障，每月领得越多！）</text>
-  <text x="94" y="460" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Life Only（纯终身）</tspan>：<tspan font-weight="800">每月领最多！</tspan>但人一走就停发（风险最大）</text>
-  <text x="94" y="500" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">Life with Period Certain</tspan>：终身领 + 保底发满如 10/20 年</text>
-  <text x="94" y="540" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Joint &amp; Survivor（联合生存）</tspan>：夫妻俩谁在都发，<tspan font-weight="800">每月领最少</tspan></text>
-  <text x="94" y="582" font-size="15" fill="#475569">注：一旦开始 Annuitize（年金化转换），通常不可逆转撤销！</text>
+  <text x="686" y="166" font-size="21" font-weight="800" fill="#5B21B6">② 年金化期 Annuitization（不可逆）</text>
+  <text x="686" y="198" font-size="15.5" font-weight="700" fill="#1E293B">• 转为 <tspan fill="#7C3AED" font-weight="800">年金单位</tspan>：<tspan fill="#DC2626">数量固定不变！</tspan></text>
+  <text x="686" y="226" font-size="15.5" font-weight="700" fill="#1E293B">• 月领 = 固定单位数 × 当月净值</text>
 
+  <!-- AIR Vivid Example Box -->
+  <rect x="684" y="244" width="508" height="106" rx="12" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="702" y="271" font-size="14.5" font-weight="800" fill="#5B21B6">AIR 数字例（设 AIR = 5%）：</text>
+  <text x="702" y="298" font-size="14.5" font-weight="800" fill="#047857">• 本月实际赚 8% → 下月多发 ↑</text>
+  <text x="702" y="326" font-size="14.5" font-weight="800" fill="#DC2626">• 本月仅赚 3% → 下月少发 ↓（5% 不变）</text>
+
+  <!-- Bottom Left: Payout Options -->
   <g filter="url(#cardShadow)">
-    <rect x="752" y="380" width="464" height="232" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <rect x="64" y="384" width="656" height="232" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
   </g>
-  <text x="782" y="420" font-size="22" font-weight="800" fill="#92400E">1035 Exchange（免税交换）</text>
-  <text x="782" y="460" font-size="17" font-weight="700" fill="#059669">✅ 寿险 → 寿险 / 年金（免税）</text>
-  <text x="782" y="496" font-size="17" font-weight="700" fill="#059669">✅ 年金 → 年金（免税）</text>
-  <text x="782" y="532" font-size="17" font-weight="700" fill="#DC2626">❌ 年金 → 寿险（不能免税！）</text>
-  <text x="782" y="576" font-size="14" fill="#64748B">双执照要求：卖变额年金须同时持证券执照 + 保险执照</text>
+  <text x="90" y="420" font-size="20.5" font-weight="800" fill="#065F46">终身领取类（Life-Contingent）对比</text>
+  <text x="90" y="448" font-size="14" font-weight="700" fill="#64748B">越少保障月领越高（Fixed Period 定期领可能更高）</text>
+  <text x="90" y="484" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Life Only（纯终身）</tspan>：终身类中月领最高，人走即停</text>
+  <text x="90" y="518" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">Life + Period Certain</tspan>：终身领 + 保底 10/20 年</text>
+  <text x="90" y="552" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Joint &amp; Survivor</tspan>：夫妻谁在都发，终身类最少</text>
+  <text x="90" y="592" font-size="14" font-weight="700" fill="#047857">注：合格年金（IRA 税前）税基 $0，取出全额应税</text>
+
+  <!-- Bottom Right: 1035 Exchange -->
+  <g filter="url(#cardShadow)">
+    <rect x="740" y="384" width="476" height="232" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+  </g>
+  <text x="766" y="420" font-size="20.5" font-weight="800" fill="#92400E">1035 免税交换</text>
+  <text x="766" y="454" font-size="15.5" font-weight="700" fill="#059669">✓ 寿险 → 寿险 / 年金 / 合格 LTC</text>
+  <text x="766" y="486" font-size="15.5" font-weight="700" fill="#059669">✓ 年金 → 年金 / 合格长期护理险 LTC</text>
+  <text x="766" y="518" font-size="15.5" font-weight="800" fill="#DC2626">✕ 年金 → 寿险（不能免税！）</text>
+
+  <rect x="764" y="538" width="428" height="60" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="782" y="563" font-size="14" font-weight="800" fill="#92400E">提醒：换单可能重启退保期（Surrender Period）</text>
+  <text x="782" y="586" font-size="14" font-weight="700" fill="#475569">并收新退保费，须确认对客户有利！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：积累单位变、年金单位定；纯终身领最多；年金换寿险不免税！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：积累变年金定；非合格先 LIFO 后除外比率；纯终身领最高；可换 LTC 禁换寿险！</text>
 </svg>

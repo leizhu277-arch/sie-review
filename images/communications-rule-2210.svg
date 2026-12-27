@@ -11,59 +11,65 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：客户沟通分类（Rule 2210）</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">发邮件/做广告到底要不要主管先审批？核心就看「30 天内发给多少个散户」！</text>
+  <text x="640" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：客户沟通分类（Rule 2210）</text>
+  <text x="640" y="92" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">核心看「30 天发给多少散户」+「社媒静态 vs 互动」+「招股书与 TCPA」</text>
 
   <!-- 3 Communication Categories -->
+  <!-- Card 1: Correspondence -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="132" width="366" height="330" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M84 132 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
+    <rect x="64" y="118" width="366" height="314" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M84 118 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
   </g>
-  <text x="247" y="200" text-anchor="middle" font-size="25" font-weight="800" fill="#065F46">Correspondence</text>
-  <rect x="119" y="214" width="256" height="32" rx="16" fill="#ECFDF5"/>
-  <text x="247" y="236" text-anchor="middle" font-size="15.5" font-weight="700" fill="#059669">30 日历日内 ≤ 25 零售投资者</text>
-  <text x="92" y="286" font-size="17" font-weight="700" fill="#1E293B">• 内部审批：<tspan fill="#059669" font-weight="800">不需事前审批</tspan></text>
-  <text x="92" y="320" font-size="16" fill="#475569">  （主管事后抽查 Supervision）</text>
-  <text x="92" y="362" font-size="17" font-weight="700" fill="#1E293B">• FINRA 备案：<tspan fill="#059669" font-weight="800">不需要</tspan></text>
-  <text x="92" y="402" font-size="16" fill="#475569">• 例子：一对一邮件、短信、</text>
-  <text x="92" y="430" font-size="16" fill="#475569">  发给 20 位客户的信件</text>
+  <text x="247" y="180" text-anchor="middle" font-size="24" font-weight="800" fill="#065F46">Correspondence</text>
+  <rect x="115" y="194" width="264" height="30" rx="15" fill="#ECFDF5"/>
+  <text x="247" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#059669">30 日历日内 ≤ 25 零售客户</text>
+  <text x="88" y="258" font-size="16" font-weight="700" fill="#1E293B">• 审批：<tspan fill="#059669" font-weight="800">不需事前批</tspan>（事后抽查）</text>
+  <text x="88" y="294" font-size="16" font-weight="700" fill="#1E293B">• FINRA 备案：<tspan fill="#059669" font-weight="800">不需要</tspan></text>
+  <rect x="88" y="330" width="318" height="76" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="104" y="360" font-size="14.5" font-weight="700" fill="#065F46">例：一对一合规邮件、短信，</text>
+  <text x="104" y="388" font-size="14.5" fill="#334155">或群发给 20 位散户的信件</text>
 
+  <!-- Card 2: Retail Communication -->
   <g filter="url(#cardShadow)">
-    <rect x="457" y="132" width="366" height="330" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
-    <path d="M477 132 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#DC2626"/>
+    <rect x="457" y="118" width="366" height="314" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M477 118 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#DC2626"/>
   </g>
-  <text x="640" y="200" text-anchor="middle" font-size="25" font-weight="800" fill="#991B1B">Retail Communication</text>
-  <rect x="512" y="214" width="256" height="32" rx="16" fill="#FEF2F2"/>
-  <text x="640" y="236" text-anchor="middle" font-size="15.5" font-weight="700" fill="#DC2626">30 日历日内 &gt; 25 零售投资者</text>
-  <text x="485" y="278" font-size="16.5" font-weight="700" fill="#1E293B">• 内部审批：<tspan fill="#DC2626" font-weight="800">一般须主管事前批准</tspan></text>
-  <text x="485" y="306" font-size="14" fill="#475569">  （互动论坛等有例外，非一律先批）</text>
-  <text x="485" y="340" font-size="16" font-weight="700" fill="#1E293B">• FINRA 备案：<tspan fill="#D97706" font-weight="800">新成员首年公共媒体</tspan></text>
-  <text x="485" y="368" font-size="14.5" font-weight="700" fill="#DC2626">  须提前 ≥10 个营业日事前备案</text>
-  <text x="485" y="402" font-size="14.5" fill="#475569">• 内部批准 ≠ 向 FINRA 备案（分开记）</text>
-  <text x="485" y="430" font-size="14.5" fill="#475569">• 例：官网、广告、群发 30 位散户邮件</text>
+  <text x="640" y="180" text-anchor="middle" font-size="24" font-weight="800" fill="#991B1B">Retail Communication</text>
+  <rect x="508" y="194" width="264" height="30" rx="15" fill="#FEF2F2"/>
+  <text x="640" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#DC2626">30 日历日内 &gt; 25 零售客户</text>
+  <text x="481" y="256" font-size="15.5" font-weight="700" fill="#1E293B">• 审批：<tspan fill="#DC2626" font-weight="800">一般须主管事前批</tspan></text>
+  <text x="495" y="282" font-size="14" fill="#475569">（社媒实时互动例外，见下）</text>
+  <text x="481" y="314" font-size="15.5" font-weight="700" fill="#1E293B">• 备案：新成员首年公共媒体</text>
+  <text x="495" y="340" font-size="14.5" font-weight="700" fill="#DC2626">须提前 ≥10 营业日报 FINRA</text>
+  <rect x="481" y="354" width="318" height="54" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="497" y="387" font-size="14.5" font-weight="700" fill="#991B1B">例：官网、广告、群发 30 位散户</text>
 
+  <!-- Card 3: Institutional Communication -->
   <g filter="url(#cardShadow)">
-    <rect x="850" y="132" width="366" height="330" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-    <path d="M870 132 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+    <rect x="850" y="118" width="366" height="314" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M870 118 h326 a20 20 0 0 1 20 20 v10 h-366 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
   </g>
-  <text x="1033" y="200" text-anchor="middle" font-size="25" font-weight="800" fill="#1E3A8A">Institutional Comm.</text>
-  <rect x="921" y="214" width="224" height="32" rx="16" fill="#EFF6FF"/>
-  <text x="1033" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="#2563EB">仅发给机构投资者</text>
-  <text x="878" y="286" font-size="18" font-weight="700" fill="#1E293B">• 审批：<tspan fill="#2563EB" font-weight="800">不需事前审批</tspan></text>
-  <text x="878" y="320" font-size="17" fill="#475569">  （公司内部制度监督即可）</text>
-  <text x="878" y="362" font-size="18" font-weight="700" fill="#1E293B">• 机构门槛：<tspan fill="#1E3A8A" font-weight="800">资产 ≥ $50M</tspan></text>
-  <text x="878" y="402" font-size="16" fill="#475569">• 注意：一旦知道会被转发给</text>
-  <text x="878" y="430" font-size="16" fill="#DC2626">  散户 → 立刻按 Retail 管！</text>
+  <text x="1033" y="180" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A8A">Institutional Comm.</text>
+  <rect x="921" y="194" width="224" height="30" rx="15" fill="#EFF6FF"/>
+  <text x="1033" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#2563EB">仅发给机构投资者</text>
+  <text x="874" y="256" font-size="16" font-weight="700" fill="#1E293B">• 审批：<tspan fill="#2563EB" font-weight="800">不需事前批</tspan>（制度监督）</text>
+  <text x="874" y="288" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#1E3A8A" font-weight="800">机构</tspan>：银行、险企、注册投顾、</text>
+  <text x="888" y="314" font-size="14.5" font-weight="700" fill="#1E3A8A">投资公司、政府机构或资产 ≥$50M</text>
+  <rect x="874" y="334" width="318" height="72" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="890" y="362" font-size="14.5" font-weight="800" fill="#DC2626">⚠️ 若明知机构将转发散户，</text>
+  <text x="890" y="390" font-size="14.5" font-weight="700" fill="#1E293B">立刻按 Retail 严格管！</text>
 
-  <!-- Prospectus delivery & TCPA Strip -->
+  <!-- Social Media, Prospectus & TCPA Strip -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="484" width="1152" height="128" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="64" y="446" width="1152" height="170" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   </g>
-  <text x="96" y="518" font-size="19" font-weight="800" fill="#1E3A5F">高频联动考点：二级市场招股书交付天数 + 电话推销 TCPA</text>
-  <text x="96" y="556" font-size="18" font-weight="700" fill="#1E293B">• 招股书交付（售后）：<tspan fill="#2563EB" font-weight="800">上市 IPO = 25 天</tspan> ｜ <tspan fill="#DC2626" font-weight="800">非上市 IPO = 90 天</tspan> ｜ <tspan fill="#D97706" font-weight="800">非上市增发 = 40 天</tspan> ｜ <tspan fill="#059669" font-weight="800">上市增发 = 0 天</tspan></text>
-  <text x="96" y="592" font-size="18" font-weight="700" fill="#1E293B">• 电话陌拜 TCPA：仅限被叫方当地时间 <tspan fill="#059669" font-weight="800">8:00 AM – 9:00 PM</tspan>；DNC 豁免 = 成交后 18 个月 / 询价后 3 个月；记录保存 3 年</text>
+  <text x="92" y="478" font-size="18" font-weight="800" fill="#1E3A5F">高频联动：社交媒体 · 售后招股书 · TCPA 电话推销</text>
+  <text x="92" y="510" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">社交媒体</tspan>：静态发帖（博客/置顶广告）= <tspan fill="#DC2626" font-weight="800">需事前批</tspan>；实时互动聊天（论坛回复）= <tspan fill="#059669" font-weight="800">免事前批，事后监督！</tspan></text>
+  <text x="92" y="540" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">招股书</tspan>：上市 IPO = <tspan fill="#2563EB" font-weight="800">25 天</tspan> ｜ 非上市 IPO = <tspan fill="#DC2626" font-weight="800">90 天</tspan> ｜ 非上市增发 = <tspan fill="#D97706" font-weight="800">40 天</tspan> ｜ 上市增发 = <tspan fill="#059669" font-weight="800">0 天</tspan></text>
+  <text x="92" y="570" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">TCPA</tspan>：限被叫地 <tspan fill="#059669" font-weight="800">8:00 AM–9:00 PM</tspan>；豁免 = 成交 18 月 / 询价 3 月</text>
+  <text x="92" y="600" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">DNC vs 留痕</tspan>：公司内部 DNC 名单须 <tspan fill="#DC2626" font-weight="800">30 天内执行并保留</tspan> ｜ 通信记录保存 <tspan fill="#1E3A8A" font-weight="800">3 年</tspan></text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">口诀：30 日历日超 25 零售 = Retail（内部审批看例外；新成员首年公共媒体提前 10 营业日报）！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">口诀：30 天超 25 散户 = Retail；社媒静态先批、互动后查；DNC 30 天执行，通信存 3 年！</text>
 </svg>

@@ -11,57 +11,62 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：员工行为红线与档案保存（S4）</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">S4 最高频四组硬规矩：OBA vs PST · 5130 vs 5131 · G-37 政治献金 · 档案 3-4-6-终身</text>
+  <text x="640" y="56" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：员工红线与档案保存（S4）</text>
+  <text x="640" y="88" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">OBA/PST · 5130/5131 · G-37/2341 · 档案年限与 WORM</text>
 
   <!-- 2x2 Grid -->
   <!-- Card 1: OBA vs PST -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="128" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-    <path d="M82 128 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+    <rect x="64" y="110" width="556" height="218" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 110 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
   </g>
-  <text x="94" y="182" font-size="22" font-weight="800" fill="#1E3A8A">OBA (3270) vs PST (3280)</text>
-  <text x="94" y="216" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OBA (3270)</tspan>：非证券外部业务 → <tspan fill="#2563EB" font-weight="800">事先书面通知</tspan></text>
-  <text x="94" y="244" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">PST 有报酬 (3280)</tspan>：事先<tspan fill="#DC2626" font-weight="800">书面批准</tspan>+入账监督（未批=Selling Away）</text>
-  <text x="94" y="272" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">PST 无报酬 (3280)</tspan>：事先<tspan fill="#059669" font-weight="800">书面通知</tspan>+公司及时书面确认（可附条件）</text>
-  <text x="94" y="300" font-size="13.5" fill="#64748B">（注：FINRA Rule 3290 合并过渡条款将于 2027-10-25 生效）</text>
+  <text x="88" y="156" font-size="21" font-weight="800" fill="#1E3A8A">OBA (3270) vs PST (3280)</text>
+  <text x="88" y="186" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">OBA(非证券)</tspan>：事先<tspan fill="#2563EB" font-weight="800">书面通知</tspan></text>
+  <text x="88" y="213" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">有报酬 PST</tspan>：事先<tspan fill="#DC2626" font-weight="800">书面批+入账</tspan>（未批=卖飞单）</text>
+  <text x="88" y="240" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">无报酬 PST</tspan>：事先书面通知+书面确认</text>
+  <rect x="88" y="254" width="508" height="60" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="104" y="279" font-size="14" font-weight="700" fill="#1E3A8A">例：下班开网约车=OBA（书面通知）；</text>
+  <text x="104" y="303" font-size="14" font-weight="700" fill="#DC2626">帮朋友卖私募拿佣金=有报酬 PST（书面批准+入账）</text>
 
   <!-- Card 2: Rule 5130 vs 5131 -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="128" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
-    <path d="M678 128 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#DC2626"/>
+    <rect x="660" y="110" width="556" height="218" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M678 110 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#DC2626"/>
   </g>
-  <text x="690" y="188" font-size="23" font-weight="800" fill="#991B1B">新股配售禁令：Rule 5130 vs 5131</text>
-  <text x="690" y="226" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Rule 5130</tspan>：禁止把 Equity IPO 卖给受限人员（券商员工及直系亲属）</text>
-  <text x="690" y="262" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#B91C1C" font-weight="800">Rule 5131</tspan>：禁止 Spinning（给投行客户高管私配热门新股换业务）</text>
-  <text x="690" y="298" font-size="15" fill="#475569">（注意：5130 仅限普通股 IPO，债券/优先股/增发豁免；祖父母不算直系）</text>
+  <text x="684" y="156" font-size="21" font-weight="800" fill="#991B1B">新股禁令：5130 vs 5131</text>
+  <text x="684" y="192" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">5130</tspan>：禁卖普通股 IPO 给受限人(员工/直系)</text>
+  <text x="684" y="224" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#B91C1C" font-weight="800">5131</tspan>：禁 Spinning(私配新股换投行业务)</text>
+  <rect x="684" y="248" width="508" height="66" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="700" y="276" font-size="14" font-weight="700" fill="#991B1B">仅限普通股 IPO（债/优先股/增发豁免）</text>
+  <text x="700" y="300" font-size="14" fill="#475569">祖父母不算直系；员工外开户须书面同意</text>
 
-  <!-- Card 3: G-37 & Unregistered -->
+  <!-- Card 3: G-37, Rule 2341 & Unregistered -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="344" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
-    <path d="M82 344 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+    <rect x="64" y="342" width="556" height="208" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M82 342 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="94" y="398" font-size="22" font-weight="800" fill="#92400E">政治献金 G-37 与未注册人员红线</text>
-  <text x="94" y="432" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">MSRB G-37</tspan>：有投票权每候选人每次选举 ≤ <tspan fill="#DC2626" font-weight="800">$250</tspan> 例外</text>
-  <text x="94" y="460" font-size="14" fill="#475569">  无投票权小额捐款亦可能触发 <tspan fill="#DC2626" font-weight="700">2 年</tspan> 禁接协商业务（≠捐款本身违法）</text>
-  <text x="94" y="486" font-size="13.5" fill="#64748B">  （G-37 仅限市政政治捐款，须与 FINRA 3220 业务礼品规则分开记）</text>
-  <text x="94" y="514" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">未注册人员</tspan>：绝不能接任何单（哪怕客户主动 Unsolicited）！</text>
+  <text x="88" y="388" font-size="21" font-weight="800" fill="#92400E">G-37 · 2341 非现金报酬 · 未注册</text>
+  <text x="88" y="422" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">G-37</tspan>：有投票权≤<tspan fill="#DC2626" font-weight="800">$250</tspan>/选；无权/超额禁 <tspan fill="#DC2626" font-weight="800">2 年</tspan>协商</text>
+  <text x="88" y="458" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Rule 2341 非现金报酬</tspan>：基金/年金赞助会须合规</text>
+  <text x="100" y="484" font-size="14" fill="#475569">培训地，禁拿高额礼品/旅游换销量！</text>
+  <text x="88" y="520" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">未注册人员</tspan>：绝禁接任何单(含客户主动)！</text>
 
   <!-- Card 4: Books & Records 3-4-6-Lifetime -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="344" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M678 344 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
+    <rect x="660" y="342" width="556" height="208" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M678 342 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
   </g>
-  <text x="690" y="404" font-size="23" font-weight="800" fill="#065F46">档案保存年限（3 - 4 - 6 - 终身）</text>
-  <text x="690" y="442" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">3 年</tspan>：邮件、广告、订单票、成交确认单、U4/U5</text>
-  <text x="690" y="476" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">4 年</tspan>：FINRA 书面客户投诉（MSRB 市政投诉存 6 年）</text>
-  <text x="690" y="510" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">6 年</tspan>：对账单/总账（前 2 年易取）｜ <tspan fill="#7C3AED" font-weight="800">终身</tspan>：公司章程/Form BD</text>
+  <text x="684" y="388" font-size="21" font-weight="800" fill="#065F46">档案年限（3-4-6-终身）</text>
+  <text x="684" y="424" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">3 年</tspan>：邮件/广告/订单/确认单(前2年易取)</text>
+  <text x="684" y="456" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">离职后 3 年</tspan>：<tspan fill="#DC2626" font-weight="800">U4/U5</tspan>（SEA 17a-4(e)(1)）</text>
+  <text x="684" y="488" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">4 年</tspan>：FINRA 书面投诉（MSRB 存 6 年）</text>
+  <text x="684" y="520" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">6 年</tspan>：对账单/总账｜<tspan fill="#7C3AED" font-weight="800">终身</tspan>：章程/Form BD</text>
 
-  <!-- Gift Rule 2026 note -->
-  <rect x="64" y="558" width="1152" height="54" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="17" font-weight="700" fill="#991B1B">FINRA Rule 3220（业务礼品，独立于 G-37）：上限 $300/人/年（自 2026-03-30 生效）｜ 员工在外券商开户须获书面同意！</text>
+  <!-- Electronic Storage Strip -->
+  <rect x="64" y="564" width="1152" height="52" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="640" y="596" text-anchor="middle" font-size="15.5" font-weight="700" fill="#065F46">电子存证 17a-4(f)：WORM 不可篡改或审计轨迹(Audit-Trail)替代｜3290 新规 2027-10-25 生效</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：有报酬 PST 批准入账，无报酬通知确认；G-37 看投票权与 2 年禁令，3220 礼品 $300！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">口诀：网约车 OBA 通知、私募 PST 批；U4/U5 离职后存 3 年，电子 WORM 或审计轨迹！</text>
 </svg>

@@ -11,68 +11,79 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：豁免发行全家桶 &amp; Rule 144</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">不用走 SEC 冗长 IPO 注册就能合法发股的「绿色通道」+ 原始股解禁卖法</text>
+  <text x="640" y="58" text-anchor="middle" font-size="37" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：豁免发行全家桶（Reg D / A+ / 147 / S）</text>
+  <text x="640" y="92" text-anchor="middle" font-size="19.5" font-weight="500" fill="#64748B">4 条免 SEC 注册的合法发行绿通（Rule 144/144A 见下卡）</text>
 
-  <!-- Top Row: 4 Exempt Offerings -->
+  <!-- Card 1: Reg D -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-    <path d="M82 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+    <rect x="64" y="116" width="273" height="330" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 116 h237 a18 18 0 0 1 18 18 v10 h-273 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
   </g>
-  <text x="199" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#1E3A8A">Reg D（私募）</text>
-  <text x="80" y="220" font-size="13.5" font-weight="700" fill="#1E293B">• 506(b)：禁一般性招揽；不限合格</text>
-  <text x="88" y="244" font-size="12.5" fill="#475569">+ 任一 90 日历日≤35 名非合格</text>
-  <text x="88" y="266" font-size="12" fill="#475569">（须具备/借助代表具备评估能力）</text>
-  <text x="80" y="294" font-size="13.5" font-weight="700" fill="#1E293B">• 506(c)：可公开招揽，但全部买方</text>
-  <text x="88" y="318" font-size="13" font-weight="700" fill="#DC2626">须经合理验证为合格投资者</text>
-  <text x="80" y="356" font-size="13" font-weight="700" fill="#2563EB">合格门槛：净资产&gt;$1M(不含自住房)</text>
-  <text x="80" y="378" font-size="13" fill="#475569">或年收入 $200K(夫妻 $300K)</text>
+  <text x="200.5" y="178" text-anchor="middle" font-size="23" font-weight="800" fill="#1E3A8A">Reg D（私募）</text>
+  <text x="84" y="218" font-size="15.5" font-weight="800" fill="#1E293B">• 506(b)：禁公开广告</text>
+  <text x="96" y="246" font-size="14.5" fill="#475569">不限合格 + 90 天内</text>
+  <text x="96" y="272" font-size="14.5" fill="#475569">≤35 名老练非合格</text>
+  <text x="84" y="312" font-size="15.5" font-weight="800" fill="#1E293B">• 506(c)：可公开广告</text>
+  <text x="96" y="340" font-size="14.5" font-weight="700" fill="#DC2626">100% 买家须查验合格</text>
+  <text x="84" y="384" font-size="14.5" font-weight="700" fill="#2563EB">• 15 天交 Form D</text>
 
+  <!-- Card 2: Reg A+ -->
   <g filter="url(#cardShadow)">
-    <rect x="358" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M376 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#10B981"/>
+    <rect x="357" y="116" width="273" height="330" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M375 116 h237 a18 18 0 0 1 18 18 v10 h-273 v-10 a18 18 0 0 1 18 -18 z" fill="#10B981"/>
   </g>
-  <text x="493" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#065F46">Reg A+（小额公募）</text>
-  <text x="380" y="232" font-size="17" font-weight="700" fill="#1E293B">• Tier 1：≤ <tspan fill="#059669" font-weight="900">$20M</tspan></text>
-  <text x="380" y="268" font-size="17" font-weight="700" fill="#1E293B">• Tier 2：≤ <tspan fill="#059669" font-weight="900">$75M</tspan></text>
-  <text x="380" y="308" font-size="15" fill="#475569">• 12 个月内募资上限</text>
-  <text x="380" y="340" font-size="15" fill="#475569">• 类似“迷你 IPO”，散户也可买</text>
-  <text x="380" y="374" font-size="14" font-weight="700" fill="#047857">• 附：Reg CF 众筹 ≤ $5M</text>
+  <text x="493.5" y="178" text-anchor="middle" font-size="23" font-weight="800" fill="#065F46">Reg A+（小额公募）</text>
+  <text x="377" y="220" font-size="16.5" font-weight="800" fill="#1E293B">• Tier 1：≤ <tspan fill="#059669" font-weight="900">$20M</tspan></text>
+  <text x="377" y="256" font-size="16.5" font-weight="800" fill="#1E293B">• Tier 2：≤ <tspan fill="#059669" font-weight="900">$75M</tspan></text>
+  <text x="377" y="292" font-size="14.5" fill="#475569">• 12 月上限，散户可买</text>
+  <text x="377" y="332" font-size="14.5" fill="#1E293B">• Tier 2 须审计年报，</text>
+  <text x="389" y="358" font-size="14.5" fill="#475569">免州蓝天法注册</text>
+  <text x="377" y="398" font-size="14.5" font-weight="800" fill="#047857">• 附：Reg CF ≤ $5M</text>
 
+  <!-- Card 3: Rule 147 & 147A -->
   <g filter="url(#cardShadow)">
-    <rect x="652" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
-    <path d="M670 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+    <rect x="650" y="116" width="273" height="330" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M668 116 h237 a18 18 0 0 1 18 18 v10 h-273 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="787" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#92400E">Rule 147（州内）</text>
-  <text x="674" y="232" font-size="17" font-weight="700" fill="#1E293B">• 仅限【同一州】内发行</text>
-  <text x="674" y="268" font-size="16" fill="#475569">• 买家必须全为本州居民</text>
-  <text x="674" y="304" font-size="16" fill="#475569">• 发行人业务/资产/收入达</text>
-  <text x="686" y="330" font-size="16" font-weight="700" fill="#D97706">80% 在本州</text>
-  <text x="674" y="368" font-size="15" font-weight="700" fill="#B45309">• 6 个月内禁止跨州转售</text>
+  <text x="786.5" y="178" text-anchor="middle" font-size="22.5" font-weight="800" fill="#92400E">Rule 147 &amp; 147A</text>
+  <text x="670" y="216" font-size="15.5" font-weight="800" fill="#1E293B">• 州内豁免（全卖本州）</text>
+  <text x="670" y="250" font-size="14.5" font-weight="700" fill="#B45309">• 80% 三选一 + 总部本州：</text>
+  <text x="682" y="276" font-size="14.5" fill="#475569">收入 / 资产 / 募资用途</text>
+  <text x="670" y="314" font-size="15" font-weight="800" fill="#1E293B">• 147A 放宽版：</text>
+  <text x="682" y="340" font-size="14.5" fill="#475569">可外州注册与网宣，</text>
+  <text x="682" y="366" font-size="14.5" font-weight="700" fill="#D97706">但仅限卖给本州居民</text>
+  <text x="670" y="404" font-size="14.5" font-weight="800" fill="#DC2626">• 6 月内禁跨州转售</text>
 
+  <!-- Card 4: Reg S -->
   <g filter="url(#cardShadow)">
-    <rect x="946" y="128" width="270" height="270" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
-    <path d="M964 128 h234 a18 18 0 0 1 18 18 v10 h-270 v-10 a18 18 0 0 1 18 -18 z" fill="#7C3AED"/>
+    <rect x="943" y="116" width="273" height="330" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M961 116 h237 a18 18 0 0 1 18 18 v10 h-273 v-10 a18 18 0 0 1 18 -18 z" fill="#7C3AED"/>
   </g>
-  <text x="1081" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#5B21B6">Reg S（境外发行）</text>
-  <text x="962" y="226" font-size="17" font-weight="700" fill="#1E293B">• 完全在美国境外发售</text>
-  <text x="962" y="258" font-size="16" fill="#475569">• 买家必须是非美国居民</text>
-  <text x="962" y="290" font-size="16" fill="#475569">• 严禁在美国境内做推广</text>
-  <text x="962" y="328" font-size="13.5" font-weight="700" fill="#7C3AED">• 附：Rule 144A 仅限 QIB 机构</text>
-  <text x="970" y="352" font-size="12.5" font-weight="700" fill="#6D28D9">≥$100M 合格非关联发行人证券</text>
-  <text x="970" y="374" font-size="12.5" fill="#475569">须拥有并全权投资（非普通 AUM）</text>
+  <text x="1079.5" y="178" text-anchor="middle" font-size="23" font-weight="800" fill="#5B21B6">Reg S（境外发行）</text>
+  <text x="963" y="218" font-size="15.5" font-weight="800" fill="#1E293B">• 全程在美国境外发售</text>
+  <text x="963" y="258" font-size="15.5" font-weight="800" fill="#5B21B6">• 买家须为非美国人士</text>
+  <text x="975" y="286" font-size="14.5" font-weight="800" fill="#7C3AED">（Non-U.S. Persons）</text>
+  <text x="975" y="314" font-size="14" font-weight="700" fill="#DC2626">⚠️ 绝非仅看“非居民”</text>
+  <text x="963" y="356" font-size="15" fill="#1E293B">• 禁在美境定向推广</text>
 
-  <!-- Bottom Box: Rule 144 Resale -->
+  <!-- Bottom Left: Accredited Investor -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="418" width="1152" height="196" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <rect x="64" y="462" width="564" height="154" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
   </g>
-  <text x="96" y="454" font-size="22" font-weight="800" fill="#991B1B">Rule 144（三只时钟：受限股锁定期 · 关联人控制关系 · 滚动 3 个月限售与申报）</text>
-  <text x="96" y="490" font-size="16.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">① 受限股锁定期 (Restricted)</tspan>：符合报告要求的发行人锁满 <tspan fill="#DC2626" font-weight="900">6 个月</tspan>；非报告发行人锁满 <tspan fill="#DC2626" font-weight="900">1 年</tspan></text>
-  <text x="96" y="522" font-size="16.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">② 关联人身份 (Affiliate)</tspan>：按<tspan fill="#92400E" font-weight="800">控制关系</tspan>判断（如董监高/控盘方），<tspan fill="#DC2626" font-weight="800">≠ §16 的 10% 机械持股线</tspan></text>
-  <text x="96" y="554" font-size="16.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">③ 关联人成交量</tspan>：滚动 <tspan fill="#2563EB" font-weight="900">3 个月</tspan> 限卖 <tspan fill="#1E3A5F" font-weight="900">Max(流通在外该类股 1%, 前 4 周平均周报交易量)</tspan></text>
-  <text x="96" y="586" font-size="16" font-weight="600" fill="#475569">• <tspan fill="#059669" font-weight="800">Form 144 申报</tspan>：关联人 3 个月内合计拟售 <tspan fill="#1E3A5F" font-weight="800">&gt; 5,000 股 或 &gt; $50,000</tspan> 须提交（有效期 90 天）</text>
+  <text x="88" y="494" font-size="18" font-weight="800" fill="#1E3A8A">🔑 合格投资者 Accredited Investor（满一）</text>
+  <text x="88" y="526" font-size="15" font-weight="600" fill="#1E293B">① 净资产 <tspan fill="#2563EB" font-weight="800">&gt; $1M</tspan>（不含自住房）</text>
+  <text x="88" y="556" font-size="15" font-weight="600" fill="#1E293B">② 近 2 年收入 <tspan fill="#2563EB" font-weight="800">$200K/夫妻 $300K</tspan><tspan fill="#DC2626" font-weight="800">+今年合理预期达标</tspan></text>
+  <text x="88" y="588" font-size="15" font-weight="800" fill="#059669">③ 持牌直通：Series 7 / 65 / 82 持牌人士！</text>
+
+  <!-- Bottom Right: 506(b) vs 506(c) Concrete Example -->
+  <g filter="url(#cardShadow)">
+    <rect x="648" y="462" width="568" height="154" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+  </g>
+  <text x="672" y="494" font-size="18" font-weight="800" fill="#92400E">💡 实战例：506(b) vs 506(c)</text>
+  <text x="672" y="532" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">506(b)</tspan>：不能朋友圈发广告，可带 ≤35 名老练非合格</text>
+  <text x="672" y="572" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">506(c)</tspan>：能发广告，但 100% 买家须查税表/验资证明合格！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：506(b) 禁招揽 35 非合格、506(c) 全验证；144 看控制关系、锁 6月/1年、滚 3 月 1%！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：506(b) 禁广告带 35 非合格、506(c) 全验资；147 州内 80%；Reg S 非美人士！</text>
 </svg>

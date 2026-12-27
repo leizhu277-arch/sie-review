@@ -48,7 +48,7 @@
   <path d="M190,418 C270,368 380,296 645,236" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
   <circle cx="190" cy="418" r="8" fill="#059669"/>
   <circle cx="645" cy="236" r="8" fill="#059669"/>
-  <rect x="490" y="196" width="176" height="30" rx="15" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <rect x="466" y="196" width="224" height="30" rx="15" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
   <text x="578" y="216" text-anchor="middle" font-size="14" font-weight="800" fill="#065F46">✅ 正常 Normal（长 &gt; 短）</text>
   <text x="205" y="440" font-size="13" font-weight="700" fill="#059669">短期低</text>
 
@@ -56,8 +56,8 @@
   <path d="M190,214 C275,260 390,342 645,392" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
   <circle cx="190" cy="214" r="9" fill="#B91C1C"/>
   <circle cx="645" cy="392" r="9" fill="#B91C1C"/>
-  <rect x="198" y="182" width="194" height="30" rx="15" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
-  <text x="295" y="202" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">🚨 倒挂 Inverted（短 &gt; 长）</text>
+  <rect x="176" y="182" width="242" height="30" rx="15" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="297" y="202" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">🚨 倒挂 Inverted（短 &gt; 长）</text>
   <text x="520" y="424" font-size="13" font-weight="700" fill="#DC2626">大家疯抢长债 → 压低长期利率</text>
 
   <!-- Right Column: 4-Step Story of Why It Inverts -->

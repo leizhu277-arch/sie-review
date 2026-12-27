@@ -11,62 +11,71 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：交收周期、公司行动与 ADR</text>
-  <text x="640" y="96" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">T+1 交收家族 · 当日/卖方交收 · 要约收购 20 营业日（变动自通知起再开 10 营业日） · ADR 风险</text>
+  <text x="640" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：交收周期、公司行动与 ADR</text>
+  <text x="640" y="92" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">T+1 与除息日 · 要约收购 20/10 日 · 并购 vs 分拆 · ADR 风险</text>
 
   <!-- Top: Settlement Table -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="122" width="1152" height="214" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <rect x="64" y="114" width="1152" height="196" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
   </g>
-  <text x="94" y="160" font-size="21" font-weight="800" fill="#1E3A8A">交收周期总览（2024 年 5 月起全面实行 T+1）：</text>
+  <text x="94" y="150" font-size="19" font-weight="800" fill="#1E3A8A">交收周期总览（全面 T+1；<tspan fill="#DC2626">T+1 下普通除息日 = 登记日</tspan>）：</text>
 
-  <rect x="94" y="178" width="260" height="136" rx="14" fill="#EFF6FF"/>
-  <text x="224" y="212" text-anchor="middle" font-size="20" font-weight="800" fill="#1D4ED8">Regular-Way 常规</text>
-  <text x="224" y="256" text-anchor="middle" font-size="34" font-weight="900" fill="#2563EB">T + 1</text>
-  <text x="224" y="294" text-anchor="middle" font-size="14" fill="#334155">股/债/市政/期权/国债</text>
+  <rect x="94" y="166" width="260" height="126" rx="14" fill="#EFF6FF"/>
+  <text x="224" y="198" text-anchor="middle" font-size="19" font-weight="800" fill="#1D4ED8">Regular-Way 常规</text>
+  <text x="224" y="242" text-anchor="middle" font-size="34" font-weight="900" fill="#2563EB">T + 1</text>
+  <text x="224" y="276" text-anchor="middle" font-size="14" fill="#334155">股/债/市政/期权/国债</text>
 
-  <rect x="372" y="178" width="260" height="136" rx="14" fill="#FFFBEB"/>
-  <text x="502" y="212" text-anchor="middle" font-size="20" font-weight="800" fill="#92400E">Reg T 客户付款</text>
-  <text x="502" y="256" text-anchor="middle" font-size="34" font-weight="900" fill="#D97706">T + 3</text>
-  <text x="502" y="294" text-anchor="middle" font-size="14" fill="#334155">即交收后 2 天 (S + 2)</text>
+  <rect x="372" y="166" width="260" height="126" rx="14" fill="#FFFBEB"/>
+  <text x="502" y="198" text-anchor="middle" font-size="19" font-weight="800" fill="#92400E">Reg T 客户付款</text>
+  <text x="502" y="242" text-anchor="middle" font-size="34" font-weight="900" fill="#D97706">T + 3</text>
+  <text x="502" y="276" text-anchor="middle" font-size="14" fill="#334155">交收后 2 天 (S+2)</text>
 
-  <rect x="650" y="178" width="260" height="136" rx="14" fill="#ECFDF5"/>
-  <text x="780" y="212" text-anchor="middle" font-size="20" font-weight="800" fill="#065F46">Cash 当日交收</text>
-  <text x="780" y="256" text-anchor="middle" font-size="30" font-weight="900" fill="#059669">Same Day</text>
-  <text x="780" y="294" text-anchor="middle" font-size="14" fill="#334155">交易当天立刻钱货两清</text>
+  <rect x="650" y="166" width="260" height="126" rx="14" fill="#ECFDF5"/>
+  <text x="780" y="198" text-anchor="middle" font-size="19" font-weight="800" fill="#065F46">Cash 当日交收</text>
+  <text x="780" y="242" text-anchor="middle" font-size="30" font-weight="900" fill="#059669">Same Day</text>
+  <text x="780" y="276" text-anchor="middle" font-size="14" fill="#334155">当天钱货两清</text>
 
-  <rect x="928" y="178" width="260" height="136" rx="14" fill="#F5F3FF"/>
-  <text x="1058" y="212" text-anchor="middle" font-size="20" font-weight="800" fill="#5B21B6">Seller's Option</text>
-  <text x="1058" y="256" text-anchor="middle" font-size="26" font-weight="900" fill="#7C3AED">卖家自定日期</text>
-  <text x="1058" y="294" text-anchor="middle" font-size="14" fill="#334155">双方约定，晚于常规交收</text>
+  <rect x="928" y="166" width="260" height="126" rx="14" fill="#F5F3FF"/>
+  <text x="1058" y="198" text-anchor="middle" font-size="19" font-weight="800" fill="#5B21B6">Seller's Option</text>
+  <text x="1058" y="242" text-anchor="middle" font-size="25" font-weight="900" fill="#7C3AED">卖家自定日期</text>
+  <text x="1058" y="276" text-anchor="middle" font-size="14" fill="#334155">双方约定，晚于常规</text>
 
   <!-- Bottom Left: Corporate Actions -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="356" width="556" height="256" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
-    <path d="M82 356 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+    <rect x="64" y="326" width="556" height="290" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M82 326 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
   </g>
-  <text x="94" y="410" font-size="22" font-weight="800" fill="#92400E">高频公司行动（Corporate Actions）</text>
-  <text x="94" y="444" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">要约收购 (Rule 14e-1)</tspan>：一般至少开放 <tspan fill="#DC2626" font-weight="800">20 营业日</tspan></text>
-  <text x="94" y="468" font-size="13.5" fill="#475569">  价/比例/招揽费变动：自首次通知起至少再开 <tspan fill="#DC2626" font-weight="700">10 营业日</tspan>（≠原截止日+10天）</text>
-  <text x="94" y="490" font-size="12.5" fill="#64748B">  （2026 SEC 豁免令：符合严格条件的部分股权要约另有缩短期限安排）</text>
-  <text x="94" y="518" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">并购重组 Merger / Spin-off</tspan>：通常需股东投票批准</text>
-  <text x="94" y="546" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">股票股利 Stock Dividend</tspan>：不交税，持股↑、每股成本↓</text>
-  <text x="94" y="573" font-size="15" fill="#475569">• 禁止 <tspan fill="#DC2626" font-weight="700">Short Tendering</tspan>（借股参与要约收购套利）</text>
-  <text x="94" y="597" font-size="14" fill="#64748B">• 客户转户 ACATS：1 个营业日验证 + 3 个营业日划转完成</text>
+  <text x="86" y="374" font-size="21" font-weight="800" fill="#92400E">高频公司行动（Corporate Actions）</text>
+  <text x="86" y="404" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">要约收购 (14e-1)</tspan>：至少开 <tspan fill="#DC2626" font-weight="800">20 营业日</tspan>；变动通知起再开 <tspan fill="#DC2626" font-weight="800">≥10 日</tspan></text>
+
+  <!-- Vivid Tender Offer Example Box -->
+  <rect x="84" y="416" width="516" height="62" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="100" y="440" font-size="13.5" font-weight="700" fill="#92400E">例：第15天改价→须从通知日起再开≥10营业日，延至第25天！</text>
+  <text x="100" y="465" font-size="13.5" fill="#64748B">2026 SEC豁免令：合资格股权要约可缩短；禁Short Tendering</text>
+
+  <text x="86" y="504" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">并购 Merger</tspan>：通常需<tspan fill="#DC2626" font-weight="800">股东投票</tspan></text>
+  <text x="86" y="532" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">业务分拆 Spin-off</tspan>：仅需<tspan fill="#059669" font-weight="800">董事会批准</tspan>（且通常免税）</text>
+  <text x="86" y="560" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">股票股利</tspan>：不交税，持股↑、每股成本↓</text>
+  <text x="86" y="588" font-size="14.5" fill="#475569">• <tspan fill="#1E293B" font-weight="700">转户 ACATS</tspan>：1 营业日验证 + 3 营业日划转</text>
 
   <!-- Bottom Right: ADR -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="356" width="556" height="256" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M678 356 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
+    <rect x="660" y="326" width="556" height="290" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M678 326 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
   </g>
-  <text x="690" y="414" font-size="22" font-weight="800" fill="#065F46">ADR（美国存托凭证 · 买外国股）</text>
-  <text x="690" y="452" font-size="17" font-weight="700" fill="#1E293B">• 本质：美国银行存着外国股票，在美股市场用 <tspan fill="#059669">美元</tspan> 交易</text>
-  <text x="690" y="486" font-size="17" font-weight="700" fill="#1E293B">• 最大特有风险：<tspan fill="#DC2626" font-weight="800">汇率风险 (Currency) + 政治风险</tspan></text>
-  <text x="690" y="520" font-size="17" font-weight="700" fill="#1E293B">• 权利差异：<tspan fill="#D97706" font-weight="800">有分红权（折算美元），通常无投票权！</tspan></text>
-  <text x="690" y="554" font-size="16" fill="#475569">• 分类：Sponsored（发行公司配合，可上主板）vs Unsponsored</text>
-  <text x="690" y="586" font-size="15" fill="#64748B">• 分红可能先扣外国预提税（可在美国报税时申请抵免）</text>
+  <text x="688" y="374" font-size="21" font-weight="800" fill="#065F46">ADR（美国存托凭证 · 美元买外国股）</text>
+  <text x="688" y="410" font-size="15.5" font-weight="700" fill="#1E293B">• 本质：美银托管外国正股，美股市场以<tspan fill="#059669" font-weight="800">美元</tspan>交易</text>
+  <text x="688" y="444" font-size="15.5" font-weight="700" fill="#1E293B">• 特有风险：<tspan fill="#DC2626" font-weight="800">汇率风险 (Currency) + 政治风险</tspan></text>
+  <text x="688" y="478" font-size="15.5" font-weight="700" fill="#1E293B">• 权利：<tspan fill="#D97706" font-weight="800">有分红权（折美元），通常无投票权！</tspan></text>
+
+  <!-- Vivid ADR Example Box -->
+  <rect x="686" y="498" width="506" height="60" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="702" y="523" font-size="14" font-weight="700" fill="#065F46">例：买台积电 ADR 虽付美元，台币贬值仍拉低美元收益</text>
+  <text x="702" y="546" font-size="13.5" fill="#475569">分红被扣外国预提税，可在美报税申请外国税抵免</text>
+
+  <text x="688" y="588" font-size="14.5" fill="#475569">• <tspan fill="#1E293B" font-weight="700">Sponsored</tspan>（公司配合上主板）vs Unsponsored（OTC）</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：常规 T+1、Reg T 付款 T+3；要约 20 营业日(变动通知后再开 10 日)；ADR 怕汇率！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">口诀：常规 T+1 除息=登记、付款 T+3；要约 20/10 日；分拆归董事会免税，ADR 怕汇率！</text>
 </svg>

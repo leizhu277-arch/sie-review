@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="redTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="orangeTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：卖空机制、Rule 4210 空头保证金与 Reg SHO</text>
+  <text x="640" y="86" text-anchor="middle" font-size="18.5" font-weight="500" fill="#64748B">150% 初始 (无 $2K 豁免) · 4210 维持 · Reg SHO 203/204</text>
+
+  <!-- Part 1 (Top Left): Short Initial Margin 150% Rule -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="106" width="556" height="308" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M84 106 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="url(#redTop)"/>
+  </g>
+  <text x="92" y="156" font-size="21" font-weight="800" fill="#991B1B">① 空头初始保证金 (150%)</text>
+
+  <rect x="92" y="172" width="500" height="62" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="342" y="198" text-anchor="middle" font-size="20.5" font-weight="900" fill="#B91C1C">CR − SMV = Equity</text>
+  <text x="342" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">卖股所得 100% + 自押 50% = 150%</text>
+
+  <rect x="92" y="244" width="500" height="58" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="110" y="279" font-size="15" font-weight="800" fill="#92400E">💡 例：卖空 $10,000 + 自押 $5,000 = CR $15,000</text>
+
+  <rect x="92" y="312" width="500" height="86" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="110" y="340" font-size="15.5" font-weight="800" fill="#DC2626">⚠️ 卖空无 &lt; $2,000 豁免！</text>
+  <text x="110" y="368" font-size="15" font-weight="700" fill="#1E293B">哪怕只空 $1,000 也至少押 $2,000！</text>
+  <text x="110" y="390" font-size="14" font-weight="600" fill="#64748B">（仅限 Margin 户；现金/IRA/UGMA 均禁）</text>
+
+  <!-- Part 2 (Top Right): Short Maintenance Margin Rule 4210 -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="106" width="556" height="308" rx="20" fill="#FFFFFF" stroke="#FDBA74" stroke-width="2.5"/>
+    <path d="M680 106 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="url(#orangeTop)"/>
+  </g>
+  <text x="688" y="156" font-size="21" font-weight="800" fill="#9A3412">② 空头维持 (Rule 4210)</text>
+
+  <rect x="688" y="172" width="500" height="92" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="706" y="198" font-size="16" font-weight="800" fill="#C2410C">• 股价 ≥ $5：max($5/股, 30% × SMV)</text>
+  <text x="706" y="226" font-size="14.5" font-weight="800" fill="#DC2626">  🚨 避坑例：空 100 股 $10 股 →</text>
+  <text x="706" y="250" font-size="14.5" font-weight="700" fill="#1E293B">  最低维持 $5/股 = $500（非 30% = $300！）</text>
+
+  <rect x="688" y="274" width="500" height="46" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="706" y="302" font-size="16" font-weight="800" fill="#991B1B">• 股价 &lt; $5：max($2.50/股, 100% × SMV)</text>
+
+  <rect x="688" y="330" width="500" height="68" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.4"/>
+  <text x="706" y="356" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">理论亏损无限</tspan>（止损 <tspan fill="#1E3A8A" font-weight="800">Buy Stop</tspan> 挂上方）</text>
+  <text x="706" y="384" font-size="14.5" font-weight="700" fill="#475569">• 遇分红须补钱给借股方</text>
+
+  <!-- Part 3 (Bottom Full Width): Reg SHO -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="430" width="1152" height="186" rx="20" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+  </g>
+  <text x="92" y="464" font-size="20" font-weight="800" fill="#1E3A8A">③ Reg SHO 两大红线 <tspan font-size="15.5" font-weight="700" fill="#64748B">（与保证金分开算！）</tspan></text>
+
+  <rect x="92" y="480" width="536" height="120" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+  <text x="112" y="510" font-size="17" font-weight="800" fill="#1D4ED8">Rule 203(b) 定位 (Locate)</text>
+  <text x="112" y="544" font-size="15.5" font-weight="700" fill="#1E293B">• 下单前须：已借入 / 真诚安排 / 合理可借</text>
+  <text x="112" y="578" font-size="15" font-weight="800" fill="#DC2626">• 留存定位记录，严禁裸卖空！</text>
+
+  <rect x="652" y="480" width="536" height="120" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.8"/>
+  <text x="672" y="510" font-size="17" font-weight="800" fill="#5B21B6">Rule 204 强平 (Close-Out)</text>
+  <text x="672" y="544" font-size="15.5" font-weight="700" fill="#1E293B">• 交割失败 (FTD)：卖空须 <tspan fill="#DC2626" font-weight="900">T+2 开盘</tspan> 强平买回/借入</text>
+  <text x="672" y="578" font-size="15" font-weight="800" fill="#DC2626">• 逾期触发 Pre-Borrow 惩罚（须先真借到才能再空）</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="671" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：空头 150% 至少 $2K；4210 看 ≥$5 取 $5/30%；先 Locate(203) 逾期 T+2 强平(204)！</text>
+</svg>

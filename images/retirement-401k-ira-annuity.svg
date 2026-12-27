@@ -11,54 +11,66 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：美国退休计划全家桶</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">雇主帮开（401k / 403b） vs 自己开（IRA） vs 小老板（SEP / SIMPLE）</text>
+  <text x="640" y="54" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：雇主退休计划（ERISA &amp; 滚存）</text>
+  <text x="640" y="86" text-anchor="middle" font-size="18.5" font-weight="500" fill="#64748B">401(k)/403(b) · DB/DC · Qualified · 滚存陷阱</text>
 
-  <!-- 2x2 Grid -->
-  <!-- Card 1: 401(k) & 403(b) -->
+  <!-- Card 1 (Top Left): 401(k)/403(b) + DB vs DC -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="132" width="556" height="214" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-    <path d="M84 132 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#3B82F6"/>
+    <rect x="64" y="106" width="556" height="214" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M84 106 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#3B82F6"/>
   </g>
-  <text x="94" y="196" font-size="25" font-weight="800" fill="#1E3A8A">401(k) / 403(b)（公司/机构开）</text>
-  <text x="94" y="234" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">401(k)</tspan>：营利性公司员工 ｜ <tspan fill="#2563EB" font-weight="800">403(b)</tspan>：非营利/教师/医院</text>
-  <text x="94" y="270" font-size="18" font-weight="600" fill="#1E293B">• 缴费额度远高于 IRA，且常见 <tspan fill="#059669" font-weight="800">雇主配捐 (Match)</tspan></text>
-  <text x="94" y="306" font-size="17" fill="#475569">• 属于「定额缴费 DC 计划」：投资风险由员工自己承担</text>
+  <text x="90" y="156" font-size="21.5" font-weight="800" fill="#1E3A8A">401(k)/403(b) &amp; DB vs DC</text>
+  <text x="90" y="186" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">401(k)</tspan> 营利 ｜ <tspan fill="#2563EB">403(b)</tspan> 非营利/教医</text>
+  <text x="90" y="214" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669">DB (Pension)</tspan>：定退休额，<tspan fill="#059669">公司扛风险</tspan></text>
+  <text x="90" y="242" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E">DC (401k)</tspan>：定缴费额，<tspan fill="#D97706">员工扛风险</tspan></text>
 
-  <!-- Card 2: Defined Benefit vs DC -->
+  <rect x="88" y="256" width="508" height="52" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="104" y="278" font-size="14.5" font-weight="700" fill="#1D4ED8">💡 例：DB 像「退休包月发 $4,000」公司兜底；</text>
+  <text x="104" y="299" font-size="14.5" font-weight="700" fill="#1E3A8A">401(k) 是 DC 像「存进罐子，赚赔自己扛」</text>
+
+  <!-- Card 2 (Top Right): Qualified vs Non-Qualified -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="132" width="556" height="214" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M680 132 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
+    <rect x="660" y="106" width="556" height="214" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M680 106 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#10B981"/>
   </g>
-  <text x="690" y="196" font-size="25" font-weight="800" fill="#065F46">DB（确定受益） vs DC（确定缴费）</text>
-  <text x="690" y="234" font-size="15.5" font-weight="600" fill="#1E293B">• <tspan fill="#059669" font-weight="800">DB（传统养老金 Pension）</tspan>：公司承诺退休发固定数，公司扛风险</text>
-  <text x="690" y="270" font-size="15.5" font-weight="600" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">DC（如 401k）</tspan>：固定往里存钱，将来有多少看投资，员工扛风险</text>
-  <text x="690" y="306" font-size="17" fill="#475569">• 重点记住：ERISA 法案保护的是私营企业员工退休金！</text>
+  <text x="686" y="156" font-size="21.5" font-weight="800" fill="#065F46">Qualified vs Non-Qualified</text>
+  <rect x="684" y="170" width="508" height="64" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
+  <text x="700" y="195" font-size="15.5" font-weight="800" fill="#065F46">✅ Qualified（401k / DB）</text>
+  <text x="700" y="221" font-size="14.5" font-weight="700" fill="#1E293B">受 ERISA 保护、普惠不歧视、税前供款、100% 普通税</text>
 
-  <!-- Card 3: SEP & SIMPLE -->
+  <rect x="684" y="244" width="508" height="64" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3"/>
+  <text x="700" y="269" font-size="15.5" font-weight="800" fill="#9A3412">⭐ Non-Qualified（Deferred Comp）</text>
+  <text x="700" y="295" font-size="14.5" font-weight="700" fill="#1E293B">专供高管、不受 ERISA 普惠约束、无即时抵税</text>
+
+  <!-- Card 3 (Bottom Left): SEP & SIMPLE -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="366" width="556" height="176" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
-    <path d="M84 366 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#F59E0B"/>
+    <rect x="64" y="336" width="556" height="202" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M84 336 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#F59E0B"/>
   </g>
-  <text x="94" y="428" font-size="24" font-weight="800" fill="#92400E">小微企业 / 自由职业者计划</text>
-  <text x="94" y="468" font-size="18" font-weight="600" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SEP IRA</tspan>：适合自雇人士/小老板，只由雇主出钱</text>
-  <text x="94" y="504" font-size="16" font-weight="600" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SIMPLE IRA</tspan>：员工 ≤ 100 人的小公司（2年内早取罚 25%）</text>
+  <text x="90" y="384" font-size="21.5" font-weight="800" fill="#92400E">小微企业：SEP / SIMPLE</text>
+  <text x="90" y="418" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SEP IRA</tspan>：自雇，仅雇主出钱</text>
+  <text x="90" y="450" font-size="16" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">SIMPLE</tspan>：≤100 人，雇主须配捐</text>
+  <text x="90" y="482" font-size="15" font-weight="800" fill="#DC2626">  ⚠️ 前 2 年早取罚 25%（普通 10%）</text>
+  <text x="90" y="514" font-size="15" font-weight="700" fill="#475569">• <tspan fill="#1E3A5F">ERISA</tspan>：仅保私企雇主计划</text>
 
-  <!-- Card 4: Key Ages Timeline -->
+  <!-- Card 4 (Bottom Right): 401(k) Job-Change Rollover Trap -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="366" width="556" height="176" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
-    <path d="M680 366 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#7C3AED"/>
+    <rect x="660" y="336" width="556" height="202" rx="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M680 336 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#DC2626"/>
   </g>
-  <text x="690" y="420" font-size="23" font-weight="800" fill="#5B21B6">必考 3 个关键规则数字</text>
-  <text x="690" y="454" font-size="15" font-weight="600" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">59½ 岁前</tspan>：早取应税部分常交税+<tspan fill="#DC2626" font-weight="800">10% 罚金</tspan>（税后不可抵扣本金不重税）</text>
-  <text x="690" y="484" font-size="15.5" font-weight="600" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">RMD</tspan>：1951–59 生 <tspan fill="#7C3AED" font-weight="800">73 岁</tspan> / 1960+ 生 <tspan fill="#7C3AED" font-weight="800">75 岁</tspan>（Roth 原持有人无）</text>
-  <text x="690" y="514" font-size="14" font-weight="700" fill="#065F46">• Roth 合格提取：满 <tspan fill="#059669">5 纳税年</tspan> + 59½ / 残障 / 身故 / 首次购房($10K 终身)</text>
+  <text x="686" y="384" font-size="21.5" font-weight="800" fill="#991B1B">401(k) 换工作滚存陷阱</text>
+  <text x="686" y="416" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">直接滚存 (Direct)</tspan>：不预扣且不限次！</text>
+  <text x="686" y="446" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">间接滚存（支票寄个人）</tspan>：强扣 <tspan fill="#DC2626" font-weight="900">20%</tspan> 联邦税！</text>
 
-  <!-- Rollover strip -->
-  <rect x="64" y="558" width="1152" height="54" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="17" font-weight="700" fill="#065F46">避坑：IRA 忌放市政债(浪费免税)与变额年金(重复延税高费)；60 天滚存每年限 1 次，直接转账不限次！</text>
+  <rect x="684" y="460" width="508" height="64" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="700" y="486" font-size="14.5" font-weight="800" fill="#991B1B">🚨 例：$100K 支票寄个人 → 到手 $80K（扣 $20K）</text>
+  <text x="700" y="512" font-size="14.5" font-weight="700" fill="#1E293B">60 天内自掏补足 $20K 才全免税，否则交税+罚金</text>
+
+  <!-- Rollover & Pitfall Strip -->
+  <rect x="64" y="554" width="1152" height="60" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="640" y="590" text-anchor="middle" font-size="16" font-weight="800" fill="#065F46">⚠️ IRA 间间接滚存每滚动 12 个月限 1 次 ｜ 退休户忌放市政债/变额年金（重复延税）</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛、DC 员工扛；59½ 前常罚 10%，RMD 73/75 岁（Roth 无生前 RMD）！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：DB 公司扛、DC 员工扛；Qualified 普惠税前；401(k) 寄支票扣 20%，直转免扣！</text>
 </svg>

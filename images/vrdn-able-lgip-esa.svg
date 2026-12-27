@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="blueTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="greenTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="amberTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="purpleTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：VRDN 与市政基金证券（ABLE / LGIP / ESA）</text>
+  <text x="640" y="86" text-anchor="middle" font-size="18" font-weight="500" fill="#64748B">考纲 2.1.5 盲区：调息市政债 + 残障储蓄 ABLE（2026）+ 地方政府池 + 教育 ESA</text>
+
+  <!-- Quadrant 1: VRDN -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="108" width="564" height="244" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 108 h528 a18 18 0 0 1 18 18 v10 h-564 v-10 a18 18 0 0 1 18 -18 z" fill="url(#blueTop)"/>
+  </g>
+  <text x="88" y="160" font-size="20.5" font-weight="800" fill="#1E3A8A">① VRDN（浮动利率需求票据）</text>
+  <rect x="444" y="138" width="162" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="525" y="157" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2563EB">长债 · 短风险</text>
+  <text x="88" y="192" font-size="15.5" font-weight="700" fill="#1E293B">• 长期市政债，但利率定期重置（每日/每周）</text>
+  <text x="88" y="220" font-size="15.5" font-weight="700" fill="#1E293B">• 带 <tspan fill="#2563EB" font-weight="800">Put 权（可按面值回售）</tspan></text>
+  <text x="88" y="248" font-size="15.5" font-weight="800" fill="#047857">• 利率风险极低，市价紧贴面值 $1,000！</text>
+  <rect x="86" y="268" width="520" height="64" rx="12" fill="#F0F7FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="104" y="293" font-size="14.5" font-weight="800" fill="#1D4ED8">例：利率上涨时</text>
+  <text x="104" y="318" font-size="14.5" font-weight="700" fill="#1E293B">票息跟着上调重置 → 债价几乎不跌！</text>
+
+  <!-- Quadrant 2: 529A ABLE -->
+  <g filter="url(#cardShadow)">
+    <rect x="652" y="108" width="564" height="244" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M670 108 h528 a18 18 0 0 1 18 18 v10 h-564 v-10 a18 18 0 0 1 18 -18 z" fill="url(#greenTop)"/>
+  </g>
+  <text x="676" y="160" font-size="20.5" font-weight="800" fill="#065F46">② 529A ABLE 账户（残障储蓄）</text>
+  <rect x="1038" y="138" width="156" height="28" rx="14" fill="#DCFCE7" stroke="#34D399" stroke-width="1"/>
+  <text x="1116" y="157" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">2026 新规！</text>
+  <text x="676" y="192" font-size="15.5" font-weight="700" fill="#1E293B">• 州级市政基金证券，残障人士免税储蓄</text>
+  <text x="676" y="220" font-size="15.5" font-weight="800" fill="#DC2626">• 2026 起致残年龄上限：26 → 46 岁前！</text>
+  <text x="676" y="248" font-size="15" font-weight="700" fill="#1E293B">• 年供款挂钩赠与豁免（2026 约 $20K，在职可追加）</text>
+  <rect x="674" y="268" width="520" height="64" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="692" y="293" font-size="14.5" font-weight="800" fill="#065F46">必考福利红线：</text>
+  <text x="692" y="318" font-size="14.5" font-weight="700" fill="#1E293B">余额 ≤ $100,000 不影响 SSI 福利，合格支取免税！</text>
+
+  <!-- Quadrant 3: LGIP -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="370" width="564" height="244" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M82 370 h528 a18 18 0 0 1 18 18 v10 h-564 v-10 a18 18 0 0 1 18 -18 z" fill="url(#amberTop)"/>
+  </g>
+  <text x="88" y="422" font-size="20.5" font-weight="800" fill="#92400E">③ LGIP（地方政府投资池）</text>
+  <rect x="454" y="400" width="152" height="28" rx="14" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="530" y="419" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B45309">散户不能买！</text>
+  <text x="88" y="454" font-size="15.5" font-weight="700" fill="#1E293B">• 供 <tspan fill="#B45309" font-weight="800">州/市/学区等地方政府</tspan> 存短期闲置财政资金</text>
+  <text x="88" y="482" font-size="15.5" font-weight="700" fill="#1E293B">• 运作像货币市场基金（重流动性与安全）</text>
+  <text x="88" y="510" font-size="15.5" font-weight="800" fill="#92400E">• 属市政基金证券，<tspan fill="#DC2626">免于 1940 法案注册！</tspan></text>
+  <rect x="86" y="530" width="520" height="64" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="104" y="555" font-size="14.5" font-weight="800" fill="#92400E">例：学区收房产税</text>
+  <text x="104" y="580" font-size="14.5" font-weight="700" fill="#1E293B">下季才付款 → 暂存 LGIP 赚安全息！</text>
+
+  <!-- Quadrant 4: Coverdell ESA -->
+  <g filter="url(#cardShadow)">
+    <rect x="652" y="370" width="564" height="244" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M670 370 h528 a18 18 0 0 1 18 18 v10 h-564 v-10 a18 18 0 0 1 18 -18 z" fill="url(#purpleTop)"/>
+  </g>
+  <text x="676" y="422" font-size="20.5" font-weight="800" fill="#5B21B6">④ Coverdell ESA（教育账户）</text>
+  <rect x="1028" y="400" width="166" height="28" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="1111" y="419" text-anchor="middle" font-size="13.5" font-weight="800" fill="#7C3AED">$2K / 18存 / 30用</text>
+  <text x="676" y="454" font-size="15.5" font-weight="700" fill="#1E293B">• 每娃每年仅 <tspan fill="#7C3AED" font-weight="900">$2,000</tspan>（受家长收入限制）</text>
+  <text x="676" y="482" font-size="15.5" font-weight="800" fill="#DC2626">• 18 岁前供款、30 岁前用完（逾期税+10%罚）</text>
+  <text x="676" y="510" font-size="15.5" font-weight="700" fill="#1E293B">• K-12 与大学均适用，自选投资比 529 自由</text>
+  <rect x="674" y="530" width="520" height="64" rx="12" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="692" y="555" font-size="14.5" font-weight="800" fill="#5B21B6">30 岁未用完？</text>
+  <text x="692" y="580" font-size="14.5" font-weight="700" fill="#1E293B">可免税转给年轻合格亲属（特需者不受限）</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="671" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">口诀：VRDN 重置带 Put 稳贴面值；ABLE 2026 放宽至 46 岁前；LGIP 仅限政府存闲钱；ESA $2K/18存/30用！</text>
+</svg>

@@ -19,49 +19,56 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="64" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：注册表格与纠纷解决（S4 送分）</text>
-  <text x="640" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#64748B">板块四占 9% 但全是死记数字题：U4/U5 时限、禁业年限、送礼上限、仲裁 vs 调解</text>
+  <text x="640" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：注册表格、礼品与纠纷解决（S4）</text>
+  <text x="640" y="90" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">U4/U5 &amp; 3110(e) · 2026 $300 礼品 vs 招待 · 仲裁 vs 调解</text>
 
-  <!-- Left Card: U4 / U5 & CE & Disqualification -->
+  <!-- Left Card: U4 / U5 & CE & Gifts -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="132" width="552" height="404" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-    <path d="M86 132 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#slateTop)"/>
+    <rect x="64" y="114" width="552" height="432" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M86 114 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#slateTop)"/>
   </g>
-  <text x="340" y="204" text-anchor="middle" font-size="28" font-weight="800" fill="#1E293B">从业注册 · U4 / U5 与红线</text>
+  <text x="340" y="178" text-anchor="middle" font-size="25" font-weight="800" fill="#1E293B">注册 U4/U5 与礼品红线</text>
 
-  <rect x="96" y="226" width="488" height="278" rx="16" fill="#F8FAFC"/>
-  <text x="120" y="268" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">U4 表格</tspan>：入职注册 / 信息变更 <tspan fill="#DC2626" font-weight="800">30 天内</tspan> 更新</text>
-  <text x="120" y="308" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">U5 表格</tspan>：离职 <tspan fill="#DC2626" font-weight="800">30 天内</tspan> 报 FINRA（<tspan fill="#DC2626">同步给本人副本</tspan>）</text>
-  <text x="120" y="348" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">法定禁业</tspan>：过去 <tspan fill="#DC2626" font-weight="800">10 年</tspan> 任何重罪或金融轻罪</text>
-  <text x="120" y="388" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">继续教育 CE</tspan>：监管课程(Regulatory) <tspan fill="#059669" font-weight="800">每年一次</tspan></text>
-  <text x="120" y="428" font-size="19" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">送礼上限</tspan>：同行/相关人员 <tspan fill="#DC2626" font-weight="800">$300/人/年 (2026新规)</tspan></text>
-  <text x="136" y="458" font-size="15" fill="#64748B">（原$100；主人陪同的正常商业招待不计入 $300 内）</text>
-  <text x="120" y="488" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E" font-weight="800">书面投诉</tspan>：保存 <tspan fill="#0F766E" font-weight="800">4 年</tspan>（须及时报告 FINRA）</text>
+  <text x="88" y="212" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">U4</tspan>：普通 <tspan fill="#DC2626" font-weight="800">30 天</tspan>；<tspan fill="#DC2626" font-weight="800">法定禁业(SD) 10 营业日内</tspan></text>
+  <text x="88" y="242" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#1E3A8A" font-weight="800">Rule 3110(e)</tspan>：交 U4 后 <tspan fill="#DC2626" font-weight="800">30 天内</tspan>核查背景</text>
+  <text x="88" y="272" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">U5 离职</tspan>：<tspan fill="#DC2626" font-weight="800">30 天</tspan>报 FINRA（<tspan fill="#DC2626" font-weight="800">同步本人副本</tspan>）</text>
+  <text x="88" y="302" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">禁业</tspan>：近 <tspan fill="#DC2626" font-weight="800">10 年</tspan>重罪/金融轻罪｜投诉存 <tspan fill="#0F766E" font-weight="800">4 年</tspan></text>
+  <text x="88" y="332" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">继续教育 CE</tspan>：监管课+公司课 <tspan fill="#059669" font-weight="800">每年 1 次</tspan></text>
+
+  <!-- Rule 3220 Vivid Gift vs Entertainment Box -->
+  <rect x="88" y="350" width="504" height="176" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="104" y="378" font-size="16" font-weight="800" fill="#5B21B6">🎁 礼品 3220：上限 $300/人/年（2026新规）</text>
+  <text x="104" y="406" font-size="14" font-weight="700" fill="#1E293B">仅限<tspan fill="#7C3AED" font-weight="800">他家券商相关人员</tspan>（不含零售客与自家员工）</text>
+  <text x="104" y="438" font-size="14" font-weight="700" fill="#059669">例① 陪他家同行看 $400 球赛=正常招待（不计上限）</text>
+  <text x="104" y="468" font-size="14" font-weight="800" fill="#DC2626">例② 送两张 $400 球票对方自己看=礼品超 $300 违规！</text>
+  <text x="104" y="498" font-size="13.5" fill="#475569">（原 $100→2026-03-30 起 $300；陪同才算招待）</text>
 
   <!-- Right Card: Arbitration vs Mediation -->
   <g filter="url(#cardShadow)">
-    <rect x="664" y="132" width="552" height="404" rx="22" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
-    <path d="M686 132 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#violetTop)"/>
+    <rect x="664" y="114" width="552" height="432" rx="22" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+    <path d="M686 114 h508 a22 22 0 0 1 22 22 v12 h-552 v-12 a22 22 0 0 1 22 -22 z" fill="url(#violetTop)"/>
   </g>
-  <text x="940" y="204" text-anchor="middle" font-size="28" font-weight="800" fill="#5B21B6">Arbitration vs Mediation</text>
+  <text x="940" y="178" text-anchor="middle" font-size="25" font-weight="800" fill="#5B21B6">Arbitration vs Mediation</text>
 
   <!-- Arbitration mini box -->
-  <rect x="696" y="226" width="488" height="132" rx="16" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
-  <text x="722" y="262" font-size="22" font-weight="800" fill="#5B21B6">⚖️ Arbitration（仲裁）</text>
-  <text x="722" y="298" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">有强制约束力 (Binding)</tspan> 且 <tspan fill="#DC2626" font-weight="800">终局不可上诉</tspan></text>
-  <text x="722" y="334" font-size="16" fill="#475569">• 业内员工之间纠纷通常强制仲裁；裁决书公开</text>
+  <rect x="690" y="198" width="500" height="190" rx="16" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="710" y="230" font-size="19.5" font-weight="800" fill="#5B21B6">⚖️ Arbitration（仲裁 · 终局）</text>
+  <text x="710" y="262" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">强制约束 (Binding)</tspan> 且 <tspan fill="#DC2626" font-weight="800">不可上诉</tspan></text>
+  <text x="710" y="292" font-size="15" font-weight="700" fill="#1E293B">• 裁决后 <tspan fill="#DC2626" font-weight="800">30 天内</tspan>赔付；裁决公开</text>
+  <text x="710" y="322" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">≤$50,000</tspan> 可走简易书审 (Simplified)</text>
+  <text x="710" y="352" font-size="15" font-weight="700" fill="#1E293B">• 申诉时效：<tspan fill="#7C3AED" font-weight="800">6 年内</tspan>（业内强制）</text>
 
   <!-- Mediation mini box -->
-  <rect x="696" y="372" width="488" height="132" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
-  <text x="722" y="408" font-size="22" font-weight="800" fill="#065F46">🤝 Mediation（调解）</text>
-  <text x="722" y="444" font-size="18" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">无强制约束力 (Non-binding)</tspan> 且自愿参与</text>
-  <text x="722" y="480" font-size="16" fill="#475569">• 和事佬促成和解，省时省钱、私密保密</text>
+  <rect x="690" y="402" width="500" height="124" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="710" y="434" font-size="19.5" font-weight="800" fill="#065F46">🤝 Mediation（调解 · 保密）</text>
+  <text x="710" y="466" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">无约束力 (Non-binding)</tspan>，自愿</text>
+  <text x="710" y="498" font-size="15" fill="#475569">• 省时省钱、私密保密（谈崩可转仲裁）</text>
 
   <!-- Retention Note -->
-  <rect x="64" y="556" width="1152" height="58" rx="14" fill="#FEF3C7" stroke="#FDE68A" stroke-width="2"/>
-  <text x="640" y="592" text-anchor="middle" font-size="19" font-weight="700" fill="#92400E">常考数字补充：离职后 2 年内重回行业免重考执照；SIE 成绩有效期 4 年；广告/通信记录保存 3 年（前 2 年需易查阅）</text>
+  <rect x="64" y="562" width="1152" height="54" rx="14" fill="#FEF3C7" stroke="#FDE68A" stroke-width="2"/>
+  <text x="640" y="595" text-anchor="middle" font-size="16.5" font-weight="700" fill="#92400E">离职 2 年回行免重考（MQP 延 5 年）｜SIE 有效 4 年｜通信存 3 年（前 2 年易取）</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：U4 入 U5 离都 30 天，仲裁终局必听判，调解自愿可反悔！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">口诀：U4 普通 30/禁业 10 日、背景 30 日查；礼品 $300 陪看算招待；仲裁 6 年/≤5 万书审/30 天赔！</text>
 </svg>

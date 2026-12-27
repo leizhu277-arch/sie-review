@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="purpleTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="amberTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="52" text-anchor="middle" font-size="34" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：对冲基金 vs 私募股权 + 三类 REIT 流动性</text>
+
+  <!-- Shared Traits Strip -->
+  <rect x="64" y="74" width="1152" height="44" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="640" y="102" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1E3A5F">共同点：多按 Reg D 私募、免 1940 注册、限合格投资者 (Accredited/QP)、不透明、高费（2% 管理费 + 20% 业绩分成）</text>
+
+  <!-- Top Left: Hedge Fund -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="132" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M82 132 h520 a18 18 0 0 1 18 18 v8 h-556 v-8 a18 18 0 0 1 18 -18 z" fill="url(#purpleTop)"/>
+  </g>
+  <text x="90" y="182" font-size="21" font-weight="800" fill="#5B21B6">Hedge Fund（对冲基金）</text>
+  <text x="90" y="218" font-size="15.5" font-weight="700" fill="#1E293B">• 投向：公开市场资产，追求绝对收益</text>
+  <text x="90" y="250" font-size="15.5" font-weight="700" fill="#1E293B">• 策略：<tspan fill="#7C3AED" font-weight="800">高杠杆 + 卖空 + 衍生品</tspan></text>
+  <text x="90" y="282" font-size="15" font-weight="700" fill="#1E293B">• 锁定期：<tspan fill="#DC2626" font-weight="800">1–2 年锁定期 + 季度赎回限制 (Gate)</tspan></text>
+  <text x="90" y="312" font-size="14.5" font-weight="700" fill="#6D28D9">• 例：$1M 投 2/20 费率，先扣 $20K 管理费 + 20% 盈利分成</text>
+
+  <!-- Top Right: Private Equity -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="132" width="556" height="196" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M678 132 h520 a18 18 0 0 1 18 18 v8 h-556 v-8 a18 18 0 0 1 18 -18 z" fill="url(#amberTop)"/>
+  </g>
+  <text x="686" y="182" font-size="21" font-weight="800" fill="#92400E">Private Equity（私募股权 PE / VC）</text>
+  <text x="686" y="218" font-size="15.5" font-weight="700" fill="#1E293B">• 投向：买非上市公司控股权/成长股，IPO/并购退出</text>
+  <text x="686" y="250" font-size="15.5" font-weight="700" fill="#1E293B">• 锁定期：<tspan fill="#DC2626" font-weight="800">极长（7–10 年+），几乎无中途流动性</tspan></text>
+  <text x="686" y="282" font-size="15" font-weight="700" fill="#1E293B">• 出资：<tspan fill="#D97706" font-weight="800">分批实缴出资（Capital Call）</tspan></text>
+  <text x="686" y="312" font-size="14.5" font-weight="700" fill="#B45309">• 例：承诺 $500K，前 3 年分批实缴，第 8 年退出变现</text>
+
+  <!-- Bottom Half: Three REIT Liquidity Tiers -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="344" width="1152" height="274" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  </g>
+  <text x="92" y="380" font-size="20" font-weight="800" fill="#1E3A5F">三类 REIT 流动性阶梯（高 → 低）</text>
+
+  <!-- Tier 1 -->
+  <rect x="92" y="398" width="346" height="146" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="265" y="428" text-anchor="middle" font-size="17" font-weight="800" fill="#065F46">① 上市 REIT (Publicly Traded)</text>
+  <rect x="187" y="440" width="156" height="28" rx="14" fill="#DCFCE7"/>
+  <text x="265" y="459" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">🟢 流动性高</text>
+  <text x="110" y="494" font-size="15" font-weight="700" fill="#1E293B">• SEC 注册 + 交易所挂牌</text>
+  <text x="110" y="524" font-size="15" fill="#334155">• 像股票随时买卖，价格透明</text>
+
+  <!-- Tier 2 -->
+  <rect x="467" y="398" width="346" height="146" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+  <text x="640" y="428" text-anchor="middle" font-size="17" font-weight="800" fill="#92400E">② 公开非上市 (Non-Traded)</text>
+  <rect x="562" y="440" width="156" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="640" y="459" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">🟡 变现极难</text>
+  <text x="485" y="494" font-size="15" font-weight="700" fill="#1E293B">• SEC 注册但不上市</text>
+  <text x="485" y="524" font-size="15" fill="#334155">• 高前端费、靠有限回购！</text>
+
+  <!-- Tier 3 -->
+  <rect x="842" y="398" width="346" height="146" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/>
+  <text x="1015" y="428" text-anchor="middle" font-size="17" font-weight="800" fill="#991B1B">③ 私募 REIT (Private)</text>
+  <rect x="937" y="440" width="156" height="28" rx="14" fill="#FEE2E2"/>
+  <text x="1015" y="459" text-anchor="middle" font-size="14" font-weight="800" fill="#B91C1C">🔴 流动性最差</text>
+  <text x="860" y="494" font-size="15" font-weight="700" fill="#1E293B">• 不注册不上市（Reg D）</text>
+  <text x="860" y="524" font-size="15" fill="#334155">• 限合格投资者、最不透明</text>
+
+  <!-- Suitability Strip -->
+  <rect x="92" y="558" width="1096" height="46" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="640" y="587" text-anchor="middle" font-size="15.5" font-weight="800" fill="#991B1B">⚠️ 考场秒选：退休老人急用钱 / 流动性需求高 → 绝不能推非上市 REIT、PE 或对冲基金！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="671" text-anchor="middle" font-size="21.5" font-weight="800" fill="#FFFFFF">口诀：对冲玩杠杆卖空、PE 锁 7-10 年买非上市；REIT 分上市/非上市/私募，仅上市高流动！</text>
+</svg>

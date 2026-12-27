@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <text x="640" y="58" text-anchor="middle" font-size="35" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：高危违规补集（伪造签字 · 私聊 · 低价股 · 强平）</text>
+  <text x="640" y="92" text-anchor="middle" font-size="18.5" font-weight="500" fill="#64748B">代签/预签空白表 · 站外微信私聊 · SEC 低价股 15g-9 · Reg SHO 204</text>
+
+  <!-- Quadrant 1: Forgery / Pre-Signed Forms -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="116" width="556" height="240" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="2.5"/>
+    <path d="M82 116 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#DC2626"/>
+  </g>
+  <text x="88" y="166" font-size="20" font-weight="800" fill="#991B1B">① 伪造签字 / 预签空白表（4511/2010）</text>
+  <text x="88" y="200" font-size="15.5" font-weight="800" fill="#DC2626">• 即使客户口头/电话同意代签，也绝对严重违规！</text>
+  <text x="88" y="232" font-size="15.5" font-weight="700" fill="#1E293B">• 严禁客户提前签空白表格日后再填（方便也不行）</text>
+  <rect x="88" y="254" width="508" height="82" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="104" y="284" font-size="14.5" font-weight="800" fill="#991B1B">例：老客户出差让你帮签转账单“省点事”</text>
+  <text x="104" y="314" font-size="14.5" font-weight="700" fill="#1E293B">→ <tspan fill="#DC2626" font-weight="800">立刻拒绝！</tspan>属伪造签字/虚构账簿！</text>
+
+  <!-- Quadrant 2: Off-Channel Communications -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="116" width="556" height="240" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M678 116 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#D97706"/>
+  </g>
+  <text x="684" y="166" font-size="20" font-weight="800" fill="#92400E">② 站外私聊（Off-Channel · 17a-4）</text>
+  <text x="684" y="200" font-size="15.5" font-weight="700" fill="#1E293B">• 谈业务<tspan fill="#D97706" font-weight="800">须走公司监控渠道</tspan>（公司邮箱/合规系统）</text>
+  <text x="684" y="232" font-size="15.5" font-weight="700" fill="#1E293B">• 禁用个人微信、WhatsApp、短信聊推荐或下单</text>
+  <rect x="684" y="254" width="508" height="82" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="700" y="284" font-size="14.5" font-weight="800" fill="#92400E">绕开 3 年留痕监督，近年天价罚单重灾区！</text>
+  <text x="700" y="314" font-size="14.5" font-weight="700" fill="#1E293B">例：微信发下单→须转回公司渠道确认！</text>
+
+  <!-- Quadrant 3: Penny Stock Rule 15g-9 -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="374" width="556" height="242" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 374 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
+  </g>
+  <text x="88" y="424" font-size="20" font-weight="800" fill="#1E3A8A">③ 低价股（Penny Stock · 15g-9）</text>
+  <text x="88" y="456" font-size="15" font-weight="700" fill="#1E293B">• 定义：<tspan fill="#2563EB" font-weight="800">非主板上市且股价 &lt; $5</tspan></text>
+  <text x="88" y="484" font-size="14.5" font-weight="700" fill="#1E293B">• 推非老客：书面适当性+客户确认+报价佣金+风险书</text>
+  <rect x="88" y="502" width="508" height="96" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="104" y="528" font-size="14.5" font-weight="800" fill="#1E3A8A">既有客户（Established）免适当性声明：</text>
+  <text x="104" y="556" font-size="14" font-weight="700" fill="#1E293B">① 开户满 <tspan fill="#2563EB" font-weight="800">1 年</tspan>（含现金/证券）或 ② 买过 <tspan fill="#2563EB" font-weight="800">≥3 只不同发行人</tspan></text>
+  <text x="104" y="582" font-size="13.5" fill="#475569">（老客仍须交付风险披露与月结单！）</text>
+
+  <!-- Quadrant 4: Market Manipulation & Reg SHO 204 -->
+  <g filter="url(#cardShadow)">
+    <rect x="660" y="374" width="556" height="242" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <path d="M678 374 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#7C3AED"/>
+  </g>
+  <text x="684" y="424" font-size="20" font-weight="800" fill="#5B21B6">④ 市场操纵补集 &amp; Reg SHO 204</text>
+  <text x="684" y="456" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Spoofing/Layering</tspan>：挂假大单诱骗后秒撤</text>
+  <text x="684" y="484" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Marking the Close</tspan>：收盘前拉砸做收盘价</text>
+  <text x="684" y="512" font-size="14.5" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">Backing Away</tspan>：做市商拒按公开报价成交</text>
+  <rect x="684" y="528" width="508" height="70" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="700" y="556" font-size="14.5" font-weight="800" fill="#5B21B6">Reg SHO 204 强平规则：</text>
+  <text x="700" y="582" font-size="14.5" font-weight="700" fill="#1E293B">卖空交割失败 (FTD) → <tspan fill="#DC2626" font-weight="800">T+2 开盘强平</tspan>买回！</text>
+
+  <!-- Bottom Memory Banner -->
+  <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
+  <text x="640" y="671" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">口诀：客户同意也禁代签；业务禁个人微信私聊；低价股 &lt;$5 非主板（满 1 年或 3 只不同才算老客）！</text>
+</svg>

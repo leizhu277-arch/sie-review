@@ -11,56 +11,51 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：共同基金运作、税务与 ETF 机制</text>
-  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">1940 法案治理 · 4 大参与角色 · Subchapter M 免双税 · SAI · ETF 授权参与商 AP</text>
+  <text x="640" y="54" text-anchor="middle" font-size="35" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：共同基金运作、前瞻定价与 Subchapter M</text>
+  <text x="640" y="86" text-anchor="middle" font-size="18.5" font-weight="500" fill="#64748B">4 PM 定价 · 4 大角色与 75-5-10 · Subchapter M 与 DRIP</text>
 
   <!-- Top Left: NAV / Forward Pricing & Docs -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="124" width="556" height="236" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
-    <path d="M84 124 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#2563EB"/>
+    <rect x="64" y="108" width="556" height="222" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M82 108 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#2563EB"/>
   </g>
-  <text x="94" y="182" font-size="22" font-weight="800" fill="#1E3A8A">前瞻定价 Forward Pricing 与文件</text>
-  <text x="94" y="220" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">NAV 净值公式</tspan> = (总资产 − 总负债) ÷ 流通份额数</text>
-  <text x="94" y="254" font-size="17" font-weight="700" fill="#1E293B">• 每日美东 <tspan fill="#DC2626" font-weight="800">4:00 PM</tspan> 收盘后统一计算一次（未知价成交）</text>
-  <text x="94" y="288" font-size="16" fill="#334155">• <tspan fill="#DC2626" font-weight="700">Late Trading</tspan>：4 PM 后偷按当日净值成交（绝对违法！）</text>
-  <text x="94" y="320" font-size="16" fill="#334155">• <tspan fill="#059669" font-weight="700">Summary Prospectus</tspan> 须主动交；<tspan fill="#7C3AED" font-weight="700">SAI</tspan> 按要求 3 营业日内交</text>
-  <text x="94" y="346" font-size="14" fill="#64748B">Buying the Dividend：除息日前夕诱导客户买基金白交税 → 违规！</text>
+  <text x="90" y="160" font-size="20.5" font-weight="800" fill="#1E3A8A">前瞻定价与法定文件</text>
+  <text x="90" y="192" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB" font-weight="800">NAV</tspan> = (总资产 − 总负债) ÷ 流通份额</text>
+  <text x="90" y="220" font-size="15" font-weight="700" fill="#1E293B">• 美东 <tspan fill="#DC2626" font-weight="800">4 PM</tspan> 收盘算一次（Late Trading 违法！）</text>
+  <text x="90" y="248" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">Rule 498</tspan>：主动交 Summary 或 Statutory Prospectus</text>
+  <text x="90" y="276" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">SAI</tspan>：应要求 <tspan fill="#7C3AED" font-weight="800">3 营业日内</tspan>免费交付</text>
+  <text x="90" y="304" font-size="14.5" font-weight="700" fill="#DC2626">• Buying the Dividend：除息前诱买白交税（违规）</text>
 
-  <!-- Top Right: 4 Roles & 1940 Act Governance -->
+  <!-- Top Right: 4 Roles & 75-5-10 -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="124" width="556" height="236" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
-    <path d="M680 124 h516 a20 20 0 0 1 20 20 v10 h-556 v-10 a20 20 0 0 1 20 -20 z" fill="#059669"/>
+    <rect x="660" y="108" width="556" height="222" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M678 108 h520 a18 18 0 0 1 18 18 v10 h-556 v-10 a18 18 0 0 1 18 -18 z" fill="#059669"/>
   </g>
-  <text x="690" y="182" font-size="22" font-weight="800" fill="#065F46">基金 4 大参与方 &amp; 1940 法案</text>
-  <text x="690" y="220" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669">投资顾问 Adviser</tspan>：真正选股调仓的人（收管理费）</text>
-  <text x="690" y="254" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#0F766E">托管行 Custodian</tspan>：安全保管资金与股票（资产隔离）</text>
-  <text x="690" y="288" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">过户代理 Transfer Agent</tspan>：管股东名册、发分红/对账单</text>
-  <text x="690" y="320" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706">主承销商 Underwriter</tspan>：负责推广销售基金份额</text>
-  <text x="690" y="346" font-size="14" fill="#64748B">董事会 ≥40% 独立董事；分散化 75-5-10（单票≤5%、控股≤10%）</text>
+  <text x="686" y="160" font-size="20.5" font-weight="800" fill="#065F46">4 大角色 &amp; 1940 分散化</text>
+  <text x="686" y="192" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669">投顾</tspan>：选股调仓｜<tspan fill="#0F766E">托管行</tspan>：保管资产</text>
+  <text x="686" y="220" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">过户代理</tspan>：名册/分红｜<tspan fill="#D97706">承销商</tspan>：推销</text>
+  <text x="686" y="248" font-size="15" font-weight="700" fill="#1E293B">• 董事会 <tspan fill="#065F46" font-weight="800">≥40% 独立董事</tspan></text>
+  <text x="686" y="278" font-size="15" font-weight="800" fill="#065F46">• 75-5-10 仅约束【75% 资产篮子】：</text>
+  <text x="698" y="304" font-size="14.5" fill="#334155">该 75% 内单票 ≤5%、控股 ≤10%；余 25% 不限！</text>
 
-  <!-- Bottom Left: Subchapter M Tax Conduit -->
+  <!-- Bottom Wide Hero: Subchapter M Conduit Theory + DRIP Example -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="380" width="556" height="232" rx="18" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <rect x="64" y="346" width="1152" height="270" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M84 346 h1112 a20 20 0 0 1 20 20 v10 h-1152 v-10 a20 20 0 0 1 20 -20 z" fill="#D97706"/>
   </g>
-  <text x="94" y="420" font-size="22" font-weight="800" fill="#92400E">Subchapter M（管道理论 · 免双重征税）</text>
-  <text x="94" y="460" font-size="18" font-weight="700" fill="#1E293B">• 基金只要把 <tspan fill="#DC2626" font-weight="900">≥ 90%</tspan> 的净投资收益分给股东，</text>
-  <text x="112" y="490" font-size="17" fill="#334155">基金公司层面就【免交公司所得税】，只由股东交税！</text>
-  <text x="94" y="530" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#D97706">资本利得分配</tspan>：每年最多分 1 次；无论基金拿多久均按长期？</text>
-  <text x="112" y="560" font-size="15" fill="#475569">看基金本身持股是否 &gt;1 年，且【分红再投 DRIP 当年照样交税】</text>
-  <text x="94" y="592" font-size="14" font-weight="700" fill="#991B1B">• 记住：基金不能把净亏损直接分给股东抵税！</text>
+  <text x="92" y="398" font-size="21" font-weight="800" fill="#92400E">Subchapter M 管道税与长期利得</text>
 
-  <!-- Bottom Right: ETF Mechanics & AP -->
-  <g filter="url(#cardShadow)">
-    <rect x="660" y="380" width="556" height="232" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
-  </g>
-  <text x="690" y="420" font-size="22" font-weight="800" fill="#5B21B6">ETF 申赎机制（AP）与杠杆/反向 ETF</text>
-  <text x="690" y="460" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">Authorized Participant (AP)</tspan>：大机构实物申赎一篮子股票，</text>
-  <text x="708" y="490" font-size="16" fill="#475569">套利让 ETF 市价紧贴 NAV（散户只能在交易所买卖）</text>
-  <text x="690" y="530" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#DC2626" font-weight="800">杠杆 / 反向 ETF（2x / -1x）</tspan>：每日重置（Daily Reset），</text>
-  <text x="708" y="560" font-size="16" fill="#DC2626">仅适合【短线日内】！长期持有因复利损耗会严重偏离预期</text>
-  <text x="690" y="592" font-size="14" font-weight="700" fill="#059669">• 相比共同基金：ETF 可盘中实时交易、可做空/融券、更省税</text>
+  <text x="92" y="430" font-size="15.5" font-weight="700" fill="#1E293B">• 分配 ≥<tspan fill="#DC2626" font-weight="900">90%</tspan> 净收益 → 仅对<tspan fill="#059669" font-weight="800">已分配部分</tspan>免基金企业税（未分 ≤10% 仍征税）；亏损<tspan fill="#DC2626">不传</tspan>股东</text>
+  <text x="92" y="458" font-size="15.5" font-weight="800" fill="#B91C1C">• 铁律：无论股东持有基金多久，只要基金本身持仓 &gt;1 年分配长期资本利得，股东一律按长期税率交税！</text>
+  <text x="92" y="486" font-size="15" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">Rule 19b-1</tspan>：每年最多分 1 次限于<tspan fill="#92400E" font-weight="800">【长期资本利得】</tspan>（股息/短期利得不受限）</text>
+
+  <!-- Vivid DRIP + Long-Term Capital Gain Example -->
+  <rect x="92" y="502" width="1096" height="96" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="114" y="530" font-size="15.5" font-weight="800" fill="#B45309">💡 DRIP + 长期利得例：</text>
+  <text x="114" y="558" font-size="15.5" fill="#1E293B">你才买基金 <tspan font-weight="800">2 个月</tspan>，基金分红 <tspan fill="#D97706" font-weight="800">$500 长期利得</tspan>并自动再投（DRIP）→</text>
+  <text x="114" y="584" font-size="15.5" font-weight="800" fill="#047857">当年照样按长期税率交税，同时把 $500 计入新成本避免未来重复交税！</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：4点算 NAV 前瞻定价；管道分满 90% 免双税；杠杆反向 ETF 只适合短线！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">口诀：4点算 NAV；75-5-10 只管 75%；管道免已分配税；长期利得看基金持仓，DRIP 照交税！</text>
 </svg>

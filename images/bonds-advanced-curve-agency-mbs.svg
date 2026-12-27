@@ -11,73 +11,72 @@
 
   <rect width="1280" height="720" fill="url(#bgGrad)"/>
 
-  <text x="640" y="62" text-anchor="middle" font-size="38" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：收益率曲线 · 评级 · 机构债/MBS</text>
-  <text x="640" y="96" text-anchor="middle" font-size="20" font-weight="500" fill="#64748B">补齐固定收益进阶高频：曲线三形态 · 久期与应计利息 · GNMA vs FNMA/FHLMC · CMO</text>
+  <text x="640" y="56" text-anchor="middle" font-size="35" font-weight="800" fill="#1E3A5F">SIE 秒记图卡：机构债 · MBS / CMO · 久期与应计利息</text>
+  <text x="640" y="88" text-anchor="middle" font-size="19" font-weight="500" fill="#64748B">月付本息 MBS vs 半年付传统机构债 + 提前还贷风险 + 应计利息 &amp; Flat</text>
 
-  <!-- Top Left: Yield Curve 3 Shapes -->
+  <!-- Top Container: Agency Bonds & MBS / CMO -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="124" width="556" height="236" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <rect x="64" y="108" width="1152" height="304" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   </g>
-  <text x="94" y="160" font-size="22" font-weight="800" fill="#1E3A8A">收益率曲线 3 大形态（Yield Curve）</text>
-  <!-- Mini curves -->
-  <path d="M104,296 Q175,260 245,212" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
-  <text x="174" y="326" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">正常 Normal</text>
-  <text x="174" y="346" text-anchor="middle" font-size="13" fill="#475569">长期 &gt; 短期 (健康)</text>
+  <text x="90" y="142" font-size="19.5" font-weight="800" fill="#1E3A5F">机构债与房贷抵押证券（区分按月还本付息 MBS vs 半年付息传统机构债）：</text>
 
-  <line x1="286" y1="252" x2="410" y2="252" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
-  <text x="348" y="326" text-anchor="middle" font-size="15" font-weight="800" fill="#D97706">平坦 Flat</text>
-  <text x="348" y="346" text-anchor="middle" font-size="13" fill="#475569">长短几乎一样 (拐点)</text>
+  <!-- GNMA -->
+  <rect x="88" y="158" width="264" height="164" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="220" y="188" text-anchor="middle" font-size="20" font-weight="900" fill="#065F46">GNMA（吉利美）</text>
+  <text x="220" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">唯一政府直接完全担保</text>
+  <text x="106" y="246" font-size="14.5" font-weight="700" fill="#1E293B">• MBS 按月付本+息</text>
+  <text x="106" y="274" font-size="14.5" font-weight="700" fill="#DC2626">• 全应税（联邦+州/地）</text>
+  <text x="106" y="302" font-size="14" font-weight="700" fill="#475569">• 怕提前还贷</text>
 
-  <path d="M452,212 Q515,248 584,296" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
-  <text x="518" y="326" text-anchor="middle" font-size="15" font-weight="800" fill="#DC2626">倒挂 Inverted</text>
-  <text x="518" y="346" text-anchor="middle" font-size="13" fill="#475569">短期 &gt; 长期 (预警衰退)</text>
+  <!-- FNMA / FHLMC -->
+  <rect x="368" y="158" width="264" height="164" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="500" y="188" text-anchor="middle" font-size="20" font-weight="900" fill="#1E3A8A">FNMA / FHLMC</text>
+  <text x="500" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#2563EB">房利美/房地美（GSE）</text>
+  <text x="386" y="246" font-size="14.5" font-weight="700" fill="#1E293B">• 无直接政府担保</text>
+  <text x="386" y="274" font-size="14.5" font-weight="700" fill="#DC2626">• 传统债与 MBS 全应税</text>
+  <text x="386" y="302" font-size="14" font-weight="700" fill="#475569">• 隐性支持，票息略高</text>
 
-  <!-- Top Right: Ratings, Duration, Accrued Interest -->
+  <!-- FHLB / FFCB -->
+  <rect x="648" y="158" width="264" height="164" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+  <text x="780" y="188" text-anchor="middle" font-size="20" font-weight="900" fill="#92400E">FHLB / FFCB</text>
+  <text x="780" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#D97706">传统债 · 半年付息</text>
+  <text x="666" y="246" font-size="14.5" font-weight="700" fill="#1E293B">• 住房/农业信贷债</text>
+  <text x="666" y="274" font-size="14.5" font-weight="800" fill="#059669">• 交联邦，免州/地方税</text>
+  <text x="666" y="302" font-size="14" font-weight="700" fill="#475569">• 信用极高</text>
+
+  <!-- CMO -->
+  <rect x="928" y="158" width="264" height="164" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="1060" y="188" text-anchor="middle" font-size="20" font-weight="900" fill="#5B21B6">CMO 分层证券</text>
+  <text x="1060" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#7C3AED">按提前还贷风险切片</text>
+  <text x="946" y="246" font-size="14.5" font-weight="800" fill="#059669">• PAC 层最稳</text>
+  <text x="946" y="274" font-size="14.5" font-weight="700" fill="#1E293B">• Companion 吸波动</text>
+  <text x="946" y="302" font-size="14" font-weight="800" fill="#DC2626">• Z 层最后领、波动最大</text>
+
+  <!-- Vivid Refinance Analogy Box -->
+  <rect x="88" y="334" width="1104" height="64" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="108" y="360" font-size="15" font-weight="800" fill="#991B1B">例：房贷利率从 7% 降到 4% → 屋主扎堆提前还贷再融资 → MBS 投资者被迫提前拿回本金，</text>
+  <text x="108" y="386" font-size="14.5" font-weight="700" fill="#1E293B">只能转投低息产品（<tspan fill="#DC2626" font-weight="800">提前还贷 Prepayment</tspan>；加息不换贷 → <tspan fill="#B45309" font-weight="800">延期风险 Extension</tspan>）！</text>
+
+  <!-- Bottom Left: Accrued Interest & Trades Flat -->
   <g filter="url(#cardShadow)">
-    <rect x="660" y="124" width="556" height="236" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+    <rect x="64" y="428" width="636" height="188" rx="18" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
   </g>
-  <text x="690" y="160" font-size="22" font-weight="800" fill="#5B21B6">信用评级 · 久期 · 应计利息 · 赎回保护</text>
-  <text x="690" y="200" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#059669">投资级</tspan>：S&amp;P <tspan font-weight="900">AAA~BBB</tspan> / Moody's <tspan font-weight="900">Aaa~Baa</tspan>（低于即垃圾债）</text>
-  <text x="690" y="236" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED">久期 Duration</tspan>：越长越怕加息（长期低息债/零息债最大）</text>
-  <text x="690" y="272" font-size="17" font-weight="700" fill="#1E293B">• <tspan fill="#2563EB">应计利息 Accrued Interest</tspan>：买债时【买方付给卖方】</text>
-  <text x="690" y="308" font-size="16" fill="#475569">• <tspan fill="#D97706" font-weight="700">赎回保护 Call Protection</tspan>：前几年禁止公司提前赎回</text>
-  <text x="690" y="340" font-size="15" fill="#475569">• <tspan fill="#1E3A5F" font-weight="700">偿债基金 Sinking Fund</tspan>：公司定期存钱分批赎回债券，更安全</text>
+  <text x="90" y="462" font-size="19.5" font-weight="800" fill="#1E3A8A">应计利息 Accrued Interest &amp; Flat</text>
+  <text x="90" y="496" font-size="15.5" font-weight="700" fill="#1E293B">• 买债时【<tspan fill="#2563EB" font-weight="800">买方付卖方</tspan>】上次付息日起的利息</text>
+  <text x="90" y="528" font-size="15.5" font-weight="700" fill="#1E293B">• 计息：公司/市政债 <tspan fill="#D97706" font-weight="800">30/360</tspan> ｜ 国债 <tspan fill="#059669" font-weight="800">Actual/Actual</tspan></text>
+  <rect x="88" y="546" width="588" height="52" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="382" y="578" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">Trades Flat（不含应计利息）：违约债 · 零息债 · 收益债</text>
 
-  <!-- Bottom: Agency Bonds & MBS / CMO -->
+  <!-- Bottom Right: Duration, Call Protection, Sinking Fund -->
   <g filter="url(#cardShadow)">
-    <rect x="64" y="380" width="1152" height="232" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="720" y="428" width="496" height="188" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
   </g>
-  <text x="94" y="418" font-size="22" font-weight="800" fill="#1E3A5F">机构债与房贷抵押证券（Agency / MBS / CMO — 按月还本付息）：</text>
-
-  <rect x="94" y="438" width="260" height="152" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
-  <text x="224" y="470" text-anchor="middle" font-size="22" font-weight="900" fill="#065F46">GNMA（吉利美）</text>
-  <text x="224" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">✅ 美国政府直接完全担保</text>
-  <text x="112" y="532" font-size="14" fill="#334155">• 按月付【本金+利息】</text>
-  <text x="112" y="558" font-size="14" fill="#DC2626">• 全应税（联邦+州/地方）</text>
-  <text x="112" y="582" font-size="13" fill="#475569">• 怕早还房贷(Prepayment)</text>
-
-  <rect x="372" y="438" width="260" height="152" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
-  <text x="502" y="470" text-anchor="middle" font-size="22" font-weight="900" fill="#1E3A8A">FNMA / FHLMC</text>
-  <text x="502" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">房利美 / 房地美 (GSE)</text>
-  <text x="390" y="532" font-size="14" fill="#334155">• 非政府直接完全担保</text>
-  <text x="390" y="558" font-size="14" fill="#DC2626">• MBS 全应税（联邦+州）</text>
-  <text x="390" y="582" font-size="13" fill="#475569">• 有隐性政府支持，略高息</text>
-
-  <rect x="650" y="438" width="260" height="152" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
-  <text x="780" y="470" text-anchor="middle" font-size="22" font-weight="900" fill="#92400E">FHLB / FFCB</text>
-  <text x="780" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="#D97706">联邦住房/农业信贷债</text>
-  <text x="668" y="532" font-size="14" fill="#334155">• 传统债券，半年付息</text>
-  <text x="668" y="558" font-size="14" fill="#059669">• 交联邦税，免州/地方税！</text>
-  <text x="668" y="582" font-size="13" fill="#475569">• 信用极高，仅次于国债</text>
-
-  <rect x="928" y="438" width="260" height="152" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
-  <text x="1058" y="470" text-anchor="middle" font-size="22" font-weight="900" fill="#5B21B6">CMO 分层证券</text>
-  <text x="1058" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="#7C3AED">Tranches 分级打包</text>
-  <text x="946" y="532" font-size="14" fill="#334155">• 按早还风险切成多层</text>
-  <text x="946" y="558" font-size="14" fill="#475569">• 怕早还(降息)/延期(加息)</text>
-  <text x="946" y="582" font-size="13" fill="#DC2626">• Z-Tranche 波动最大最晚付</text>
+  <text x="746" y="462" font-size="19.5" font-weight="800" fill="#5B21B6">久期 · 赎回保护 · 偿债基金</text>
+  <text x="746" y="496" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#7C3AED" font-weight="800">久期</tspan>：越长越怕加息（长低息/零息债最大）</text>
+  <text x="746" y="534" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#D97706" font-weight="800">赎回保护</tspan>：前几年禁止发行人提前赎回</text>
+  <text x="746" y="572" font-size="15.5" font-weight="700" fill="#1E293B">• <tspan fill="#059669" font-weight="800">偿债基金</tspan>：定期存钱分批还债，信用更稳</text>
 
   <!-- Bottom Memory Banner -->
   <rect x="64" y="632" width="1152" height="62" rx="16" fill="#1E3A5F"/>
-  <text x="640" y="672" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">口诀：GNMA 政府直接保，MBS 月付全应税且怕提前还贷；倒挂曲线预警衰退！</text>
+  <text x="640" y="671" text-anchor="middle" font-size="20.5" font-weight="800" fill="#FFFFFF">口诀：GNMA 政府直接保，FHLB/FFCB 免州税；PAC 最稳 Z 最飘；违约/零息/收益债 Flat！</text>
 </svg>

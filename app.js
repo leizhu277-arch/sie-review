@@ -1748,14 +1748,14 @@
   ];
 
   const VISUAL_CARDS = [
-    // S1 资本市场 (5)
+    // S1 资本市场 (13)
     {
       id: "primary-vs-secondary-market",
       section: "S1",
       title: "一级市场 vs 二级市场（+Broker/Dealer）",
       tag: "市场结构 · S1",
       img: "images/primary-vs-secondary-market.svg",
-      summary: "一级 IPO 包销 vs 代销；第三市场 OTC 买卖上市股，第四市场 ECN 直连；Broker 收佣金，Dealer 赚价差。"
+      summary: "一级 IPO/APO 包销 vs 代销（AON 托管）；二级 Auction vs Dealer、第三 OTC 与第四 ECN；Broker 佣金 vs Dealer 价差。"
     },
     {
       id: "fed-monetary-vs-fiscal",
@@ -1763,7 +1763,7 @@
       title: "货币政策（Fed）vs 财政政策（政府）",
       tag: "宏观经济 · S1",
       img: "images/fed-monetary-vs-fiscal.svg",
-      summary: "货币归美联储（OMO 买放卖收、贴现率、准备金率、Reg T）；财政归国会和总统（税收与支出）。"
+      summary: "货币归 Fed（OMO 买放卖收、贴现率/IORB、准备金率 2020 起为 0%、Reg T）；财政归国会和总统（税收与支出扩张/紧缩）。"
     },
     {
       id: "four-interest-rates",
@@ -1771,7 +1771,7 @@
       title: "利率 4 兄弟（Discount / Fed Funds / Prime / Call）",
       tag: "利率基准 · S1",
       img: "images/four-interest-rates.svg",
-      summary: "贴现率是唯一由 FRB 直接设定的利率；联邦基金利率银行间隔夜拆借、波动最剧烈；Call 管 Margin 融资。"
+      summary: "4 个传统利率中贴现率由 FRB 直接设定（理事会另定 IORB）；联邦基金利率银行间隔夜拆借、波动最剧烈；Call 管 Margin 融资。"
     },
     {
       id: "economic-cycle-indicators",
@@ -1779,7 +1779,7 @@
       title: "经济周期与三大宏观指标",
       tag: "宏观经济 · S1",
       img: "images/economic-cycle-indicators.svg",
-      summary: "扩张/顶峰/收缩/谷底；标普 500 是领先指标，GDP 是同步指标，失业率是滞后指标。"
+      summary: "扩张/顶峰/收缩/谷底；标普 500 与初请失业金领先，GDP 同步，失业率滞后；实际 GDP 连跌 2 季是经验法则（官方由 NBER 判定）。"
     },
     {
       id: "act-1933-vs-1934",
@@ -1787,7 +1787,7 @@
       title: "1933 法案 vs 1934 法案",
       tag: "监管法规 · S1/S4",
       img: "images/act-1933-vs-1934.svg",
-      summary: "33 年 Paper Act 管一级市场新股发行与招股书；34 年 People Act 成立 SEC，管二级市场、内幕交易与 Reg T。"
+      summary: "33 年 Paper Act 管新股发行与招股书（冷静期至少 20 天，SEC 只审披露不背书）；34 年 People Act 建 SEC 管二级与反欺诈。"
     },
     {
       id: "sipc-vs-fdic",
@@ -1795,7 +1795,7 @@
       title: "SIPC vs FDIC（两大兜底保险）",
       tag: "市场保护 · S1",
       img: "images/sipc-vs-fdic.svg",
-      summary: "SIPC 保券商倒闭 $500k（含 $250k 现金），不保炒股亏损；FDIC 保银行存款 $250k。"
+      summary: "SIPC 保券商倒闭 $500K（含 $250K 现金，现金+保证金合并按净权益算，含 MMF 不保亏损/现货加密）；FDIC 保银行存款 $250K。"
     },
     {
       id: "regulators-and-platforms",
@@ -1803,15 +1803,23 @@
       title: "核心监管机构 & 4 大查询平台",
       tag: "监管体系 · S1",
       img: "images/regulators-and-platforms.svg",
-      summary: "SEC/FINRA/MSRB/OCC/DTCC 权限速辨；TRACE 查公司债、EMMA 查市政债、EDGAR 查财报、BrokerCheck 查从业者。"
+      summary: "SEC/FINRA/MSRB（由 FINRA/SEC/银行监管执法）/OCC/DTCC/NASAA 速辨；TRACE 查公司债、EMMA 查市政债、EDGAR 查财报、BrokerCheck 查人。"
     },
     {
       id: "exempt-offerings-rule144",
       section: "S1",
-      title: "豁免发行全家桶 & Rule 144",
+      title: "豁免发行全家桶（Reg D / A+ / 147 / Reg S）",
       tag: "发行豁免 · S1",
       img: "images/exempt-offerings-rule144.svg",
-      summary: "Reg D(506b 禁公开招揽限35老练非合格 / 506c 须全员核验)；Rule 144 三只时钟(受限6月或1年/关联人控制/3月1%)；144A QIB ≥$100M 证券。"
+      summary: "Reg D 506(b) 禁招揽限 35 老练非合格 vs 506(c) 全员核验；Reg A+ ($20M/$75M)；Rule 147/147A 本州 80% 三选一；Reg S 限非美国人士。"
+    },
+    {
+      id: "rule144-144a-restricted",
+      section: "S1",
+      title: "Rule 144 原始股解禁 & Rule 144A（QIB）",
+      tag: "发行豁免 · S1",
+      img: "images/rule144-144a-restricted.svg",
+      summary: "受限股锁 6 月/1 年、控制股 0 锁期；关联人按控制关系（离任 90 天尾巴）滚 3 月限卖 Max(1%, 4 周均量) 且 >5,000 股/$50K 报 Form 144；144A 限 QIB ≥$100M。"
     },
     {
       id: "financial-statements-ratios",
@@ -1819,7 +1827,7 @@
       title: "财报三表与核心财务比率",
       tag: "财报分析 · S1",
       img: "images/financial-statements-ratios.svg",
-      summary: "资产负债表(照片) vs 利润表(视频) vs 现金流表；营运资金、流动/速动比率、P/E 及 10-K/10-Q/8-K。"
+      summary: "资产负债表(照片) vs 利润表(视频) vs 现金流表；营运资金、流动/速动比率、P/E；10-K 审计、10-Q 未审计、8-K 4 营业日。"
     },
     {
       id: "underwriting-process-timeline",
@@ -1827,7 +1835,7 @@
       title: "承销发行流程与价差构成",
       tag: "承销发行 · S1",
       img: "images/underwriting-process-timeline.svg",
-      summary: "IPO 注册三阶段(冷静期 20 天发红鲱鱼)；承销团 vs 分销团；绿鞋 15%；Rule 415 货架注册 3 年。"
+      summary: "IPO 注册三阶段（冷静期至少 20 日历日可发红鲱鱼与墓碑广告）；承销团 vs 分销团；价差以 Concession 最大；绿鞋 15%、415 限 S-3/WKSI。"
     },
     {
       id: "macro-inflation-fx-bop",
@@ -1835,7 +1843,7 @@
       title: "通胀 · 美元强弱 · 国际收支",
       tag: "宏观经济 · S1",
       img: "images/macro-inflation-fx-bop.svg",
-      summary: "CPI/PPI、需求拉动 vs 成本推动、滞胀；强美元利进口、弱美元利出口/ADR；凯恩斯 vs 供应学派。"
+      summary: "CPI/PPI、Disinflation vs Deflation、滞胀；强美元利进口、弱美元利出口/ADR；资本与金融账户；凯恩斯/供应学派/货币主义。"
     },
     {
       id: "market-participants-roles",
@@ -1843,16 +1851,16 @@
       title: "市场参与角色（一站分清）",
       tag: "市场角色 · S1",
       img: "images/market-participants-roles.svg",
-      summary: "Introducing vs Clearing 券商、IA(Fiduciary) vs BD(Reg BI)、投行信息墙、过户代理、托管银行、暗池。"
+      summary: "Introducing vs Clearing、IA(Fiduciary/ABC 测试) vs BD(Reg BI)、投行信息墙、Transfer Agent(名册发息) vs Registrar(防超发)、托管行、暗池。"
     },
-    // S2 产品与风险 (12)
+    // S2 产品与风险 (27)
     {
       id: "etf-vs-etn",
       section: "S2",
       title: "ETF vs ETN（真资产篮子 vs 银行欠条）",
       tag: "金融产品 · S2",
       img: "images/etf-vs-etn.jpg",
-      summary: "ETF 持有隔离托管的一篮子真资产，不怕发行方倒闭；ETN 是银行打的无担保欠条，几乎 0 追踪误差但要扛银行违约风险。"
+      summary: "ETF 持有隔离托管的一篮子真资产（仍承担市场/衍生品风险）；ETN 是银行无担保欠条，几乎 0 追踪误差但要扛雷曼式发行银行违约风险。"
     },
     {
       id: "fixed-vs-variable-annuity",
@@ -1860,7 +1868,7 @@
       title: "Fixed vs Variable Annuity（固定 vs 变额年金）",
       tag: "保险年金 · S2",
       img: "images/fixed-vs-variable-annuity.svg",
-      summary: "固定年金不是证券、公司扛风险但最怕通胀；变额年金是证券、抗通胀但客户自扛波动（费用高）。"
+      summary: "固定非证券怕通胀；变额是证券抗通胀但高费（CDSC/M&E）自扛波动；无 FDIC/SIPC，收益无论是否满 59½ 岁均交普通税（早取加罚 10%）。"
     },
     {
       id: "annuity-advanced-1035-payout",
@@ -1868,7 +1876,7 @@
       title: "年金进阶（单位 · 领取方式 · 1035 交换）",
       tag: "保险年金 · S2",
       img: "images/annuity-advanced-1035-payout.svg",
-      summary: "积累单位变动、年金单位固定；Life Only 每月领最多；除外比率；1035 免税交换禁“年金换寿险”。"
+      summary: "积累单位变、年金单位定；终身类 Life Only 月领最高；非合格年金 LIFO 与除外比率（本金领完 100% 应税）；AIR 案例；1035 可换 LTC 禁年金换寿险。"
     },
     {
       id: "bond-seesaw-yields",
@@ -1876,15 +1884,23 @@
       title: "债券价格与收益率跷跷板",
       tag: "债券核心 · S2",
       img: "images/bond-seesaw-yields.svg",
-      summary: "利率与价格反向；固定票息且提前按面值赎回时溢价 NY>CY>YTM>YTC，否则 YTC 未必最低（确认单依 10b-10 判定）。"
+      summary: "利率与价格反向；固定票息按面值可赎回时溢价 NY>CY>YTM>YTC；含 CY 案例与 Rule 10b-10 确认单 YTW（较低收益率）披露。"
     },
     {
       id: "treasuries-comparison",
       section: "S2",
-      title: "美国国债全家桶（Bill/Note/Bond/STRIPS）",
+      title: "美国国债全家桶（Bill/Note/Bond/STRIPS/TIPS）",
       tag: "国债 · S2",
       img: "images/treasuries-comparison.svg",
-      summary: "Bill ≤1 年贴现发行，Note 2–10 年，Bond 20–30 年，STRIPS 零息有幻影税；国债交联邦税免州税。"
+      summary: "Bill 现行 7 档（4/6/8/13/17/26/52 周）无票息贴现买；Note 2–10 年；Bond 20/30 年；STRIPS 零息有幻影税；交联邦免州税（另配 TIPS 专卡）。"
+    },
+    {
+      id: "tips-inflation-protected",
+      section: "S2",
+      title: "TIPS（通胀保值国债 · 抗通胀神器）",
+      tag: "国债进阶 · S2",
+      img: "images/tips-inflation-protected.svg",
+      summary: "票息率固定、本金按每日 CPI 指数调整；到期享 $1,000 面值通缩保底（Deflation Floor）；年度本金增值有幻影税（宜放 IRA），仍有实际利率风险。"
     },
     {
       id: "go-vs-revenue-muni",
@@ -1892,7 +1908,7 @@
       title: "GO Bond vs Revenue Bond（市政债对比）",
       tag: "债券 · S2",
       img: "images/go-vs-revenue-muni.svg",
-      summary: "按还款来源分：GO 靠信用税源(常见需投票)；Revenue 靠项目收费契约(常见不需投票)；另有应税市政债及 AMT 品种。"
+      summary: "按还款来源分：GO 靠税源信用（地方多为房产税，常需投票）；Revenue 靠项目收费契约；属地债三重免税，另有应税及 AMT 品种。"
     },
     {
       id: "muni-advanced-tey-os",
@@ -1900,15 +1916,23 @@
       title: "市政债进阶（TEY · OS · 特殊债）",
       tag: "市政债 · S2",
       img: "images/muni-advanced-tey-os.svg",
-      summary: "TEY = 免税收益率 ÷ (1−税率)；官方声明 OS 与法律意见书；预再融资最稳 AAA；IDR 可能触发 AMT。"
+      summary: "TEY = 免税收益率 ÷ (1−税率)；官方声明 OS 与法律意见书；预再融资托管美债信用极高（2026 非自动 AAA）；IDR 可能触发 AMT。"
+    },
+    {
+      id: "vrdn-able-lgip-esa",
+      section: "S2",
+      title: "VRDN 与市政基金证券（ABLE 2026 / LGIP / ESA）",
+      tag: "市政基金 · S2",
+      img: "images/vrdn-able-lgip-esa.svg",
+      summary: "VRDN 利率重置+Put 稳贴面值；529A ABLE 2026 起致残年龄放宽至 46 岁前（~$20K/年、≤$100K 保 SSI）；LGIP 限地方政府；ESA $2K/18 存/30 用。"
     },
     {
       id: "bonds-advanced-curve-agency-mbs",
       section: "S2",
-      title: "收益率曲线 · 评级 · 机构债/MBS",
+      title: "机构债 / MBS / CMO 与应计利息（Flat）",
       tag: "固定收益 · S2",
       img: "images/bonds-advanced-curve-agency-mbs.svg",
-      summary: "正常/平坦/倒挂曲线；投资级 BBB/Baa；久期与应计利息；GNMA 政府直接保，MBS 月付全应税。"
+      summary: "GNMA 政府直保 vs FNMA/FHLMC 全应税 vs FHLB/FFCB 半年付息免州税；CMO（PAC 最稳/Companion/Z）；提前还贷风险；30/360 vs Actual/Actual 与 Flat 交易。"
     },
     {
       id: "yield-curve-inverted-vivid",
@@ -1924,7 +1948,7 @@
       title: "公司债类型与破产清偿顺位",
       tag: "公司债 · S2",
       img: "images/corporate-debt-seniority.svg",
-      summary: "Secured → Debenture → Subordinated → 优先股 → 普通股；投资级分界线 BBB / Baa。"
+      summary: "证券持有人顺位 Secured → Debenture → Subordinated → 优先股 → 普通股（行政费/税款/欠薪优先）；可转/可赎回/可回售/收益债（Trades Flat）。"
     },
     {
       id: "bond-ratings-ig-vs-junk",
@@ -1932,7 +1956,7 @@
       title: "债券信用评级与「垃圾债及格线」",
       tag: "债券评级 · S2",
       img: "images/bond-ratings-ig-vs-junk.svg",
-      summary: "S&P 全大写、Moody's 一大两小；3 字母 BBB/Baa 守投资级底线，掉成 2 字母 BB/Ba 及以下变垃圾债。"
+      summary: "B 档生死线：3 个 B（BBB/Baa）守投资级底线，2 个 B（BB/Ba）及以下变垃圾债；信用评级只衡量违约风险，不衡量利率风险。"
     },
     {
       id: "common-vs-preferred-stock",
@@ -1940,15 +1964,15 @@
       title: "普通股 vs 优先股（权益与清算）",
       tag: "股票 · S2",
       img: "images/common-vs-preferred-stock.svg",
-      summary: "普通股有投票权、清算第 5 顺位垫底；优先股无投票权优先领固定股息、清算第 4 顺位。"
+      summary: "普通股有投票权、有限责任、清算第 5 垫底；优先股无投票权、股息须董事会宣告不保证（企业享 50% DRD）、清算第 4 顺位。"
     },
     {
       id: "shareholder-rights-equity-terms",
       section: "S2",
-      title: "股本术语、投票权与优先股变体",
+      title: "股本术语、投票权与可转债平价公式",
       tag: "股票进阶 · S2",
       img: "images/shareholder-rights-equity-terms.svg",
-      summary: "已发减库藏 = 流通股（库藏无息无票）；法定 vs 累积投票(护小股)；累积/非累积/可赎回/可转比率。"
+      summary: "Authorized ≥ Issued 且 Issued − Treasury = Outstanding；法定 vs 累积投票；优先股变体；转换比率与 Bond Parity / Stock Parity 平价公式。"
     },
     {
       id: "derp-dividend-dates",
@@ -1956,7 +1980,7 @@
       title: "分红四日 DERP（T+1 现行）",
       tag: "股票分红 · S2",
       img: "images/derp-dividend-dates.svg",
-      summary: "D→E→R→P：信息及时且登记日为营业日时，普通 <25% 分派在 R 日除息；≥25% 分派通常在 P 日后首个营业日除息（Rule 11140）。"
+      summary: "D→E→R→P：普通 <25% 及时通知且为营业日时 E=R 同天；≥25% 大额在 P 日后首营业日除息（Rule 11140）；附基金除息与 Cash Settlement 例外。"
     },
     {
       id: "stock-splits-rights-warrants",
@@ -1964,15 +1988,15 @@
       title: "Rights vs Warrants 与拆股合股",
       tag: "股票工具 · S2",
       img: "images/stock-splits-rights-warrants.svg",
-      summary: "Right 短期折价防稀释，Warrant 长期溢价做促销；拆股合股总市值不变且无税。"
+      summary: "Right 短期折价防稀释，Warrant 长期溢价做促销；2-for-1 / 3-for-2 / 合股总市值不变无税；拆股需股东批准，股票股利仅需董事会。"
     },
     {
       id: "options-four-quadrants",
       section: "S2",
-      title: "期权四象限（Options 盈亏与方向）",
+      title: "期权四象限（Options 盈亏与 100 股换算）",
       tag: "期权 · S2",
       img: "images/options-four-quadrants.svg",
-      summary: "Call 上加、Put 下减；买方亏损最多为权利金，裸卖 Call 理论亏损无限（BEP 不分买卖）。"
+      summary: "1 张合约 = 100 股！Call 上加、Put 下减；买方亏门票，裸卖 Call（Uncovered）是四基本单腿期权中唯一理论无限亏（区分每股 BEP 与整张 ×100）。"
     },
     {
       id: "options-mechanics-strategies",
@@ -1980,7 +2004,7 @@
       title: "期权机制、价值与常用策略",
       tag: "期权进阶 · S2",
       img: "images/options-mechanics-strategies.svg",
-      summary: "Premium = IV + TV；ITM/ATM/OTM；OCC 与 ODD(15天)；Covered Call / Protective Put / Straddle / Spread。"
+      summary: "Premium = IV + TV（含数字例）；OCC 随机→会员→随机/FIFO 客户；ODD 与 15 天未签回仅限平仓；美式 vs 欧式；四大组合策略。"
     },
     {
       id: "open-closed-uit",
@@ -1988,7 +2012,7 @@
       title: "开放式基金 vs 封闭式基金 vs UIT",
       tag: "投资公司 · S2",
       img: "images/open-closed-uit.svg",
-      summary: "开放式随时按 NAV 申赎；封闭式发完固定、上市交易可溢折价；UIT 固定篮子无人管理。"
+      summary: "开放式随时按 NAV 申赎（只发普通股，可分 A/B/C 类）；封闭式上市交易可溢折价；UIT 篮子不调仓但份额可向发起人赎回；附 FACC。"
     },
     {
       id: "mutual-fund-abc",
@@ -1996,7 +2020,7 @@
       title: "共同基金 A / B / C 类份额",
       tag: "基金 · S2",
       img: "images/mutual-fund-abc.svg",
-      summary: "A 类大额长持享断点折扣，B 类后端递减后转 A，C 类每年扣高额 12b-1 费适合短持。严禁 Breakpoint Sale。"
+      summary: "A 大额长持享断点折扣，B 小额长持递减转 A（大额买 B 违规），C 短期持有高 12b-1（0.75% 分销+0.25% 服务）；严禁 Breakpoint Sale。"
     },
     {
       id: "mutual-fund-roa-loi-fees",
@@ -2004,15 +2028,23 @@
       title: "共同基金 ROA vs LOI & 费率红线",
       tag: "基金进阶 · S2",
       img: "images/mutual-fund-roa-loi-fees.svg",
-      summary: "ROA 与 LOI（常见 13 月/可溯 90 天）的合并账户、估值口径与回溯条件均依基金招募书条款。"
+      summary: "ROA 涨价算数无期限 vs LOI 13 月（回溯 90 天向前剩 10 月）；SC%=(POP−NAV)÷POP、POP=NAV÷(1−SC%)、Rule 2341 上限 8.5%。"
     },
     {
       id: "mutual-fund-operations-etf-ap",
       section: "S2",
-      title: "共同基金运作、税务与 ETF 机制",
+      title: "共同基金运作、前瞻定价与 Subchapter M 管道税",
       tag: "基金运作 · S2",
       img: "images/mutual-fund-operations-etf-ap.svg",
-      summary: "4 PM 前瞻定价 NAV；四大角色；Subchapter M 分满 90% 免双税；ETF AP 申赎与杠杆反向每日重置。"
+      summary: "4 PM 前瞻定价 NAV；Rule 498 招股书/SAI 3 日；75-5-10 仅约束 75% 篮子；Subchapter M 分 ≥90% 免已分配部分企业税，无论股东持多久按基金长期利得征税。"
+    },
+    {
+      id: "etf-ap-leveraged-active",
+      section: "S2",
+      title: "ETF 申赎机制（AP）、杠杆损耗与主动 ETF",
+      tag: "ETF 进阶 · S2",
+      img: "images/etf-ap-leveraged-active.svg",
+      summary: "AP 实物申赎套利稳 NAV；ETF 盘中可融资融券更省税；2x/-1x 每日重置复利损耗（100→110→100 却净亏）仅适短线；被动 vs 主动 ETF。"
     },
     {
       id: "investment-risks-prime",
@@ -2020,7 +2052,7 @@
       title: "系统性风险（PRIME）vs 非系统性风险",
       tag: "投资风险 · S2",
       img: "images/investment-risks-prime.svg",
-      summary: "PRIME（通胀/再投资/利率/市场/汇率）分散不掉；经营/违约/流动性/赎回风险可通过分散投资降低。"
+      summary: "PRIME（通胀/再投资/利率/市场 Beta/汇率）靠资产配置/Put/TIPS 应对；经营/违约/流动性/赎回/提前还贷风险可分散（注：立法风险有时具系统性）。"
     },
     {
       id: "reits-dpps-money-market",
@@ -2028,16 +2060,24 @@
       title: "REITs vs DPPs vs 货币市场工具",
       tag: "另类与现金 · S2",
       img: "images/reits-dpps-money-market.svg",
-      summary: "REITs 分红≥90% 但不传亏损；DPP 用 K-1 可传亏损但流动性极差；商业票据 ≤270 天免注册，货币基金无 FDIC。"
+      summary: "REITs 分红≥90%/房产资产与收入≥75% 不传亏损；DPP 用 K-1 被动亏损抵被动盈利；商业票据无担保 ≤270 天免注册；Negotiable CD 有 FDIC、货币基金无。"
     },
-    // S3 交易与账户 (8)
+    {
+      id: "hedge-fund-pe-reit-tiers",
+      section: "S2",
+      title: "对冲基金 vs 私募股权 + 三类 REIT 流动性",
+      tag: "另类投资 · S2",
+      img: "images/hedge-fund-pe-reit-tiers.svg",
+      summary: "对冲（杠杆/卖空/1–2 年锁+Gate）vs PE（非上市/7–10 年锁/Capital Call），经典 2%+20% 费；REIT 分上市、公开非上市、私募三档流动性。"
+    },
+    // S3 交易与账户 (19)
     {
       id: "jtwros-vs-tic",
       section: "S3",
       title: "JTWROS vs TIC（联名账户对比）",
       tag: "账户类型 · S3",
       img: "images/jtwros-vs-tic.jpg",
-      summary: "WROS 必须均分且去世自动归活着的一方（不走遗嘱）；TIC 比例自由，去世归死者遗产/继承人。"
+      summary: "WROS 均分且去世自动归生还者（绕开遗嘱认证 Probate，但不免联邦遗产税 Estate Tax）；TIC 比例自由，去世归死者遗产。"
     },
     {
       id: "accounts-types-kyc-suitability",
@@ -2045,7 +2085,7 @@
       title: "账户类型全家桶 & 适当性 2111",
       tag: "开户合规 · S3",
       img: "images/accounts-types-kyc-suitability.svg",
-      summary: "公司决议/合伙/信托/遗产/TOD；CIP 四要素禁纯 PO Box；Rule 2111 合理基础/客户特定/定量适当性。"
+      summary: "公司决议/合伙/信托/遗产/TOD（适用于个人与 JTWROS）；受托账户禁混放与无授权投机；Rule 2111.08（零售归 Reg BI，2111 主管机构/非零售）。"
     },
     {
       id: "limited-vs-full-poa",
@@ -2053,7 +2093,7 @@
       title: "Limited POA vs Full POA（授权书对比）",
       tag: "账户授权 · S3",
       img: "images/limited-vs-full-poa.svg",
-      summary: "Limited 只能下单不能取钱；Full 既能下单也能取钱。Durable 失能有效，但人一去世全部 POA 自动作废。"
+      summary: "须书面授权：Limited 只下单不取钱，Full 下单+取钱，均不可代改受益人；Durable 失能有效，人一去世全部 POA 自动作废。"
     },
     {
       id: "traditional-vs-roth-ira",
@@ -2061,23 +2101,31 @@
       title: "Traditional IRA vs Roth IRA（退休账户税务）",
       tag: "退休账户 · S3",
       img: "images/traditional-vs-roth-ira.svg",
-      summary: "传统 IRA RMD 1951–59生 73 岁 / 1960+生 75 岁（税后本金不重税）；Roth 原主生前无 RMD，盈利免税须 5 纳税年+符合条件。"
+      summary: "传统 RMD 73/75 岁（首年可延至次年 4/1，漏取罚 25%/10%）；Roth 生前无 RMD，盈利免税看 5 年+4 条件；配偶 IRA；IRA 间接滚存每滚动 12 月限 1 次。"
     },
     {
       id: "retirement-401k-ira-annuity",
       section: "S3",
-      title: "美国退休计划全家桶（401k/DB/DC/SEP）",
+      title: "美国退休计划全家桶（401k / DB / DC / SEP）",
       tag: "退休计划 · S3",
       img: "images/retirement-401k-ira-annuity.svg",
-      summary: "401(k)/403(b) 雇主计划、DB vs DC、SEP vs SIMPLE、60 天滚存每年限 1 次 vs 直接转账不限次。"
+      summary: "401(k)/403(b)、DB vs DC、SEP vs SIMPLE；Qualified(ERISA) vs Non-Qualified；401(k) 间接滚存强制预扣 20% vs 直接滚存免预扣不限次。"
+    },
+    {
+      id: "fee-based-vs-commission-457b",
+      section: "S3",
+      title: "Fee-Based vs Commission（反向刷佣）+ 457(b)",
+      tag: "账户与退休 · S3",
+      img: "images/fee-based-vs-commission-457b.svg",
+      summary: "长持不动放 Fee-Based 年费账户 = Reverse Churning；政府 457(b) 离职早取免 10% 罚金，非政府 457(b) 面临雇主债权人风险且不可直转 IRA。"
     },
     {
       id: "ugma-utma-vs-529",
       section: "S3",
-      title: "UGMA/UTMA vs 529（教育与托管）",
+      title: "UGMA/UTMA vs 529（教育与托管 · 2026）",
       tag: "家庭账户 · S3",
       img: "images/ugma-utma-vs-529.svg",
-      summary: "UGMA/UTMA 不可撤销且不可改受益人，成年归娃；529 由家长掌握控制权、可改受益人且合格教育免税。"
+      summary: "UGMA/UTMA 不可撤销成年归娃；529 家长掌控可换受益人，2026 起 K-12 合格支出上限提至 $20,000/年，满 15 年可限量转 Roth（终身 $35,000）。"
     },
     {
       id: "cash-vs-margin-reg-t",
@@ -2085,15 +2133,23 @@
       title: "现金账户 vs 保证金账户（Reg T）",
       tag: "账户与杠杆 · S3",
       img: "images/cash-vs-margin-reg-t.svg",
-      summary: "现金全款交易（T+1），Freeriding 冻结 90 天；保证金账户受美联储 Reg T 50% 首付约束，维持保证金最低 25%。"
+      summary: "现金 T+1 交收、Reg T T+3 付款宽限（Freeriding 90 天须备足已结算现金）；保证金 50% 首付、最低 $2K、Credit/Hypothecation 必签、Loan Consent 可选。"
     },
     {
       id: "margin-calculations-short-selling",
       section: "S3",
-      title: "保证金计算与卖空规则",
-      tag: "保证金卖空 · S3",
+      title: "多头保证金计算、SMA 与 PDT 新旧制",
+      tag: "保证金 · S3",
       img: "images/margin-calculations-short-selling.svg",
-      summary: "LMV−DR=Equity；市价跌不自动冲减 SMA(动用/提款会减)；Reg SHO 定位与 4210 空头下限分开算；PDT 26-10 允许实时或单次监控。"
+      summary: "LMV−DR=Equity、最低 $2K、25% 追保线 LMV=DR÷0.75；SMA 1:2 买力且市价跌不自动冲减；140% 再质押；FINRA 26-10 PDT 新旧制过渡。"
+    },
+    {
+      id: "short-selling-4210-sho",
+      section: "S3",
+      title: "卖空机制、Rule 4210 空头保证金与 Reg SHO",
+      tag: "卖空规则 · S3",
+      img: "images/short-selling-4210-sho.svg",
+      summary: "空头 150% Rule（无 <$2K 豁免）；Rule 4210 分档（≥$5 取 max($5, 30%)，<$5 取 max($2.50, 100%)）；Reg SHO 203(b) Locate 与 204 T+2 开盘强平。"
     },
     {
       id: "orders-types-slobs-bliss",
@@ -2101,7 +2157,7 @@
       title: "挂单位置 SLoBS / BLiSS 与四大订单",
       tag: "交易订单 · S3",
       img: "images/orders-types-slobs-bliss.svg",
-      summary: "现价上方 SLoBS（Sell Limit / Buy Stop）；下方 BLiSS（Buy Limit / Sell Stop，除息自动减股息）。"
+      summary: "现价 $50 上方 SLoBS（$55 Sell Limit/Buy Stop），下方 BLiSS（$45 Buy Limit/Sell Stop）；Rule 5330 OBaLoSS 除息调价、DNR vs DNI、合股自动撤单。"
     },
     {
       id: "order-tif-nbbo-circuit-breakers",
@@ -2109,7 +2165,7 @@
       title: "订单有效期、NBBO 报价与熔断",
       tag: "交易执行 · S3",
       img: "images/order-tif-nbbo-circuit-breakers.svg",
-      summary: "Day/GTC/FOK/IOC/AON/MOO/MOC；Bid/Ask/NBBO；DMM 与做市商；标普熔断 7% / 13% / 20%。"
+      summary: "1,000 vs 600 案例秒懂 FOK/IOC/AON；NBBO 案例与 2025-11 SEC 分层 Round Lot（100/40/10/1）；标普熔断 7%/13%/20%（3:25 PM 止）+ LULD 5 分钟。"
     },
     {
       id: "settlement-corporate-actions-adr",
@@ -2117,7 +2173,7 @@
       title: "交收周期、公司行动与 ADR",
       tag: "交收与行动 · S3",
       img: "images/settlement-corporate-actions-adr.svg",
-      summary: "常规 T+1、Reg T 付款 T+3；一般要约 ≥20 营业日（重大变更自通知起剩 ≥10 营业日，2026 SEC 有严格豁免令）；ADR 怕汇率通常无投票权。"
+      summary: "常规 T+1、Reg T 付款 T+3；要约 ≥20 营业日（变动自通知起再开 ≥10 日，2026 SEC 有豁免令）；Merger 需投票 vs Spin-off 仅需董事会且常免税；ADR 怕汇率。"
     },
     {
       id: "prohibited-activities",
@@ -2125,7 +2181,15 @@
       title: "6 大高频违禁行为速辨",
       tag: "合规红线 · S3",
       img: "images/prohibited-activities.svg",
-      summary: "Churning 刷佣金、Front Running 抢跑、Freeriding 搭便车、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading 内幕。"
+      summary: "Churning 刷佣、Front Running 抢跑、Freeriding 冻 90 天、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading（信义违背+私利+知情，民事最高罚 3 倍）。"
+    },
+    {
+      id: "prohibited-advanced-sho-penny",
+      section: "S3",
+      title: "高危违规补集（伪造签字 · 私聊 · 低价股 15g-9）",
+      tag: "合规补集 · S3",
+      img: "images/prohibited-advanced-sho-penny.svg",
+      summary: "客户同意也禁代签与预签空白表；严禁个人微信/短信谈业务；低价股 <$5 非主板（Established Customer 满 1 年或 3 只不同发行人）；Spoofing/Marking/Backing Away。"
     },
     {
       id: "aml-bsa-ctr-sar",
@@ -2133,7 +2197,7 @@
       title: "反洗钱 AML / BSA 核心流程",
       tag: "反洗钱 · S3",
       img: "images/aml-bsa-ctr-sar.svg",
-      summary: "P-L-I 三阶段；CTR 单日现金 >$10K 15 天报，SAR 可疑 ≥$5K 30 天报且严禁告知客户；CIP 四要素与 OFAC 冻结。"
+      summary: "P-L-I 三阶段；CTR 单日同人同方向纯现金 >$10K 15 日历日报；SAR 可疑 ≥$5K 30 天报绝不漏风；OFAC 排误报后冻结 10 营业日报；AML 测试年 1 次（例外 2 年）。"
     },
     {
       id: "communications-rule-2210",
@@ -2141,7 +2205,7 @@
       title: "客户沟通分类（Rule 2210）& 招股书交付",
       tag: "客户沟通 · S3",
       img: "images/communications-rule-2210.svg",
-      summary: "30 天内 ≤25 散户 Correspondence，>25 Retail（原则事前批准，有例外）；新会员首年适用公共媒体沟通提前 ≥10 营业日备案 FINRA。"
+      summary: "30 天 ≤25 零售 Correspondence、>25 Retail（社交媒体静态批/互动免事前批）；机构含银行/险企/投顾/基金/≥$50M；招股书 25/90/40/0；TCPA 内部 DNC 30 天执行。"
     },
     {
       id: "investment-tax-pairs",
@@ -2149,7 +2213,7 @@
       title: "投资税务四大易混对",
       tag: "税务基础 · S3",
       img: "images/investment-tax-pairs.svg",
-      summary: "赠与 Carryover vs 继承 Step-Up(自动长期)；卖股 FIFO vs 年金 LIFO；税务 Wash Sale(±30天) vs 监管对倒；亏钱每年抵 $3K。"
+      summary: "赠与 Carryover（含亏损双基准）vs 继承 Step-Up/Down（自动长期）；卖股 FIFO vs 年金 LIFO；Wash Sale 61 天窗口（含 Call/可转债/IRA）；年抵 $3K。"
     },
     {
       id: "discretionary-regbi-seniors",
@@ -2157,16 +2221,16 @@
       title: "全权 3A vs Time/Price & 客户保护",
       tag: "合规保护 · S3",
       img: "images/discretionary-regbi-seniors.svg",
-      summary: "动 3A 须书面授权；只定时间/价格当日有效免全权；Reg BI D-C-C-C；Rule 2165 初次暂缓最长 15 营业日（可依法延长）。"
+      summary: "动 3A 须书面授权，仅时间/价格当日免批；Reg BI D-C-C-C；Trusted Contact 拒填仍可开户且无交易权；Rule 2165 暂缓 15+10+30=55 营业日（2 日通知）。"
     },
-    // S4 监管框架 (2)
+    // S4 监管框架 (3)
     {
       id: "u4-u5-arbitration-mediation",
       section: "S4",
       title: "从业注册 U4/U5 与仲裁 vs 调解",
       tag: "监管框架 · S4",
       img: "images/u4-u5-arbitration-mediation.svg",
-      summary: "U4/U5 均 30 天（U5 同步给本人副本）、重罪禁业 10 年、2026 新规送礼 $300/年；仲裁终局有约束力，调解自愿。"
+      summary: "U4 常规 30 天/法定禁业 10 营业日，Rule 3110(e) 30 天背调；U5 30 天同步副本；2026 送礼 $300（球票例）；仲裁终局 30 天赔付/≤$50K 书审/6 年时效。"
     },
     {
       id: "employee-rules-oba-pst-records",
@@ -2174,7 +2238,7 @@
       title: "员工行为红线与档案保存（S4）",
       tag: "员工合规 · S4",
       img: "images/employee-rules-oba-pst-records.svg",
-      summary: "Rule 3280 有报酬 PST 书面批准+入账，无报酬仍须通知+确认；G-37($250 例外) 与 3220($300 礼品) 分开记；档案 3-4-6-终身。"
+      summary: "OBA 通知 vs 有报酬 PST 批准入账/无报酬通知确认；5130/5131；G-37 $250；2341 非现金报酬；档案 3-4-6-终身（U4/U5 离职后 3 年，WORM/审计轨迹）。"
     },
     {
       id: "s4-enforcement-supervision",
@@ -2182,7 +2246,7 @@
       title: "FINRA 纪律程序、CE 与监督",
       tag: "纪律监督 · S4",
       img: "images/s4-enforcement-supervision.svg",
-      summary: "8210 调查→听证/AWC→NAC(25天)→SEC(30天)；CE 每年做、SIE 4 年有效；OSJ/WSP 与 Rule 4530。"
+      summary: "8210 调查→听证/AWC（既不承认也不否认）→NAC(25 天)→SEC(30 天)；MQP 延 5 年；OSJ 年检/非 OSJ 3 年检；Rule 4530 $15K/$25K 30 天报（U4/U5 已报免重报）。"
     }
   ];
 
