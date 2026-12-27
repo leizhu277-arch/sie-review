@@ -1,5 +1,25 @@
 window.SIE_QUESTIONS.push(
   {
+    "id": "S2-284",
+    "section": 2,
+    "topic": "Common Stock",
+    "topicZh": "库存股与未发行股",
+    "difficulty": "core",
+    "qEn": "Which of the following statements is true about treasury stock?",
+    "qZh": "以下关于库存股的说法，哪一项正确？",
+    "options": [
+      {"key":"A","en":"It has voting rights.","zh":"它有投票权。"},
+      {"key":"B","en":"It receives dividends.","zh":"它能获得股息。"},
+      {"key":"C","en":"It is issued stock that has been subsequently reacquired by the corporation.","zh":"它是公司已经发行、随后又回购的股票。"},
+      {"key":"D","en":"It is authorized stock that has not been issued and is held in the corporation's treasury.","zh":"它是公司已获授权但尚未发行、存放在公司金库中的股票。"}
+    ],
+    "answer": "C",
+    "expEn": "C. Treasury shares were issued and later reacquired by the company without being retired. They remain issued but are no longer outstanding. They carry no voting rights and receive no dividends. D describes unissued shares.",
+    "expZh": "选 C。库存股曾经发给股东，后来被公司买回并保留，尚未注销。公司持有期间，这些股份没有投票权（排除 A），也不分红（排除 B）。D 容易误选，因为 treasury 有金库的意思。关键看 has not been issued，这些股份从未发行，属于未发行股。",
+    "corePoint": "发行在外股数（Outstanding）= 已发行股数（Issued）− 库存股数（Treasury）。例如公司获准发行 100 万股，已发行 80 万股，回购并保留 10 万股。此时发行在外 70 万股，库存股 10 万股，另有 20 万股尚未发行。",
+    "tip": "Acquire 是获得，reacquire 是重新获得。看到 subsequently reacquired（随后买回），就知道股票曾经发过。库存股记四点：发过、买回、不投票、不分红。"
+  },
+  {
     "id": "S2-001",
     "section": 2,
     "topic": "Common Stock",
