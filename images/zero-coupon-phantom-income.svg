@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif">
+<title>零息公司债与幽灵收入 Phantom Income</title>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F1F5F8"/>
+<rect x="0" y="0" width="1280" height="114" rx="0" fill="#183550"/>
+<text x="44" y="48" font-size="34" fill="white" font-weight="800">零息公司债与幽灵收入  Phantom Income</text>
+<text x="1090" y="45" font-size="21" fill="#FFDB8F" font-weight="700">S2   /   债券</text>
+<text x="46" y="88" font-size="22" fill="#E1EFFA" font-weight="500">应税账户里，零息债券不支付票息，但你每年仍要把当年累积的发行折价申报为利息收入。</text>
+<rect x="40" y="134" width="1200" height="314" rx="18" fill="white"/>
+<text x="64" y="173" font-size="24" fill="#183550" font-weight="750">10 年期公司零息债  ·  发行时买入，持有到期</text>
+<text x="726" y="173" font-size="21" fill="#2058AC" font-weight="750">原始发行折价 OID  =  $1,000 − $600  =  $400</text>
+<rect x="62" y="191" width="204" height="38" rx="0" fill="#E5EEF9"/>
+<text x="76" y="218" font-size="19" fill="#2058AC" font-weight="700">时间</text>
+<rect x="266" y="191" width="241" height="38" rx="0" fill="#E5EEF9"/>
+<text x="280" y="218" font-size="19" fill="#2058AC" font-weight="700">当期现金流</text>
+<rect x="507" y="191" width="300" height="38" rx="0" fill="#E5EEF9"/>
+<text x="521" y="218" font-size="19" fill="#2058AC" font-weight="700">累计申报的利息</text>
+<rect x="807" y="191" width="411" height="38" rx="0" fill="#E5EEF9"/>
+<text x="821" y="218" font-size="19" fill="#2058AC" font-weight="700">调整后计税成本  Cost Basis</text>
+<text x="76" y="258" font-size="20" fill="#183550" font-weight="600">买入时</text>
+<text x="280" y="258" font-size="20" fill="#183550" font-weight="600">−$600</text>
+<text x="521" y="258" font-size="20" fill="#183550" font-weight="600">$0</text>
+<rect x="822" y="241" width="236" height="16" rx="5" fill="#D9E6ED"/>
+<rect x="822" y="241" width="141.6" height="16" rx="5" fill="#4977BC"/>
+<text x="1074" y="258" font-size="20" fill="#00685D" font-weight="750">$600</text>
+<rect x="62" y="272" width="1156" height="38" rx="0" fill="#F3F7FA"/>
+<text x="76" y="299" font-size="20" fill="#183550" font-weight="600">第 1 年末</text>
+<text x="280" y="299" font-size="20" fill="#183550" font-weight="600">$0</text>
+<text x="521" y="299" font-size="20" fill="#183550" font-weight="600">$31.45</text>
+<rect x="822" y="282" width="236" height="16" rx="5" fill="#D9E6ED"/>
+<rect x="822" y="282" width="141.6" height="16" rx="5" fill="#4977BC"/>
+<rect x="963.6" y="282" width="7.42220000000001" height="16" rx="3" fill="#008879"/>
+<text x="1074" y="299" font-size="20" fill="#00685D" font-weight="750">$631.45</text>
+<text x="76" y="340" font-size="20" fill="#183550" font-weight="600">第 5 年末</text>
+<text x="280" y="340" font-size="20" fill="#183550" font-weight="600">$0</text>
+<text x="521" y="340" font-size="20" fill="#183550" font-weight="600">$174.60</text>
+<rect x="822" y="323" width="236" height="16" rx="5" fill="#D9E6ED"/>
+<rect x="822" y="323" width="141.6" height="16" rx="5" fill="#4977BC"/>
+<rect x="963.6" y="323" width="41.205600000000004" height="16" rx="3" fill="#008879"/>
+<text x="1074" y="340" font-size="20" fill="#00685D" font-weight="750">$774.60</text>
+<rect x="62" y="354" width="1156" height="38" rx="0" fill="#F3F7FA"/>
+<text x="76" y="381" font-size="20" fill="#183550" font-weight="600">第 10 年末</text>
+<text x="280" y="381" font-size="20" fill="#183550" font-weight="600">+$1,000</text>
+<text x="521" y="381" font-size="20" fill="#183550" font-weight="600">$400</text>
+<rect x="822" y="364" width="236" height="16" rx="5" fill="#D9E6ED"/>
+<rect x="822" y="364" width="141.6" height="16" rx="5" fill="#4977BC"/>
+<rect x="963.6" y="364" width="94.39999999999999" height="16" rx="3" fill="#008879"/>
+<text x="1074" y="381" font-size="20" fill="#00685D" font-weight="750">$1,000</text>
+<text x="76" y="430" font-size="18" fill="#405B70" font-weight="500">按固定收益率法估算，年收益率约 5.24%。蓝色是买入成本，绿色是逐年计入收入的折价（Accretion）。</text>
+<rect x="40" y="464" width="590" height="186" rx="16" fill="white"/>
+<text x="62" y="499" font-size="22" fill="#00685D" font-weight="750">为什么到期没有额外资本利得？</text>
+<text x="62" y="531" font-size="18" fill="#183550" font-weight="550">第 1 年没收到现金，仍要申报 $31.45 利息收入。</text>
+<text x="62" y="562" font-size="18" fill="#183550" font-weight="550">这笔利息增加计税成本，属于普通收入（Ordinary Income）。</text>
+<text x="62" y="593" font-size="18" fill="#183550" font-weight="550">到期成本 = $600 + $400 = $1,000。</text>
+<text x="62" y="624" font-size="18" fill="#183550" font-weight="550">赎回款 − 调整后成本 = $1,000 − $1,000 = $0。</text>
+<rect x="650" y="464" width="590" height="186" rx="16" fill="white"/>
+<text x="672" y="499" font-size="22" fill="#2058AC" font-weight="750">认题关键词  ·  Zero-Coupon Bond</text>
+<text x="672" y="531" font-size="18" fill="#183550" font-weight="550">没有票息可再投资，因此没有票息再投资风险。</text>
+<text x="672" y="557" font-size="18" fill="#183550" font-weight="550">同期限、同收益率下，零息债对利率变化更敏感。</text>
+<text x="672" y="583" font-size="18" fill="#183550" font-weight="550">Trades Flat 指交易时不另付应计票息。</text>
+<text x="672" y="609" font-size="18" fill="#183550" font-weight="550">应税账户中，STRIPS 折价和 TIPS 本金通胀增值</text>
+<text x="672" y="635" font-size="18" fill="#183550" font-weight="550">也可能产生幽灵收入。</text>
+<rect x="0" y="666" width="1280" height="54" rx="0" fill="#183550"/>
+<text x="52" y="701" font-size="22" fill="#FFDB8F" font-weight="750">零息不等于零税</text>
+<text x="275" y="701" font-size="19" fill="white" font-weight="600">应税账户逐年报利息，计税成本随之上升。放在 IRA 中，通常无需逐年为这笔利息缴税。</text>
+</svg>

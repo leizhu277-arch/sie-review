@@ -1853,7 +1853,7 @@
       img: "images/market-participants-roles.svg",
       summary: "Introducing vs Clearing、IA(Fiduciary/ABC 测试) vs BD(Reg BI)、投行信息墙、Transfer Agent(名册发息) vs Registrar(防超发)、托管行、暗池。"
     },
-    // S2 产品与风险 (27)
+    // S2 产品与风险 (28)
     {
       id: "etf-vs-etn",
       section: "S2",
@@ -1885,6 +1885,14 @@
       tag: "债券核心 · S2",
       img: "images/bond-seesaw-yields.svg",
       summary: "利率与价格反向；固定票息按面值可赎回时溢价 NY>CY>YTM>YTC；含 CY 案例与 Rule 10b-10 确认单 YTW（较低收益率）披露。"
+    },
+    {
+      id: "zero-coupon-phantom-income",
+      section: "S2",
+      title: "零息公司债与幽灵收入 Phantom Income",
+      tag: "债券税务 · S2",
+      img: "images/zero-coupon-phantom-income.svg",
+      summary: "Corporate Zero-Coupon Bond 在应税账户中虽不付票息，原始发行折价（Original Issue Discount，OID）仍逐年计入普通利息收入，并增加计税成本（Accretion）。$600 发行、$1,000 到期，累计申报 $400 利息，到期按面值赎回无额外资本利得。另见 STRIPS 与 TIPS 幻影税。",
     },
     {
       id: "treasuries-comparison",
