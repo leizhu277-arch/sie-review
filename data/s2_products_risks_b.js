@@ -1512,6 +1512,26 @@ window.SIE_QUESTIONS.push(
     "tip": "四象限：Short 的对手是 Buy to Close；Long 的对手是 Sell to Close。"
   },
   {
+    "id": "S2-280",
+    "section": 2,
+    "topic": "Options Concepts",
+    "topicZh": "期权开仓与平仓",
+    "difficulty": "core",
+    "qEn": "A transaction in which a writer covers a position by purchasing an option is called:",
+    "qZh": "期权卖方通过买入期权回补已有仓位，这笔交易叫什么？",
+    "options": [
+      {"key":"A","en":"a closing sale.","zh":"卖出平仓"},
+      {"key":"B","en":"a closing purchase.","zh":"买入平仓"},
+      {"key":"C","en":"an opening sale.","zh":"卖出开仓"},
+      {"key":"D","en":"an opening purchase.","zh":"买入开仓"}
+    ],
+    "answer": "B",
+    "expEn": "The writer sold to open a short position (C). Buying back the same option series closes that position (B). A closes a long position, while D opens a new long position.",
+    "expZh": "选 B。Writer 是期权卖方。先卖出一张开仓（C），仓位从 0 变成 −1。现在买回一张同系列期权，仓位从 −1 回到 0，履约义务随之解除，这就是买入平仓。A 是把手里持有的期权卖掉（+1 → 0）。D 是买入一张建立新仓位（0 → +1）。",
+    "corePoint": "Purchasing 告诉你交易方向是买入，covers a position 告诉你目的是回补空头。两个线索合起来就是 Closing Purchase。",
+    "tip": "容易误选 D。记住 Open 是开仓，Close 是平仓。Writer 先卖后买，Holder 先买后卖。Call 和 Put 都适用。"
+  },
+  {
     "id": "S2-087",
     "section": 2,
     "topic": "Annuities & Taxes",

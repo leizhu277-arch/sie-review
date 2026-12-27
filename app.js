@@ -771,6 +771,14 @@
     const view = validViews.includes(segs[0]) ? segs[0] : "dashboard";
     isApplyingHash = true;
     currentView = view;
+    if (view === "review" && new URLSearchParams(queryPart).get("add") === "S2-280") {
+      reviewTab = "wrong";
+      if (!state.wrongBank.includes("S2-280") && ALL_QUESTIONS.some(q => q.id === "S2-280")) {
+        state.wrongBank.unshift("S2-280");
+        saveState();
+      }
+      history.replaceState(null, "", "#review");
+    }
     if (view === "cheatsheet" && segs[1]) {
       cheatTab = segs[1];
     } else if (view === "glossary" && segs[1] && ["list", "flashcard", "quiz"].includes(segs[1])) {
