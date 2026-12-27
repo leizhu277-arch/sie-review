@@ -3156,9 +3156,38 @@
         ${cs.agencies.filter((a) => match(a.name, a.scope)).map((a) => `<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.scope)}</td></tr>`).join("")}
       </tbody></table></div>`;
     } else if (cheatTab === "acts") {
-      content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:90px">年份</th><th style="width:250px">法案 / 里程碑</th><th>核心考点</th></tr></thead><tbody>
-        ${cs.acts.filter((a) => match(a.year, a.name, a.key)).map((a) => `<tr><td><strong>${esc(a.year)}</strong></td><td><strong>${esc(a.name)}</strong></td><td>${esc(a.key)}</td></tr>`).join("")}
-      </tbody></table></div>`;
+      const events = cs.acts.filter(a => match(a.year, a.cue, a.name, a.key));
+      content = `<section class="law-track" aria-label="核心法案时间线">
+        <style>
+          .law-track{max-width:850px;margin:auto;line-height:1.6}
+          .law-track header{padding:16px 18px;border-radius:14px;background:#183756;color:white;font-size:15px}
+          .law-track header small{display:block;color:#d7eaf8;margin-top:6px}
+          .law-track h3{font-size:15px;margin:20px 0 10px}
+          .law-track details{position:relative;margin-left:60px;border-left:2px solid #a6bccc;padding:0 0 10px 17px}
+          .law-track time{position:absolute;left:-61px;font:bold 17px/26px system-ui;font-variant-numeric:tabular-nums;top:10px}
+          .law-track time:after{content:"";position:absolute;left:54px;top:7px;width:12px;height:12px;border-radius:50%;background:#19766d}
+          .law-track .recent time:after{background:#ad6022}
+          .law-track summary{cursor:pointer;list-style:none;border-radius:10px;background:rgba(123,154,182,.11);padding:10px 32px 10px 13px;overflow-wrap:anywhere}
+          .law-track summary::-webkit-details-marker{display:none}
+          .law-track summary:after{content:"+";position:absolute;right:10px;top:7px;font-size:20px}
+          .law-track details[open] summary:after{content:"−"}
+          .law-track small{display:block;font-size:13px}
+          .law-track p{margin:8px 10px 12px;font-size:15px}
+          @media print{.law-track details>p{display:block}}
+        </style>
+        <header><strong>33 发，34 交，39 债，40 基金和投顾</strong><br>68 收购，70 客户保护和反洗钱，74 退休，01 验身份
+          <small>点开看考点 · 同一年出现两次，代表两部不同的法案</small>
+        </header>
+        ${events.map((a,i) => {
+          const recent = Number(a.year) >= 2019;
+          const heading = !i || recent !== (Number(events[i-1].year) >= 2019);
+          return `${heading ? "<h3>" + (recent ? "监管规则 · 通过或实施年份" : "联邦法案 · 颁布年份") + "</h3>" : ""}
+            <details class="${recent ? "recent" : ""}" ${kw ? "open" : ""}>
+              <summary><time>${esc(a.year)}</time><strong>${esc(a.cue)}</strong><small>${esc(a.name)}</small></summary>
+              <p>${esc(a.key)}</p>
+            </details>`;
+        }).join("") || "<p>没有匹配的法案或规则。</p>"}
+      </section>`;
     } else if (cheatTab === "prohibited") {
       content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:280px">违禁行为</th><th>定义与判定要点</th></tr></thead><tbody>
         ${cs.prohibited.filter((p) => match(p.name, p.desc)).map((p) => `<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.desc)}</td></tr>`).join("")}
