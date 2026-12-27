@@ -1,5 +1,25 @@
 window.SIE_QUESTIONS.push(
   {
+    "id": "S3-201",
+    "section": 3,
+    "topic": "Custodial Accounts",
+    "topicZh": "UTMA 托管账户的所有权与税号",
+    "difficulty": "core",
+    "qEn": "UTMA accounts are opened under the tax ID of the:",
+    "qZh": "开设 UTMA 未成年人托管账户时，使用谁的税务识别号码？",
+    "options": [
+      {"key":"A","en":"minor.","zh":"未成年人"},
+      {"key":"B","en":"donor.","zh":"赠与人"},
+      {"key":"C","en":"parent.","zh":"父母"},
+      {"key":"D","en":"custodian.","zh":"托管人"}
+    ],
+    "answer": "A",
+    "expEn": "The minor owns the assets, so the account uses the minor’s taxpayer identification number, usually a Social Security number (SSN). The donor contributes the assets. A parent may act as custodian and manage the account for the child.",
+    "expZh": "选 A。爷爷给小明赠送股票，爸爸代为管理。爷爷是赠与人（B），爸爸既是父亲（C），也是托管人（D）。股票归小明所有，所以账户使用小明的税号，通常是他的社会安全号码（SSN）。",
+    "corePoint": "易误选 C。父母可以代办开户，但管理权和所有权是两回事。题干问的是用谁的税号，找资产所有人。若问谁管理账户，才选 custodian。",
+    "tip": "UTMA 中的 M 代表 Minors（未成年人）。Donor 出钱，custodian 管钱，minor 拥有资产，税号跟着孩子走。"
+  },
+  {
     "id": "S3-200",
     "section": 3,
     "topic": "Corporate Actions",
