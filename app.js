@@ -5,16 +5,7 @@
   const CUSTOM_Q_KEY = "sie_custom_questions_v1";
 
   const META = window.SIE_META;
-  const BANK_KEY = "sie_private_75_v1";
-  const MODE_KEY = "sie_private_active";
-  const personal = JSON.parse(localStorage.getItem(BANK_KEY) || "[]");
-  const privateMode = personal.length === 75 && localStorage.getItem(MODE_KEY) === "1";
-  const BASE_QUESTIONS = privateMode ? personal : window.SIE_QUESTIONS;
-  if (privateMode) {
-    for (const key of ["full", "official80"]) {
-      Object.assign(META.mockConfig[key], {counts:{1:16,2:32,3:20,4:7},total:75,pretest:0});
-    }
-  }
+  const BASE_QUESTIONS = Array.isArray(window.SIE_QUESTIONS) ? window.SIE_QUESTIONS : [];
 
   function loadCustomQuestions() {
     try {
@@ -28,20 +19,7 @@
   }
 
   let customQuestions = loadCustomQuestions();
-  let ALL_QUESTIONS = privateMode ? personal : mergeQuestions(BASE_QUESTIONS, customQuestions);
-  function savedQuestion(id) {
-    return customQuestions.find(q => q.id === id)
-      || window.SIE_QUESTIONS.find(q => q.id === id)
-      || personal.find(q => q.id === id);
-  }
-  function reviewPool() {
-    const active = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
-    const saved = new Set([...state.wrongBank, ...state.bookmarks]);
-    for (const q of [...personal, ...window.SIE_QUESTIONS, ...customQuestions]) {
-      if (saved.has(q.id)) active.set(q.id, q);
-    }
-    return [...active.values()];
-  }
+  let ALL_QUESTIONS = mergeQuestions(BASE_QUESTIONS, customQuestions);
 
   function mergeQuestions(base, custom) {
     const map = new Map();
@@ -129,70 +107,12 @@
 
   let reviewTab = "wrong"; // wrong | bookmark
   let cheatTab = "mustknow"; // mustknow | visuals | formulas | grammar | numbers | bonds | options | agencies | acts | prohibited | munis
-  const numberTopics = [
-    ["交收与融资", [1,2,7,8,9,29], "交易 T → 交收 T+1 → Reg T 付款 T+3", "首次买入　全款 → $2,000 → 50%"],
-    ["金额与保障", [3,4,5,6,28], "SIPC 总额 $500,000 ⊃ 现金 $250,000", "FDIC $250,000 看人、银行、类别"],
-    ["门槛与等号", [10,11,12,18,19], "不含等号　CTR > $10,000 · 持股 > 5% / > 10%", "含等号　SAR ≥ $5,000 · 受益所有权 ≥ 25%"],
-    ["基金与发行", [13,14,15,16,17], "分销 0.75% ＋ 服务 0.25% → 合计 1%", "Reg CF → A1 → A2　$5M → $20M → $75M"],
-    ["注册与监管", [22,23,24,25,26,27], "获悉变更 → U4 通常 30 天 · 法定失格 10 天", "离职 → U5 30 天　｜　转户 → 1 + 3 营业日"],
-    ["限售与熔断", [20,21], "上市股限卖　1% 与 4 周平均周成交量取大", "标普跌幅　7% → 13% → 20% 停至收盘"],
-    ["债券与计息", [30], "公司/市政 30/360　→　国债 Actual/Actual", "应计利息 = 年票息 × 已计息天数 ÷ 360"]
-  ];
-  let numberTopic = -1, numberMode = "学习";
-  function numberCards(items, query) {
-    const normalize = s => s.normalize("NFKC").toLowerCase().replace(/(\d),(?=\d{3})/g,"$1").replace(/[\s$]/g,"").replace(/(\d+)k\b/g,(_,n)=>n+"000");
-    const term = normalize(query);
-    const quiz = numberMode === "自测", quick = numberMode === "5 分钟冲刺";
-    const tabs = (list, active, key) => list.map((name,i) =>
-      `<button type="button" data-n${key}="${i}" aria-pressed="${active===i}">${name}</button>`).join("");
-    let count = 0;
-    const sections = numberTopics.map(([name,ids,line1,line2],index) => {
-      if(numberTopic !== -1 && numberTopic !== index) return "";
-      const cards = ids.map(id => {
-        const {label,value,note,example} = items[id-1];
-        const hay = normalize([label,value,note,example].join("|"));
-        if(term && !(/^\d+$/.test(term) ? new RegExp("(^|[^0-9])"+term+"([^0-9]|$)").test(hay) : hay.includes(term))) return "";
-        count++;
-        const answer = `<strong>${esc(value)}</strong><p>${esc(example)}</p>`;
-        const detail = `<details ${term && !quiz ? "open" : ""}><summary>适用条件与易错点</summary>${esc(note)}</details>`;
-        return `<article><h4>${esc(label)}</h4>${quiz ? `<details><summary>揭晓答案</summary>${answer}${detail}</details>` : quick ? `<strong>${esc(value)}</strong><details ${term?"open":""}><summary>查看例子与条件</summary><p>${esc(example)}</p>${esc(note)}</details>` : answer+detail}</article>`;
-      }).join("");
-      return cards ? `<section><h3>0${index+1}　${name}</h3>${quiz||term?"":`<div class="num-map"><span>${line1}</span><span>${line2}</span></div>`}<div class="num-deck">${cards}</div></section>` : "";
-    }).join("");
-    return `<div class="num-study">
-      <div class="num-row">${tabs(["学习","自测","5 分钟冲刺"],["学习","自测","5 分钟冲刺"].indexOf(numberMode),"mode")}</div>
-      <div class="num-row">${tabs(["全部",...numberTopics.map(t=>t[0])],numberTopic+1,"topic")}</div>
-      <small aria-live="polite">${count} / ${items.length} 张　${quiz?"先回忆数字和起算点，再逐张揭晓":quick?"每张约 10 秒，拿不准再展开":"先看对比，再看例题。T 表示交易日。"}</small>
-      ${sections || "<p>没有匹配项，请切换到全部或更换关键词。</p>"}</div>`;
-  }
   let cheatSearch = "";
   let formulaCat = "all"; // all | bonds | equity | funds | options | margin | tax
 
   // Glossary state
-  let GLOSSARY = Array.isArray(window.SIE_GLOSSARY) ? window.SIE_GLOSSARY : [];
-  let GLOSSARY_CATS = Array.isArray(window.SIE_GLOSSARY_CATS) ? window.SIE_GLOSSARY_CATS : [];
-  let study75 = false;
-  const studyCategories = [
-    {id:"all", label:"全部重点词"}, {id:"freq75", label:"高频 · ≥3 题"},
-    {id:"read", label:"读题英语"}, {id:"hard75", label:"疑难词"},
-    {id:"finance", label:"金融基础"}
-  ];
-  function setWordScope(enabled) {
-    if (enabled === study75) return;
-    study75 = enabled;
-    GLOSSARY = enabled ? window.SIE_WORDS75 : window.SIE_GLOSSARY;
-    GLOSSARY_CATS = enabled ? studyCategories : window.SIE_GLOSSARY_CATS;
-    glossaryCat = "all";
-    glossarySort = "freq";
-    glossarySearch = "";
-    glossaryOnlyHard = glossaryOnlyWrong = glossaryOnlyDue = false;
-    glossaryOnlyAbbr = glossaryOnlyPair = glossaryHideKnown = false;
-    flashIdx = 0;
-    flashFlipped = flashShuffle = false;
-    gQuizSession = null;
-    glossaryRevealedTerms.clear();
-    rebuildGlossaryIndex();
-  }
+  const GLOSSARY = Array.isArray(window.SIE_GLOSSARY) ? window.SIE_GLOSSARY : [];
+  const GLOSSARY_CATS = Array.isArray(window.SIE_GLOSSARY_CATS) ? window.SIE_GLOSSARY_CATS : [];
   let glossaryCat = "all";
   let glossarySearch = "";
   let glossaryOnlyHard = false;
@@ -326,16 +246,6 @@
     GLOSSARY_COUNTS.clear();
     GLOSSARY_LAYERED.clear();
     GLOSSARY_MATCHES.clear();
-    if (study75) {
-      for (const w of GLOSSARY) {
-        // One hit per question, even when both the stem and choices match.
-        const ids = [...new Set([...w.stems, ...w.opts])];
-        GLOSSARY_MATCHES.set(w.term, ids);
-        GLOSSARY_COUNTS.set(w.term, ids.length);
-        GLOSSARY_LAYERED.set(w.term, {stem:w.stems.length, opt:w.opts.length, expOnly:0, total:ids.length});
-      }
-      return;
-    }
     const corpus = ALL_QUESTIONS.map((q) => {
       const stem = q.qEn || "";
       const opt = (q.options || []).map((o) => o.en || "").join(" ");
@@ -397,7 +307,7 @@
 
   // High-yield SIE calculation formulas, each paired with a concrete worked case
   const FORMULA_CATS = [
-    { id: "all", label: "全部 (27)" },
+    { id: "all", label: "全部 (26)" },
     { id: "bonds", label: "债券与固收" },
     { id: "equity", label: "股票与财报" },
     { id: "funds", label: "共同基金" },
@@ -443,15 +353,6 @@
       caseText: "某公司债报价 102¾（102.75）→ 102 × $10 + 0.75 × $10 = $1,020 + $7.50 = $1,027.50。",
       trap: "公司债与市政债按 1/8 点报价，别跟国债的 1/32 点搞混。",
       qIds: ["S2-017", "S2-180"]
-    },
-    {
-      id: "bond-accrued",
-      cat: "bonds",
-      title: "应计利息（Accrued Interest）",
-      expr: "应计利息 = 年票息 × 已计息天数 ÷ 360（公司债/市政债）",
-      caseText: "面值 $1,000、票面 6% → 年票息 $60；上次付息后 30 天：$60 × 30 ÷ 360 = $5。",
-      trap: "普通公司债/市政债按 30/360；美国中长期国债按 Actual/Actual。T-Bill 的 Actual/360 是贴现收益率口径，别和普通债券应计利息混淆；计息止于交收日（不含）。",
-      qIds: ["FINRA-037", "S2-181", "S2-030"]
     },
     {
       id: "bond-quote-tsy",
@@ -768,7 +669,7 @@
   function computeFilteredList() {
     const kw = practiceFilters.search.trim().toLowerCase();
     const idSet = Array.isArray(practiceFilters.qIds) && practiceFilters.qIds.length ? new Set(practiceFilters.qIds) : null;
-    filteredList = (idSet || ["wrong","bookmarked"].includes(practiceFilters.status) ? reviewPool() : ALL_QUESTIONS).filter((q) => {
+    filteredList = ALL_QUESTIONS.filter((q) => {
       if (idSet && !idSet.has(q.id)) return false;
       if (practiceFilters.section !== "all" && String(q.section) !== String(practiceFilters.section)) return false;
       if (practiceFilters.difficulty !== "all" && q.difficulty !== practiceFilters.difficulty) return false;
@@ -805,7 +706,7 @@
 
   function buildRouteHash() {
     if (currentView === "cheatsheet") return `#cheatsheet/${cheatTab}`;
-    if (currentView === "glossary") return `#glossary/${glossaryMode}${study75 ? "/75" : ""}`;
+    if (currentView === "glossary") return `#glossary/${glossaryMode}`;
     if (currentView === "practice") {
       const q = filteredList[practiceIdx];
       return q ? `#practice?q=${encodeURIComponent(q.id)}` : "#practice";
@@ -835,28 +736,14 @@
     const view = validViews.includes(segs[0]) ? segs[0] : "dashboard";
     isApplyingHash = true;
     currentView = view;
-    const reviewId = new URLSearchParams(queryPart).get("add");
-    if (view === "review" && reviewId && ALL_QUESTIONS.some(q => q.id === reviewId)) {
-      reviewTab = "wrong";
-      if (!state.wrongBank.includes(reviewId)) {
-        state.wrongBank.unshift(reviewId);
-        saveState();
-      }
-      history.replaceState(null, "", "#review");
-    }
     if (view === "cheatsheet" && segs[1]) {
       cheatTab = segs[1];
     } else if (view === "glossary" && segs[1] && ["list", "flashcard", "quiz"].includes(segs[1])) {
-      setWordScope(segs[2] === "75");
       glossaryMode = segs[1];
     } else if (view === "practice" && queryPart) {
       const params = new URLSearchParams(queryPart);
       const qid = params.get("q");
       if (qid) {
-        if (!ALL_QUESTIONS.some(q=>q.id===qid)) {
-          if(state.wrongBank.includes(qid)) practiceFilters.status="wrong";
-          else if(state.bookmarks.includes(qid)) practiceFilters.status="bookmarked";
-        }
         computeFilteredList();
         const idx = filteredList.findIndex((x) => x.id === qid);
         if (idx >= 0) practiceIdx = idx;
@@ -867,7 +754,7 @@
     return true;
   }
 
-  const ACTIVE_MOCK_KEY = privateMode ? "SIE_PRIVATE_MOCK_V1" : "SIE_ACTIVE_MOCK_V1";
+  const ACTIVE_MOCK_KEY = "SIE_ACTIVE_MOCK_V1";
 
   function markSeenIds(ids) {
     if (!ids || !ids.length) return;
@@ -991,8 +878,6 @@
       qIds: Array.isArray(opts.qIds) && opts.qIds.length ? opts.qIds : null,
       qIdsLabel: opts.qIdsLabel || ""
     };
-    if (targetQId && !ALL_QUESTIONS.some(q=>q.id===targetQId) && state.wrongBank.includes(targetQId)) practiceFilters.status="wrong";
-    else if (targetQId && !ALL_QUESTIONS.some(q=>q.id===targetQId) && state.bookmarks.includes(targetQId)) practiceFilters.status="bookmarked";
     if (opts.practiceMode) state.practiceMode = opts.practiceMode;
     computeFilteredList();
     if (targetQId) {
@@ -1032,7 +917,7 @@
       state.wrongCounts[q.id] = (state.wrongCounts[q.id] || 0) + 1;
       if (wi === -1) state.wrongBank.push(q.id);
     }
-    if (!personal.length && isCorrect && wi >= 0) {
+    if (isCorrect && wi >= 0) {
       // Auto-clear from active wrong bank once corrected in practice
       state.wrongBank.splice(wi, 1);
     }
@@ -1094,7 +979,7 @@
           <div class="hero-eyebrow">FINRA Securities Industry Essentials · Plan A</div>
           <h1 class="hero-title">SIE 考前双语冲刺复习站</h1>
           <p class="hero-desc">
-${privateMode ? `            本地个人练习 · 75 道英文题及答案 © FINRA，中文翻译与双语解析为独立编写。错题和收藏跨题库保留。` : `            精选 ${stats.total} 道严格按官方考纲权重（16% / 44% / 31% / 9%）编排的中英双语高频核心题，遵循现行 <strong>T+1 交收</strong> 与 <strong>Reg T (T+3)</strong> 规则。每题均附核心考点与解题技巧，并支持 JSON 持续扩展至 1080+ 题。`}
+            精选 ${stats.total} 道严格按官方考纲权重（16% / 44% / 31% / 9%）编排的中英双语高频核心题，遵循现行 <strong>T+1 交收</strong> 与 <strong>Reg T (T+3)</strong> 规则。每题均附核心考点与解题技巧，并支持 JSON 持续扩展至 1080+ 题。
           </p>
           <div class="btn-group hero-actions">
             <button class="btn btn-hero-light btn-lg" id="heroStartBtn">${lastQ ? `继续刷题 (${lastQ.id})` : "开始高频刷题"}</button>
@@ -1188,7 +1073,6 @@ ${privateMode ? `            本地个人练习 · 75 道英文题及答案 © F
     const isBookmarked = q ? state.bookmarks.includes(q.id) : false;
 
     const toolbar = `
-      ${privateMode ? '<p class="page-sub">个人练习 · 75 题 · 仅保存在本浏览器</p>' : ""}
       <div class="practice-toolbar">
         <select class="select-ctrl" id="filterSection" aria-label="模块筛选">
           <option value="all" ${practiceFilters.section === "all" ? "selected" : ""}>全部模块 (${ALL_QUESTIONS.length})</option>
@@ -1423,7 +1307,7 @@ ${privateMode ? `            本地个人练习 · 75 道英文题及答案 © F
     const totalSeconds = cfg.minutes * 60;
     const endsAt = Date.now() + totalSeconds * 1000;
     const titles = {
-      official80: privateMode ? "个人盲测 (75 题)" : "全真盲测模拟考 (80 题 · 75 计分 + 5 隐藏试验题)",
+      official80: "全真盲测模拟考 (80 题 · 75 计分 + 5 隐藏试验题)",
       full: "标准模拟考 (75 题)",
       mini: "迷你速测卷 (25 题)"
     };
@@ -1579,31 +1463,7 @@ ${privateMode ? `            本地个人练习 · 75 道英文题及答案 © F
           </div>
         </div>
         <div class="mock-setup-grid">
-${privateMode ? `          <div class="card mock-option-card featured">
-            <div class="tag tag-high-yield" style="align-self:flex-start">★ 本地练习</div>
-            <h3>🎯 75 题全真盲测模考</h3>
-            <p class="page-sub">全英文作答，隐藏模块提示</p>
-            <ul class="mock-spec-list">
-              <li>共 <strong>75 题</strong> = <strong>75 道计分题</strong>（16/32/20/7）</li>
-              <li>倒计时 <strong>105 分钟</strong>（按绝对截止时间计表，切走不暂停）</li>
-              <li><strong>全程强制英文</strong>：关闭中文辅助、隐藏章节/考点/难度标签</li>
-              <li><strong>终身见题统计</strong>：从未见过 <strong>${neverSeenCount}</strong> · 已见未答 <strong>${seenUnansCount}</strong> · 已答过 <strong>${practicedAllCount}</strong>（刷完后轮换但绝不清零终身记录）</li>
-              <li>交卷后才统一评分（按 75 题原始正确率 <strong>≥70% / 53 题</strong> 为本站练习目标）</li>
-            </ul>
-            <button class="btn btn-primary btn-lg" id="startOfficial80Btn">开始 75 题全真盲测</button>
-          </div>
-          <div class="card mock-option-card">
-            <h3>🏆 标准模考（75 题练习版）</h3>
-            <p class="page-sub">适合复习中期练手，可按需切看中文</p>
-            <ul class="mock-spec-list">
-              <li>共 <strong>75 道计分题</strong>（S1: 16 · S2: 32 · S3: 20 · S4: 7）</li>
-              <li>倒计时 <strong>105 分钟</strong>（1 小时 45 分钟）</li>
-              <li>练习目标：<strong>70%（≥ 53 题原始分）</strong></li>
-              <li>考中可标记 Flag、可随时切换中英双语提示</li>
-            </ul>
-            <button class="btn btn-secondary btn-lg" id="startFullMockBtn">开始 75 题标准模考</button>
-          </div>
-` : `          <div class="card mock-option-card featured">
+          <div class="card mock-option-card featured">
             <div class="tag tag-high-yield" style="align-self:flex-start">★ 对标正式考制 · 强烈推荐</div>
             <h3>🎯 80 题全真盲测模考</h3>
             <p class="page-sub">隐藏 5 道不计分试验题，全程锁死全英文与模块提示</p>
@@ -1627,7 +1487,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
             </ul>
             <button class="btn btn-secondary btn-lg" id="startFullMockBtn">开始 75 题标准模考</button>
           </div>
-`}          <div class="card mock-option-card">
+          <div class="card mock-option-card">
             <h3>⚡ 迷你速测卷（25 题）</h3>
             <p class="page-sub">碎片时间检验掌握情况与答题节奏</p>
             <ul class="mock-spec-list">
@@ -1829,7 +1689,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
 
   function renderReview() {
     const ids = reviewTab === "wrong" ? state.wrongBank : state.bookmarks;
-    const list = ids.map((id) => savedQuestion(id)).filter(Boolean);
+    const list = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
 
     const body = list.length
       ? list.map((q) => {
@@ -1956,10 +1816,10 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     {
       id: "rule144-144a-restricted",
       section: "S1",
-      title: "Rule 144 受限股与控制股 · Rule 144A（QIB）",
+      title: "Rule 144 原始股解禁 & Rule 144A（QIB）",
       tag: "发行豁免 · S1",
       img: "images/rule144-144a-restricted.svg",
-      summary: "受限股看来源，控制股看卖方身份，两者可重叠。关联人公开买入的非受限股无持有期，仍有限卖条件。非关联人须现在及过去 3 个月均无关联。报告义务已满 90 天的发行人，其受限股通常须持有 6 个月，非关联人持满半年未满一年还需最新公开信息。其他发行人通常须满 1 年。144A 看买方是否为 QIB。"
+      summary: "受限股锁 6 月/1 年、控制股 0 锁期；关联人按控制关系（离任 90 天尾巴）滚 3 月限卖 Max(1%, 4 周均量) 且 >5,000 股/$50K 报 Form 144；144A 限 QIB ≥$100M。"
     },
     {
       id: "financial-statements-ratios",
@@ -1993,7 +1853,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       img: "images/market-participants-roles.svg",
       summary: "Introducing vs Clearing、IA(Fiduciary/ABC 测试) vs BD(Reg BI)、投行信息墙、Transfer Agent(名册发息) vs Registrar(防超发)、托管行、暗池。"
     },
-    // S2 产品与风险 (28)
+    // S2 产品与风险 (27)
     {
       id: "etf-vs-etn",
       section: "S2",
@@ -2025,14 +1885,6 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       tag: "债券核心 · S2",
       img: "images/bond-seesaw-yields.svg",
       summary: "利率与价格反向；固定票息按面值可赎回时溢价 NY>CY>YTM>YTC；含 CY 案例与 Rule 10b-10 确认单 YTW（较低收益率）披露。"
-    },
-    {
-      id: "zero-coupon-phantom-income",
-      section: "S2",
-      title: "零息公司债与幽灵收入 Phantom Income",
-      tag: "债券税务 · S2",
-      img: "images/zero-coupon-phantom-income.svg",
-      summary: "Corporate Zero-Coupon Bond 在应税账户中虽不付票息，原始发行折价（Original Issue Discount，OID）仍逐年计入普通利息收入，并增加计税成本（Accretion）。$600 发行、$1,000 到期，累计申报 $400 利息，到期按面值赎回无额外资本利得。另见 STRIPS 与 TIPS 幻影税。",
     },
     {
       id: "treasuries-comparison",
@@ -2257,7 +2109,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "美国退休计划全家桶（401k / DB / DC / SEP）",
       tag: "退休计划 · S3",
       img: "images/retirement-401k-ira-annuity.svg",
-      summary: "401(k)/403(b)、DB vs DC、SEP vs SIMPLE；Qualified(ERISA) vs Non-Qualified；IRA → IRA 间接转存（Indirect Rollover）通常限 60 个自然日，所有 IRA 合计每 12 个月 1 次。机构直转（Trustee-to-Trustee Transfer）不限次、不预扣。401(k) → IRA 和 Roth Conversion 不受次数限制。401(k) 可转存款项付给本人通常预扣应税部分的 20%，直接滚存不预扣。"
+      summary: "401(k)/403(b)、DB vs DC、SEP vs SIMPLE；Qualified(ERISA) vs Non-Qualified；401(k) 间接滚存强制预扣 20% vs 直接滚存免预扣不限次。"
     },
     {
       id: "fee-based-vs-commission-457b",
@@ -2265,7 +2117,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "Fee-Based vs Commission（反向刷佣）+ 457(b)",
       tag: "账户与退休 · S3",
       img: "images/fee-based-vs-commission-457b.svg",
-      summary: "Reg BI 选户看交易频率、服务需求和总成本。长期持有且无需持续建议，按次付佣通常更省，但可能另有账户费。交易少却持续收费、未提供相应服务，才需警惕 Reverse Churning。为赚佣金而过度交易则是 Churning。政府 457(b) 离职早取免 10% 罚金，非政府 457(b) 面临雇主债权人风险且不可直转 IRA。"
+      summary: "长持不动放 Fee-Based 年费账户 = Reverse Churning；政府 457(b) 离职早取免 10% 罚金，非政府 457(b) 面临雇主债权人风险且不可直转 IRA。"
     },
     {
       id: "ugma-utma-vs-529",
@@ -2281,7 +2133,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "现金账户 vs 保证金账户（Reg T）",
       tag: "账户与杠杆 · S3",
       img: "images/cash-vs-margin-reg-t.svg",
-      summary: "现金 T+1 交收、Reg T T+3 付款宽限（Freeriding 90 天须备足已结算现金）；空账户首次买可融资普通股（无额外要求），初始保证金按 Reg T 和 FINRA 4210 分三档：不超过 $2,000 付全款，超过 $2,000 但不足 $4,000 存 $2,000，$4,000 及以上存 50%。Credit/Hypothecation 必签、Loan Consent 可选。"
+      summary: "现金 T+1 交收、Reg T T+3 付款宽限（Freeriding 90 天须备足已结算现金）；保证金 50% 首付、最低 $2K、Credit/Hypothecation 必签、Loan Consent 可选。"
     },
     {
       id: "margin-calculations-short-selling",
@@ -2289,15 +2141,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "多头保证金计算、SMA 与 PDT 新旧制",
       tag: "保证金 · S3",
       img: "images/margin-calculations-short-selling.svg",
-      summary: "空账户首次买可融资普通股（无额外要求），初始保证金按 Reg T 和 FINRA 4210 分三档：不超过 $2,000 付全款，超过 $2,000 但不足 $4,000 存 $2,000，$4,000 及以上存 50%。买 $3,600 须存 $2,000，可借 $1,600。LMV−DR=Equity，按 25% 维持要求，追保线 LMV=DR÷0.75。买 $10,000 借 $5,000，市值跌至 $6,000 时，补交现金（Maintenance Call）= 最低权益 $1,500 − 实际权益 $1,000 = $500；SMA 1:2 买力且市价跌不自动冲减；140% 再质押；FINRA 26-10 PDT 新旧制过渡。"
-    },
-    {
-      id: "short-selling-profit",
-      section: "S3",
-      title: "卖空入门 · 股价涨跌与盈亏",
-      tag: "卖空盈亏 · S3",
-      img: "images/short-selling-profit.svg",
-      summary: "卖空看跌（Bearish）。保证金账户借股卖出，再买回归还。盈亏＝（卖价－回补价）× 股数，忽略费用和股息。股价归零时利润最大，亏损理论上无限。卖空者向出借人补偿股息，可用市价上方的 Buy Stop 控制风险。"
+      summary: "LMV−DR=Equity、最低 $2K、25% 追保线 LMV=DR÷0.75；SMA 1:2 买力且市价跌不自动冲减；140% 再质押；FINRA 26-10 PDT 新旧制过渡。"
     },
     {
       id: "short-selling-4210-sho",
@@ -2305,7 +2149,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "卖空机制、Rule 4210 空头保证金与 Reg SHO",
       tag: "卖空规则 · S3",
       img: "images/short-selling-4210-sho.svg",
-      summary: "空头 150% Rule（无 <$2K 豁免）；Rule 4210 分档（≥$5 取 max($5, 30%)，<$5 取 max($2.50, 100%)）；Reg SHO 203(b) 接单前确认券源并留档。普通美股卖空交收失败，Rule 204 通常要求清算参与者最迟在 T+2 开盘时买入或借入补券。"
+      summary: "空头 150% Rule（无 <$2K 豁免）；Rule 4210 分档（≥$5 取 max($5, 30%)，<$5 取 max($2.50, 100%)）；Reg SHO 203(b) Locate 与 204 T+2 开盘强平。"
     },
     {
       id: "orders-types-slobs-bliss",
@@ -2334,10 +2178,10 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     {
       id: "prohibited-activities",
       section: "S3",
-      title: "7 种交易违规行为速辨",
+      title: "6 大高频违禁行为速辨",
       tag: "合规红线 · S3",
       img: "images/prohibited-activities.svg",
-      summary: "Churning 刷佣、Front Running（5270）利用大宗交易的重大非公开信息抢跑、Manning Rule（5320）客户订单优先：同股同向，自营价满足客户单时须立即按自营价或更优价成交相应数量、Freeriding 冻 90 天、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading（信义违背+私利+知情，民事最高罚 3 倍）。"
+      summary: "Churning 刷佣、Front Running 抢跑、Freeriding 冻 90 天、Selling Away 卖飞单、Breakpoint Sale 卡折扣、Insider Trading（信义违背+私利+知情，民事最高罚 3 倍）。"
     },
     {
       id: "prohibited-advanced-sho-penny",
@@ -2369,15 +2213,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "投资税务四大易混对",
       tag: "税务基础 · S3",
       img: "images/investment-tax-pairs.svg",
-      summary: "赠与 Gift 沿用原成本（Carryover Basis）时承接持有期。双重成本 Dual Basis：赠与时跌价，按原成本算盈利，按赠与日市价算亏损，卖价居中无盈亏。继承 Inherited 通常按身故日市价重置（Step-Up / Step-Down），盈亏算长期；卖股 FIFO vs 年金 LIFO；Wash Sale 61 天窗口（含 Call/可转债/IRA）；年抵 $3K。"
-    },
-    {
-      id: "discretionary-3a",
-      section: "S3",
-      title: "全权委托 · 3A 还是 Time / Price？",
-      tag: "客户指令 · S3",
-      img: "images/discretionary-3a.svg",
-      summary: "客户让经纪人决定 Asset、Action、Amount 中任何一项，都需事先书面授权及券商书面接受账户。只定时间或价格，默认至当天营业结束，普通零售客户跨日须签名并注明日期的明确书面指示。"
+      summary: "赠与 Carryover（含亏损双基准）vs 继承 Step-Up/Down（自动长期）；卖股 FIFO vs 年金 LIFO；Wash Sale 61 天窗口（含 Call/可转债/IRA）；年抵 $3K。"
     },
     {
       id: "discretionary-regbi-seniors",
@@ -2385,9 +2221,9 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "全权 3A vs Time/Price & 客户保护",
       tag: "合规保护 · S3",
       img: "images/discretionary-regbi-seniors.svg",
-      summary: "动 3A 须客户事先书面授权、券商书面接受账户。只定时间或价格默认当天有效，普通零售客户跨日须明确书面指示并签名、注明日期；Reg BI：向零售客户作证券推荐（含账户类型）时，客户利益优先。D-C-C-C（披露、勤勉、利益冲突、合规）。仅披露冲突不够，须考虑成本但不必选最低费用产品，规则本身不要求持续监控账户；Trusted Contact 拒填仍可开户且无交易权；Rule 2165 暂缓符合条件可按 15+10+30 营业日延长，须在 2 个营业日内口头或书面通知相关方并说明原因（有例外）。"
+      summary: "动 3A 须书面授权，仅时间/价格当日免批；Reg BI D-C-C-C；Trusted Contact 拒填仍可开户且无交易权；Rule 2165 暂缓 15+10+30=55 营业日（2 日通知）。"
     },
-    // S4 监管框架 (4)
+    // S4 监管框架 (3)
     {
       id: "u4-u5-arbitration-mediation",
       section: "S4",
@@ -2397,28 +2233,20 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       summary: "U4 常规 30 天/法定禁业 10 营业日，Rule 3110(e) 30 天背调；U5 30 天同步副本；2026 送礼 $300（球票例）；仲裁终局 30 天赔付/≤$50K 书审/6 年时效。"
     },
     {
-      id: "sd-vs-u4",
-      section: "S4",
-      title: "法定失格 SD 与 Form U4 披露",
-      tag: "监管框架 · S4",
-      img: "images/sd-vs-u4.svg",
-      summary: "Statutory Disqualification：任何重罪或法定特定轻罪自定罪日起算 10 年。U4 刑事问题问曾经（EVER），个人破产问近 10 年。仅被指控或破产本身不导致失格。"
-    },
-    {
       id: "employee-rules-oba-pst-records",
       section: "S4",
       title: "员工行为红线与档案保存（S4）",
       tag: "员工合规 · S4",
-      img: "images/employee-rules-oba-pst-records.svg?v=50",
-      summary: "OBA 与 PST 均须事先书面通知。无报酬 PST 须由券商及时书面确认收到（Acknowledgment），可附条件。已获或可能获得销售报酬（含介绍费、股票、期权、相关费用报销）须事先获书面批准（Approval），券商须入账并监督。未经批准私下销售可能构成卖飞单（Selling Away）。5130/5131；G-37 Pay-to-Play：MFP 有权投给该候选人时，每次选举累计 ≤$250 可享豁免，初选与大选分开算。超额捐款，或无投票权时仅捐 $1，均可能触发所在券商对该发行人的 2 年协商承销禁令，竞争性投标不受限。Negotiated Underwriting vs Competitive Bidding；2341 非现金报酬；档案 3-4-6-终身：业务邮件、广告、订单 Order Ticket 和确认单 3 年，FINRA 书面投诉 4 年，MSRB 市政证券投诉、交易流水 Blotter、总账和客户分类账 6 年。公司章程、会议记录簿 Minute Books、股票证书登记簿 Stock Certificate Books、Form BD 终身保存。U4/U5 离职后 3 年，WORM/审计轨迹。"
+      img: "images/employee-rules-oba-pst-records.svg",
+      summary: "OBA 通知 vs 有报酬 PST 批准入账/无报酬通知确认；5130/5131；G-37 $250；2341 非现金报酬；档案 3-4-6-终身（U4/U5 离职后 3 年，WORM/审计轨迹）。"
     },
     {
       id: "s4-enforcement-supervision",
       section: "S4",
-      title: "FINRA 调查与纪律程序、MQP 与监督",
+      title: "FINRA 纪律程序、CE 与监督",
       tag: "纪律监督 · S4",
-      img: "images/s4-enforcement-supervision.svg?v=48",
-      summary: "Rule 8210：FINRA 无政府传票权（Subpoena Power），会员公司和关联人员仍须按要求提供记录及证词。拒绝配合本身违规，可被暂停或永久禁业。注册终止后通常保留 2 年管辖权，可追查在职期间的行为。个人禁业 Bar，开除公司会员资格 Expulsion。调查→听证/AWC（既不承认也不否认）→NAC(25 天)→SEC(30 天)；MQP 延 5 年；OSJ 年检/非 OSJ 3 年检；Rule 4530 $15K/$25K 30 天报（U4/U5 已报免重报）。"
+      img: "images/s4-enforcement-supervision.svg",
+      summary: "8210 调查→听证/AWC（既不承认也不否认）→NAC(25 天)→SEC(30 天)；MQP 延 5 年；OSJ 年检/非 OSJ 3 年检；Rule 4530 $15K/$25K 30 天报（U4/U5 已报免重报）。"
     }
   ];
 
@@ -2596,8 +2424,9 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       desc: "先接入的可能是签到核验员（Readiness Agent），正式监考可能是另一人",
       lines: [
         { en: "Hello, I am your readiness agent today. Can you hear me clearly?", zh: "你好，我是你今天的考前核验员。你能听清我说话吗？", kw: "hear clearly", action: "点头并回答 Yes, I can hear you clearly.", tip: "先接入的可能是 Readiness Agent，之后再转交正式监考。" },
-        { en: "Can you please make sure your camera, microphone, and speakers are turned on?", zh: "请确认你的摄像头、麦克风和扬声器都已开启。", kw: "camera / speakers", action: "确认音视频正常，注意不能用手机充当摄像头。", tip: "答：Yes, they are on. 考前务必先跑完官方系统测试。" },
-        { en: "Please close all other applications and browser windows on your computer.", zh: "请关闭电脑上所有其他应用程序和浏览器窗口。", kw: "close applications", action: "彻底退出微信、聊天、翻译、远程协助与 VPN 工具。", tip: "ProProctor 与 VPN 不兼容，按启动界面指引操作。" }
+        { en: "Am I comfortable communicating with you? Are you willing to let me check the environment for you?", zh: "沟通是否顺畅？是否同意我为你检查考试环境？", kw: "willing to check / chat yes", action: "必须在 Chat 框里打字输入 \"yes\"，不要只靠开口说话。", tip: "仅嘴巴说 Yes 不会进入下一步，一定要在聊天框输入文字！" },
+        { en: "Can you please make sure your camera, microphone, and speakers are turned on?", zh: "请确认你的摄像头、麦克风和扬声器都已开启。", kw: "camera / speakers", action: "确认音视频正常，注意不能用手机充当摄像头。", tip: "答：Yes, they are on. 右侧正式考试按钮 \"Take my exam\" 约在考前 45 分钟开放。" },
+        { en: "Please close all other applications and browser windows on your computer.", zh: "请关闭电脑上所有其他应用程序和浏览器窗口。", kw: "close applications", action: "彻底退出微信、聊天、翻译、远程协助、公司代理及 VPN 工具。", tip: "ProProctor 与 VPN/公司防火墙代理不兼容，否则易报 Unable to Connect the Exam。" }
       ]
     },
     {
@@ -2606,6 +2435,9 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       lines: [
         { en: "Can you please state your full legal name and spell your last name?", zh: "请说出你的法定全名，并拼写一下你的姓氏。", kw: "last name / spell", action: "先拆清姓（Family/Last）和名（Given/First），再逐字母拼写。", tip: "例（WANG XIAOYU）：My family name is Wang, W-A-N-G. My given name is Xiaoyu, X-I-A-O-Y-U." },
         { en: "What type of ID are you using today, and is it valid and unexpired?", zh: "你今天使用的是哪种证件？它在有效期内吗？", kw: "type of ID / unexpired", action: "出示政府签发、未过期、带本人照片和签名的原件。", tip: "大陆居民身份证法定项目无本人签名，单独使用有拒考风险，优先用有效护照！" },
+        { en: "What do you like me to call you? Where is your ID from, and what is its expiration date?", zh: "你想让我怎么称呼你？证件签发地和过期日期是什么？", kw: "call you / expiration date", action: "报出英文名/拼音名、签发国（China）及护照有效期。", tip: "提前把过期日期英文读法备好，例：It expires on March 15, 2032." },
+        { en: "Can you shake your ID slightly?", zh: "请拿住证件边缘轻轻甩动一下。", kw: "shake your ID", action: "捏住护照封面或卡片边缘轻甩，证明没有夹带小抄纸条。", tip: "非常高频的实操动作！" },
+        { en: "What device are you using—laptop or desktop? Is your camera inside or external?", zh: "你用的是笔记本还是台式机？摄像头是内置还是外置？", kw: "laptop / internal camera", action: "如实回答设备与摄像头类型（内置摄像头通常最稳）。", tip: "例：I am using a laptop with an internal camera." },
         { en: "Which exam are you scheduled to take today, and can you confirm your email address?", zh: "你今天预约的是哪一场考试？请确认你的报名邮箱。", kw: "exam / email / address", action: "报出 FINRA SIE 及报名邮箱/通讯地址。", tip: "听不清要哪一项可问：Do you mean my email address or my mailing address?" },
         { en: "Please hold your government-issued photo ID within the frame.", zh: "请把政府签发的带照片证件放进取景框内。", kw: "within the frame", action: "对准画面框线，保证文字清晰可读。", tip: "部分场次由系统引导考生自行触发拍照。" },
         { en: "Please hold your passport open to the photo and signature page.", zh: "请把护照翻到有照片和签名的那一页举到镜头前。", kw: "passport / signature", action: "若照片页与签名页分开，按提示分别展示。", tip: "提前确认护照已亲笔签名且未过期。" },
@@ -2618,7 +2450,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "阶段 3：360° 房间环境扫描",
       desc: "动作放慢，听到什么关键词就照什么角落；外接可移动摄像头也可直接转动",
       lines: [
-        { en: "Please slowly pan your camera around the room for a 360-degree scan.", zh: "请慢慢转动摄像头，环绕房间 360 度扫描一圈。", kw: "360-degree scan", action: "端起笔记本或移动外接摄像头缓慢环拍一圈。", tip: "关键词：360-degree scan / pan your camera。" },
+        { en: "Please slowly pan your camera around the room for a 360-degree scan.", zh: "请慢慢转动摄像头，环绕房间 360 度扫描一圈。", kw: "360-degree scan", action: "端起笔记本或移动外接摄像头，按同一方向（顺/逆时针）缓慢环拍。", tip: "考试系统取景框较小，每面墙和角落慢慢移、等对方说 OK 再转下一处；空旷小房间/独立自习室包间最省时。" },
         { en: "Please show me your desk surface, underneath your desk, and the back and bottom of your chair.", zh: "请展示桌面、桌下，以及椅背和椅底。", kw: "underneath / chair", action: "依次照桌面、桌下、椅面、椅背、椅底。", tip: "可确认：Would you like to see the back of my chair or underneath it?" },
         { en: "If asked, please lift up your keyboard and show underneath it, as well as any desk drawers.", zh: "（可能的追加检查）请抬起键盘展示底部，以及桌子抽屉。", kw: "keyboard / drawers", action: "仅在核验员要求时抬起键盘或拉开抽屉。", tip: "属可能的追加动作，非所有人必查。" },
         { en: "Please show me the floor around your chair, nearby shelves, and the walls behind your monitor.", zh: "请展示椅子周围地面、附近书架以及显示器后面的墙。", kw: "floor / walls", action: "照清地面、书架、墙面张贴物及周边。", tip: "提前撕掉或移走墙上有文字的便签/海报。" },
@@ -2634,8 +2466,8 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       title: "阶段 4：眼镜、耳朵与衣物检查",
       desc: "核实没有蓝牙耳机、智能手表、小抄或违规电子配件",
       lines: [
-        { en: "If you are wearing glasses, please remove them and hold them up to show both sides.", zh: "如果你戴眼镜，请摘下并举到镜头前展示正反两面。", kw: "glasses / both sides", action: "摘镜正反缓慢转动展示。", tip: "带电子/拍摄功能的眼镜受禁；获批便利措施另论。" },
-        { en: "Please pull your pockets inside out to show they are empty.", zh: "请把口袋翻出来，证明里面是空的。", kw: "pockets inside out", action: "提前清空，将裤子/外套口袋翻出展示。", tip: "关键词：inside out（翻出来）。" },
+        { en: "If you are wearing glasses, please remove them and hold them up to show both sides.", zh: "如果你戴眼镜，请摘下并举到镜头前 360° 旋转展示。", kw: "glasses / 360 rotate", action: "摘镜缓慢旋转展示正反与镜腿。", tip: "带电子/拍摄功能的眼镜受禁；获批便利措施另论。" },
+        { en: "Please pull your pockets inside out to show they are empty.", zh: "请把口袋翻出来，证明里面是空的。", kw: "pockets inside out", action: "提前清空，将裤子/外套所有口袋翻出展示（含牛仔裤右侧小表袋 coin pocket）。", tip: "关键词：inside out（翻出来）；穿牛仔裤时小口袋也会被查！" },
         { en: "Please stand up and pull up your pant legs to show your ankles.", zh: "请站起来把裤脚往上拉，展示你的脚踝。", kw: "pant legs / ankles", action: "听到指令再起身，露出双侧脚踝。", tip: "关键词：pant legs / ankles。" },
         { en: "Please move your hair aside so I can check both ears and behind your ears.", zh: "请拨开头发，让我检查双耳及耳后。", kw: "behind your ears", action: "左右转头，拨开头发露耳。", tip: "提前摘掉所有蓝牙耳机与耳挂。" },
         { en: "Please remove watches, hats, or bulky jewelry; remove your hoodie or lower your hood as requested.", zh: "请摘下手表、帽子或显眼首饰；按要求脱掉连帽衫（remove a hoodie）或放下帽子（lower your hood）。", kw: "remove hoodie / lower hood", action: "区分脱衣（remove）vs 放帽（lower）；穿无帽贴身上衣最省事。", tip: "宗教服装或获批便利用品按官方实际流程处理。" }
@@ -2650,7 +2482,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
         { en: "No scrap paper or physical calculator is allowed. Please use the on-screen scratch pad and calculator.", zh: "禁止使用纸笔、白板或实体计算器，请使用屏幕草稿板和计算器。", kw: "on-screen calculator", action: "考前熟悉屏幕计算器与电子草稿。", tip: "线上考试全程无实体草稿。" },
         { en: "If you need procedural or technical help, use the chat box. You may ask permission for a restroom break only.", zh: "如需流程或技术帮助请使用聊天框；临时离座仅限去洗手间且须先获许可。", kw: "chat box / restroom", action: "不能请监考翻译或解释试题；离座前先申请。", tip: "询问：I need to use the restroom. May I leave my seat now?" },
         { en: "If you leave for a restroom break, you must complete a security check again when you return. Exam time continues.", zh: "如厕返回后必须重新进行安检，离开及重新安检都占用考试时间。", kw: "security check / time", action: "返回后说 I'm back. I'm ready for the security check.", tip: "开考前先去洗手间！离开期间倒计时不会暂停。" },
-        { en: "Everything looks good. Please review the on-screen agreements to launch your exam. Good luck!", zh: "核验完毕，请确认屏幕协议后开始考试，祝好运！", kw: "launch exam", action: "按屏幕完成协议与教程。", tip: "无需等固定祝语，按系统指引点开始。" }
+        { en: "Everything looks good. Please review the on-screen agreements to launch your exam. Good luck!", zh: "核验完毕，请确认屏幕协议后开始考试，祝好运！", kw: "launch exam / Exit", action: "按屏幕完成协议与教程。", tip: "交卷时二次确认按钮英文叫 \"Exit\"，那就是正式交卷提交（不是重考！），提交后当场显示结果。" }
       ]
     },
     {
@@ -2668,7 +2500,8 @@ ${privateMode ? `          <div class="card mock-option-card featured">
         { en: "There is glare on your ID. Please tilt it slightly and retake the photo.", zh: "你的证件有反光，请稍微倾斜一点并重新拍摄。", kw: "glare / retake", action: "避开顶灯或调低屏幕亮度，再点 Retake 重拍。", tip: "反问：Is there any glare? Can you see my signature clearly?" },
         { en: "The image is blurry. Please position your ID flat inside the frame.", zh: "画面有些模糊，请把证件放平在对准框内。", kw: "blurry / position ID", action: "放慢手部、保持对焦清晰。", tip: "记住：blurry（模糊）≠ clear（清晰）。" },
         { en: "We lost your audio briefly. If you can hear me, please wave or respond in the chat box.", zh: "我们刚才短暂听不到你的声音。如果能听到，请在镜头前挥手或在聊天框回复。", kw: "lost audio / chat box", action: "直接挥手或在聊天框打字反馈。", tip: "回应：Your audio is cutting out. Could you type that, please?" },
-        { en: "If your connection drops, please relaunch ProProctor to reconnect right away.", zh: "如果网络断开，请立即重新打开 ProProctor 重连。", kw: "connection drops / reconnect", action: "保持冷静第一时间重登；必要时联系官方支持。", tip: "Prometric 中国官方客服电话：400 613 7050。" }
+        { en: "If your connection drops, please relaunch ProProctor to reconnect right away.", zh: "如果网络断开，请立即重新打开 ProProctor 重连。", kw: "connection drops / reconnect", action: "保持冷静第一时间重登；必要时联系官方支持。", tip: "实战提醒：只要首次登录成功，中途白屏/听不到/断线退出重进即可换新考官继续（即使超过原定开考时间也不要放弃！）。官方客服：400 613 7050。" },
+        { en: "Are you ready for your exam? Please confirm your ID and phone location in the chat box.", zh: "（转交正式监考官后，通常不开视频仅纯文字 Chat）准备好了吗？请在聊天框确认手机位置并再次展示证件。", kw: "proctor chat / ready", action: "对着摄像头再举一下证件，并在聊天框回复 Yes, I am alone. My phone is outside. Yes, I am ready.", tip: "正式监考官（Proctor）只通过文字沟通；考中如需 10 分钟休息也须先在这里发消息。" }
       ]
     }
   ];
@@ -2677,7 +2510,11 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     { en: "My family name is Wang, W-A-N-G. My given name is Xiaoyu, X-I-A-O-Y-U.", zh: "我的姓是王（W-A-N-G），名是小雨（X-I-A-O-Y-U）。（按自己护照实际拼写替换）" },
     { en: "Do you mean my email address or my mailing address?", zh: "请问您要核对我的邮箱地址还是通讯地址？" },
     { en: "I am using my passport. It is valid, unexpired, and signed.", zh: "我使用的是护照原件，未过期且有本人签名。" },
+    { en: "It is issued by China. It expires on [Month Day, Year].", zh: "签发国是中国，有效期至 [月 日, 年]。（按自己护照实际日期替换）" },
+    { en: "I am using a laptop with an internal camera.", zh: "我使用的是带内置摄像头的笔记本电脑。" },
     { en: "I am taking the FINRA SIE exam today.", zh: "我今天参加的是 FINRA SIE 考试。" },
+    { en: "Yes, I am alone in the room. My phone is turned off and outside.", zh: "是的，房间里只有我一人，手机已关机放在房间外。" },
+    { en: "Yes, I understand. Yes, I am ready. Thank you!", zh: "我明白了 / 我准备好了，谢谢！（正式监考 Chat 常用）" },
     { en: "Could you repeat that more slowly, one step at a time?", zh: "可以慢一点再说一遍，一次告诉我一个步骤吗？" },
     { en: "Could you type the instructions in the chat, please?", zh: "可以把操作指令打在聊天框里吗？（不能要求翻译或解释题目）" },
     { en: "Sorry, I didn't catch that. Do you mean underneath the desk?", zh: "抱歉没听清，您是指桌子下面吗？" },
@@ -2696,17 +2533,23 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     { en: "Blurry", zh: "模糊", note: "对焦未稳导致文字看不清" },
     { en: "Position your ID", zh: "调整证件位置", note: "平放正对镜头" },
     { en: "Within the frame", zh: "放在取景框内", note: "脸部或证件对齐画面框线" },
-    { en: "Readiness Agent", zh: "考前签到核验员", note: "正式监考前负责安检的工作人员" }
+    { en: "Readiness Agent", zh: "考前签到核验员", note: "正式监考前负责安检的工作人员" },
+    { en: "Shake your ID", zh: "甩动证件", note: "捏边缘轻甩防夹带小抄" },
+    { en: "Expiration date", zh: "证件过期日", note: "提前准备英文日期读法" },
+    { en: "Coin pocket", zh: "牛仔裤小表袋", note: "掏口袋时别漏右侧上方小口袋" },
+    { en: "Exit (Submit)", zh: "交卷二次确认按钮", note: "点 Exit 即正式交卷，并非重考" }
   ];
 
   const PROCTOR_CHECKLIST = [
     { id: "id-passport", text: "确认有效护照原件（未过期、有本人照片与亲笔签名、姓名与预约一致；勿单独依赖大陆居民身份证）" },
     { id: "lep-check", text: "若英语非母语且需加时：报名窗口开通后先申请 FINRA LEP（+30 分钟，预留约 5 个工作日审批后再约考）" },
-    { id: "sys-test", text: "使用考试当天的电脑和网络完成 Prometric 系统测试，彻底关闭 VPN / 远程协助 / 聊天与翻译工具" },
-    { id: "phone-out", text: "开考前将手机、手表、耳机、纸笔、笔记全部放到【考试房间外】（不要放身后的床上或桌上）" },
+    { id: "sys-test", text: "考前 1 天用 Chrome 打开 rpcandidate.prometric.com，同时通过 Check System + 输入 Confirmation Number & Last Name 后下载最新 ProProctor 客户端；仅测音视频即可退出（勿提前拍照上传 ID！）" },
+    { id: "vpn-off", text: "使用个人电脑优先（避免公司防火墙/代理）；考前彻底关闭所有 VPN / 远程协助 / 聊天与翻译工具" },
+    { id: "room-clean", text: "家里杂物多可提前预订空旷小包间/独立自习室；移除无标外全部物件与墙面文字，拔掉副屏" },
+    { id: "phone-out", text: "开考前将手机关机，并将手表、首饰、耳机、纸笔、笔记全部放到【考试房间外】（不要放身后的床上或桌上）" },
     { id: "water-clear", text: "如需饮水，仅准备透明无标签的塑料水瓶；移除所有食物与其他饮料" },
     { id: "single-screen", text: "单屏设置（拔掉副屏/电视）、关门独处、清理桌面与墙面文字、确认本地日期与时区" },
-    { id: "checkin-30", text: "提前 30 分钟打开 ProProctor 签到排队，考前先去洗手间（考中离座与复检占用考试时间）" }
+    { id: "checkin-30", text: "提前 30–45 分钟打开 ProProctor（右侧 \"Take my exam\" 约考前 45 分钟开放）；先去洗手间。记住交卷二次确认叫 \"Exit\"；如中途白屏/断线不要慌，重进即可换考官继续" }
   ];
 
   let proctorPlayAllToken = 0;
@@ -3163,7 +3006,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
         { q: "1960 年及以后出生者，传统 IRA 的 RMD 从几岁开始？", a: "75 岁！（1951–1959 出生为 73 岁；税后不可抵扣供款不重税；Roth 原主生前无 RMD）。" }
       ];
       const personalWeak = state.wrongBank
-        .map((id) => savedQuestion(id))
+        .map((id) => ALL_QUESTIONS.find((q) => q.id === id))
         .filter(Boolean)
         .sort((a, b) => ((state.wrongCounts && state.wrongCounts[b.id]) || 0) - ((state.wrongCounts && state.wrongCounts[a.id]) || 0))
         .slice(0, 12);
@@ -3236,7 +3079,18 @@ ${privateMode ? `          <div class="card mock-option-card featured">
         </div>
       `;
     } else if (cheatTab === "numbers") {
-      content = numberCards(cs.keyNumbers, kw);
+      const nums = cs.keyNumbers.filter((item) => match(item.label, item.value, item.note));
+      content = `<div class="numbers-grid">
+        ${nums.map((item) => `
+          <div class="num-tile">
+            <div>
+              <div class="num-label">${esc(item.label)}</div>
+              <div class="num-note">${esc(item.note)}</div>
+            </div>
+            <div class="num-val">${esc(item.value)}</div>
+          </div>
+        `).join("") || `<div class="card empty-state"><h3>未找到匹配数字</h3></div>`}
+      </div>`;
     } else if (cheatTab === "bonds") {
       content = `
         <div class="svg-diagram-box">
@@ -3317,38 +3171,9 @@ ${privateMode ? `          <div class="card mock-option-card featured">
         ${cs.agencies.filter((a) => match(a.name, a.scope)).map((a) => `<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.scope)}</td></tr>`).join("")}
       </tbody></table></div>`;
     } else if (cheatTab === "acts") {
-      const events = cs.acts.filter(a => match(a.year, a.cue, a.name, a.key));
-      content = `<section class="law-track" aria-label="核心法案时间线">
-        <style>
-          .law-track{max-width:850px;margin:auto;line-height:1.6}
-          .law-track header{padding:16px 18px;border-radius:14px;background:#183756;color:white;font-size:15px}
-          .law-track header small{display:block;color:#d7eaf8;margin-top:6px}
-          .law-track h3{font-size:15px;margin:20px 0 10px}
-          .law-track details{position:relative;margin-left:60px;border-left:2px solid #a6bccc;padding:0 0 10px 17px}
-          .law-track time{position:absolute;left:-61px;font:bold 17px/26px system-ui;font-variant-numeric:tabular-nums;top:10px}
-          .law-track time:after{content:"";position:absolute;left:54px;top:7px;width:12px;height:12px;border-radius:50%;background:#19766d}
-          .law-track .recent time:after{background:#ad6022}
-          .law-track summary{cursor:pointer;list-style:none;border-radius:10px;background:rgba(123,154,182,.11);padding:10px 32px 10px 13px;overflow-wrap:anywhere}
-          .law-track summary::-webkit-details-marker{display:none}
-          .law-track summary:after{content:"+";position:absolute;right:10px;top:7px;font-size:20px}
-          .law-track details[open] summary:after{content:"−"}
-          .law-track small{display:block;font-size:13px}
-          .law-track p{margin:8px 10px 12px;font-size:15px}
-          @media print{.law-track details>p{display:block}}
-        </style>
-        <header><strong>33 发，34 交，39 债，40 基金和投顾</strong><br>68 收购，70 客户保护和反洗钱，74 退休，01 验身份
-          <small>点开看考点 · 同一年出现两次，代表两部不同的法案</small>
-        </header>
-        ${events.map((a,i) => {
-          const recent = Number(a.year) >= 2019;
-          const heading = !i || recent !== (Number(events[i-1].year) >= 2019);
-          return `${heading ? "<h3>" + (recent ? "监管规则 · 通过或实施年份" : "联邦法案 · 颁布年份") + "</h3>" : ""}
-            <details class="${recent ? "recent" : ""}" ${kw ? "open" : ""}>
-              <summary><time>${esc(a.year)}</time><strong>${esc(a.cue)}</strong><small>${esc(a.name)}</small></summary>
-              <p>${esc(a.key)}</p>
-            </details>`;
-        }).join("") || "<p>没有匹配的法案或规则。</p>"}
-      </section>`;
+      content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:90px">年份</th><th style="width:250px">法案 / 里程碑</th><th>核心考点</th></tr></thead><tbody>
+        ${cs.acts.filter((a) => match(a.year, a.name, a.key)).map((a) => `<tr><td><strong>${esc(a.year)}</strong></td><td><strong>${esc(a.name)}</strong></td><td>${esc(a.key)}</td></tr>`).join("")}
+      </tbody></table></div>`;
     } else if (cheatTab === "prohibited") {
       content = `<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:280px">违禁行为</th><th>定义与判定要点</th></tr></thead><tbody>
         ${cs.prohibited.filter((p) => match(p.name, p.desc)).map((p) => `<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.desc)}</td></tr>`).join("")}
@@ -3461,11 +3286,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
   function getFilteredGlossary() {
     const kw = glossarySearch.trim().toLowerCase();
     let arr = GLOSSARY.filter((w) => {
-      if (glossaryCat === "freq75") {
-        if (GLOSSARY_COUNTS.get(w.term) < 3) return false;
-      } else if (glossaryCat === "hard75") {
-        if (!w.hard) return false;
-      } else if (glossaryCat !== "all" && w.cat !== glossaryCat) return false;
+      if (glossaryCat !== "all" && w.cat !== glossaryCat) return false;
       if (glossaryOnlyHard && !w.hard) return false;
       if (glossaryOnlyWrong && getWrongHitCount(w.term) === 0) return false;
       if (glossaryOnlyDue && !isWordDue(w.term)) return false;
@@ -3483,7 +3304,6 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       arr.sort((a, b) => {
         const la = GLOSSARY_LAYERED.get(a.term) || { stem: 0, total: 0 };
         const lb = GLOSSARY_LAYERED.get(b.term) || { stem: 0, total: 0 };
-        if (study75) return lb.total - la.total || lb.stem - la.stem;
         return (lb.stem - la.stem) || (lb.total - la.total);
       });
       if (glossarySort === "top50") arr = arr.slice(0, 50);
@@ -3712,16 +3532,12 @@ ${privateMode ? `          <div class="card mock-option-card featured">
   }
 
   function openTermQuestionsModal(term) {
-    if (study75 && !privateMode) {
-      showToast("请先在设置中导入或切换至个人 75 题，再查看关联原题");
-      return;
-    }
     const ids = GLOSSARY_MATCHES.get(term) || [];
     const lay = GLOSSARY_LAYERED.get(term) || { stem: 0, opt: 0, expOnly: 0, total: ids.length };
     if (!ids.length) { showToast("当前题库暂未匹配到该词"); return; }
     document.getElementById("termQuestionsModal")?.remove();
     const wrongSet = new Set(state.wrongBank);
-    const qs = ids.map((id) => savedQuestion(id)).filter(Boolean);
+    const qs = ids.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
     const backdrop = document.createElement("div");
     backdrop.id = "termQuestionsModal";
     backdrop.className = "modal-backdrop";
@@ -3829,7 +3645,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     "beneficiary": "bene-（善/好）+ fic（做）→ 受益拿钱的人",
     "irrevocable": "ir-（不）+ re-（回）+ voc（叫）→ 不可撤销（如 UGMA/UTMA 赠与）",
     "probate": "prob-（证明）→ 法院核验遗嘱分配遗产的认证程序",
-    "rollover": "roll（滚）+ over（过去）→ 退休账户转存；间接转存通常限 60 天；IRA 到 IRA 间接转存另限每人每 12 个月 1 次",
+    "rollover": "roll（滚）+ over（过去）→ 退休账户转存；60 天/12 个月 1 次主要约束 IRA 到 IRA 间接转存",
     "stagflation": "stagnation（停滞）+ inflation（通胀）→ 经济停滞叠加高通胀",
     "disinflation": "dis-（减缓）+ inflation → 通胀率回落仍在涨价（别混通缩 Deflation）",
     "recession": "re-（退）+ cess（走）→ 衰退（连续两季 GDP 下滑是常用经验法，非唯一硬定义）",
@@ -4006,20 +3822,16 @@ ${privateMode ? `          <div class="card mock-option-card featured">
     const wrongWordCount = GLOSSARY.filter((w) => getWrongHitCount(w.term) > 0).length;
 
     const toolbar = `
-      <div class="cheat-tabs" aria-label="词库">
-        <button class="chip-tab ${study75 ? "" : "active"}" data-scope="all" aria-pressed="${!study75}">本站词库</button>
-        <button class="chip-tab ${study75 ? "active" : ""}" data-scope="75" aria-pressed="${study75}">75 题重点词</button>
-      </div>
       <div class="section-header">
         <div>
-          <h1 class="page-title">${study75 ? "75 题重点词" : "SIE 高频英语词汇"} (${GLOSSARY.length})</h1>
-          <p class="page-sub">${study75 ? `高频 ${GLOSSARY.filter(w => GLOSSARY_COUNTS.get(w.term)>=3).length} · 疑难 ${hardCount} · 已掌握 ${knownCount} · 当前显示 ${list.length} 条<br>按英文题干和选项统计，每题只计一次。建议先学「读题英语」，再看「错题词」。` : `含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于本站 ${ALL_QUESTIONS.length} 题分层统计：题干 / 选项 / 仅解析）`}</p>
+          <h1 class="page-title">SIE 高频英语词汇 (${GLOSSARY.length})</h1>
+          <p class="page-sub">含 ${hardCount} 个难词 · 错题相关 ${wrongWordCount} 词 · 待复习 ${dueCount} 词 · 已掌握 ${knownCount} / ${GLOSSARY.length}（基于本站 ${ALL_QUESTIONS.length} 题分层统计：题干 / 选项 / 仅解析）</p>
         </div>
         <div class="glossary-toolbar-actions">
           <div class="segmented" title="排序方式">
-            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">${study75 ? "按题数" : "本站词频"}</button>
-            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">Top 50</button>
-            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">${study75 ? "按类别" : "考纲分类"}</button>
+            <button class="seg-btn ${glossarySort === "freq" ? "active" : ""}" data-gsort="freq">本站词频</button>
+            <button class="seg-btn ${glossarySort === "top50" ? "active" : ""}" data-gsort="top50">本站 Top 50</button>
+            <button class="seg-btn ${glossarySort === "default" ? "active" : ""}" data-gsort="default">考纲分类</button>
           </div>
           <div class="segmented">
             <button class="seg-btn ${glossaryMode === "list" ? "active" : ""}" data-gmode="list">列表</button>
@@ -4146,12 +3958,10 @@ ${privateMode ? `          <div class="card mock-option-card featured">
                     <span class="glossary-phonetic">${esc(w.phonetic || "")}</span>
                   </div>
                   <div class="glossary-meta-row">
-                    ${study75 && hits >= 3 ? '<span class="tag tag-high-yield">高频</span>' : ""}
-                    ${study75 && w.cat === "read" ? '<span class="tag">读题</span>' : ""}
                     ${hits > 0 ? `<button type="button" class="glossary-hit-btn" data-open-term-q="${esc(w.term)}" title="题干 ${lay.stem} / 选项 ${lay.opt} / 仅解析 ${lay.expOnly}">题干 ${lay.stem} · 共 ${hits} 题</button>` : `<span class="tag" style="font-size:10.5px">补充词</span>`}
                     ${lay.expOnly > 0 && lay.stem === 0 && lay.opt === 0 ? `<span class="tag" style="font-size:10.5px">仅解析提及</span>` : ""}
                     ${wrongHits > 0 ? `<span class="tag tag-wrong-hit">错题 ${wrongHits}</span>` : ""}
-                    ${w.hard ? `<span class="tag tag-tricky">${study75 ? "疑难" : "易错"}</span>` : ""}
+                    ${w.hard ? `<span class="tag tag-tricky">易错</span>` : ""}
                     ${isAbbrHelper(w.term) ? `<span class="tag tag-abbr">缩写</span>` : ""}
                     ${isPairTerm(w.term) ? `<span class="tag tag-pair">易混对</span>` : ""}
                     ${due ? `<span class="tag tag-srs-due">待复习</span>` : srs && srs.level === 1 ? `<span class="tag">模糊</span>` : ""}
@@ -4335,19 +4145,9 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       const input = $("#cheatSearchInput");
       if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
     });
-    $$("[data-nmode],[data-ntopic]").forEach(b => b.addEventListener("click", () => {
-      if (b.dataset.nmode !== undefined) numberMode = ["学习","自测","5 分钟冲刺"][Number(b.dataset.nmode)];
-      else numberTopic = Number(b.dataset.ntopic)-1;
-      render();
-    }));
     $("#printCheatBtn")?.addEventListener("click", () => window.print());
 
     // Glossary
-    $$("[data-scope]").forEach(b => b.addEventListener("click", () => {
-      setWordScope(b.dataset.scope === "75");
-      syncUrlHash(false);
-      render();
-    }));
     $$("[data-gmode]").forEach((b) => b.addEventListener("click", () => {
       glossaryMode = b.dataset.gmode;
       flashFlipped = false;
@@ -4584,33 +4384,6 @@ ${privateMode ? `          <div class="card mock-option-card featured">
       downloadFile("sie_question_template.json", JSON.stringify(sample, null, 2), "application/json");
     });
 
-    const switcher = $("#switchBank");
-    switcher.hidden = !personal.length;
-    switcher.textContent = privateMode ? "切回原题库" : "使用个人题库";
-    $("#bankStatus").textContent = privateMode ? "当前使用个人 75 题，错题和收藏保留。" : "导入专用文件后切换，仅在本浏览器保存。";
-    $("#importJsonInput").closest(".setting-row").style.display = privateMode ? "none" : "";
-    switcher.onclick = () => {
-      localStorage.setItem(MODE_KEY, privateMode ? "0" : "1");
-      location.reload();
-    };
-    $("#personalFile").onchange = async (event) => {
-      const file = event.target.files[0];
-      if (!file) return;
-      try {
-        const bytes = await file.arrayBuffer();
-        // Only accept the reviewed pack, since the renderer trusts question metadata.
-        const hash = await crypto.subtle.digest("SHA-256", bytes);
-        const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,"0")).join("");
-        if (hex !== "8da8977c41484b99a695a9c85cffae3923ad074ea5d3b2da150521d3efd1f213") throw Error("请使用配套的个人练习75题.json");
-        localStorage.setItem(BANK_KEY, new TextDecoder().decode(bytes));
-        localStorage.setItem(MODE_KEY, "1");
-        location.reload();
-      } catch (err) {
-        $("#bankStatus").textContent = "导入失败：" + err.message;
-        event.target.value = "";
-      }
-    };
-
     // Import JSON question bank
     $("#importJsonInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
@@ -4644,7 +4417,7 @@ ${privateMode ? `          <div class="card mock-option-card featured">
 
     // Export wrong bank as Markdown
     $("#exportWrongMdBtn").addEventListener("click", () => {
-      const wrongQs = state.wrongBank.map((id) => savedQuestion(id)).filter(Boolean);
+      const wrongQs = state.wrongBank.map((id) => ALL_QUESTIONS.find((q) => q.id === id)).filter(Boolean);
       if (!wrongQs.length) { showToast("错题本为空，暂无可导出内容"); return; }
       const md = [
         "# SIE 错题复习笔记",

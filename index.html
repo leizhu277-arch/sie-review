@@ -12,7 +12,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>SIE 备考复习站 · 双语题库与考前速记</title>
-  <link rel="stylesheet" href="styles.css?v=53" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -119,19 +119,6 @@
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">个人练习题库</div>
-            <div class="setting-desc" id="bankStatus"></div>
-          </div>
-          <div class="btn-group">
-            <button class="btn btn-secondary btn-sm" id="switchBank" hidden></button>
-            <label class="btn btn-ghost btn-sm file-btn">导入个人 75 题
-              <input type="file" id="personalFile" accept=".json" hidden />
-            </label>
-          </div>
-        </div>
-
-        <div class="setting-row">
-          <div>
             <div class="setting-label">扩展导入 JSON 题库</div>
             <div class="setting-desc">支持追加自定义题目（最多可扩展至 1080+ 题）</div>
           </div>
@@ -184,29 +171,28 @@
 
   <!-- Data Scripts (work cleanly over file:// without CORS errors) -->
   <script>window.SIE_QUESTIONS = [];</script>
-  <script src="data/meta.js?v=54"></script>
+  <script src="data/meta.js"></script>
   <script src="data/glossary.js"></script>
-  <script src="data/glossary_extra.js?v=49"></script>
+  <script src="data/glossary_extra.js"></script>
   <script src="data/glossary_v34.js"></script>
-  <script src="data/s1_capital_markets.js?v=62"></script>
-  <script src="data/s2_products_risks_a.js?v=63"></script>
-  <script src="data/s2_products_risks_b.js?v=57"></script>
-  <script src="data/s3_trading_accounts.js?v=60"></script>
-  <script src="data/s4_regulatory.js?v=47"></script>
+  <script src="data/s1_capital_markets.js?v=35"></script>
+  <script src="data/s2_products_risks_a.js?v=35"></script>
+  <script src="data/s2_products_risks_b.js?v=35"></script>
+  <script src="data/s3_trading_accounts.js"></script>
+  <script src="data/s4_regulatory.js"></script>
   <script src="data/b2_s1_s2.js?v=35"></script>
-  <script src="data/b2_s3_s4.js?v=41"></script>
+  <script src="data/b2_s3_s4.js"></script>
   <script src="data/b3_s1_s2.js"></script>
   <script src="data/b3_s3_s4.js"></script>
   <script src="data/b4_s1_s2.js"></script>
-  <script src="data/b4_s3_s4.js?v=51"></script>
+  <script src="data/b4_s3_s4.js"></script>
   <script src="data/b5_s1_s2.js"></script>
-  <script src="data/b5_s3_s4.js?v=49"></script>
+  <script src="data/b5_s3_s4.js?v=35"></script>
   <script src="data/b6_final_gaps.js"></script>
-  <script src="data/b7_audit_gaps.js?v=43"></script>
+  <script src="data/b7_audit_gaps.js?v=35"></script>
   <script src="data/grammar.js?v=35"></script>
   <script src="grammar.js?v=35"></script>
-  <script src="data/words75.js?v=66"></script>
-  <script src="app.js?v=67"></script>
+  <script src="app.js?v=37"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
